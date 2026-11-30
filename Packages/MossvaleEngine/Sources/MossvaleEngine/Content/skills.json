@@ -1,0 +1,82 @@
+[
+ {
+  "id": "farming",
+  "name": {
+   "en": "Farming",
+   "es": "Cultivo"
+  },
+  "zone": "garden_plots",
+  "symbol": "leaf",
+  "art": "skill_farming"
+ },
+ {
+  "id": "fishing",
+  "name": {
+   "en": "Fishing",
+   "es": "Pesca"
+  },
+  "zone": "mill_creek",
+  "symbol": "fish",
+  "art": "skill_fishing"
+ },
+ {
+  "id": "foraging",
+  "name": {
+   "en": "Foraging",
+   "es": "Recolección"
+  },
+  "zone": "old_woods",
+  "symbol": "basket",
+  "art": "skill_foraging"
+ },
+ {
+  "id": "woodcutting",
+  "name": {
+   "en": "Woodcutting",
+   "es": "Leñador"
+  },
+  "zone": "old_woods",
+  "symbol": "tree",
+  "art": "skill_woodcutting"
+ },
+ {
+  "id": "mining",
+  "name": {
+   "en": "Mining",
+   "es": "Minería"
+  },
+  "zone": "quarry",
+  "symbol": "mountain",
+  "art": "skill_mining"
+ },
+ {
+  "id": "cooking",
+  "name": {
+   "en": "Cooking",
+   "es": "Cocina"
+  },
+  "zone": "farmhouse_kitchen",
+  "symbol": "pot",
+  "art": "skill_cooking"
+ },
+ {
+  "id": "crafting",
+  "name": {
+   "en": "Crafting",
+   "es": "Artesanía"
+  },
+  "zone": "farmhouse_kitchen",
+  "symbol": "hammer",
+  "art": "skill_crafting"
+ },
+ {
+  "id": "husbandry",
+  "name": {
+   "en": "Husbandry",
+   "es": "Granja"
+  },
+  "zone": "meadow_corral",
+  "symbol": "hare",
+  "art": "skill_husbandry"
+ }
+]

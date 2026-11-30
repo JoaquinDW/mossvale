@@ -1,0 +1,351 @@
+# Mossvale art prompts (v1, game direction)
+
+Direction: painted isometric diorama tiles for a village board, semi-realistic game art, deep teal backdrop, wood-and-parchment UI.
+Style anchor: `building_mill.png` (the first GPT Image tile). Every board tile was generated with it as the reference image;
+each `*_ruined` tile used its own restored tile as reference so both states match exactly.
+Icons were generated as transparent sheets (`art/source/sheets/`) and sliced locally with `tools/slice_sheet.py`.
+Regenerate any asset with `tools/hf_generate.py` using the model, params, reference and prompt below.
+
+Earlier rejected directions (cozy storybook, four style tests) are kept in `art/archive_cozy/` and `art/source/directions/`.
+
+## ui_concept_gpt
+- Model: `gpt_image_2_5` · params `["--aspect_ratio", "9:16", "--resolution", "1k", "--quality", "high"]` · reference upload: none
+- Job `bde5382b-ef59-40b3-b97c-218bee28eb92` · 1.25 credits · file `art/source/directions/ui_concept_gpt.png`
+
+> Concept mockup of a single portrait iPhone screen for a relaxing idle farming and village-restoration game. Top: a compact resource bar with a gold coin counter, a player level badge and a settings button, all with small painted icons. Middle and most of the screen: an isometric hex-tile map of a river valley, some tiles restored (mill, fields, cottages), some tiles in ruins with rubble and a small hammer marker, a tiny farmer figure on one tile. Lower part: a framed panel showing the current activity with a painted fish icon, the text 'Fishing · Mill Creek', level 12, a progress bar and a round 'Collect' button. Bottom: a navigation bar with five painted icons (Valley, Skills, Pantry, Villagers, Book). Style: polished mid-core mobile game UI, panels of dark wood and warm parchment with subtle gold trim, deep teal-green backdrop behind the map, chunky readable buttons, hand-painted icons, mature and premium, not childish, not dark, clean modern typography.
+
+## tile_test_gpt
+- Model: `gpt_image_2_5` · params `["--aspect_ratio", "1:1", "--resolution", "1k", "--quality", "high", "--background", "transparent"]` · reference upload: none
+- Job `ec36127a-c0b2-4072-a7d6-89555a93049e` · 1.25 credits · file `art/source/directions/tile_test_gpt.png`
+
+> A single isometric hexagonal map tile for a strategy and city-builder game, highly detailed hand-painted digital game art, semi-realistic, rich natural colours with good contrast, crisp readable details, viewed from above at a 30 degree isometric angle, the hexagon shows a thick layered earth and stone cross-section on its visible sides, like a floating diorama piece: a restored wooden watermill on a small creek with a turning water wheel, a sack of flour by the door, a little stone footpath. Transparent background, the tile centered, no text.
+
+## building_garden_plots
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `4b3ab600-b920-4124-9b70-6d54c7e835da` · 1.25 credits · file `art/generated/building_garden_plots.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: neat raised vegetable beds with cabbages, carrots and turnips, a small wooden potting shed, a gate, a scarecrow and a watering can
+
+## building_footbridge
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `71b53704-d70b-48e2-9c1a-07a68b3003ae` · 1.25 credits · file `art/generated/building_footbridge.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a creek crossing the tile with a small arched stone footbridge over it, fresh mortar, flowers on the parapet, reeds on the banks
+
+## building_workshop
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `1a6b22fa-f23d-4683-bd4a-ce7a7b200e6e` · 1.25 credits · file `art/generated/building_workshop.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a timber-framed carpenter's workshop with a big open door, sawhorses, stacked planks, a grindstone and a hanging sign
+
+## building_stable
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `a12fca3d-7f09-49c0-b681-6083e149d20e` · 1.25 credits · file `art/generated/building_stable.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a wooden stable with a red tiled roof, a horse looking over a paddock fence, hay bales and a water trough
+
+## building_bakery
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `bdcbb68c-8444-42d7-8afe-b0549348ebe1` · 1.25 credits · file `art/generated/building_bakery.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a stone village bakery with a round brick oven chimney puffing smoke, loaves in the window, a striped awning and flour sacks
+
+## building_market
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `c90d4a37-b2a0-44d3-aa92-7fb8b01f31a5` · 1.25 credits · file `art/generated/building_market.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a small village market of four wooden stalls with striped awnings, crates of vegetables, flowers and fish
+
+## building_apiary
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `6b40fe35-4a92-403f-b9e0-7e1d1104bbd7` · 1.25 credits · file `art/generated/building_apiary.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: rows of painted wooden beehives among purple lavender, a small beekeeper's hut and buzzing bees
+
+## building_smokehouse
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `461e646e-ef96-48d3-b622-b7b4e076b0db` · 1.25 credits · file `art/generated/building_smokehouse.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a stone smokehouse with a tall chimney and thin blue smoke, fish hanging under the eaves and a stacked woodpile
+
+## building_greenhouse
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `fab32b05-21c0-4686-9962-520f3f83011a` · 1.25 credits · file `art/generated/building_greenhouse.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a Victorian glass greenhouse with white iron frames, full of green plants, melons and flowers, a small herb garden
+
+## building_lighthouse_dock
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `0a03018a-48c1-4803-bbe2-20bfcfda21f1` · 1.25 credits · file `art/generated/building_lighthouse_dock.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: half of the tile is calm lake water with a wooden dock, a small white lighthouse with a lit lamp at the end, two rowing boats
+
+## building_festival_square
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `6b7a2ef8-cfdb-4d6d-ad00-2d419f72e41e` · 1.25 credits · file `art/generated/building_festival_square.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a cobbled village square decorated for a festival with lanterns, colourful bunting, a long table under a big tree and a small stage
+
+## zone_garden_plots
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `4a4ed27b-9e21-4a7c-9921-e757448490b5` · 1.25 credits · file `art/generated/zone_garden_plots.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: open farm fields: a golden wheat field, rows of vegetables and a scarecrow, a hedge along the edge
+
+## zone_mill_creek
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `e116c82b-5900-4606-bfce-4bd8f8ae1c8e` · 1.25 credits · file `art/generated/zone_mill_creek.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a clear creek with mossy stones, reeds, a small wooden fishing jetty with a bucket and a fishing rod
+
+## zone_old_woods
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `4553e944-429c-4f65-8af8-f46da0f0a81b` · 1.25 credits · file `art/generated/zone_old_woods.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a dense old oak forest with a woodcutter's stump, an axe, stacked logs, mushrooms and berry bushes
+
+## zone_quarry
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `b4f34c7a-e375-429d-8e28-86845f2b7929` · 1.25 credits · file `art/generated/zone_quarry.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a grey stone quarry pit with copper streaks, a mine cart on rails and a small wooden crane
+
+## zone_farmhouse_kitchen
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `46469541-59ed-40c9-abb7-01ecbbb7ea9c` · 1.25 credits · file `art/generated/zone_farmhouse_kitchen.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: the player's home: a cosy stone farmhouse with a smoking chimney, a kitchen garden and a woodpile
+
+## zone_meadow_corral
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `f8a3f4ca-8b3e-480a-b09e-26e1a920296f` · 1.25 credits · file `art/generated/zone_meadow_corral.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a green meadow with a wooden corral, fluffy sheep, a cow, hens and a small shed
+
+## tile_forest
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `8fa27abf-ad48-433a-85c3-421871326bcb` · 1.25 credits · file `art/generated/tile_forest.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a dense pine and fir forest
+
+## tile_lake
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `0bc3e7c5-18b0-4c39-a238-0ab20a019fff` · 1.25 credits · file `art/generated/tile_lake.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a calm blue lake with lily pads and reeds on one shore
+
+## tile_hills
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `57f59178-fedf-4064-b450-14af8c4941fe` · 1.25 credits · file `art/generated/tile_hills.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: rocky hills with grey boulders, heather and a few small pines
+
+## tile_meadow
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `62a94805-9940-4524-a80f-b0f14dcdc402` · 1.25 credits · file `art/generated/tile_meadow.png`
+
+> Isometric hexagonal map tile for a mobile village-building and idle farming game, in exactly the same rendering style, camera angle, scale, lighting and thick layered earth-and-stone base as the reference tile. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours. Transparent background, the whole tile centered and fully visible, nothing outside the tile, no text. The tile shows: a wildflower meadow with tall grass and a single old tree
+
+## sheet_crops
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `3d3b02f2-8e74-4ec7-b31b-b852bf27b816` · 0.75 credits · file `art/source/sheets/sheet_crops.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a turnip, a carrot, a potato, a sheaf of wheat. Row 2 left to right: a green cabbage, a brown onion, a strawberry, a red tomato. Row 3 left to right: an orange pumpkin, an ear of sweetcorn, a bulb of garlic, a sprig of lavender. Row 4 left to right: a sunflower head, a pale moonmelon with silvery crescent markings, a cluster of golden honeyberries, a smooth grey creek pebble.
+
+## sheet_fish
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `1d55761d-7b5f-4c17-9e49-a0c131928568` · 0.75 credits · file `art/source/sheets/sheet_fish.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a tiny silver minnow, a striped perch, a speckled brook trout, a grey chub. Row 2 left to right: a mirror carp, a long river eel, a green pike, a whiskered catfish. Row 3 left to right: a pink-silver salmon, a round orange-blue sunfish, a dark-green lake bass, a translucent glassfin fish. Row 4 left to right: a dark fish with a glowing lantern lure, a piece of bleached driftwood, a white hen feather, a golden block of beeswax.
+
+## sheet_forage
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `6ec8b30f-c273-49e8-98a9-7011649c2f28` · 0.75 credits · file `art/source/sheets/sheet_forage.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a sprig of wild mint, a cluster of blackberries, a nettle stem, three hazelnuts. Row 2 left to right: golden chanterelle mushrooms, creamy elderflower clusters, wild garlic leaves with white flowers, heart-shaped wood sorrel leaves. Row 3 left to right: two pinecones, a black truffle, a clump of moss with dewdrops, a pale glowing star-shaped flower. Row 4 left to right: a four-leaf clover, a tiny ring of fairy mushrooms, a striped owl feather, a golden piece of amber resin.
+
+## sheet_timber_stone
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `ce9e6320-31d3-4639-9aba-cc998420f7f3` · 0.75 credits · file `art/source/sheets/sheet_timber_stone.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a pine log, a white birch log, an oak log, a willow log. Row 2 left to right: a reddish maple log, a cedar log, a silvery-barked log, a grey field stone. Row 3 left to right: a lump of clay, copper ore with green streaks, a lump of coal, rusty iron ore. Row 4 left to right: a clear quartz crystal, silver ore, a purple amethyst cluster, a pale glowing moonstone.
+
+## sheet_animal_materials
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `5ec416ad-65b8-44b9-90d6-a072c4b01871` · 0.75 credits · file `art/source/sheets/sheet_animal_materials.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a brown egg, a skein of cream wool, a glass bottle of milk, a small clay jug of goat milk. Row 2 left to right: a jar of honey, a white angora wool skein, a pale blue duck egg, a lustrous pearl. Row 3 left to right: a spiral fossil shell, a star-shaped glowing glass shard, a golden egg, a stack of pale pine planks. Row 4 left to right: a coil of green twine, a terracotta brick, a copper ingot, a stack of dark oak planks.
+
+## sheet_dishes
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `c3e59b0b-ca4b-4223-b3ea-e35d258b163e` · 0.75 credits · file `art/source/sheets/sheet_dishes.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a bowl of turnip soup, grilled minnows on a plate, a cup of mint tea, a baked potato with butter. Row 2 left to right: a grilled trout on a plate, a jar of blackberry jam, a round loaf of country bread, a herb omelette on a plate. Row 3 left to right: a bowl of mushroom stew, a golden fish pie, a slice of carrot cake, a smoked eel on a board. Row 4 left to right: a honey cake, salmon with tomato and garlic on a plate, a pumpkin pie, a wheel of cheese.
+
+## sheet_feast_materials
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `765bed6c-f67b-4e73-b7a7-041ea504bfb1` · 0.75 credits · file `art/source/sheets/sheet_feast_materials.png`
+
+> A sheet of 9 game item icons arranged in an evenly spaced 3 by 3 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a festival feast platter with pie, cake and cheese, a sack of flour, a short section of wooden garden fence. Row 2 left to right: an iron ingot, a pane of glass in a wooden frame, a folded piece of woven cloth. Row 3 left to right: a silver ingot, a lit beeswax candle, a glass lantern with iron frame.
+
+## sheet_tools
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "2k", "aspect_ratio": "5:4", "background": "transparent"}` · reference upload: none
+- Job `fca6cc0f-9c5c-484a-b102-d64ff78a50dd` · 0.75 credits · file `art/source/sheets/sheet_tools.png`
+
+> A sheet of 20 game item icons arranged in an evenly spaced 5 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a wooden hoe, a wooden fishing rod, a woven basket, a wooden axe, a wooden pickaxe. Row 2 left to right: a copper hoe, a fishing rod with copper fittings, a basket with copper rim, a copper axe, a copper pickaxe. Row 3 left to right: an iron hoe, a fishing rod with iron reel, a basket with iron rim, an iron axe, an iron pickaxe. Row 4 left to right: a silver hoe, a fishing rod with silver reel, a basket with silver rim, a silver axe, a silver pickaxe.
+
+## sheet_ui
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `9bf21c3b-24ba-42dd-9a25-c50cdababecb` · 2.25 credits · file `art/source/sheets/sheet_ui.png`
+
+> A sheet of 16 game item icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: an emblem of a small green river valley with mountains, a leather backpack with tools, a wicker basket of apples and vegetables, two friendly villager busts side by side. Row 2 left to right: a leather-bound book with a golden leaf emblem, a gold coin embossed with a wheat sheaf, a bronze gear, a hammer. Row 3 left to right: a red heart, a golden star, a sand hourglass, a green crystal with an upward arrow. Row 4 left to right: an iron padlock, a wrapped gift box, a rolled parchment scroll with a seal, an open treasure chest with sparkles.
+
+## sheet_skills
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `ded9dca2-38ab-4c3c-a7a6-d66850832db9` · 2.25 credits · file `art/source/sheets/sheet_skills.png`
+
+> A sheet of 9 game item icons arranged in an evenly spaced 3 by 3 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a hoe crossed with a green sprout, a fishing rod with a hooked fish, a mushroom with berries and a leaf. Row 2 left to right: an axe stuck in a log, a pickaxe on a chunk of ore, a copper cooking pot with steam. Row 3 left to right: a hammer crossed with a saw, a sheep's head with a ball of wool, a farmer silhouette with a plus sign.
+
+## char_farmer_idle
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "2:3", "background": "transparent"}` · reference upload: none
+- Job `23b71991-59c6-4530-bf8a-3389e8713e0b` · 1.25 credits · file `art/generated/char_farmer_idle.png`
+
+> Full-body game character in the same hand-painted semi-realistic mobile game art style as premium village-building games, three-quarter view, standing on nothing, transparent background, centered, no text. A young adult farmer with a straw hat, rolled sleeves, a moss-green work jacket, brown trousers and boots, a canvas satchel, confident friendly expression.
+
+## char_helper_idle
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "2:3", "background": "transparent"}` · reference upload: none
+- Job `11afb0c4-7797-4d6c-be43-7b994a74e616` · 1.25 credits · file `art/generated/char_helper_idle.png`
+
+> Full-body game character in the same hand-painted semi-realistic mobile game art style as premium village-building games, three-quarter view, standing on nothing, transparent background, centered, no text. A cheerful farm helper in their twenties with a flat cap, a rust-orange knitted vest over a linen shirt, carrying a wooden crate of vegetables.
+
+## pet_otter
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `9fbcc31a-5d24-4201-8544-ed5f9f331d08` · 0.5 credits · file `art/generated/pet_otter.png`
+
+> A game companion pet icon: a small river otter sitting up, hand-painted semi-realistic mobile game art, centered, transparent background, no text.
+
+## pet_hedgehog
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `dba1877d-bb79-48cf-9664-2e78be46b183` · 0.5 credits · file `art/generated/pet_hedgehog.png`
+
+> A game companion pet icon: a small hedgehog, hand-painted semi-realistic mobile game art, centered, transparent background, no text.
+
+## pet_sheepdog_pup
+- Model: `gpt_image_2_5` · params `{"quality": "medium", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: none
+- Job `97b128e3-b91a-47c7-82bf-b77ce2497fae` · 0.5 credits · file `art/generated/pet_sheepdog_pup.png`
+
+> A game companion pet icon: a black-and-white sheepdog puppy sitting, hand-painted semi-realistic mobile game art, centered, transparent background, no text.
+
+## villager_tomas
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: none
+- Job `0b3409f4-650f-4e7d-9cea-f6bfde5d732b` · 1.25 credits · file `art/generated/villager_tomas.png`
+
+> Character portrait for a villager card in a premium mobile village-building game, head and shoulders, hand-painted semi-realistic game art, warm lighting, softly painted muted teal-green background, no frame, no text. Tomás, an elderly miller, kind wrinkled face, short white beard, flat cap, flour-dusted brown waistcoat.
+
+## villager_marisol
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: none
+- Job `cf1b388a-f4f1-4a51-970a-9efa30cd8723` · 1.25 credits · file `art/generated/villager_marisol.png`
+
+> Character portrait for a villager card in a premium mobile village-building game, head and shoulders, hand-painted semi-realistic game art, warm lighting, softly painted muted teal-green background, no frame, no text. Marisol, a young fisherwoman, windswept dark wavy hair, freckles, mustard-yellow oilskin coat, knitted cap, adventurous smile.
+
+## villager_wren
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: none
+- Job `1122a0bb-9037-463a-8904-b4b3a5b80ec7` · 1.25 credits · file `art/generated/villager_wren.png`
+
+> Character portrait for a villager card in a premium mobile village-building game, head and shoulders, hand-painted semi-realistic game art, warm lighting, softly painted muted teal-green background, no frame, no text. Wren, a curious twelve-year-old herbalist girl, curly red hair with leaves in it, canvas satchel with herbs.
+
+## villager_bram
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: none
+- Job `97c4f667-dc61-4c7c-82c6-9e13a75c8dd3` · 1.25 credits · file `art/generated/villager_bram.png`
+
+> Character portrait for a villager card in a premium mobile village-building game, head and shoulders, hand-painted semi-realistic game art, warm lighting, softly painted muted teal-green background, no frame, no text. Bram, a broad middle-aged blacksmith with brown skin, short dark beard, leather apron, rolled sleeves, gruff but kind eyes.
+
+## villager_odile
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: none
+- Job `150733b6-d4dc-4915-8545-f38f548ee609` · 1.25 credits · file `art/generated/villager_odile.png`
+
+> Character portrait for a villager card in a premium mobile village-building game, head and shoulders, hand-painted semi-realistic game art, warm lighting, softly painted muted teal-green background, no frame, no text. Odile, a cheerful plump baker in her fifties, rosy cheeks, flour on her nose, headscarf, laughing.
+
+## villager_hollis
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: none
+- Job `0f1daeca-ea0a-4a37-99e0-a83888be31d8` · 1.25 credits · file `art/generated/villager_hollis.png`
+
+> Character portrait for a villager card in a premium mobile village-building game, head and shoulders, hand-painted semi-realistic game art, warm lighting, softly painted muted teal-green background, no frame, no text. Hollis, a tall quiet older shepherd, long grey hair tied back, weathered face, thick wool scarf, gentle eyes.
+
+## appicon
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1"}` · reference upload: cfa37de9-5468-42ad-9673-f14dae06756d
+- Job `1ddcc60f-b2c2-4c1f-b7e5-bc5dc690a0f2` · 1.25 credits · file `art/generated/appicon.png`
+
+> iOS app icon artwork, square, full bleed, no rounded corners, no text: the restored watermill hex tile from the reference, large and centered, on a deep teal-green background with a soft golden glow behind it. Same hand-painted game art style.
+
+## building_garden_plots_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 067681df-648f-4a4a-a677-9f6427313a01
+- Job `eda7dd8b-9c73-410f-a3ba-84229492c3a9` · 1.25 credits · file `art/generated/building_garden_plots_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: beds overgrown with weeds, broken shed with a collapsed roof, fallen gate and a toppled scarecrow, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_footbridge_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: fa24c706-2672-4f6f-9a5c-b54ab4a634da
+- Job `e901a9ab-0910-4fbf-8929-9fc692d5aa20` · 1.25 credits · file `art/generated/building_footbridge_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: the stone footbridge collapsed in the middle with stones fallen into the creek, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_workshop_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: c2785b3b-a8d4-4473-bbb7-3e61c8790b0c
+- Job `caa7aa6a-4aad-4f4f-914c-e0b90a0e1425` · 1.25 credits · file `art/generated/building_workshop_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: workshop roof caved in, broken walls, rotten planks and a rusted saw, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_mill_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 616da4c7-3713-41f7-b1be-fa7fa9a3f5b4
+- Job `4e9611a7-e61d-4dbe-aedc-78309e494022` · 1.25 credits · file `art/generated/building_mill_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: the mill roof collapsed, the water wheel broken and stopped, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_stable_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: be30d67e-ce3c-4396-b6a8-3c739d3c1ecb
+- Job `052ec785-3e24-439f-9dd7-16171f3a7098` · 1.25 credits · file `art/generated/building_stable_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: stable roof fallen in, broken fences, empty paddock with old straw, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_bakery_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 3c8e7b58-2687-4f5e-bda8-08cb246b3a55
+- Job `95170a9e-115d-4055-9291-ec1bbf8508c2` · 1.25 credits · file `art/generated/building_bakery_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: bakery roof collapsed, the oven chimney cracked and crumbling, torn awning, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_market_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 27cb0e70-5c7d-41ec-853b-8c0c5a931e5f
+- Job `f8455dd3-cd7f-47c8-b36a-5c999a6189dc` · 1.25 credits · file `art/generated/building_market_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: market stalls collapsed, torn faded awnings and broken crates, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_apiary_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: f17a7a82-285f-4822-ac2b-81d98895524f
+- Job `2a81c523-63c0-477b-a1d0-d1d2a6f0b15d` · 1.25 credits · file `art/generated/building_apiary_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: toppled and broken beehives, wild overgrown lavender, hut falling apart, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_smokehouse_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 414ea5db-dc47-4a70-a7ed-94bdce98734b
+- Job `84960c40-cc74-4700-8378-70ecee322ed3` · 1.25 credits · file `art/generated/building_smokehouse_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: smokehouse walls crumbling, chimney broken, cold and empty, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_greenhouse_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 815eb6d6-53d9-46be-8eea-333c06a443dc
+- Job `5a623cf4-62e8-48ef-a7b9-285dc0798951` · 1.25 credits · file `art/generated/building_greenhouse_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: greenhouse glass shattered and frames bent, plants dead or wildly overgrown, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_lighthouse_dock_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: fbb947ca-ac27-4d63-87ca-e8087bc5d41d
+- Job `70b23ce4-9a9f-4f8c-a493-72e26d48ea60` · 1.25 credits · file `art/generated/building_lighthouse_dock_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: the lighthouse dark with broken windows, the dock planks missing, a sunken rowing boat, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.
+
+## building_festival_square_ruined
+- Model: `gpt_image_2_5` · params `{"quality": "high", "resolution": "1k", "aspect_ratio": "1:1", "background": "transparent"}` · reference upload: 1a892754-e634-4542-88fe-554a31191ff5
+- Job `ea10319f-8951-4a6b-9b8a-bdd8dcc893a1` · 1.25 credits · file `art/generated/building_festival_square_ruined.png`
+
+> The exact same isometric map tile as the reference image, same camera angle, same size, same layered earth-and-stone base and same hand-painted game art style, but abandoned and in ruins for many years: the square cracked and overgrown, the long table broken, torn bunting and fallen lanterns, rubble and broken planks, weeds, ivy and moss overgrowing everything, muted and slightly desaturated, no people. Transparent background, the whole tile centered and fully visible, no text.

@@ -1,0 +1,61 @@
+{
+ "offlineCapHours": 12,
+ "proOfflineCapHours": 24,
+ "clockBackwardToleranceSeconds": 300,
+ "maxTimeDebtHours": 24,
+ "masteryThresholds": [
+  5,
+  25,
+  55,
+  105,
+  170,
+  260,
+  360,
+  485,
+  630,
+  790,
+  975,
+  1185,
+  1410,
+  1660,
+  1935,
+  2230,
+  2545,
+  2890,
+  3255,
+  3640,
+  4055,
+  4490,
+  4950,
+  5440,
+  5950,
+  6485,
+  7045,
+  7635,
+  8245,
+  8885
+ ],
+ "buildingStages": [
+  0.2,
+  0.4,
+  0.6,
+  0.8
+ ],
+ "masterySpeedPerLevel": 0.005,
+ "masteryDoublePerLevel": 0.004,
+ "collectionStars": [
+  50,
+  500,
+  5000
+ ],
+ "baseRequestSlots": 3,
+ "startingCoins": 0,
+ "friendshipThresholds": [
+  10,
+  30,
+  60,
+  100,
+  150
+ ],
+ "proHelperEnabled": true
+}

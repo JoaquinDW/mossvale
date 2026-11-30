@@ -1,0 +1,1450 @@
+[
+ {
+  "id": "turnip",
+  "name": {
+   "en": "Turnip",
+   "es": "Nabo"
+  },
+  "category": "crop",
+  "value": 1,
+  "art": "item_turnip",
+  "collection": "crops"
+ },
+ {
+  "id": "carrot",
+  "name": {
+   "en": "Carrot",
+   "es": "Zanahoria"
+  },
+  "category": "crop",
+  "value": 1,
+  "art": "item_carrot",
+  "collection": "crops"
+ },
+ {
+  "id": "potato",
+  "name": {
+   "en": "Potato",
+   "es": "Patata"
+  },
+  "category": "crop",
+  "value": 1,
+  "art": "item_potato",
+  "collection": "crops"
+ },
+ {
+  "id": "wheat",
+  "name": {
+   "en": "Wheat",
+   "es": "Trigo"
+  },
+  "category": "crop",
+  "value": 1,
+  "art": "item_wheat",
+  "collection": "crops"
+ },
+ {
+  "id": "cabbage",
+  "name": {
+   "en": "Cabbage",
+   "es": "Col"
+  },
+  "category": "crop",
+  "value": 1,
+  "art": "item_cabbage",
+  "collection": "crops"
+ },
+ {
+  "id": "onion",
+  "name": {
+   "en": "Onion",
+   "es": "Cebolla"
+  },
+  "category": "crop",
+  "value": 2,
+  "art": "item_onion",
+  "collection": "crops"
+ },
+ {
+  "id": "strawberry",
+  "name": {
+   "en": "Strawberry",
+   "es": "Fresa"
+  },
+  "category": "crop",
+  "value": 2,
+  "art": "item_strawberry",
+  "collection": "crops"
+ },
+ {
+  "id": "tomato",
+  "name": {
+   "en": "Tomato",
+   "es": "Tomate"
+  },
+  "category": "crop",
+  "value": 2,
+  "art": "item_tomato",
+  "collection": "crops"
+ },
+ {
+  "id": "pumpkin",
+  "name": {
+   "en": "Pumpkin",
+   "es": "Calabaza"
+  },
+  "category": "crop",
+  "value": 3,
+  "art": "item_pumpkin",
+  "collection": "crops"
+ },
+ {
+  "id": "sweetcorn",
+  "name": {
+   "en": "Sweetcorn",
+   "es": "Maíz dulce"
+  },
+  "category": "crop",
+  "value": 3,
+  "art": "item_sweetcorn",
+  "collection": "crops"
+ },
+ {
+  "id": "garlic",
+  "name": {
+   "en": "Garlic",
+   "es": "Ajo"
+  },
+  "category": "crop",
+  "value": 3,
+  "art": "item_garlic",
+  "collection": "crops"
+ },
+ {
+  "id": "lavender",
+  "name": {
+   "en": "Lavender",
+   "es": "Lavanda"
+  },
+  "category": "crop",
+  "value": 3,
+  "art": "item_lavender",
+  "collection": "crops"
+ },
+ {
+  "id": "sunflower",
+  "name": {
+   "en": "Sunflower",
+   "es": "Girasol"
+  },
+  "category": "crop",
+  "value": 4,
+  "art": "item_sunflower",
+  "collection": "crops"
+ },
+ {
+  "id": "moonmelon",
+  "name": {
+   "en": "Moonmelon",
+   "es": "Melón lunar"
+  },
+  "category": "crop",
+  "value": 4,
+  "art": "item_moonmelon",
+  "collection": "crops"
+ },
+ {
+  "id": "honeyberry",
+  "name": {
+   "en": "Honeyberry",
+   "es": "Bayamiel"
+  },
+  "category": "crop",
+  "value": 5,
+  "art": "item_honeyberry",
+  "collection": "crops"
+ },
+ {
+  "id": "minnow",
+  "name": {
+   "en": "Creek minnow",
+   "es": "Pececillo"
+  },
+  "category": "fish",
+  "value": 1,
+  "art": "item_minnow",
+  "collection": "fish"
+ },
+ {
+  "id": "perch",
+  "name": {
+   "en": "Perch",
+   "es": "Perca"
+  },
+  "category": "fish",
+  "value": 1,
+  "art": "item_perch",
+  "collection": "fish"
+ },
+ {
+  "id": "trout",
+  "name": {
+   "en": "Brook trout",
+   "es": "Trucha de arroyo"
+  },
+  "category": "fish",
+  "value": 1,
+  "art": "item_trout",
+  "collection": "fish"
+ },
+ {
+  "id": "chub",
+  "name": {
+   "en": "Chub",
+   "es": "Cacho"
+  },
+  "category": "fish",
+  "value": 1,
+  "art": "item_chub",
+  "collection": "fish"
+ },
+ {
+  "id": "carp",
+  "name": {
+   "en": "Mirror carp",
+   "es": "Carpa espejo"
+  },
+  "category": "fish",
+  "value": 2,
+  "art": "item_carp",
+  "collection": "fish"
+ },
+ {
+  "id": "eel",
+  "name": {
+   "en": "River eel",
+   "es": "Anguila de río"
+  },
+  "category": "fish",
+  "value": 2,
+  "art": "item_eel",
+  "collection": "fish"
+ },
+ {
+  "id": "pike",
+  "name": {
+   "en": "Pike",
+   "es": "Lucio"
+  },
+  "category": "fish",
+  "value": 2,
+  "art": "item_pike",
+  "collection": "fish"
+ },
+ {
+  "id": "catfish",
+  "name": {
+   "en": "Whiskered catfish",
+   "es": "Siluro bigotudo"
+  },
+  "category": "fish",
+  "value": 3,
+  "art": "item_catfish",
+  "collection": "fish"
+ },
+ {
+  "id": "salmon",
+  "name": {
+   "en": "Salmon",
+   "es": "Salmón"
+  },
+  "category": "fish",
+  "value": 3,
+  "art": "item_salmon",
+  "collection": "fish"
+ },
+ {
+  "id": "sunfish",
+  "name": {
+   "en": "Sunfish",
+   "es": "Pez sol"
+  },
+  "category": "fish",
+  "value": 3,
+  "art": "item_sunfish",
+  "collection": "fish"
+ },
+ {
+  "id": "lake_bass",
+  "name": {
+   "en": "Lake bass",
+   "es": "Lubina de lago"
+  },
+  "category": "fish",
+  "value": 3,
+  "art": "item_lake_bass",
+  "collection": "fish"
+ },
+ {
+  "id": "glassfin",
+  "name": {
+   "en": "Glassfin",
+   "es": "Aleta de cristal"
+  },
+  "category": "fish",
+  "value": 4,
+  "art": "item_glassfin",
+  "collection": "fish"
+ },
+ {
+  "id": "lanternfish",
+  "name": {
+   "en": "Lanternfish",
+   "es": "Pez linterna"
+  },
+  "category": "fish",
+  "value": 5,
+  "art": "item_lanternfish",
+  "collection": "fish"
+ },
+ {
+  "id": "wild_mint",
+  "name": {
+   "en": "Wild mint",
+   "es": "Menta silvestre"
+  },
+  "category": "forage",
+  "value": 1,
+  "art": "item_wild_mint",
+  "collection": "forage"
+ },
+ {
+  "id": "blackberries",
+  "name": {
+   "en": "Blackberries",
+   "es": "Moras"
+  },
+  "category": "forage",
+  "value": 1,
+  "art": "item_blackberries",
+  "collection": "forage"
+ },
+ {
+  "id": "nettle",
+  "name": {
+   "en": "Nettle",
+   "es": "Ortiga"
+  },
+  "category": "forage",
+  "value": 1,
+  "art": "item_nettle",
+  "collection": "forage"
+ },
+ {
+  "id": "hazelnuts",
+  "name": {
+   "en": "Hazelnuts",
+   "es": "Avellanas"
+  },
+  "category": "forage",
+  "value": 1,
+  "art": "item_hazelnuts",
+  "collection": "forage"
+ },
+ {
+  "id": "chanterelles",
+  "name": {
+   "en": "Chanterelles",
+   "es": "Rebozuelos"
+  },
+  "category": "forage",
+  "value": 2,
+  "art": "item_chanterelles",
+  "collection": "forage"
+ },
+ {
+  "id": "elderflower",
+  "name": {
+   "en": "Elderflower",
+   "es": "Flor de saúco"
+  },
+  "category": "forage",
+  "value": 2,
+  "art": "item_elderflower",
+  "collection": "forage"
+ },
+ {
+  "id": "ramsons",
+  "name": {
+   "en": "Ramsons",
+   "es": "Ajo de oso"
+  },
+  "category": "forage",
+  "value": 2,
+  "art": "item_ramsons",
+  "collection": "forage"
+ },
+ {
+  "id": "wood_sorrel",
+  "name": {
+   "en": "Wood sorrel",
+   "es": "Acedera"
+  },
+  "category": "forage",
+  "value": 2,
+  "art": "item_wood_sorrel",
+  "collection": "forage"
+ },
+ {
+  "id": "pinecones",
+  "name": {
+   "en": "Pinecones",
+   "es": "Piñas"
+  },
+  "category": "forage",
+  "value": 3,
+  "art": "item_pinecones",
+  "collection": "forage"
+ },
+ {
+  "id": "truffle",
+  "name": {
+   "en": "Woodland truffle",
+   "es": "Trufa del bosque"
+  },
+  "category": "forage",
+  "value": 3,
+  "art": "item_truffle",
+  "collection": "forage"
+ },
+ {
+  "id": "dewmoss",
+  "name": {
+   "en": "Dewmoss",
+   "es": "Musgo de rocío"
+  },
+  "category": "forage",
+  "value": 3,
+  "art": "item_dewmoss",
+  "collection": "forage"
+ },
+ {
+  "id": "starpetal",
+  "name": {
+   "en": "Starpetal",
+   "es": "Pétalo estelar"
+  },
+  "category": "forage",
+  "value": 4,
+  "art": "item_starpetal",
+  "collection": "forage"
+ },
+ {
+  "id": "pine_log",
+  "name": {
+   "en": "Pine log",
+   "es": "Tronco de pino"
+  },
+  "category": "log",
+  "value": 1,
+  "art": "item_pine_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "birch_log",
+  "name": {
+   "en": "Birch log",
+   "es": "Tronco de abedul"
+  },
+  "category": "log",
+  "value": 1,
+  "art": "item_birch_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "oak_log",
+  "name": {
+   "en": "Oak log",
+   "es": "Tronco de roble"
+  },
+  "category": "log",
+  "value": 1,
+  "art": "item_oak_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "willow_log",
+  "name": {
+   "en": "Willow log",
+   "es": "Tronco de sauce"
+  },
+  "category": "log",
+  "value": 2,
+  "art": "item_willow_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "maple_log",
+  "name": {
+   "en": "Maple log",
+   "es": "Tronco de arce"
+  },
+  "category": "log",
+  "value": 3,
+  "art": "item_maple_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "cedar_log",
+  "name": {
+   "en": "Cedar log",
+   "es": "Tronco de cedro"
+  },
+  "category": "log",
+  "value": 3,
+  "art": "item_cedar_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "silverbark_log",
+  "name": {
+   "en": "Silverbark log",
+   "es": "Tronco de platacorteza"
+  },
+  "category": "log",
+  "value": 4,
+  "art": "item_silverbark_log",
+  "collection": "minerals"
+ },
+ {
+  "id": "stone",
+  "name": {
+   "en": "Field stone",
+   "es": "Piedra de campo"
+  },
+  "category": "ore",
+  "value": 1,
+  "art": "item_stone",
+  "collection": "minerals"
+ },
+ {
+  "id": "clay",
+  "name": {
+   "en": "Clay",
+   "es": "Arcilla"
+  },
+  "category": "ore",
+  "value": 1,
+  "art": "item_clay",
+  "collection": "minerals"
+ },
+ {
+  "id": "copper_ore",
+  "name": {
+   "en": "Copper ore",
+   "es": "Mineral de cobre"
+  },
+  "category": "ore",
+  "value": 1,
+  "art": "item_copper_ore",
+  "collection": "minerals"
+ },
+ {
+  "id": "coal",
+  "name": {
+   "en": "Coal",
+   "es": "Carbón"
+  },
+  "category": "ore",
+  "value": 1,
+  "art": "item_coal",
+  "collection": "minerals"
+ },
+ {
+  "id": "iron_ore",
+  "name": {
+   "en": "Iron ore",
+   "es": "Mineral de hierro"
+  },
+  "category": "ore",
+  "value": 2,
+  "art": "item_iron_ore",
+  "collection": "minerals"
+ },
+ {
+  "id": "quartz",
+  "name": {
+   "en": "Quartz",
+   "es": "Cuarzo"
+  },
+  "category": "ore",
+  "value": 2,
+  "art": "item_quartz",
+  "collection": "minerals"
+ },
+ {
+  "id": "silver_ore",
+  "name": {
+   "en": "Silver ore",
+   "es": "Mineral de plata"
+  },
+  "category": "ore",
+  "value": 3,
+  "art": "item_silver_ore",
+  "collection": "minerals"
+ },
+ {
+  "id": "amethyst",
+  "name": {
+   "en": "Amethyst",
+   "es": "Amatista"
+  },
+  "category": "ore",
+  "value": 3,
+  "art": "item_amethyst",
+  "collection": "minerals"
+ },
+ {
+  "id": "moonstone",
+  "name": {
+   "en": "Moonstone",
+   "es": "Piedra lunar"
+  },
+  "category": "ore",
+  "value": 4,
+  "art": "item_moonstone",
+  "collection": "minerals"
+ },
+ {
+  "id": "egg",
+  "name": {
+   "en": "Egg",
+   "es": "Huevo"
+  },
+  "category": "animal",
+  "value": 1,
+  "art": "item_egg",
+  "collection": "animal"
+ },
+ {
+  "id": "wool",
+  "name": {
+   "en": "Wool",
+   "es": "Lana"
+  },
+  "category": "animal",
+  "value": 2,
+  "art": "item_wool",
+  "collection": "animal"
+ },
+ {
+  "id": "milk",
+  "name": {
+   "en": "Milk",
+   "es": "Leche"
+  },
+  "category": "animal",
+  "value": 3,
+  "art": "item_milk",
+  "collection": "animal"
+ },
+ {
+  "id": "goat_milk",
+  "name": {
+   "en": "Goat milk",
+   "es": "Leche de cabra"
+  },
+  "category": "animal",
+  "value": 6,
+  "art": "item_goat_milk",
+  "collection": "animal"
+ },
+ {
+  "id": "honey",
+  "name": {
+   "en": "Honey",
+   "es": "Miel"
+  },
+  "category": "animal",
+  "value": 3,
+  "art": "item_honey",
+  "collection": "animal"
+ },
+ {
+  "id": "angora",
+  "name": {
+   "en": "Angora wool",
+   "es": "Lana de angora"
+  },
+  "category": "animal",
+  "value": 9,
+  "art": "item_angora",
+  "collection": "animal"
+ },
+ {
+  "id": "duck_egg",
+  "name": {
+   "en": "Duck egg",
+   "es": "Huevo de pato"
+  },
+  "category": "animal",
+  "value": 10,
+  "art": "item_duck_egg",
+  "collection": "animal"
+ },
+ {
+  "id": "feather",
+  "name": {
+   "en": "Feather",
+   "es": "Pluma"
+  },
+  "category": "animal",
+  "value": 3,
+  "art": "item_feather",
+  "collection": "animal"
+ },
+ {
+  "id": "beeswax",
+  "name": {
+   "en": "Beeswax",
+   "es": "Cera de abeja"
+  },
+  "category": "animal",
+  "value": 5,
+  "art": "item_beeswax",
+  "collection": "animal"
+ },
+ {
+  "id": "creek_pebble",
+  "name": {
+   "en": "Creek pebble",
+   "es": "Guijarro del arroyo"
+  },
+  "category": "material",
+  "value": 5,
+  "art": "item_creek_pebble"
+ },
+ {
+  "id": "driftwood",
+  "name": {
+   "en": "Driftwood",
+   "es": "Madera de deriva"
+  },
+  "category": "material",
+  "value": 6,
+  "art": "item_driftwood"
+ },
+ {
+  "id": "four_leaf_clover",
+  "name": {
+   "en": "Four-leaf clover",
+   "es": "Trébol de cuatro hojas"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_four_leaf_clover",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "river_pearl",
+  "name": {
+   "en": "River pearl",
+   "es": "Perla de río"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_river_pearl",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "fairy_ring_cap",
+  "name": {
+   "en": "Fairy-ring cap",
+   "es": "Seta de corro de hadas"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_fairy_ring_cap",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "owl_feather",
+  "name": {
+   "en": "Owl feather",
+   "es": "Pluma de búho"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_owl_feather",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "amber_resin",
+  "name": {
+   "en": "Amber resin",
+   "es": "Resina de ámbar"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_amber_resin",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "fossil_shell",
+  "name": {
+   "en": "Fossil shell",
+   "es": "Concha fósil"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_fossil_shell",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "starglass",
+  "name": {
+   "en": "Starglass",
+   "es": "Vidrio estelar"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_starglass",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "golden_egg",
+  "name": {
+   "en": "Golden egg",
+   "es": "Huevo de oro"
+  },
+  "category": "rare",
+  "value": 150,
+  "art": "item_golden_egg",
+  "collection": "rare",
+  "rare": true
+ },
+ {
+  "id": "turnip_soup",
+  "name": {
+   "en": "Turnip soup",
+   "es": "Sopa de nabo"
+  },
+  "category": "dish",
+  "value": 2,
+  "art": "item_turnip_soup",
+  "collection": "dishes"
+ },
+ {
+  "id": "grilled_minnow",
+  "name": {
+   "en": "Grilled minnows",
+   "es": "Pececillos a la plancha"
+  },
+  "category": "dish",
+  "value": 2,
+  "art": "item_grilled_minnow",
+  "collection": "dishes"
+ },
+ {
+  "id": "mint_tea",
+  "name": {
+   "en": "Mint tea",
+   "es": "Té de menta"
+  },
+  "category": "dish",
+  "value": 3,
+  "art": "item_mint_tea",
+  "collection": "dishes"
+ },
+ {
+  "id": "baked_potato",
+  "name": {
+   "en": "Baked potato",
+   "es": "Patata asada"
+  },
+  "category": "dish",
+  "value": 3,
+  "art": "item_baked_potato",
+  "collection": "dishes"
+ },
+ {
+  "id": "grilled_trout",
+  "name": {
+   "en": "Grilled trout",
+   "es": "Trucha a la brasa"
+  },
+  "category": "dish",
+  "value": 3,
+  "art": "item_grilled_trout",
+  "collection": "dishes"
+ },
+ {
+  "id": "bramble_jam",
+  "name": {
+   "en": "Bramble jam",
+   "es": "Mermelada de moras"
+  },
+  "category": "dish",
+  "value": 6,
+  "art": "item_bramble_jam",
+  "collection": "dishes"
+ },
+ {
+  "id": "flour",
+  "name": {
+   "en": "Flour",
+   "es": "Harina"
+  },
+  "category": "material",
+  "value": 7,
+  "art": "item_flour"
+ },
+ {
+  "id": "country_bread",
+  "name": {
+   "en": "Country bread",
+   "es": "Pan de campo"
+  },
+  "category": "dish",
+  "value": 16,
+  "art": "item_country_bread",
+  "collection": "dishes"
+ },
+ {
+  "id": "omelette",
+  "name": {
+   "en": "Herb omelette",
+   "es": "Tortilla de hierbas"
+  },
+  "category": "dish",
+  "value": 9,
+  "art": "item_omelette",
+  "collection": "dishes"
+ },
+ {
+  "id": "mushroom_stew",
+  "name": {
+   "en": "Mushroom stew",
+   "es": "Guiso de setas"
+  },
+  "category": "dish",
+  "value": 9,
+  "art": "item_mushroom_stew",
+  "collection": "dishes"
+ },
+ {
+  "id": "fish_pie",
+  "name": {
+   "en": "Creek fish pie",
+   "es": "Pastel de pescado"
+  },
+  "category": "dish",
+  "value": 20,
+  "art": "item_fish_pie",
+  "collection": "dishes"
+ },
+ {
+  "id": "carrot_cake",
+  "name": {
+   "en": "Carrot cake",
+   "es": "Bizcocho de zanahoria"
+  },
+  "category": "dish",
+  "value": 25,
+  "art": "item_carrot_cake",
+  "collection": "dishes"
+ },
+ {
+  "id": "smoked_eel",
+  "name": {
+   "en": "Smoked eel",
+   "es": "Anguila ahumada"
+  },
+  "category": "dish",
+  "value": 10,
+  "art": "item_smoked_eel",
+  "collection": "dishes"
+ },
+ {
+  "id": "honey_cake",
+  "name": {
+   "en": "Honey cake",
+   "es": "Pastel de miel"
+  },
+  "category": "dish",
+  "value": 37,
+  "art": "item_honey_cake",
+  "collection": "dishes"
+ },
+ {
+  "id": "salmon_supper",
+  "name": {
+   "en": "Salmon supper",
+   "es": "Cena de salmón"
+  },
+  "category": "dish",
+  "value": 17,
+  "art": "item_salmon_supper",
+  "collection": "dishes"
+ },
+ {
+  "id": "pumpkin_pie",
+  "name": {
+   "en": "Pumpkin pie",
+   "es": "Tarta de calabaza"
+  },
+  "category": "dish",
+  "value": 49,
+  "art": "item_pumpkin_pie",
+  "collection": "dishes"
+ },
+ {
+  "id": "cheese_wheel",
+  "name": {
+   "en": "Cheese wheel",
+   "es": "Rueda de queso"
+  },
+  "category": "dish",
+  "value": 43,
+  "art": "item_cheese_wheel",
+  "collection": "dishes"
+ },
+ {
+  "id": "festival_feast",
+  "name": {
+   "en": "Festival feast",
+   "es": "Banquete de fiesta"
+  },
+  "category": "dish",
+  "value": 190,
+  "art": "item_festival_feast",
+  "collection": "dishes"
+ },
+ {
+  "id": "pine_planks",
+  "name": {
+   "en": "Pine planks",
+   "es": "Tablones de pino"
+  },
+  "category": "material",
+  "value": 2,
+  "art": "item_pine_planks"
+ },
+ {
+  "id": "nettle_twine",
+  "name": {
+   "en": "Nettle twine",
+   "es": "Cordel de ortiga"
+  },
+  "category": "material",
+  "value": 4,
+  "art": "item_nettle_twine"
+ },
+ {
+  "id": "brick",
+  "name": {
+   "en": "Brick",
+   "es": "Ladrillo"
+  },
+  "category": "material",
+  "value": 5,
+  "art": "item_brick"
+ },
+ {
+  "id": "copper_ingot",
+  "name": {
+   "en": "Copper ingot",
+   "es": "Lingote de cobre"
+  },
+  "category": "material",
+  "value": 4,
+  "art": "item_copper_ingot"
+ },
+ {
+  "id": "oak_planks",
+  "name": {
+   "en": "Oak planks",
+   "es": "Tablones de roble"
+  },
+  "category": "material",
+  "value": 5,
+  "art": "item_oak_planks"
+ },
+ {
+  "id": "garden_fence",
+  "name": {
+   "en": "Garden fence",
+   "es": "Valla de jardín"
+  },
+  "category": "material",
+  "value": 18,
+  "art": "item_garden_fence"
+ },
+ {
+  "id": "iron_ingot",
+  "name": {
+   "en": "Iron ingot",
+   "es": "Lingote de hierro"
+  },
+  "category": "material",
+  "value": 9,
+  "art": "item_iron_ingot"
+ },
+ {
+  "id": "pane_of_glass",
+  "name": {
+   "en": "Pane of glass",
+   "es": "Panel de vidrio"
+  },
+  "category": "material",
+  "value": 11,
+  "art": "item_pane_of_glass"
+ },
+ {
+  "id": "woven_cloth",
+  "name": {
+   "en": "Woven cloth",
+   "es": "Tela tejida"
+  },
+  "category": "material",
+  "value": 21,
+  "art": "item_woven_cloth"
+ },
+ {
+  "id": "silver_ingot",
+  "name": {
+   "en": "Silver ingot",
+   "es": "Lingote de plata"
+  },
+  "category": "material",
+  "value": 14,
+  "art": "item_silver_ingot"
+ },
+ {
+  "id": "beeswax_candle",
+  "name": {
+   "en": "Beeswax candle",
+   "es": "Vela de cera"
+  },
+  "category": "material",
+  "value": 31,
+  "art": "item_beeswax_candle"
+ },
+ {
+  "id": "glass_lantern",
+  "name": {
+   "en": "Glass lantern",
+   "es": "Farol de vidrio"
+  },
+  "category": "material",
+  "value": 73,
+  "art": "item_glass_lantern"
+ },
+ {
+  "id": "wooden_hoe",
+  "name": {
+   "en": "Wooden hoe",
+   "es": "Azada de madera"
+  },
+  "category": "tool",
+  "value": 0,
+  "art": "item_wooden_hoe",
+  "tool": {
+   "skill": "farming",
+   "tier": 0,
+   "speed": 1.0
+  }
+ },
+ {
+  "id": "copper_hoe",
+  "name": {
+   "en": "Copper hoe",
+   "es": "Azada de cobre"
+  },
+  "category": "tool",
+  "value": 20,
+  "art": "item_copper_hoe",
+  "tool": {
+   "skill": "farming",
+   "tier": 1,
+   "speed": 0.88
+  }
+ },
+ {
+  "id": "iron_hoe",
+  "name": {
+   "en": "Iron hoe",
+   "es": "Azada de hierro"
+  },
+  "category": "tool",
+  "value": 80,
+  "art": "item_iron_hoe",
+  "tool": {
+   "skill": "farming",
+   "tier": 2,
+   "speed": 0.76
+  }
+ },
+ {
+  "id": "silver_hoe",
+  "name": {
+   "en": "Silver hoe",
+   "es": "Azada de plata"
+  },
+  "category": "tool",
+  "value": 180,
+  "art": "item_silver_hoe",
+  "tool": {
+   "skill": "farming",
+   "tier": 3,
+   "speed": 0.64
+  }
+ },
+ {
+  "id": "wooden_rod",
+  "name": {
+   "en": "Wooden rod",
+   "es": "Caña de madera"
+  },
+  "category": "tool",
+  "value": 0,
+  "art": "item_wooden_rod",
+  "tool": {
+   "skill": "fishing",
+   "tier": 0,
+   "speed": 1.0
+  }
+ },
+ {
+  "id": "copper_rod",
+  "name": {
+   "en": "Copper rod",
+   "es": "Caña de cobre"
+  },
+  "category": "tool",
+  "value": 20,
+  "art": "item_copper_rod",
+  "tool": {
+   "skill": "fishing",
+   "tier": 1,
+   "speed": 0.88
+  }
+ },
+ {
+  "id": "iron_rod",
+  "name": {
+   "en": "Iron rod",
+   "es": "Caña de hierro"
+  },
+  "category": "tool",
+  "value": 80,
+  "art": "item_iron_rod",
+  "tool": {
+   "skill": "fishing",
+   "tier": 2,
+   "speed": 0.76
+  }
+ },
+ {
+  "id": "silver_rod",
+  "name": {
+   "en": "Silver rod",
+   "es": "Caña de plata"
+  },
+  "category": "tool",
+  "value": 180,
+  "art": "item_silver_rod",
+  "tool": {
+   "skill": "fishing",
+   "tier": 3,
+   "speed": 0.64
+  }
+ },
+ {
+  "id": "wooden_basket",
+  "name": {
+   "en": "Wooden basket",
+   "es": "Cesta de madera"
+  },
+  "category": "tool",
+  "value": 0,
+  "art": "item_wooden_basket",
+  "tool": {
+   "skill": "foraging",
+   "tier": 0,
+   "speed": 1.0
+  }
+ },
+ {
+  "id": "copper_basket",
+  "name": {
+   "en": "Copper basket",
+   "es": "Cesta de cobre"
+  },
+  "category": "tool",
+  "value": 20,
+  "art": "item_copper_basket",
+  "tool": {
+   "skill": "foraging",
+   "tier": 1,
+   "speed": 0.88
+  }
+ },
+ {
+  "id": "iron_basket",
+  "name": {
+   "en": "Iron basket",
+   "es": "Cesta de hierro"
+  },
+  "category": "tool",
+  "value": 80,
+  "art": "item_iron_basket",
+  "tool": {
+   "skill": "foraging",
+   "tier": 2,
+   "speed": 0.76
+  }
+ },
+ {
+  "id": "silver_basket",
+  "name": {
+   "en": "Silver basket",
+   "es": "Cesta de plata"
+  },
+  "category": "tool",
+  "value": 180,
+  "art": "item_silver_basket",
+  "tool": {
+   "skill": "foraging",
+   "tier": 3,
+   "speed": 0.64
+  }
+ },
+ {
+  "id": "wooden_axe",
+  "name": {
+   "en": "Wooden axe",
+   "es": "Hacha de madera"
+  },
+  "category": "tool",
+  "value": 0,
+  "art": "item_wooden_axe",
+  "tool": {
+   "skill": "woodcutting",
+   "tier": 0,
+   "speed": 1.0
+  }
+ },
+ {
+  "id": "copper_axe",
+  "name": {
+   "en": "Copper axe",
+   "es": "Hacha de cobre"
+  },
+  "category": "tool",
+  "value": 20,
+  "art": "item_copper_axe",
+  "tool": {
+   "skill": "woodcutting",
+   "tier": 1,
+   "speed": 0.88
+  }
+ },
+ {
+  "id": "iron_axe",
+  "name": {
+   "en": "Iron axe",
+   "es": "Hacha de hierro"
+  },
+  "category": "tool",
+  "value": 80,
+  "art": "item_iron_axe",
+  "tool": {
+   "skill": "woodcutting",
+   "tier": 2,
+   "speed": 0.76
+  }
+ },
+ {
+  "id": "silver_axe",
+  "name": {
+   "en": "Silver axe",
+   "es": "Hacha de plata"
+  },
+  "category": "tool",
+  "value": 180,
+  "art": "item_silver_axe",
+  "tool": {
+   "skill": "woodcutting",
+   "tier": 3,
+   "speed": 0.64
+  }
+ },
+ {
+  "id": "wooden_pick",
+  "name": {
+   "en": "Wooden pick",
+   "es": "Pico de madera"
+  },
+  "category": "tool",
+  "value": 0,
+  "art": "item_wooden_pick",
+  "tool": {
+   "skill": "mining",
+   "tier": 0,
+   "speed": 1.0
+  }
+ },
+ {
+  "id": "copper_pick",
+  "name": {
+   "en": "Copper pick",
+   "es": "Pico de cobre"
+  },
+  "category": "tool",
+  "value": 20,
+  "art": "item_copper_pick",
+  "tool": {
+   "skill": "mining",
+   "tier": 1,
+   "speed": 0.88
+  }
+ },
+ {
+  "id": "iron_pick",
+  "name": {
+   "en": "Iron pick",
+   "es": "Pico de hierro"
+  },
+  "category": "tool",
+  "value": 80,
+  "art": "item_iron_pick",
+  "tool": {
+   "skill": "mining",
+   "tier": 2,
+   "speed": 0.76
+  }
+ },
+ {
+  "id": "silver_pick",
+  "name": {
+   "en": "Silver pick",
+   "es": "Pico de plata"
+  },
+  "category": "tool",
+  "value": 180,
+  "art": "item_silver_pick",
+  "tool": {
+   "skill": "mining",
+   "tier": 3,
+   "speed": 0.64
+  }
+ }
+]

@@ -1,0 +1,266 @@
+import Foundation
+
+/// All UI copy, in every supported language. Game content (items, villagers, requests) is localized in the
+/// engine's JSON instead. `{brand}` is replaced with the app name, so renaming never touches copy.
+enum Copy {
+    static var language = "en"
+    static let supported = ["en", "es"]
+
+    static func defaultLanguage() -> String {
+        let pref = Locale.preferredLanguages.first?.prefix(2).lowercased() ?? "en"
+        return supported.contains(String(pref)) ? String(pref) : "en"
+    }
+
+    static let table: [String: [String: String]] = [
+        // Welcome & onboarding
+        "welcome.promise": ["en": "Restore the valley at your own pace.", "es": "Restaura el valle a tu ritmo."],
+        "welcome.sub": ["en": "Farm, fish, forage and cook. Your farmer keeps working while you're away.", "es": "Cultiva, pesca, recolecta y cocina. Tu personaje sigue trabajando mientras no estás."],
+        "welcome.begin": ["en": "Begin", "es": "Empezar"],
+        "onb.step": ["en": "Step %d of 3", "es": "Paso %d de 3"],
+        "onb.language.title": ["en": "Which language?", "es": "¿Qué idioma?"],
+        "onb.name.title": ["en": "Name your farmer", "es": "Ponle nombre a tu personaje"],
+        "onb.name.placeholder": ["en": "Farmer name", "es": "Nombre"],
+        "onb.name.default": ["en": "Farmer", "es": "Granjera"],
+        "onb.first.title": ["en": "Your first job", "es": "Tu primera tarea"],
+        "onb.first.body": ["en": "Tomás left a sack of turnip seeds by the gate. The soil behind the farmhouse is soft and waiting.", "es": "Tomás dejó un saco de semillas de nabo junto a la puerta. La tierra tras la granja está blanda y esperando."],
+        "onb.first.cta": ["en": "Plant turnips", "es": "Plantar nabos"],
+        "onb.first.hint": ["en": "It keeps growing while the app is closed.", "es": "Sigue creciendo aunque cierres la app."],
+        "continue": ["en": "Continue", "es": "Continuar"],
+        "done": ["en": "Done", "es": "Hecho"],
+        "cancel": ["en": "Cancel", "es": "Cancelar"],
+        "close": ["en": "Close", "es": "Cerrar"],
+
+        // Tabs
+        "tab.valley": ["en": "Valley", "es": "Valle"],
+        "tab.skills": ["en": "Skills", "es": "Oficios"],
+        "tab.pantry": ["en": "Pantry", "es": "Despensa"],
+        "tab.villagers": ["en": "Villagers", "es": "Vecinos"],
+        "tab.book": ["en": "Book", "es": "Libro"],
+
+        // Home
+        "home.now": ["en": "Now", "es": "Ahora"],
+        "home.idle": ["en": "Resting by the gate", "es": "Descansando junto a la puerta"],
+        "home.pick": ["en": "Pick an activity", "es": "Elige una actividad"],
+        "home.helper": ["en": "Helper", "es": "Ayudante"],
+        "home.helper.add": ["en": "Add a helper", "es": "Añadir ayudante"],
+        "home.helper.add.sub": ["en": "Run a second activity at the same time", "es": "Haz una segunda actividad a la vez"],
+        "home.next": ["en": "Next goal", "es": "Próxima meta"],
+        "home.suggested": ["en": "Next step", "es": "Siguiente paso"],
+        "home.valley": ["en": "The valley", "es": "El valle"],
+        "home.requests": ["en": "Requests", "es": "Encargos"],
+        "home.restored.count": ["en": "%d of %d restored", "es": "%d de %d restaurados"],
+        "home.queue": ["en": "Then: %@", "es": "Después: %@"],
+        "home.fallback": ["en": "Afterwards: %@", "es": "Al terminar: %@"],
+        "home.capfull": ["en": "Basket full in %@", "es": "Cesta llena en %@"],
+        "home.ready": ["en": "Ready!", "es": "¡Listo!"],
+
+        // Generic
+        "level": ["en": "Level %d", "es": "Nivel %d"],
+        "lv": ["en": "Lv %d", "es": "Nv %d"],
+        "xp": ["en": "%@ XP", "es": "%@ XP"],
+        "coins": ["en": "%@ coins", "es": "%@ monedas"],
+        "per.action": ["en": "%@ s each", "es": "%@ s cada uno"],
+        "locked": ["en": "Locked", "es": "Bloqueado"],
+        "mastery": ["en": "Mastery %d", "es": "Maestría %d"],
+        "mastery.title": ["en": "Mastery", "es": "Maestría"],
+        "mastery.next": ["en": "%d more to mastery %d", "es": "%d más para maestría %d"],
+        "mastery.max": ["en": "Fully mastered", "es": "Dominado por completo"],
+        "start": ["en": "Start", "es": "Empezar"],
+        "doing": ["en": "Doing this", "es": "En curso"],
+        "needs": ["en": "Needs", "es": "Necesita"],
+        "makes": ["en": "Makes", "es": "Produce"],
+        "chance": ["en": "%@ chance", "es": "%@ de probabilidad"],
+        "rare": ["en": "Rare", "es": "Raro"],
+        "you.have": ["en": "You have %d", "es": "Tienes %d"],
+
+        // Locks
+        "lock.level": ["en": "Requires %@ %d", "es": "Requiere %@ %d"],
+        "lock.building": ["en": "Restore the %@ first", "es": "Antes restaura %@"],
+        "lock.zone": ["en": "Restore the %@ to reach %@", "es": "Restaura %@ para llegar a %@"],
+        "lock.friendship": ["en": "Friendship %d with %@", "es": "Amistad %d con %@"],
+
+        // Away summary
+        "away.title": ["en": "While you were away", "es": "Mientras no estabas"],
+        "away.gone": ["en": "You were gone %@.", "es": "Estuviste fuera %@."],
+        "away.capped": ["en": "The basket filled up after %@. Pro keeps going for 24 hours.", "es": "La cesta se llenó tras %@. Con Pro sigue 24 horas."],
+        "away.clock": ["en": "Your device clock moved backwards, so a little time wasn't counted.", "es": "El reloj del dispositivo retrocedió, así que no se contó un poco de tiempo."],
+        "away.gathered": ["en": "Gathered", "es": "Recogido"],
+        "away.used": ["en": "Used", "es": "Usado"],
+        "away.levels": ["en": "Level ups", "es": "Subidas de nivel"],
+        "away.rare": ["en": "Rare finds", "es": "Hallazgos raros"],
+        "away.new": ["en": "New in your book", "es": "Nuevo en tu libro"],
+        "away.unlocked": ["en": "Now available", "es": "Ya disponible"],
+        "away.crafted": ["en": "Finished", "es": "Terminado"],
+        "away.ranout": ["en": "Ran out of %@", "es": "Se acabó: %@"],
+        "away.switched": ["en": "Ran out of %@, so your farmer switched to %@.", "es": "Se acabó %@, así que tu personaje pasó a %@."],
+        "away.next": ["en": "Next unlock", "es": "Próximo desbloqueo"],
+        "away.next.detail": ["en": "%@ at %@ %d · %@ XP to go", "es": "%@ con %@ %d · faltan %@ XP"],
+        "away.collect": ["en": "Collect", "es": "Recoger"],
+        "away.xp": ["en": "Experience", "es": "Experiencia"],
+        "away.mastery": ["en": "%d mastery levels", "es": "%d niveles de maestría"],
+
+        // Suggestions
+        "sug.deliver": ["en": "Deliver to %@", "es": "Entregar a %@"],
+        "sug.restore": ["en": "Restore the %@", "es": "Restaurar %@"],
+        "sug.gather.building": ["en": "Gather %@ × %@ for the %@", "es": "Reúne %@ × %@ para %@"],
+        "sug.gather.request": ["en": "Gather %@ × %@ for %@", "es": "Reúne %@ × %@ para %@"],
+        "sug.craft": ["en": "Make %@ × %@", "es": "Prepara %@ × %@"],
+        "sug.train": ["en": "Train %@ to unlock %@", "es": "Entrena %@ para desbloquear %@"],
+        "sug.pick": ["en": "Choose what your farmer does next", "es": "Elige qué hace tu personaje ahora"],
+        "sug.go": ["en": "Go", "es": "Ir"],
+
+        // Skills
+        "skills.title": ["en": "Skills", "es": "Oficios"],
+        "skills.total": ["en": "Total level %d", "es": "Nivel total %d"],
+        "skills.next": ["en": "Next: %@ at %d", "es": "Próximo: %@ con %d"],
+        "skills.allunlocked": ["en": "Everything unlocked", "es": "Todo desbloqueado"],
+        "skill.activities": ["en": "Activities", "es": "Actividades"],
+        "skill.recipes": ["en": "Recipes", "es": "Recetas"],
+        "skill.tool": ["en": "Tool: %@", "es": "Herramienta: %@"],
+        "skill.notool": ["en": "No tool needed", "es": "No necesita herramienta"],
+
+        // Pantry
+        "pantry.title": ["en": "Pantry", "es": "Despensa"],
+        "pantry.items": ["en": "Items", "es": "Objetos"],
+        "pantry.kitchen": ["en": "Kitchen & workshop", "es": "Cocina y taller"],
+        "pantry.empty": ["en": "Nothing here yet. Your farmer will fill these shelves.", "es": "Aún no hay nada. Tu personaje llenará estas estanterías."],
+        "pantry.sell": ["en": "Sell", "es": "Vender"],
+        "pantry.sell.n": ["en": "Sell %d", "es": "Vender %d"],
+        "pantry.sell.all": ["en": "Sell all", "es": "Vender todo"],
+        "pantry.sell.value": ["en": "%@ each", "es": "%@ cada uno"],
+        "pantry.queue": ["en": "Queue", "es": "Cola"],
+        "pantry.queue.count": ["en": "Queue %d/%d", "es": "Cola %d/%d"],
+        "pantry.queue.empty": ["en": "Add a recipe and your farmer will make it, then go back to %@.", "es": "Añade una receta y tu personaje la preparará, luego volverá a %@."],
+        "pantry.queue.full": ["en": "The queue is full", "es": "La cola está llena"],
+        "pantry.add": ["en": "Add to queue", "es": "Añadir a la cola"],
+        "pantry.untilout": ["en": "Until out", "es": "Hasta agotar"],
+        "pantry.canmake": ["en": "Can make %d", "es": "Puedes hacer %d"],
+        "pantry.cantmake": ["en": "Missing ingredients", "es": "Faltan ingredientes"],
+        "pantry.tool.owned": ["en": "Owned", "es": "En tu poder"],
+        "cat.crop": ["en": "Crops", "es": "Cultivos"], "cat.fish": ["en": "Fish", "es": "Peces"],
+        "cat.forage": ["en": "Forageables", "es": "Recolecta"], "cat.log": ["en": "Timber", "es": "Madera"],
+        "cat.ore": ["en": "Stone & ore", "es": "Piedra y mineral"], "cat.animal": ["en": "Animal goods", "es": "Productos de granja"],
+        "cat.rare": ["en": "Rare finds", "es": "Hallazgos raros"], "cat.dish": ["en": "Dishes", "es": "Platos"],
+        "cat.material": ["en": "Materials", "es": "Materiales"], "cat.tool": ["en": "Tools", "es": "Herramientas"],
+
+        // Villagers
+        "vill.title": ["en": "Villagers", "es": "Vecinos"],
+        "vill.friendship": ["en": "Friendship", "es": "Amistad"],
+        "vill.deliver": ["en": "Deliver", "es": "Entregar"],
+        "vill.notyet": ["en": "Not enough yet", "es": "Aún no es suficiente"],
+        "vill.rewards": ["en": "Rewards", "es": "Recompensas"],
+        "vill.later": ["en": "Next request: %@", "es": "Próximo encargo: %@"],
+        "vill.arrives": ["en": "Arrives when you %@", "es": "Llegará cuando %@"],
+        "vill.away": ["en": "Not in the valley yet", "es": "Aún no está en el valle"],
+        "vill.done": ["en": "All requests done. Thank you!", "es": "Todos los encargos hechos. ¡Gracias!"],
+        "vill.waiting": ["en": "Waiting for a free request slot", "es": "Esperando un hueco de encargo"],
+        "vill.beats": ["en": "Moments", "es": "Momentos"],
+        "vill.thanks": ["en": "Thank you, truly.", "es": "Gracias, de verdad."],
+        "reward.coins": ["en": "%@ coins", "es": "%@ monedas"],
+        "reward.recipe": ["en": "Recipe: %@", "es": "Receta: %@"],
+        "reward.pet": ["en": "Companion: %@", "es": "Compañía: %@"],
+        "reward.cosmetic": ["en": "Outfit: %@", "es": "Atuendo: %@"],
+        "reward.item": ["en": "%d × %@", "es": "%d × %@"],
+        "reward.friendship": ["en": "+%d friendship", "es": "+%d de amistad"],
+
+        // Buildings
+        "bld.materials": ["en": "Materials", "es": "Materiales"],
+        "bld.contribute": ["en": "Bring what I have", "es": "Aportar lo que tengo"],
+        "bld.restore": ["en": "Restore", "es": "Restaurar"],
+        "bld.restored": ["en": "Restored", "es": "Restaurado"],
+        "bld.ruined": ["en": "Overgrown", "es": "Abandonado"],
+        "bld.unlocks": ["en": "Restoring it brings", "es": "Restaurarlo trae"],
+        "bld.brought": ["en": "Already brought", "es": "Ya aportado"],
+        "bld.progress": ["en": "%@ restored", "es": "%@ restaurado"],
+        "bld.requires": ["en": "First restore the %@", "es": "Antes restaura %@"],
+        "bld.moment": ["en": "%@ restored!", "es": "¡Restauración completa: %@!"],
+        "bld.coins": ["en": "Coins", "es": "Monedas"],
+        "unlock.zone": ["en": "Opens %@", "es": "Abre %@"],
+        "unlock.speed": ["en": "+%@ %@ speed", "es": "+%@ velocidad de %@"],
+        "unlock.xp": ["en": "+%@ %@ XP", "es": "+%@ XP de %@"],
+        "unlock.slots": ["en": "+%d request slot", "es": "+%d hueco de encargo"],
+        "unlock.sell": ["en": "+%@ selling prices", "es": "+%@ en precios de venta"],
+        "unlock.cosmetic": ["en": "Decoration: %@", "es": "Decoración: %@"],
+        "all.skills": ["en": "all", "es": "todo"],
+
+        // Collection
+        "book.title": ["en": "Collection book", "es": "Libro de colección"],
+        "book.count": ["en": "%d of %d found", "es": "%d de %d encontrados"],
+        "book.bonus": ["en": "Page bonus: %@", "es": "Bonificación: %@"],
+        "book.complete": ["en": "Page complete", "es": "Página completa"],
+        "book.unknown": ["en": "Not found yet", "es": "Aún sin encontrar"],
+        "book.stars": ["en": "Stars at %@ gathered", "es": "Estrellas al reunir %@"],
+        "book.lifetime": ["en": "%@ gathered in total", "es": "%@ reunidos en total"],
+        "book.found.by": ["en": "Found by: %@", "es": "Se consigue: %@"],
+
+        // Pro / paywall
+        "pro.name": ["en": "{brand} Pro", "es": "{brand} Pro"],
+        "pro.tagline": ["en": "A little help around the farm. Buy once, keep forever.", "es": "Un poco de ayuda en la granja. Pagas una vez, es tuyo para siempre."],
+        "pro.helper": ["en": "A helper who runs a second activity at the same time", "es": "Un ayudante que hace una segunda actividad a la vez"],
+        "pro.cap": ["en": "24-hour offline basket instead of 12", "es": "Cesta de 24 horas sin conexión en vez de 12"],
+        "pro.cosmetic": ["en": "The lantern-keeper outfit", "es": "El atuendo de farolero"],
+        "pro.honest": ["en": "No energy, no gems, no ads. Pro never locks anything you already have.", "es": "Sin energía, sin gemas, sin anuncios. Pro nunca bloquea nada que ya tengas."],
+        "pro.buy": ["en": "Get Pro for %@", "es": "Conseguir Pro por %@"],
+        "pro.owned": ["en": "You have Pro. Thank you!", "es": "Tienes Pro. ¡Gracias!"],
+        "pro.notnow": ["en": "Not now", "es": "Ahora no"],
+        "pro.restore": ["en": "Restore purchases", "es": "Restaurar compras"],
+        "pro.extras": ["en": "Optional extras", "es": "Extras opcionales"],
+        "pro.tips": ["en": "Tip jar", "es": "Bote de propinas"],
+        "pro.tips.sub": ["en": "Help a small studio keep the valley growing.", "es": "Ayuda a un estudio pequeño a seguir haciendo crecer el valle."],
+        "pro.tip.thanks": ["en": "Thank you! The villagers wave.", "es": "¡Gracias! Los vecinos te saludan."],
+        "pro.unavailable": ["en": "The store isn't available right now.", "es": "La tienda no está disponible ahora."],
+
+        // Settings
+        "set.title": ["en": "Settings", "es": "Ajustes"],
+        "set.language": ["en": "Language", "es": "Idioma"],
+        "set.sound": ["en": "Sound", "es": "Sonido"],
+        "set.ambient": ["en": "Ambient sounds", "es": "Sonidos ambientales"],
+        "set.ui": ["en": "Interface sounds", "es": "Sonidos de la interfaz"],
+        "set.haptics": ["en": "Haptics", "es": "Vibración"],
+        "set.notifications": ["en": "Notifications", "es": "Notificaciones"],
+        "set.notif.cap": ["en": "When the basket is full", "es": "Cuando la cesta esté llena"],
+        "set.notif.craft": ["en": "When crafting finishes", "es": "Cuando termine la cola"],
+        "set.notif.denied": ["en": "Notifications are off for {brand} in iOS Settings.", "es": "Las notificaciones de {brand} están desactivadas en Ajustes de iOS."],
+        "set.icloud": ["en": "iCloud backup", "es": "Copia en iCloud"],
+        "set.icloud.sub": ["en": "Keeps your valley safe if you get a new phone. No account needed. Applies next launch.", "es": "Protege tu valle si cambias de teléfono. Sin cuenta. Se aplica al reiniciar."],
+        "set.purchases": ["en": "Purchases", "es": "Compras"],
+        "set.wardrobe": ["en": "Wardrobe", "es": "Vestuario"],
+        "set.companion": ["en": "Companion", "es": "Compañía"],
+        "set.none": ["en": "None", "es": "Ninguno"],
+        "set.motion": ["en": "Animations follow your Reduce Motion setting.", "es": "Las animaciones respetan tu ajuste de Reducir movimiento."],
+        "set.about": ["en": "About", "es": "Acerca de"],
+        "set.version": ["en": "Version %@", "es": "Versión %@"],
+        "set.content": ["en": "Content v%d", "es": "Contenido v%d"],
+        "set.farmer": ["en": "Farmer", "es": "Personaje"],
+
+        // Toasts & notifications
+        "toast.level": ["en": "%@ level %d!", "es": "¡%@ nivel %d!"],
+        "toast.found": ["en": "New: %@", "es": "Nuevo: %@"],
+        "toast.rare": ["en": "Rare find: %@!", "es": "¡Hallazgo raro: %@!"],
+        "toast.unlocked": ["en": "Unlocked: %@", "es": "Desbloqueado: %@"],
+        "toast.crafted": ["en": "Finished: %@", "es": "Terminado: %@"],
+        "toast.ranout": ["en": "Out of %@", "es": "Sin %@"],
+        "toast.sold": ["en": "Sold for %@ coins", "es": "Vendido por %@ monedas"],
+        "toast.delivered": ["en": "%@ thanks you", "es": "%@ te da las gracias"],
+        "toast.friend": ["en": "Friendship with %@: %d", "es": "Amistad con %@: %d"],
+        "toast.page": ["en": "Page complete: %@", "es": "Página completa: %@"],
+        "toast.star": ["en": "%@ star for %@", "es": "Estrella de %@ para %@"],
+        "toast.stage": ["en": "%@: taking shape", "es": "%@: va tomando forma"],
+        "star.1": ["en": "Bronze", "es": "Bronce"], "star.2": ["en": "Silver", "es": "Plata"], "star.3": ["en": "Gold", "es": "Oro"],
+        "notif.cap.title": ["en": "The basket is full", "es": "La cesta está llena"],
+        "notif.cap.body": ["en": "Your farmer has been busy. Come see what they gathered.", "es": "Tu personaje ha estado ocupado. Ven a ver lo que reunió."],
+        "notif.craft.title": ["en": "The kitchen is quiet", "es": "La cocina está en calma"],
+        "notif.craft.body": ["en": "Everything in the queue is done.", "es": "Todo lo de la cola está listo."],
+        "a11y.progress": ["en": "%@, %d percent", "es": "%@, %d por ciento"],
+        "a11y.item": ["en": "%@, %d", "es": "%@, %d"],
+        "a11y.ruined": ["en": "%@, overgrown", "es": "%@, abandonado"],
+        "a11y.restored": ["en": "%@, restored", "es": "%@, restaurado"],
+    ]
+}
+
+/// Localized UI string. `L("level", 5)` → "Level 5".
+func L(_ key: String, _ args: CVarArg...) -> String {
+    let raw = Copy.table[key]?[Copy.language] ?? Copy.table[key]?["en"] ?? key
+    let s = raw.replacingOccurrences(of: "{brand}", with: Brand.name)
+    return args.isEmpty ? s : String(format: s, locale: Locale(identifier: Copy.language), arguments: args)
+}

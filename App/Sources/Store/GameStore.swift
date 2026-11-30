@@ -1,0 +1,302 @@
+import SwiftUI
+import WidgetKit
+import MossvaleEngine
+
+struct Toast: Identifiable, Equatable {
+    enum Style { case normal, celebrate, rare }
+    let id = UUID()
+    var text: String
+    var art: String?
+    var symbol: String?
+    var style: Style = .normal
+}
+
+enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
+
+/// The app's single source of game truth. Owns the save, runs the engine, turns events into UI moments.
+@MainActor @Observable final class GameStore {
+    let content: GameContent
+    let engine: Engine
+    let settings: AppSettings
+    let purchases: Purchases
+    let feedback: Feedback
+    let saves: SaveStore
+
+    private(set) var state: GameState?
+    var awaySummary: AwaySummary?
+    var toasts: [Toast] = []
+    var restorationMoment: String?
+    var tab: AppTab = .valley
+    var skillPath: [String] = []
+    var showPaywall = false
+    var showSettings = false
+    var selectedBuilding: String?
+    var selectedVillager: String?
+
+    private var tickTask: Task<Void, Never>?
+    private var lastSave = Date.distantPast
+    private var lastWidgetWrite = Date.distantPast
+
+    init() {
+        let settings = AppSettings()
+        self.settings = settings
+        self.content = try! GameContent.bundled()
+        self.engine = Engine(content: content)
+        self.purchases = Purchases()
+        self.feedback = Feedback(settings: settings)
+        self.saves = SaveStore(iCloud: settings.iCloudBackup)
+        self.state = saves.load()
+        #if DEBUG
+        // Dev aid: launch with `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours.
+        let away = UserDefaults.standard.double(forKey: "MVDebugAwayHours")
+        if away > 0, var s = state {
+            s.lastSimulatedAt = s.lastSimulatedAt.addingTimeInterval(-away * 3600)
+            state = s
+        }
+        #endif
+        purchases.onProChanged = { [weak self] pro in self?.applyPro(pro) }
+        purchases.start()
+    }
+
+    var hasGame: Bool { state != nil }
+    var lang: String { settings.language }
+    func t(_ text: LocalizedText?) -> String { text?.resolve(lang) ?? "" }
+    func itemName(_ id: String) -> String { content.itemName(id, lang) }
+    func activityName(_ id: String) -> String { t(content.activityByID[id]?.name) }
+    func skillName(_ id: String) -> String { id == "all" ? L("all.skills") : t(content.skillByID[id]?.name) }
+    func buildingName(_ id: String) -> String { t(content.buildingByID[id]?.name) }
+    func zoneName(_ id: String) -> String { t(content.zoneByID[id]?.name) }
+    func villagerName(_ id: String) -> String { content.villagerByID[id]?.name ?? id }
+
+    // MARK: Lifecycle
+
+    func createGame(name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        var s = GameState(content: content, farmerName: trimmed.isEmpty ? L("onb.name.default") : trimmed, now: .now,
+                          seed: UInt64.random(in: 1...UInt64.max))
+        if purchases.ownsPro { engine.setPro(true, &s) }
+        try? engine.startGathering("grow_turnip", &s)
+        state = s
+        save(force: true)
+        startTicking()
+        feedback.play(.collect)
+    }
+
+    func becameActive() {
+        guard var s = state else { return }
+        let before = engine.levelSnapshot(s)
+        let r = engine.advance(&s, to: .now)
+        state = s
+        Notifier.cancelAll()
+        let away = r.to.timeIntervalSince(r.from)
+        if (away >= 60 && r.actions > 0) || r.clockWentBackward {
+            awaySummary = engine.summary(of: r, levelsBefore: before, s)
+        } else {
+            handle(r.events, quiet: true)
+        }
+        feedback.setAmbient(currentZone)
+        feedback.resumeAmbient()
+        startTicking()
+        save(force: true)
+    }
+
+    func resignedActive() {
+        tickTask?.cancel(); tickTask = nil
+        advanceNow(quiet: true)
+        save(force: true)
+        writeWidgetSnapshot(force: true)
+        scheduleNotifications()
+        feedback.stopAmbient()
+    }
+
+    /// Wakes up exactly when the next action finishes. Nothing runs while the app is in the background.
+    private func startTicking() {
+        tickTask?.cancel()
+        tickTask = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                let wait = self.state.flatMap { self.engine.secondsUntilNextAction($0) } ?? 30
+                try? await Task.sleep(for: .seconds(min(30, max(0.2, wait + 0.05))))
+                if Task.isCancelled { return }
+                self.advanceNow()
+            }
+        }
+    }
+
+    func advanceNow(quiet: Bool = false) {
+        guard var s = state else { return }
+        let r = engine.advance(&s, to: .now)
+        state = s
+        handle(r.events, quiet: quiet)
+        if Date.now.timeIntervalSince(lastSave) > 30 { save() }
+        writeWidgetSnapshot()
+    }
+
+    func collectSummary() {
+        guard let sum = awaySummary else { return }
+        awaySummary = nil
+        feedback.play(sum.levels.isEmpty ? .collect : .levelUp)
+    }
+
+    // MARK: Commands
+
+    private func mutate(_ f: (inout GameState) throws -> ProgressReport?) {
+        guard var s = state else { return }
+        let r0 = engine.advance(&s, to: .now)
+        handle(r0.events, quiet: false)
+        do {
+            if let r = try f(&s) { state = s; handle(r.events, quiet: false) } else { state = s }
+        } catch {
+            state = s
+            feedback.play(.error)
+        }
+        save(force: true)
+        writeWidgetSnapshot(force: true)
+        startTicking()
+    }
+
+    func start(_ activity: ActivityDef, slot: Int = 0) {
+        mutate { s in
+            if activity.kind == .gather { try engine.startGathering(activity.id, slot: slot, &s) }
+            else { try engine.enqueue(activity.id, count: nil, slot: slot, &s) }
+            return nil
+        }
+        feedback.play(.tap)
+        feedback.setAmbient(currentZone)
+    }
+
+    func enqueue(_ activity: ActivityDef, count: Int?, slot: Int = 0) {
+        mutate { s in try engine.enqueue(activity.id, count: count, slot: slot, &s); return nil }
+        feedback.play(.tap)
+    }
+
+    func removeQueued(_ index: Int, slot: Int = 0) { mutate { s in engine.removeQueued(at: index, slot: slot, &s); return nil } }
+    func stopHelper() { mutate { s in engine.stop(slot: 1, &s); return nil } }
+
+    func deliver(_ request: RequestDef) {
+        mutate { s in try engine.deliver(request.id, &s, at: .now) }
+        toast(L("toast.delivered", villagerName(request.villager)), art: "villager_\(request.villager)", style: .celebrate)
+        feedback.play(.unlock)
+    }
+
+    func contribute(_ building: BuildingDef) {
+        mutate { s in try engine.contribute(building.id, &s, at: .now) }
+        feedback.play(.collect)
+    }
+
+    func sell(_ item: String, qty: Int) {
+        var coins = 0
+        mutate { s in coins = engine.sell(item, qty: qty, &s); return nil }
+        if coins > 0 { toast(L("toast.sold", coins.formatted()), symbol: "circle.circle.fill"); feedback.play(.collect) }
+    }
+
+    func equip(cosmetic: String?) { mutate { s in s.equippedCosmetic = cosmetic; return nil } }
+    func choose(pet: String?) { mutate { s in s.activePet = pet; return nil } }
+
+    private func applyPro(_ pro: Bool) {
+        guard var s = state, s.isPro != pro else { return }
+        engine.advance(&s, to: .now)
+        engine.setPro(pro, &s)
+        state = s
+        save(force: true)
+    }
+
+    /// Acts on a suggestion from the engine (home card, away summary).
+    func perform(_ suggestion: Suggestion) {
+        switch suggestion {
+        case .deliver(let r): if let req = content.requestByID[r] { selectedVillager = req.villager; tab = .villagers }
+        case .restore(let b): selectedBuilding = b; tab = .valley
+        case .gatherFor(_, _, _, let a), .gatherForRequest(_, _, _, let a), .train(_, let a, _):
+            if let act = content.activityByID[a] { start(act) }
+        case .craftFor(_, _, _, let missing, let a):
+            if let act = content.activityByID[a], let s = state {
+                enqueue(act, count: min(missing, engine.maxCrafts(act, s)))
+            }
+        case .pickActivity: tab = .skills
+        }
+    }
+
+    // MARK: Events → moments
+
+    private func handle(_ events: [TimedEvent], quiet: Bool) {
+        var celebrated = false
+        for e in events {
+            switch e.event {
+            case .levelUp(let sk, let lv):
+                if !quiet { toast(L("toast.level", skillName(sk), lv), art: "skill_\(sk)", symbol: content.skillByID[sk]?.symbol, style: .celebrate) }
+                if !celebrated { feedback.play(.levelUp); celebrated = true }
+            case .discovered(let i):
+                if !quiet { toast(L("toast.found", itemName(i)), art: "item_\(i)") }
+            case .rareFind(let i):
+                if !quiet { toast(L("toast.rare", itemName(i)), art: "item_\(i)", style: .rare) }
+            case .activityUnlocked(let a):
+                if !quiet { toast(L("toast.unlocked", activityName(a)), art: content.activityByID[a]?.art) }
+            case .queueItemFinished(let a):
+                if !quiet { toast(L("toast.crafted", activityName(a)), symbol: "checkmark.circle") }
+            case .ranOut(_, let m):
+                if !quiet { toast(L("toast.ranout", itemName(m)), symbol: "basket") }
+            case .pageCompleted(let p):
+                toast(L("toast.page", t(content.collections.first { $0.id == p }?.name)), symbol: "book.closed.fill", style: .celebrate)
+            case .buildingRestored(let b):
+                restorationMoment = b
+                feedback.play(.restore)
+            case .buildingStage(let b, _):
+                toast(L("toast.stage", buildingName(b)), art: "building_\(b)")
+            case .friendshipUp(let v, let lv):
+                toast(L("toast.friend", villagerName(v), lv), art: "villager_\(v)", symbol: "heart.fill", style: .celebrate)
+            case .collectionStar(let i, let star):
+                if !quiet && star >= 2 { toast(L("toast.star", L("star.\(star)"), itemName(i)), art: "item_\(i)", symbol: "star.fill") }
+            case .toolUpgraded(_, let i):
+                if !quiet { toast(L("toast.unlocked", itemName(i)), art: "item_\(i)", style: .celebrate) }
+            case .masteryUp, .switchedActivity, .cosmeticUnlocked, .petUnlocked, .requestCompleted:
+                break
+            }
+        }
+    }
+
+    func toast(_ text: String, art: String? = nil, symbol: String? = nil, style: Toast.Style = .normal) {
+        let t = Toast(text: text, art: art, symbol: symbol, style: style)
+        toasts.append(t)
+        if toasts.count > 3 { toasts.removeFirst(toasts.count - 3) }
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(style == .normal ? 2.6 : 3.6))
+            self?.toasts.removeAll { $0.id == t.id }
+        }
+    }
+
+    // MARK: Persistence, widgets, notifications
+
+    func save(force: Bool = false) {
+        guard let s = state, force || Date.now.timeIntervalSince(lastSave) > 5 else { return }
+        saves.save(s)
+        lastSave = .now
+    }
+
+    var currentZone: String? {
+        state.flatMap { $0.slots.first?.currentActivity }.flatMap { content.activityByID[$0]?.zone }
+    }
+
+    func writeWidgetSnapshot(force: Bool = false) {
+        guard let s = state, force || Date.now.timeIntervalSince(lastWidgetWrite) > 60 else { return }
+        lastWidgetWrite = .now
+        let cur = engine.currentAction(slot: 0, s)
+        let skill = cur?.activity.skill
+        let next = skill.flatMap { engine.nextUnlock($0, s) }
+        let proj = engine.project(s)
+        let snap = WidgetSnapshot(
+            farmerName: s.farmerName, activityName: cur.map { t($0.activity.name) }, activityArt: cur.map { "zone_\($0.activity.zone)" },
+            skillName: skill.map(skillName), skillLevel: skill.map { engine.level($0, s) }, skillID: skill,
+            offlineCapAt: proj.offlineCapAt, offlineCapSeconds: engine.offlineCap(s), lastSyncedAt: s.lastSimulatedAt,
+            queueDoneAt: proj.queueDoneAt,
+            nextGoal: next.map { "\(activityName($0.activity)) · \(L("lv", $0.level))" }, language: lang)
+        snap.save(group: Brand.appGroup)
+        if force { WidgetCenter.shared.reloadAllTimelines() }
+    }
+
+    func scheduleNotifications() {
+        guard let s = state, settings.notifyCap || settings.notifyCraft else { Notifier.cancelAll(); return }
+        let p = engine.project(s)
+        Notifier.schedule(capAt: settings.notifyCap ? p.offlineCapAt : nil,
+                          queueDoneAt: settings.notifyCraft ? (p.queueDoneAt ?? nil) : nil)
+    }
+}

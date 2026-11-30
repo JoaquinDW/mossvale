@@ -1,0 +1,136 @@
+import SwiftUI
+import MossvaleEngine
+
+@main
+struct MossvaleApp: App {
+    @State private var store = GameStore()
+    @Environment(\.scenePhase) private var phase
+
+    init() {
+        // Serif titles in cream over the teal board backdrop; transparent bars so the backdrop shows through.
+        let cream = UIColor(Brand.Palette.creamText)
+        func serif(_ style: UIFont.TextStyle, _ weight: UIFont.Weight) -> UIFont {
+            let base = UIFont.preferredFont(forTextStyle: style)
+            let d = base.fontDescriptor.withDesign(.serif)?.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: weight]]) ?? base.fontDescriptor
+            return UIFont(descriptor: d, size: 0)
+        }
+        let a = UINavigationBarAppearance()
+        a.configureWithTransparentBackground()
+        a.largeTitleTextAttributes = [.font: serif(.largeTitle, .bold), .foregroundColor: cream]
+        a.titleTextAttributes = [.font: serif(.headline, .bold), .foregroundColor: cream]
+        UINavigationBar.appearance().standardAppearance = a
+        UINavigationBar.appearance().scrollEdgeAppearance = a
+        UINavigationBar.appearance().compactAppearance = a
+        UINavigationBar.appearance().tintColor = UIColor(Brand.Palette.goldLight)
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(store)
+                .environment(\.locale, Locale(identifier: store.settings.language))
+                .preferredColorScheme(.light)
+                .tint(Brand.Palette.moss)
+        }
+        .onChange(of: phase) { _, p in
+            switch p {
+            case .active: store.becameActive()
+            case .background: store.resignedActive()
+            default: break
+            }
+        }
+    }
+}
+
+struct RootView: View {
+    @Environment(GameStore.self) private var store
+    @State private var showWelcome = true
+
+    var body: some View {
+        @Bindable var store = store
+        Group {
+            if store.hasGame {
+                MainTabs()
+            } else if showWelcome {
+                WelcomeView { showWelcome = false }
+            } else {
+                OnboardingView()
+            }
+        }
+        .id(store.settings.language)   // re-render all copy when the language changes
+        .sheet(isPresented: Binding(get: { store.awaySummary != nil }, set: { if !$0 { store.collectSummary() } })) {
+            if let s = store.awaySummary { AwaySummarySheet(summary: s) }
+        }
+        .fullScreenCover(item: Binding(get: { store.restorationMoment.map(IDWrap.init) }, set: { store.restorationMoment = $0?.id })) { w in
+            RestorationMomentView(buildingID: w.id)
+        }
+        .overlay(alignment: .top) { ToastStack().allowsHitTesting(false) }
+    }
+}
+
+struct IDWrap: Identifiable { let id: String }
+
+struct MainTabs: View {
+    @Environment(GameStore.self) private var store
+    var body: some View {
+        @Bindable var store = store
+        TabView(selection: $store.tab) {
+            HomeView().toolbar(.hidden, for: .tabBar).tag(AppTab.valley)
+            SkillsView().toolbar(.hidden, for: .tabBar).tag(AppTab.skills)
+            PantryView().toolbar(.hidden, for: .tabBar).tag(AppTab.pantry)
+            VillagersView().toolbar(.hidden, for: .tabBar).tag(AppTab.villagers)
+            CollectionBookView().toolbar(.hidden, for: .tabBar).tag(AppTab.book)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { GameTabBar() }
+        .sheet(isPresented: $store.showPaywall) { PaywallView() }
+        .sheet(isPresented: $store.showSettings) { SettingsView() }
+    }
+}
+
+/// Wooden tab bar with painted icons; the selected tab sits in a gold frame.
+struct GameTabBar: View {
+    @Environment(GameStore.self) private var store
+    private let tabs: [(AppTab, String, String, String)] = [
+        (.valley, "tab.valley", "ui_tab_valley", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
+        (.pantry, "tab.pantry", "ui_tab_pantry", "basket"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
+        (.book, "tab.book", "ui_tab_book", "book.closed"),
+    ]
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(tabs, id: \.0) { tab, key, icon, symbol in
+                let selected = store.tab == tab
+                Button {
+                    store.tab = tab
+                    store.feedback.play(.tap)
+                } label: {
+                    VStack(spacing: 2) {
+                        GameIcon(name: icon, fallback: symbol, size: 38, tint: Brand.Palette.goldLight)
+                            .scaleEffect(selected ? 1.08 : 0.94)
+                            .saturation(selected ? 1 : 0.75)
+                        Text(L(key)).font(.caption2.weight(.bold)).foregroundStyle(selected ? Brand.Palette.goldLight : Brand.Palette.creamText.opacity(0.85))
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    .background {
+                        if selected {
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(LinearGradient(colors: [Brand.Palette.woodLight.opacity(0.9), Brand.Palette.wood], startPoint: .top, endPoint: .bottom))
+                                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Brand.Palette.goldLight, lineWidth: 1.5))
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L(key))
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
+        .padding(6)
+        .background(
+            Rectangle()
+                .fill(LinearGradient(colors: [Brand.Palette.wood, Brand.Palette.woodDark], startPoint: .top, endPoint: .bottom))
+                .overlay(alignment: .top) { Rectangle().fill(Brand.Palette.gold.opacity(0.8)).frame(height: 1.5) }
+                .ignoresSafeArea(edges: .bottom)
+                .shadow(color: .black.opacity(0.4), radius: 6, y: -2)
+        )
+    }
+}

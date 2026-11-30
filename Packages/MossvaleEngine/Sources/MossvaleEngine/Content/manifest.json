@@ -1,0 +1,18 @@
+{
+ "contentVersion": 1,
+ "schemaVersion": 1,
+ "files": [
+  "balance",
+  "skills",
+  "zones",
+  "items",
+  "activities",
+  "xp_table",
+  "buildings",
+  "villagers",
+  "requests",
+  "collections",
+  "cosmetics",
+  "board"
+ ]
+}

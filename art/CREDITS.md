@@ -1,0 +1,41 @@
+# Higgsfield credit log (v1 budget: 150 credits)
+
+Costs checked with `higgsfield generate cost` on 2026-11-30:
+- nano_banana_flash (Nano Banana 2): 1.5 cr @1k, 2 cr @2k
+- recraft_v4_1 (Recraft V4.1): 1.25 cr standard, 2.5 cr vector
+
+| # | Asset | Model | Res | Credits | Running total |
+|---|-------|-------|-----|---------|---------------|
+| 1 | keyart_valley (style anchor) | nano_banana_flash | 2k 16:9 | 2 | 2 |
+| 2 | appicon_option_a | recraft_v4_1 standard | 1k 1:1 | 1.25 | 3.25 |
+| 3 | appicon_option_b (anchor ref) | nano_banana_flash | 1k 1:1 | 1.5 | 4.75 |
+
+**Spent so far: 4.75 / 150 credits.** Further generation is paused until the style anchor and icon direction are approved.
+
+## Planned batch (pending approval), all with `keyart_valley.png` as the reference image
+
+| Priority | Assets | Model / settings | Est. credits |
+|---|---|---|---|
+| 2 | App icon: 1–2 more options in the anchor style | nano_banana_flash 1k 1:1 | 3 |
+| 3 | Farmer: front view + 2 small activity poses (`char_farmer_idle`, `char_farmer_fish`, `char_farmer_farm`) | nano_banana_flash 1k | 4.5 |
+| 4 | 6 zone headers (`zone_*`) | nano_banana_flash 2k 16:9 | 12 |
+| 5 | Item icon sheets: 125 items as 8 sheets of 4×4 on flat cream, sliced locally (`item_*`) | nano_banana_flash 2k 1:1 | 16 |
+| 6 | 6 villager portraits (`villager_*`) | nano_banana_flash 1k 1:1 | 9 |
+| 7 | 12 restored buildings (`building_*`; ruined state is done in code) | nano_banana_flash 1k 4:3 | 18 |
+| – | Retries/re-rolls reserve | | ~15 |
+| | **Total planned** | | **~78 (≈ 83 with spend so far)** |
+
+## History
+| Phase | What | Credits |
+|---|---|---|
+| 1 | Cozy storybook anchor + 2 icon options | 4.75 |
+| 2 | Cozy batch 1 (farmer, 6 zones, crops sheet) — direction later rejected | 16 |
+| 3 | Cozy batch 2, stopped on request; already-submitted jobs were charged | 26 |
+| 4 | Four style tests (editorial, painterly, folk print, poster) | 6 |
+| 5 | Game-direction tests: 6-tile sheet, 1 GPT tile, UI concept | 4.5 |
+| 6 | Game art: 11 restored buildings, 6 zones, 4 decor tiles, 10 icon sheets, farmer, helper, 3 pets, 6 villagers, app icon | 49.5 |
+| 7 | 12 ruined building tiles (each from its restored tile) | 15 |
+| | **Total** | **121.75 / 150** |
+
+Account balance went 557.88 → 436.13 (121.75), matching the table. Per-job detail: `art/source/log.jsonl`. Remaining: 28.25.
+Costs checked with `higgsfield generate cost`: GPT Image 2.5 high 1k = 1.25, 2k medium = 0.75; Nano Banana 2 1k = 1.5, 2k = 2.

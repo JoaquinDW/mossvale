@@ -1,0 +1,314 @@
+import XCTest
+@testable import MossvaleEngine
+
+final class EngineTests: XCTestCase {
+    static let content = try! GameContent.bundled()
+    var engine: Engine { Engine(content: Self.content) }
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+
+    func newGame(seed: UInt64 = 42) -> GameState { GameState(content: Self.content, farmerName: "Test", now: t0, seed: seed) }
+
+    // MARK: Content
+
+    func testContentVolumeMatchesMVPScope() {
+        let c = Self.content
+        XCTAssertGreaterThanOrEqual(c.items.count, 120)
+        XCTAssertGreaterThanOrEqual(c.activities.filter { $0.kind == .craft }.count, 30)
+        XCTAssertEqual(c.skills.count, 8)
+        XCTAssertEqual(c.zones.count, 6)
+        XCTAssertEqual(c.buildings.count, 12)
+        XCTAssertEqual(c.villagers.count, 6)
+        XCTAssertEqual(c.requests.count, 40)
+        XCTAssertEqual(c.xpTable.maxLevel, 99)
+        // every building and zone appears on the valley board exactly once
+        let cells = c.board.rows.flatMap { $0 }.map(BoardDef.parse)
+        for b in c.buildings { XCTAssertEqual(cells.filter { $0 == .building(b.id) }.count, 1, b.id) }
+        for z in c.zones { XCTAssertEqual(cells.filter { $0 == .zone(z.id) }.count, 1, z.id) }
+    }
+
+    func testEveryTextIsBilingual() throws {
+        let dir = Bundle.module.url(forResource: "Content", withExtension: nil)
+            ?? Bundle(for: Self.self).url(forResource: "Content", withExtension: nil)
+        _ = dir
+        var missing: [String] = []
+        func check(_ t: LocalizedText?, _ ctx: String) {
+            guard let t else { return }
+            for l in ["en", "es"] where (t.values[l] ?? "").isEmpty { missing.append("\(ctx) [\(l)]") }
+        }
+        let c = Self.content
+        c.items.forEach { check($0.name, $0.id) }
+        c.activities.forEach { check($0.name, $0.id) }
+        c.skills.forEach { check($0.name, $0.id) }
+        c.zones.forEach { check($0.name, $0.id); check($0.description, $0.id) }
+        c.buildings.forEach { check($0.name, $0.id); check($0.story, $0.id); $0.unlocks.forEach { check($0.text, "unlock") } }
+        c.villagers.forEach { check($0.role, $0.id); check($0.personality, $0.id); $0.friendship.forEach { check($0.line, "friendship") } }
+        c.requests.forEach { check($0.line, $0.id) }
+        c.collections.forEach { check($0.name, $0.id) }
+        XCTAssertEqual(missing, [])
+    }
+
+    func testVillagerLinesAreShort() {
+        for r in Self.content.requests {
+            for (_, line) in r.line.values {
+                let sentences = line.split(whereSeparator: { ".!?".contains($0) }).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+                XCTAssertLessThanOrEqual(sentences.count, 2, "\(r.id): \(line)")
+            }
+        }
+    }
+
+    func testEveryNeededItemCanBeProduced() {
+        let c = Self.content
+        var needed = Set<String>()
+        c.requests.forEach { $0.items.forEach { needed.insert($0.item) } }
+        c.buildings.forEach { $0.cost.items.forEach { needed.insert($0.item) } }
+        c.activities.forEach { $0.inputs.forEach { needed.insert($0.item) } }
+        for i in needed { XCTAssertNotNil(c.producers[i], "nothing produces \(i)") }
+    }
+
+    func testXPTable() {
+        let t = Self.content.xpTable
+        XCTAssertEqual(t.level(forXP: 0), 1)
+        XCTAssertEqual(t.level(forXP: t.xp(forLevel: 2) - 1), 1)
+        XCTAssertEqual(t.level(forXP: t.xp(forLevel: 2)), 2)
+        XCTAssertEqual(t.level(forXP: Int.max / 2), 99)
+        XCTAssertEqual(t.progress(xp: t.xp(forLevel: 10)), 0, accuracy: 1e-9)
+    }
+
+    // MARK: Simulation
+
+    func testFirstActionRunsAndGivesTurnips() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(60))
+        XCTAssertGreaterThan(s.count("turnip"), 10)
+        XCTAssertEqual(r.gained["turnip"], s.count("turnip"))
+        XCTAssertGreaterThanOrEqual(engine.level("farming", s), 2, "first minute should give a level-up")
+    }
+
+    func testDeterministic() throws {
+        var a = newGame(seed: 7), b = newGame(seed: 7)
+        try engine.startGathering("fish_minnow", &a)
+        try engine.startGathering("fish_minnow", &b)
+        engine.advance(&a, to: t0.addingTimeInterval(5 * 3600))
+        engine.advance(&b, to: t0.addingTimeInterval(5 * 3600))
+        XCTAssertEqual(a, b)
+    }
+
+    func testChunkedAdvanceMatchesSingleAdvance() throws {
+        var a = newGame(), b = newGame()
+        try engine.startGathering("fish_minnow", &a)
+        try engine.startGathering("fish_minnow", &b)
+        engine.advance(&a, to: t0.addingTimeInterval(3600))
+        for i in 1...60 { engine.advance(&b, to: t0.addingTimeInterval(Double(i) * 60)) }
+        XCTAssertEqual(a.inventory, b.inventory)
+        XCTAssertEqual(a.skillXP, b.skillXP)
+        XCTAssertEqual(a.rngCounter, b.rngCounter)
+    }
+
+    func testDifferentSeedsDifferInRareDrops() throws {
+        var a = newGame(seed: 1), b = newGame(seed: 2)
+        try engine.startGathering("fish_minnow", &a)
+        try engine.startGathering("fish_minnow", &b)
+        engine.advance(&a, to: t0.addingTimeInterval(4 * 3600))
+        engine.advance(&b, to: t0.addingTimeInterval(4 * 3600))
+        XCTAssertNotEqual(a.count("creek_pebble"), b.count("creek_pebble"))
+    }
+
+    func testOfflineCap() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(48 * 3600))
+        XCTAssertEqual(r.simulatedSeconds, 12 * 3600, accuracy: 0.001)
+        XCTAssertEqual(r.cappedSeconds, 36 * 3600, accuracy: 0.001)
+
+        var p = newGame()
+        engine.setPro(true, &p)
+        try engine.startGathering("grow_turnip", &p)
+        let rp = engine.advance(&p, to: t0.addingTimeInterval(48 * 3600))
+        XCTAssertEqual(rp.simulatedSeconds, 24 * 3600, accuracy: 0.001)
+    }
+
+    func testClockGoingBackwardsGrantsNothingAndCreatesDebt() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        engine.advance(&s, to: t0.addingTimeInterval(3600))
+        let turnips = s.count("turnip")
+        // Player sets the clock back 6 hours…
+        let back = engine.advance(&s, to: t0.addingTimeInterval(3600 - 6 * 3600))
+        XCTAssertTrue(back.clockWentBackward)
+        XCTAssertEqual(s.count("turnip"), turnips)
+        XCTAssertEqual(s.timeDebt, 6 * 3600, accuracy: 0.001)
+        // …then forward again to the real time: nothing is credited twice.
+        let fwd = engine.advance(&s, to: t0.addingTimeInterval(3600))
+        XCTAssertEqual(fwd.simulatedSeconds, 0, accuracy: 0.001)
+        XCTAssertEqual(s.count("turnip"), turnips)
+        // Real time passing afterwards works normally.
+        let later = engine.advance(&s, to: t0.addingTimeInterval(2 * 3600))
+        XCTAssertEqual(later.simulatedSeconds, 3600, accuracy: 0.001)
+    }
+
+    func testSmallBackwardJitterIsIgnored() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        engine.advance(&s, to: t0.addingTimeInterval(600))
+        let r = engine.advance(&s, to: t0.addingTimeInterval(590))
+        XCTAssertFalse(r.clockWentBackward)
+        XCTAssertEqual(s.timeDebt, 0)
+    }
+
+    func testCraftQueueRunsThenFallsBackToGathering() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        engine.advance(&s, to: t0.addingTimeInterval(120))
+        try engine.enqueue("cook_turnip_soup", count: 3, &s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(240))
+        XCTAssertEqual(s.count("turnip_soup"), 3)
+        XCTAssertTrue(r.events.contains { $0.event == .queueItemFinished(activity: "cook_turnip_soup") })
+        XCTAssertTrue(s.slots[0].queue.isEmpty)
+        XCTAssertEqual(s.slots[0].currentActivity, "grow_turnip")
+    }
+
+    func testUntilOutOfIngredients() throws {
+        var s = newGame()
+        s.inventory["turnip"] = 7
+        try engine.startGathering("fish_minnow", &s)
+        try engine.enqueue("cook_turnip_soup", count: nil, &s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(600))
+        XCTAssertEqual(s.count("turnip_soup"), 3)
+        XCTAssertEqual(s.count("turnip"), 1)
+        XCTAssertTrue(r.events.contains { if case .ranOut = $0.event { return true }; return false })
+        XCTAssertEqual(s.slots[0].currentActivity, "fish_minnow")
+    }
+
+    func testLockedActivitiesCannotStart() {
+        var s = newGame()
+        XCTAssertThrowsError(try engine.startGathering("fish_trout", &s)) { e in
+            XCTAssertEqual(e as? CommandError, .locked(.level(skill: "fishing", level: 10)))
+        }
+        XCTAssertThrowsError(try engine.startGathering("chop_pine_log", &s)) { e in
+            XCTAssertEqual(e as? CommandError, .locked(.zone(zone: "old_woods", building: "footbridge")))
+        }
+    }
+
+    func testRequestDelivery() throws {
+        var s = newGame()
+        let active = engine.activeRequests(s).map(\.id)
+        XCTAssertEqual(Set(active), ["tomas_1", "marisol_1"])
+        s.inventory["turnip"] = 5
+        let r = try engine.deliver("tomas_1", &s, at: t0)
+        XCTAssertEqual(s.coins, Self.content.requestByID["tomas_1"]!.rewards.coins)
+        XCTAssertEqual(s.count("turnip"), 0)
+        XCTAssertTrue(r.events.contains { $0.event == .requestCompleted("tomas_1") })
+        XCTAssertEqual(engine.friendshipLevel("tomas", s), 1)
+        XCTAssertEqual(engine.activeRequests(s).first { $0.villager == "tomas" }?.id, "tomas_2")
+    }
+
+    func testBuildingContributionAndRestoreUnlocksZone() throws {
+        var s = newGame()
+        let garden = Self.content.buildingByID["garden_plots"]!
+        let turnips = garden.cost.items.first { $0.item == "turnip" }!.qty
+        s.inventory["turnip"] = turnips / 2
+        try engine.contribute("garden_plots", &s, at: t0)
+        XCTAssertFalse(s.isRestored("garden_plots"))
+        XCTAssertEqual(s.buildings["garden_plots"]?.deposited["turnip"], turnips / 2)
+        XCTAssertGreaterThan(engine.depositStage(garden, s), 0)
+        s.inventory["turnip"] = turnips; s.coins = 100
+        try engine.contribute("garden_plots", &s, at: t0)
+        XCTAssertTrue(s.isRestored("garden_plots"))
+        XCTAssertEqual(s.count("turnip"), turnips - (turnips - turnips / 2))
+        XCTAssertEqual(s.coins, 100 - garden.cost.coins)
+        // Footbridge opens Old Woods
+        let bridge = Self.content.buildingByID["footbridge"]!
+        for c in bridge.cost.items { s.inventory[c.item] = c.qty }
+        s.coins = bridge.cost.coins
+        let r = try engine.contribute("footbridge", &s, at: t0)
+        XCTAssertTrue(r.events.contains { $0.event == .buildingRestored("footbridge") })
+        XCTAssertTrue(r.events.contains { $0.event == .activityUnlocked("chop_pine_log") })
+        XCTAssertNoThrow(try engine.startGathering("chop_pine_log", &s))
+    }
+
+    func testFeedRunsOutThenFarmerGrowsMore() throws {
+        var s = newGame()
+        for b in ["garden_plots", "footbridge", "workshop", "mill", "stable"] { s.buildings[b] = BuildingProgress(restored: true) }
+        s.skillXP["husbandry"] = Self.content.xpTable.xp(forLevel: 10)
+        s.inventory["turnip"] = 10
+        try engine.startGathering("tend_wool", &s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(600))
+        XCTAssertEqual(s.count("wool") >= 10, true)
+        XCTAssertTrue(r.events.contains { $0.event == .switchedActivity(from: "tend_wool", to: "grow_turnip") })
+        XCTAssertEqual(s.slots[0].currentActivity, "grow_turnip")
+    }
+
+    func testBetterToolsAndMasterySpeedUpGathering() {
+        var s = newGame()
+        let a = Self.content.activityByID["fish_minnow"]!
+        let base = engine.actionDuration(a, s)
+        s.inventory["copper_rod"] = 1
+        let copper = engine.actionDuration(a, s)
+        XCTAssertLessThan(copper, base)
+        s.actionCounts["fish_minnow"] = 1000
+        XCTAssertLessThan(engine.actionDuration(a, s), copper)
+        XCTAssertGreaterThan(engine.masteryLevel("fish_minnow", s), 5)
+    }
+
+    func testCollectionPageCompletionGrantsBonus() {
+        var s = newGame()
+        let a = Self.content.activityByID["grow_turnip"]!
+        let before = engine.actionDuration(a, s)
+        var r = ProgressReport(from: t0, to: t0)
+        for i in Self.content.collectionItems["crops"]! { engine.gain(&s, item: i.id, qty: 1, at: t0, report: &r) }
+        XCTAssertTrue(s.completedPages.contains("crops"))
+        XCTAssertLessThan(engine.actionDuration(a, s), before)
+    }
+
+    func testProHelperRunsSecondActivity() throws {
+        var s = newGame()
+        engine.setPro(true, &s)
+        try engine.startGathering("grow_turnip", slot: 0, &s)
+        try engine.startGathering("fish_minnow", slot: 1, &s)
+        engine.advance(&s, to: t0.addingTimeInterval(600))
+        XCTAssertGreaterThan(s.count("turnip"), 50)
+        XCTAssertGreaterThan(s.count("minnow"), 50)
+    }
+
+    func testSaveRoundTrip() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        engine.advance(&s, to: t0.addingTimeInterval(1234))
+        let data = try JSONEncoder().encode(s)
+        let back = try JSONDecoder().decode(GameState.self, from: data)
+        XCTAssertEqual(s, back)
+    }
+
+    func testOldSaveWithMissingFieldsStillLoads() throws {
+        let json = #"{"createdAt": 0, "lastSimulatedAt": 0, "seed": 9, "farmerName": "Old", "inventory": {"turnip": 3}}"#
+        let s = try JSONDecoder().decode(GameState.self, from: Data(json.utf8))
+        XCTAssertEqual(s.count("turnip"), 3)
+        XCTAssertEqual(s.slots.count, 1)
+        XCTAssertTrue(s.lifetime.isEmpty)
+    }
+
+    func testSummaryAndSuggestion() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        let before = engine.levelSnapshot(s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(3 * 3600))
+        let sum = engine.summary(of: r, levelsBefore: before, s)
+        XCTAssertTrue(sum.hasContent)
+        XCTAssertEqual(sum.gained.first(where: { $0.item == "turnip" })?.qty, r.gained["turnip"])
+        XCTAssertFalse(sum.levels.isEmpty)
+        XCTAssertEqual(sum.suggestion, .deliver(request: "tomas_1"))
+        XCTAssertNotNil(sum.nextUnlock)
+    }
+
+    func testProjectionPredictsQueueEnd() throws {
+        var s = newGame()
+        try engine.startGathering("grow_turnip", &s)
+        s.inventory["turnip"] = 20
+        try engine.enqueue("cook_turnip_soup", count: 5, &s)
+        let p = engine.project(s)
+        XCTAssertNotNil(p.queueDoneAt)
+        XCTAssertLessThan(p.queueDoneAt!.timeIntervalSince(t0), 60)
+        XCTAssertEqual(p.offlineCapAt, t0.addingTimeInterval(12 * 3600))
+    }
+}

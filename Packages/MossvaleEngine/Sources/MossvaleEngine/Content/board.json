@@ -1,0 +1,11 @@
+{
+ "comment": "Valley board, back row first. Each row is drawn as offset hex rows; odd rows are shifted half a tile. Entries: building:<id>, zone:<id>, tile:<art suffix>, or empty string for a gap.",
+ "rows": [
+  ["building:lighthouse_dock", "tile:lake", "tile:hills", "zone:quarry", "tile:hills"],
+  ["tile:forest", "building:festival_square", "building:greenhouse", "building:workshop"],
+  ["zone:old_woods", "building:footbridge", "zone:mill_creek", "building:mill", "building:smokehouse"],
+  ["tile:forest", "zone:meadow_corral", "building:stable", "building:market"],
+  ["tile:meadow", "building:apiary", "zone:farmhouse_kitchen", "building:bakery", "building:garden_plots"],
+  ["tile:forest", "zone:garden_plots", "tile:meadow", "tile:lake"]
+ ]
+}

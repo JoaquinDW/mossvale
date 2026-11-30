@@ -1,0 +1,635 @@
+[
+ {
+  "id": "garden_plots",
+  "name": {
+   "en": "Garden Plots",
+   "es": "Los Huertos"
+  },
+  "cost": {
+   "coins": 10,
+   "items": [
+    {
+     "item": "turnip",
+     "qty": 20
+    }
+   ]
+  },
+  "requires": {},
+  "unlocks": [
+   {
+    "type": "speedBonus",
+    "skill": "farming",
+    "value": 0.1
+   },
+   {
+    "type": "text",
+    "text": {
+     "en": "New crops from Farming 16",
+     "es": "Nuevos cultivos desde Cultivo 16"
+    }
+   }
+  ],
+  "story": {
+   "en": "The beds are turned and the paths are swept. Something green is already peeking out.",
+   "es": "Los bancales están removidos y los caminos barridos. Algo verde ya asoma."
+  },
+  "order": 1,
+  "art": "building_garden_plots",
+  "map": {
+   "x": 0.83,
+   "y": 0.8
+  }
+ },
+ {
+  "id": "footbridge",
+  "name": {
+   "en": "Footbridge",
+   "es": "La Pasarela"
+  },
+  "cost": {
+   "coins": 225,
+   "items": [
+    {
+     "item": "creek_pebble",
+     "qty": 40
+    },
+    {
+     "item": "driftwood",
+     "qty": 35
+    }
+   ]
+  },
+  "requires": {
+   "building": "garden_plots"
+  },
+  "unlocks": [
+   {
+    "type": "zone",
+    "zone": "old_woods"
+   }
+  ],
+  "story": {
+   "en": "The old stones sit snug again. The far bank, and the woods beyond it, are yours to explore.",
+   "es": "Las viejas piedras vuelven a encajar. La otra orilla, y el bosque, te esperan."
+  },
+  "order": 2,
+  "art": "building_footbridge",
+  "map": {
+   "x": 0.56,
+   "y": 0.78
+  }
+ },
+ {
+  "id": "workshop",
+  "name": {
+   "en": "Workshop",
+   "es": "El Taller"
+  },
+  "cost": {
+   "coins": 875,
+   "items": [
+    {
+     "item": "pine_planks",
+     "qty": 300
+    },
+    {
+     "item": "nettle_twine",
+     "qty": 225
+    }
+   ]
+  },
+  "requires": {
+   "building": "footbridge"
+  },
+  "unlocks": [
+   {
+    "type": "zone",
+    "zone": "quarry"
+   },
+   {
+    "type": "text",
+    "text": {
+     "en": "Tool recipes",
+     "es": "Recetas de herramientas"
+    }
+   }
+  ],
+  "story": {
+   "en": "Sawdust, a sharp bench, a lantern hook. The quarry path behind it is open at last.",
+   "es": "Serrín, un banco afilado, un gancho para el farol. El camino a la cantera está abierto."
+  },
+  "order": 3,
+  "art": "building_workshop",
+  "map": {
+   "x": 0.72,
+   "y": 0.56
+  }
+ },
+ {
+  "id": "mill",
+  "name": {
+   "en": "Mill",
+   "es": "El Molino"
+  },
+  "cost": {
+   "coins": 2950,
+   "items": [
+    {
+     "item": "pine_planks",
+     "qty": 525
+    },
+    {
+     "item": "stone",
+     "qty": 1500
+    },
+    {
+     "item": "wheat",
+     "qty": 1475
+    }
+   ]
+  },
+  "requires": {
+   "building": "workshop"
+  },
+  "unlocks": [
+   {
+    "type": "text",
+    "text": {
+     "en": "Mill flour in the kitchen",
+     "es": "Moler harina en la cocina"
+    }
+   },
+   {
+    "type": "speedBonus",
+    "skill": "farming",
+    "value": 0.05
+   }
+  ],
+  "story": {
+   "en": "The wheel turns, slow and steady. Tomás stands very still and listens.",
+   "es": "La rueda gira, lenta y firme. Tomás se queda quieto, escuchando."
+  },
+  "order": 4,
+  "art": "building_mill",
+  "map": {
+   "x": 0.55,
+   "y": 0.6
+  }
+ },
+ {
+  "id": "stable",
+  "name": {
+   "en": "Stable",
+   "es": "El Establo"
+  },
+  "cost": {
+   "coins": 7200,
+   "items": [
+    {
+     "item": "oak_planks",
+     "qty": 700
+    },
+    {
+     "item": "garden_fence",
+     "qty": 200
+    },
+    {
+     "item": "copper_ingot",
+     "qty": 700
+    },
+    {
+     "item": "stone",
+     "qty": 2250
+    }
+   ]
+  },
+  "requires": {
+   "building": "mill"
+  },
+  "unlocks": [
+   {
+    "type": "zone",
+    "zone": "meadow_corral"
+   }
+  ],
+  "story": {
+   "en": "Fresh straw, a mended gate. Hens wander in as if they had been waiting.",
+   "es": "Paja fresca, una puerta arreglada. Las gallinas entran como si esperaran."
+  },
+  "order": 5,
+  "art": "building_stable",
+  "map": {
+   "x": 0.34,
+   "y": 0.58
+  }
+ },
+ {
+  "id": "bakery",
+  "name": {
+   "en": "Bakery",
+   "es": "La Panadería"
+  },
+  "cost": {
+   "coins": 12100,
+   "items": [
+    {
+     "item": "brick",
+     "qty": 825
+    },
+    {
+     "item": "oak_planks",
+     "qty": 1075
+    },
+    {
+     "item": "flour",
+     "qty": 825
+    },
+    {
+     "item": "copper_ingot",
+     "qty": 1050
+    }
+   ]
+  },
+  "requires": {
+   "building": "stable"
+  },
+  "unlocks": [
+   {
+    "type": "text",
+    "text": {
+     "en": "Bread, pies and cakes",
+     "es": "Pan, tartas y pasteles"
+    }
+   },
+   {
+    "type": "xpBonus",
+    "skill": "cooking",
+    "value": 0.1
+   }
+  ],
+  "story": {
+   "en": "The oven breathes again. The whole valley smells like Sunday.",
+   "es": "El horno respira otra vez. Todo el valle huele a domingo."
+  },
+  "order": 6,
+  "art": "building_bakery",
+  "map": {
+   "x": 0.86,
+   "y": 0.57
+  }
+ },
+ {
+  "id": "market",
+  "name": {
+   "en": "Market",
+   "es": "El Mercado"
+  },
+  "cost": {
+   "coins": 21050,
+   "items": [
+    {
+     "item": "garden_fence",
+     "qty": 475
+    },
+    {
+     "item": "country_bread",
+     "qty": 550
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 1125
+    },
+    {
+     "item": "strawberry",
+     "qty": 4300
+    }
+   ]
+  },
+  "requires": {
+   "building": "bakery"
+  },
+  "unlocks": [
+   {
+    "type": "requestSlots",
+    "value": 1
+   },
+   {
+    "type": "sellBonus",
+    "value": 0.25
+   }
+  ],
+  "story": {
+   "en": "Striped awnings snap in the breeze. Neighbours stop to chat, and to ask for things.",
+   "es": "Los toldos ondean con la brisa. Los vecinos se paran a charlar, y a pedir cosas."
+  },
+  "order": 7,
+  "art": "building_market",
+  "map": {
+   "x": 0.79,
+   "y": 0.69
+  }
+ },
+ {
+  "id": "apiary",
+  "name": {
+   "en": "Apiary",
+   "es": "El Colmenar"
+  },
+  "cost": {
+   "coins": 43200,
+   "items": [
+    {
+     "item": "oak_planks",
+     "qty": 2125
+    },
+    {
+     "item": "lavender",
+     "qty": 6250
+    },
+    {
+     "item": "woven_cloth",
+     "qty": 850
+    },
+    {
+     "item": "brick",
+     "qty": 1625
+    },
+    {
+     "item": "chanterelles",
+     "qty": 6900
+    }
+   ]
+  },
+  "requires": {
+   "building": "market"
+  },
+  "unlocks": [
+   {
+    "type": "text",
+    "text": {
+     "en": "Keep the bees (Husbandry 32)",
+     "es": "Cuidar las abejas (Granja 32)"
+    }
+   },
+   {
+    "type": "speedBonus",
+    "skill": "foraging",
+    "value": 0.1
+   }
+  ],
+  "story": {
+   "en": "A low hum settles over the lavender. The hives are full of quiet work.",
+   "es": "Un zumbido suave cubre la lavanda. Las colmenas trabajan en silencio."
+  },
+  "order": 8,
+  "art": "building_apiary",
+  "map": {
+   "x": 0.95,
+   "y": 0.7
+  }
+ },
+ {
+  "id": "smokehouse",
+  "name": {
+   "en": "Smokehouse",
+   "es": "El Ahumadero"
+  },
+  "cost": {
+   "coins": 69650,
+   "items": [
+    {
+     "item": "brick",
+     "qty": 2450
+    },
+    {
+     "item": "oak_log",
+     "qty": 9525
+    },
+    {
+     "item": "iron_ingot",
+     "qty": 2250
+    },
+    {
+     "item": "eel",
+     "qty": 9525
+    },
+    {
+     "item": "willow_log",
+     "qty": 8600
+    }
+   ]
+  },
+  "requires": {
+   "building": "apiary"
+  },
+  "unlocks": [
+   {
+    "type": "text",
+    "text": {
+     "en": "Smoked eel",
+     "es": "Anguila ahumada"
+    }
+   },
+   {
+    "type": "speedBonus",
+    "skill": "fishing",
+    "value": 0.1
+   }
+  ],
+  "story": {
+   "en": "Thin blue smoke curls from the chimney. Marisol says it smells like her grandfather.",
+   "es": "Un humo azul sale de la chimenea. Marisol dice que huele a su abuelo."
+  },
+  "order": 9,
+  "art": "building_smokehouse",
+  "map": {
+   "x": 0.64,
+   "y": 0.48
+  }
+ },
+ {
+  "id": "greenhouse",
+  "name": {
+   "en": "Greenhouse",
+   "es": "El Invernadero"
+  },
+  "cost": {
+   "coins": 111150,
+   "items": [
+    {
+     "item": "pane_of_glass",
+     "qty": 2775
+    },
+    {
+     "item": "maple_log",
+     "qty": 10850
+    },
+    {
+     "item": "silver_ingot",
+     "qty": 2625
+    },
+    {
+     "item": "sunflower",
+     "qty": 10825
+    },
+    {
+     "item": "quartz",
+     "qty": 11175
+    },
+    {
+     "item": "garlic",
+     "qty": 9925
+    }
+   ]
+  },
+  "requires": {
+   "building": "smokehouse"
+  },
+  "unlocks": [
+   {
+    "type": "text",
+    "text": {
+     "en": "Moonmelons and honeyberries",
+     "es": "Melones lunares y bayamieles"
+    }
+   },
+   {
+    "type": "xpBonus",
+    "skill": "farming",
+    "value": 0.1
+   }
+  ],
+  "story": {
+   "en": "Warm glass, fogged at the corners. Strange seeds from Wren's pockets finally have a home.",
+   "es": "Cristal tibio, empañado en las esquinas. Las semillas raras de Wren por fin tienen hogar."
+  },
+  "order": 10,
+  "art": "building_greenhouse",
+  "map": {
+   "x": 0.92,
+   "y": 0.85
+  }
+ },
+ {
+  "id": "lighthouse_dock",
+  "name": {
+   "en": "Lighthouse Dock",
+   "es": "Muelle del Faro"
+  },
+  "cost": {
+   "coins": 168475,
+   "items": [
+    {
+     "item": "glass_lantern",
+     "qty": 825
+    },
+    {
+     "item": "cedar_log",
+     "qty": 13725
+    },
+    {
+     "item": "silver_ingot",
+     "qty": 3625
+    },
+    {
+     "item": "salmon",
+     "qty": 15175
+    },
+    {
+     "item": "amethyst",
+     "qty": 15625
+    },
+    {
+     "item": "pinecones",
+     "qty": 15950
+    }
+   ]
+  },
+  "requires": {
+   "building": "greenhouse"
+  },
+  "unlocks": [
+   {
+    "type": "text",
+    "text": {
+     "en": "Deep-lake fishing",
+     "es": "Pesca en el lago hondo"
+    }
+   }
+  ],
+  "story": {
+   "en": "The lamp is lit for the first time in years. Boats on the lake answer with their own small lights.",
+   "es": "El faro se enciende por primera vez en años. Las barcas responden con sus lucecitas."
+  },
+  "order": 11,
+  "art": "building_lighthouse_dock",
+  "map": {
+   "x": 0.48,
+   "y": 0.29
+  }
+ },
+ {
+  "id": "festival_square",
+  "name": {
+   "en": "Festival Square",
+   "es": "Plaza de la Fiesta"
+  },
+  "cost": {
+   "coins": 274950,
+   "items": [
+    {
+     "item": "festival_feast",
+     "qty": 5
+    },
+    {
+     "item": "woven_cloth",
+     "qty": 3075
+    },
+    {
+     "item": "glass_lantern",
+     "qty": 1200
+    },
+    {
+     "item": "sunflower",
+     "qty": 21625
+    },
+    {
+     "item": "honey_cake",
+     "qty": 2075
+    },
+    {
+     "item": "angora",
+     "qty": 7200
+    },
+    {
+     "item": "moonmelon",
+     "qty": 20325
+    }
+   ]
+  },
+  "requires": {
+   "building": "lighthouse_dock"
+  },
+  "unlocks": [
+   {
+    "type": "xpBonus",
+    "skill": "all",
+    "value": 0.1
+   },
+   {
+    "type": "cosmetic",
+    "id": "festival_bunting"
+   }
+  ],
+  "story": {
+   "en": "Lanterns, music, a long table for everyone. The valley is not forgotten anymore.",
+   "es": "Faroles, música, una mesa larga para todos. El valle ya no está olvidado."
+  },
+  "order": 12,
+  "art": "building_festival_square",
+  "map": {
+   "x": 0.68,
+   "y": 0.71
+  }
+ }
+]

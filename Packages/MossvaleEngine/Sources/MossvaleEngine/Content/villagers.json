@@ -1,0 +1,317 @@
+[
+ {
+  "id": "tomas",
+  "name": "Tomás",
+  "requires": {},
+  "role": {
+   "en": "The old miller",
+   "es": "El viejo molinero"
+  },
+  "personality": {
+   "en": "Gentle, wistful, slow to ask for help.",
+   "es": "Amable, nostálgico, le cuesta pedir ayuda."
+  },
+  "art": "villager_tomas",
+  "friendship": [
+   {
+    "level": 1,
+    "line": {
+     "en": "You remind me of someone who used to farm here. In a good way.",
+     "es": "Me recuerdas a alguien que cultivaba aquí. Para bien."
+    }
+   },
+   {
+    "level": 2,
+    "reward": {
+     "type": "coins",
+     "amount": 150
+    }
+   },
+   {
+    "level": 3,
+    "line": {
+     "en": "I kept the mill key all these years. Just in case.",
+     "es": "Guardé la llave del molino todos estos años. Por si acaso."
+    }
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5,
+    "line": {
+     "en": "Take my old cap. It always knew where the wind was going.",
+     "es": "Toma mi gorra vieja. Siempre supo hacia dónde iba el viento."
+    },
+    "reward": {
+     "type": "cosmetic",
+     "id": "millers_cap"
+    }
+   }
+  ]
+ },
+ {
+  "id": "marisol",
+  "name": "Marisol",
+  "requires": {},
+  "role": {
+   "en": "Fisher and dreamer",
+   "es": "Pescadora y soñadora"
+  },
+  "personality": {
+   "en": "Bold, restless, always looking at the far shore.",
+   "es": "Valiente, inquieta, siempre mirando la otra orilla."
+  },
+  "art": "villager_marisol",
+  "friendship": [
+   {
+    "level": 1,
+    "line": {
+     "en": "Most people hear water. I hear directions.",
+     "es": "La gente oye agua. Yo oigo caminos."
+    }
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3,
+    "line": {
+     "en": "My grandfather's salmon recipe. Don't tell anyone it's mostly garlic.",
+     "es": "La receta de salmón de mi abuelo. No digas que es casi todo ajo."
+    },
+    "reward": {
+     "type": "recipe",
+     "id": "cook_salmon_supper"
+    }
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5,
+    "line": {
+     "en": "Someday the lighthouse will shine again. I want to be the one who lights it.",
+     "es": "Algún día el faro volverá a brillar. Quiero ser yo quien lo encienda."
+    },
+    "reward": {
+     "type": "pet",
+     "id": "otter"
+    }
+   }
+  ]
+ },
+ {
+  "id": "wren",
+  "name": "Wren",
+  "requires": {
+   "building": "footbridge"
+  },
+  "role": {
+   "en": "Young herbalist",
+   "es": "Joven herbolaria"
+  },
+  "personality": {
+   "en": "Curious, chatty, pockets full of seeds.",
+   "es": "Curiosa, parlanchina, con los bolsillos llenos de semillas."
+  },
+  "art": "villager_wren",
+  "friendship": [
+   {
+    "level": 1,
+    "line": {
+     "en": "Did you know nettles are nicer when you're polite to them? I'm mostly sure.",
+     "es": "¿Sabías que las ortigas son más amables si les hablas bien? Casi seguro."
+    }
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3,
+    "line": {
+     "en": "This little hedgehog follows me everywhere. I think he likes you more.",
+     "es": "Este erizo me sigue a todas partes. Creo que tú le gustas más."
+    },
+    "reward": {
+     "type": "pet",
+     "id": "hedgehog"
+    }
+   },
+   {
+    "level": 4,
+    "reward": {
+     "type": "coins",
+     "amount": 600
+    }
+   },
+   {
+    "level": 5,
+    "line": {
+     "en": "I wrote your name in my plant book. Under 'good things that grow'.",
+     "es": "Escribí tu nombre en mi libro de plantas. En 'cosas buenas que crecen'."
+    }
+   }
+  ]
+ },
+ {
+  "id": "bram",
+  "name": "Bram",
+  "requires": {
+   "building": "workshop"
+  },
+  "role": {
+   "en": "The smith",
+   "es": "El herrero"
+  },
+  "personality": {
+   "en": "Gruff, honest, secretly soft-hearted.",
+   "es": "Gruñón, honrado, tierno en secreto."
+  },
+  "art": "villager_bram",
+  "friendship": [
+   {
+    "level": 1,
+    "line": {
+     "en": "Hm. Good grip. You can stay.",
+     "es": "Hm. Buen pulso. Puedes quedarte."
+    }
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3,
+    "line": {
+     "en": "Made you an apron. Don't make it a whole thing.",
+     "es": "Te hice un delantal. No hagas un drama."
+    },
+    "reward": {
+     "type": "cosmetic",
+     "id": "leather_apron"
+    }
+   },
+   {
+    "level": 4,
+    "reward": {
+     "type": "item",
+     "id": "iron_ingot",
+     "amount": 15
+    }
+   },
+   {
+    "level": 5,
+    "line": {
+     "en": "My father built that bridge. You fixed it. We're even, I suppose.",
+     "es": "Mi padre construyó ese puente. Tú lo arreglaste. Estamos en paz, supongo."
+    }
+   }
+  ]
+ },
+ {
+  "id": "odile",
+  "name": "Odile",
+  "requires": {
+   "building": "mill"
+  },
+  "role": {
+   "en": "The baker",
+   "es": "La panadera"
+  },
+  "personality": {
+   "en": "Warm, loud, laughs before the joke ends.",
+   "es": "Cálida, ruidosa, se ríe antes de que acabe el chiste."
+  },
+  "art": "villager_odile",
+  "friendship": [
+   {
+    "level": 1,
+    "line": {
+     "en": "Flour on my nose? Always. It's my signature look.",
+     "es": "¿Harina en la nariz? Siempre. Es mi estilo."
+    }
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3,
+    "line": {
+     "en": "My honey cake recipe. Guard it with your life, or at least your apron.",
+     "es": "Mi receta de pastel de miel. Protégela con tu vida, o al menos con tu delantal."
+    },
+    "reward": {
+     "type": "recipe",
+     "id": "cook_honey_cake"
+    }
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5,
+    "line": {
+     "en": "Here, a scarf. It's dusty, like everything I love.",
+     "es": "Toma, una bufanda. Tiene harina, como todo lo que quiero."
+    },
+    "reward": {
+     "type": "cosmetic",
+     "id": "flour_scarf"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hollis",
+  "name": "Hollis",
+  "requires": {
+   "building": "stable"
+  },
+  "role": {
+   "en": "The shepherd",
+   "es": "El pastor"
+  },
+  "personality": {
+   "en": "Quiet, patient, speaks mostly to sheep.",
+   "es": "Callado, paciente, habla sobre todo con ovejas."
+  },
+  "art": "villager_hollis",
+  "friendship": [
+   {
+    "level": 1,
+    "line": {
+     "en": "The flock trusts you. That's rare.",
+     "es": "El rebaño confía en ti. Eso es raro."
+    }
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3,
+    "line": {
+     "en": "Cheese takes patience. You have plenty.",
+     "es": "El queso pide paciencia. Tú tienes de sobra."
+    },
+    "reward": {
+     "type": "recipe",
+     "id": "cook_cheese_wheel"
+    }
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5,
+    "line": {
+     "en": "This pup was the smallest of the litter. She chose you.",
+     "es": "Esta cachorra era la más pequeña. Ella te eligió."
+    },
+    "reward": {
+     "type": "pet",
+     "id": "sheepdog_pup"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,3304 @@
+[
+ {
+  "id": "grow_turnip",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow turnip",
+   "es": "Cultivar nabo"
+  },
+  "level": 1,
+  "duration": 3.55,
+  "xp": 10,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "turnip",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_turnip"
+ },
+ {
+  "id": "grow_carrot",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow carrot",
+   "es": "Cultivar zanahoria"
+  },
+  "level": 4,
+  "duration": 3.7,
+  "xp": 14,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "carrot",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_carrot"
+ },
+ {
+  "id": "grow_potato",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow potato",
+   "es": "Cultivar patata"
+  },
+  "level": 8,
+  "duration": 3.9,
+  "xp": 20,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "potato",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_potato"
+ },
+ {
+  "id": "grow_wheat",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow wheat",
+   "es": "Cultivar trigo"
+  },
+  "level": 12,
+  "duration": 4.1,
+  "xp": 26,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "wheat",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_wheat"
+ },
+ {
+  "id": "grow_cabbage",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow cabbage",
+   "es": "Cultivar col"
+  },
+  "level": 16,
+  "duration": 4.3,
+  "xp": 32,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "cabbage",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_cabbage",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_onion",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow onion",
+   "es": "Cultivar cebolla"
+  },
+  "level": 20,
+  "duration": 4.5,
+  "xp": 39,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "onion",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_onion",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_strawberry",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow strawberry",
+   "es": "Cultivar fresa"
+  },
+  "level": 25,
+  "duration": 4.75,
+  "xp": 49,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "strawberry",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_strawberry",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_tomato",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow tomato",
+   "es": "Cultivar tomate"
+  },
+  "level": 30,
+  "duration": 5.0,
+  "xp": 59,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "tomato",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_tomato",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_pumpkin",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow pumpkin",
+   "es": "Cultivar calabaza"
+  },
+  "level": 35,
+  "duration": 5.25,
+  "xp": 71,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "pumpkin",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_pumpkin",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_sweetcorn",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow sweetcorn",
+   "es": "Cultivar maíz dulce"
+  },
+  "level": 40,
+  "duration": 5.5,
+  "xp": 82,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "sweetcorn",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_sweetcorn",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_garlic",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow garlic",
+   "es": "Cultivar ajo"
+  },
+  "level": 45,
+  "duration": 5.75,
+  "xp": 95,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "garlic",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_garlic",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_lavender",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow lavender",
+   "es": "Cultivar lavanda"
+  },
+  "level": 50,
+  "duration": 6.0,
+  "xp": 109,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "lavender",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_lavender",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_sunflower",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow sunflower",
+   "es": "Cultivar girasol"
+  },
+  "level": 55,
+  "duration": 6.25,
+  "xp": 123,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "sunflower",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_sunflower",
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "grow_moonmelon",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow moonmelon",
+   "es": "Cultivar melón lunar"
+  },
+  "level": 63,
+  "duration": 6.65,
+  "xp": 148,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "moonmelon",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_moonmelon",
+  "requires": {
+   "building": "greenhouse"
+  }
+ },
+ {
+  "id": "grow_honeyberry",
+  "skill": "farming",
+  "zone": "garden_plots",
+  "name": {
+   "en": "Grow honeyberry",
+   "es": "Cultivar bayamiel"
+  },
+  "level": 72,
+  "duration": 7.1,
+  "xp": 178,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "honeyberry",
+    "qty": 1
+   },
+   {
+    "item": "four_leaf_clover",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_grow_honeyberry",
+  "requires": {
+   "building": "greenhouse"
+  }
+ },
+ {
+  "id": "fish_minnow",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish creek minnow",
+   "es": "Pescar pececillo"
+  },
+  "level": 1,
+  "duration": 3.05,
+  "xp": 9,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "minnow",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_minnow"
+ },
+ {
+  "id": "fish_perch",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish perch",
+   "es": "Pescar perca"
+  },
+  "level": 5,
+  "duration": 3.25,
+  "xp": 13,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "perch",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_perch"
+ },
+ {
+  "id": "fish_trout",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish brook trout",
+   "es": "Pescar trucha de arroyo"
+  },
+  "level": 10,
+  "duration": 3.5,
+  "xp": 20,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "trout",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_trout"
+ },
+ {
+  "id": "fish_chub",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish chub",
+   "es": "Pescar cacho"
+  },
+  "level": 15,
+  "duration": 3.75,
+  "xp": 27,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "chub",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_chub"
+ },
+ {
+  "id": "fish_carp",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish mirror carp",
+   "es": "Pescar carpa espejo"
+  },
+  "level": 20,
+  "duration": 4.0,
+  "xp": 35,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "carp",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_carp"
+ },
+ {
+  "id": "fish_eel",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish river eel",
+   "es": "Pescar anguila de río"
+  },
+  "level": 26,
+  "duration": 4.3,
+  "xp": 46,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "eel",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_eel"
+ },
+ {
+  "id": "fish_pike",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish pike",
+   "es": "Pescar lucio"
+  },
+  "level": 32,
+  "duration": 4.6,
+  "xp": 57,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "pike",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_pike"
+ },
+ {
+  "id": "fish_catfish",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish whiskered catfish",
+   "es": "Pescar siluro bigotudo"
+  },
+  "level": 38,
+  "duration": 4.9,
+  "xp": 70,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "catfish",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_catfish"
+ },
+ {
+  "id": "fish_salmon",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish salmon",
+   "es": "Pescar salmón"
+  },
+  "level": 44,
+  "duration": 5.2,
+  "xp": 84,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "salmon",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_salmon"
+ },
+ {
+  "id": "fish_sunfish",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish sunfish",
+   "es": "Pescar pez sol"
+  },
+  "level": 50,
+  "duration": 5.5,
+  "xp": 100,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "sunfish",
+    "qty": 1
+   },
+   {
+    "item": "creek_pebble",
+    "qty": 1,
+    "chance": 0.12
+   },
+   {
+    "item": "driftwood",
+    "qty": 1,
+    "chance": 0.1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_sunfish"
+ },
+ {
+  "id": "fish_lake_bass",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish lake bass",
+   "es": "Pescar lubina de lago"
+  },
+  "level": 56,
+  "duration": 5.8,
+  "xp": 116,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "lake_bass",
+    "qty": 1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_lake_bass",
+  "requires": {
+   "building": "lighthouse_dock"
+  }
+ },
+ {
+  "id": "fish_glassfin",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish glassfin",
+   "es": "Pescar aleta de cristal"
+  },
+  "level": 64,
+  "duration": 6.2,
+  "xp": 140,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "glassfin",
+    "qty": 1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_glassfin",
+  "requires": {
+   "building": "lighthouse_dock"
+  }
+ },
+ {
+  "id": "fish_lanternfish",
+  "skill": "fishing",
+  "zone": "mill_creek",
+  "name": {
+   "en": "Fish lanternfish",
+   "es": "Pescar pez linterna"
+  },
+  "level": 72,
+  "duration": 6.6,
+  "xp": 165,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "lanternfish",
+    "qty": 1
+   },
+   {
+    "item": "river_pearl",
+    "qty": 1,
+    "chance": 0.00015
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_fish_lanternfish",
+  "requires": {
+   "building": "lighthouse_dock"
+  }
+ },
+ {
+  "id": "forage_wild_mint",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather wild mint",
+   "es": "Recoger menta silvestre"
+  },
+  "level": 1,
+  "duration": 3.05,
+  "xp": 9,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "wild_mint",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_wild_mint"
+ },
+ {
+  "id": "forage_blackberries",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather blackberries",
+   "es": "Recoger moras"
+  },
+  "level": 5,
+  "duration": 3.25,
+  "xp": 13,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "blackberries",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_blackberries"
+ },
+ {
+  "id": "forage_nettle",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather nettle",
+   "es": "Recoger ortiga"
+  },
+  "level": 9,
+  "duration": 3.45,
+  "xp": 18,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "nettle",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_nettle"
+ },
+ {
+  "id": "forage_hazelnuts",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather hazelnuts",
+   "es": "Recoger avellanas"
+  },
+  "level": 14,
+  "duration": 3.7,
+  "xp": 25,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "hazelnuts",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_hazelnuts"
+ },
+ {
+  "id": "forage_chanterelles",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather chanterelles",
+   "es": "Recoger rebozuelos"
+  },
+  "level": 19,
+  "duration": 3.95,
+  "xp": 33,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "chanterelles",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_chanterelles"
+ },
+ {
+  "id": "forage_elderflower",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather elderflower",
+   "es": "Recoger flor de saúco"
+  },
+  "level": 24,
+  "duration": 4.2,
+  "xp": 42,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "elderflower",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_elderflower"
+ },
+ {
+  "id": "forage_ramsons",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather ramsons",
+   "es": "Recoger ajo de oso"
+  },
+  "level": 29,
+  "duration": 4.45,
+  "xp": 51,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "ramsons",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_ramsons"
+ },
+ {
+  "id": "forage_wood_sorrel",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather wood sorrel",
+   "es": "Recoger acedera"
+  },
+  "level": 34,
+  "duration": 4.7,
+  "xp": 62,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "wood_sorrel",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_wood_sorrel"
+ },
+ {
+  "id": "forage_pinecones",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather pinecones",
+   "es": "Recoger piñas"
+  },
+  "level": 39,
+  "duration": 4.95,
+  "xp": 73,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "pinecones",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_pinecones"
+ },
+ {
+  "id": "forage_truffle",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather woodland truffle",
+   "es": "Recoger trufa del bosque"
+  },
+  "level": 46,
+  "duration": 5.3,
+  "xp": 89,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "truffle",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_truffle"
+ },
+ {
+  "id": "forage_dewmoss",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather dewmoss",
+   "es": "Recoger musgo de rocío"
+  },
+  "level": 54,
+  "duration": 5.7,
+  "xp": 110,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "dewmoss",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_dewmoss"
+ },
+ {
+  "id": "forage_starpetal",
+  "skill": "foraging",
+  "zone": "old_woods",
+  "name": {
+   "en": "Gather starpetal",
+   "es": "Recoger pétalo estelar"
+  },
+  "level": 62,
+  "duration": 6.1,
+  "xp": 133,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "starpetal",
+    "qty": 1
+   },
+   {
+    "item": "fairy_ring_cap",
+    "qty": 1,
+    "chance": 0.00017
+   },
+   {
+    "item": "owl_feather",
+    "qty": 1,
+    "chance": 8e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_forage_starpetal"
+ },
+ {
+  "id": "chop_pine_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop pine trees",
+   "es": "Talar pino"
+  },
+  "level": 1,
+  "duration": 3.55,
+  "xp": 10,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "pine_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_pine_log"
+ },
+ {
+  "id": "chop_birch_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop birch trees",
+   "es": "Talar abedul"
+  },
+  "level": 8,
+  "duration": 3.9,
+  "xp": 20,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "birch_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_birch_log"
+ },
+ {
+  "id": "chop_oak_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop oak trees",
+   "es": "Talar roble"
+  },
+  "level": 16,
+  "duration": 4.3,
+  "xp": 32,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "oak_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_oak_log"
+ },
+ {
+  "id": "chop_willow_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop willow trees",
+   "es": "Talar sauce"
+  },
+  "level": 25,
+  "duration": 4.75,
+  "xp": 49,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "willow_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_willow_log"
+ },
+ {
+  "id": "chop_maple_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop maple trees",
+   "es": "Talar arce"
+  },
+  "level": 35,
+  "duration": 5.25,
+  "xp": 71,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "maple_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_maple_log"
+ },
+ {
+  "id": "chop_cedar_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop cedar trees",
+   "es": "Talar cedro"
+  },
+  "level": 45,
+  "duration": 5.75,
+  "xp": 95,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "cedar_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_cedar_log"
+ },
+ {
+  "id": "chop_silverbark_log",
+  "skill": "woodcutting",
+  "zone": "old_woods",
+  "name": {
+   "en": "Chop silverbark trees",
+   "es": "Talar platacorteza"
+  },
+  "level": 58,
+  "duration": 6.4,
+  "xp": 132,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "silverbark_log",
+    "qty": 1
+   },
+   {
+    "item": "amber_resin",
+    "qty": 1,
+    "chance": 0.00017
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_chop_silverbark_log"
+ },
+ {
+  "id": "mine_stone",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine field stone",
+   "es": "Extraer piedra de campo"
+  },
+  "level": 1,
+  "duration": 3.55,
+  "xp": 10,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "stone",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_stone"
+ },
+ {
+  "id": "mine_clay",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine clay",
+   "es": "Extraer arcilla"
+  },
+  "level": 5,
+  "duration": 3.75,
+  "xp": 15,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "clay",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_clay"
+ },
+ {
+  "id": "mine_copper_ore",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine copper ore",
+   "es": "Extraer mineral de cobre"
+  },
+  "level": 10,
+  "duration": 4.0,
+  "xp": 22,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "copper_ore",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_copper_ore"
+ },
+ {
+  "id": "mine_coal",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine coal",
+   "es": "Extraer carbón"
+  },
+  "level": 16,
+  "duration": 4.3,
+  "xp": 32,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "coal",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_coal"
+ },
+ {
+  "id": "mine_iron_ore",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine iron ore",
+   "es": "Extraer mineral de hierro"
+  },
+  "level": 24,
+  "duration": 4.7,
+  "xp": 47,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "iron_ore",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_iron_ore"
+ },
+ {
+  "id": "mine_quartz",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine quartz",
+   "es": "Extraer cuarzo"
+  },
+  "level": 32,
+  "duration": 5.1,
+  "xp": 64,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "quartz",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   },
+   {
+    "item": "starglass",
+    "qty": 1,
+    "chance": 6.666666666666667e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_quartz"
+ },
+ {
+  "id": "mine_silver_ore",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine silver ore",
+   "es": "Extraer mineral de plata"
+  },
+  "level": 40,
+  "duration": 5.5,
+  "xp": 82,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "silver_ore",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   },
+   {
+    "item": "starglass",
+    "qty": 1,
+    "chance": 6.666666666666667e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_silver_ore"
+ },
+ {
+  "id": "mine_amethyst",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine amethyst",
+   "es": "Extraer amatista"
+  },
+  "level": 50,
+  "duration": 6.0,
+  "xp": 109,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "amethyst",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   },
+   {
+    "item": "starglass",
+    "qty": 1,
+    "chance": 6.666666666666667e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_amethyst"
+ },
+ {
+  "id": "mine_moonstone",
+  "skill": "mining",
+  "zone": "quarry",
+  "name": {
+   "en": "Mine moonstone",
+   "es": "Extraer piedra lunar"
+  },
+  "level": 60,
+  "duration": 6.5,
+  "xp": 138,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "moonstone",
+    "qty": 1
+   },
+   {
+    "item": "fossil_shell",
+    "qty": 1,
+    "chance": 0.00016666666666666666
+   },
+   {
+    "item": "starglass",
+    "qty": 1,
+    "chance": 6.666666666666667e-05
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_mine_moonstone"
+ },
+ {
+  "id": "tend_egg",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Tend the hens",
+   "es": "Cuidar las gallinas"
+  },
+  "level": 1,
+  "duration": 4.05,
+  "xp": 11,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "egg",
+    "qty": 1
+   },
+   {
+    "item": "feather",
+    "qty": 1,
+    "chance": 0.25
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_egg"
+ },
+ {
+  "id": "tend_wool",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Shear the sheep",
+   "es": "Esquilar las ovejas"
+  },
+  "level": 8,
+  "duration": 4.4,
+  "xp": 25,
+  "inputs": [
+   {
+    "item": "turnip",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "wool",
+    "qty": 1
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_wool"
+ },
+ {
+  "id": "tend_milk",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Milk Clover the cow",
+   "es": "Ordeñar a Trébol"
+  },
+  "level": 15,
+  "duration": 4.75,
+  "xp": 39,
+  "inputs": [
+   {
+    "item": "cabbage",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "milk",
+    "qty": 1
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_milk"
+ },
+ {
+  "id": "tend_goat_milk",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Mind the goats",
+   "es": "Cuidar las cabras"
+  },
+  "level": 24,
+  "duration": 5.2,
+  "xp": 60,
+  "inputs": [
+   {
+    "item": "carrot",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "goat_milk",
+    "qty": 1
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_goat_milk"
+ },
+ {
+  "id": "tend_honey",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Keep the bees",
+   "es": "Cuidar las abejas"
+  },
+  "level": 32,
+  "duration": 5.6,
+  "xp": 70,
+  "inputs": [],
+  "outputs": [
+   {
+    "item": "honey",
+    "qty": 1
+   },
+   {
+    "item": "beeswax",
+    "qty": 1,
+    "chance": 0.5
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_honey",
+  "requires": {
+   "building": "apiary"
+  }
+ },
+ {
+  "id": "tend_angora",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Brush the angora rabbits",
+   "es": "Cepillar los conejos de angora"
+  },
+  "level": 42,
+  "duration": 6.1,
+  "xp": 110,
+  "inputs": [
+   {
+    "item": "carrot",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "angora",
+    "qty": 1
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_angora"
+ },
+ {
+  "id": "tend_duck_egg",
+  "skill": "husbandry",
+  "zone": "meadow_corral",
+  "name": {
+   "en": "Herd the ducks",
+   "es": "Guiar a los patos"
+  },
+  "level": 52,
+  "duration": 6.6,
+  "xp": 142,
+  "inputs": [
+   {
+    "item": "wheat",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "duck_egg",
+    "qty": 1
+   },
+   {
+    "item": "golden_egg",
+    "qty": 1,
+    "chance": 0.0002
+   }
+  ],
+  "kind": "gather",
+  "art": "activity_tend_duck_egg"
+ },
+ {
+  "id": "cook_turnip_soup",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook turnip soup",
+   "es": "Cocinar sopa de nabo"
+  },
+  "level": 1,
+  "duration": 3.03,
+  "xp": 12,
+  "inputs": [
+   {
+    "item": "turnip",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "turnip_soup",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_turnip_soup"
+ },
+ {
+  "id": "cook_grilled_minnow",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook grilled minnows",
+   "es": "Cocinar pececillos a la plancha"
+  },
+  "level": 3,
+  "duration": 3.09,
+  "xp": 15,
+  "inputs": [
+   {
+    "item": "minnow",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "grilled_minnow",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_grilled_minnow"
+ },
+ {
+  "id": "cook_mint_tea",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook mint tea",
+   "es": "Cocinar té de menta"
+  },
+  "level": 6,
+  "duration": 3.18,
+  "xp": 20,
+  "inputs": [
+   {
+    "item": "wild_mint",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "mint_tea",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_mint_tea"
+ },
+ {
+  "id": "cook_baked_potato",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook baked potato",
+   "es": "Cocinar patata asada"
+  },
+  "level": 9,
+  "duration": 3.27,
+  "xp": 25,
+  "inputs": [
+   {
+    "item": "potato",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "baked_potato",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_baked_potato"
+ },
+ {
+  "id": "cook_grilled_trout",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook grilled trout",
+   "es": "Cocinar trucha a la brasa"
+  },
+  "level": 12,
+  "duration": 3.36,
+  "xp": 30,
+  "inputs": [
+   {
+    "item": "trout",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "grilled_trout",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_grilled_trout"
+ },
+ {
+  "id": "cook_bramble_jam",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook bramble jam",
+   "es": "Cocinar mermelada de moras"
+  },
+  "level": 15,
+  "duration": 3.45,
+  "xp": 36,
+  "inputs": [
+   {
+    "item": "blackberries",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "bramble_jam",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_bramble_jam"
+ },
+ {
+  "id": "cook_flour",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Mill flour",
+   "es": "Moler harina"
+  },
+  "level": 17,
+  "duration": 3.51,
+  "xp": 40,
+  "inputs": [
+   {
+    "item": "wheat",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "flour",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_flour",
+  "requires": {
+   "building": "mill"
+  }
+ },
+ {
+  "id": "cook_country_bread",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook country bread",
+   "es": "Cocinar pan de campo"
+  },
+  "level": 19,
+  "duration": 3.57,
+  "xp": 44,
+  "inputs": [
+   {
+    "item": "flour",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "country_bread",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_country_bread",
+  "requires": {
+   "building": "bakery"
+  }
+ },
+ {
+  "id": "cook_omelette",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook herb omelette",
+   "es": "Cocinar tortilla de hierbas"
+  },
+  "level": 22,
+  "duration": 3.66,
+  "xp": 55,
+  "inputs": [
+   {
+    "item": "egg",
+    "qty": 2
+   },
+   {
+    "item": "onion",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "omelette",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_omelette"
+ },
+ {
+  "id": "cook_mushroom_stew",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook mushroom stew",
+   "es": "Cocinar guiso de setas"
+  },
+  "level": 26,
+  "duration": 3.78,
+  "xp": 64,
+  "inputs": [
+   {
+    "item": "chanterelles",
+    "qty": 2
+   },
+   {
+    "item": "potato",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "mushroom_stew",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_mushroom_stew"
+ },
+ {
+  "id": "cook_fish_pie",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook creek fish pie",
+   "es": "Cocinar pastel de pescado"
+  },
+  "level": 30,
+  "duration": 3.9,
+  "xp": 81,
+  "inputs": [
+   {
+    "item": "carp",
+    "qty": 1
+   },
+   {
+    "item": "potato",
+    "qty": 2
+   },
+   {
+    "item": "flour",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "fish_pie",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_fish_pie",
+  "requires": {
+   "building": "bakery"
+  }
+ },
+ {
+  "id": "cook_carrot_cake",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook carrot cake",
+   "es": "Cocinar bizcocho de zanahoria"
+  },
+  "level": 34,
+  "duration": 4.02,
+  "xp": 92,
+  "inputs": [
+   {
+    "item": "carrot",
+    "qty": 3
+   },
+   {
+    "item": "flour",
+    "qty": 1
+   },
+   {
+    "item": "egg",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "carrot_cake",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_carrot_cake",
+  "requires": {
+   "building": "bakery"
+  }
+ },
+ {
+  "id": "cook_smoked_eel",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook smoked eel",
+   "es": "Cocinar anguila ahumada"
+  },
+  "level": 38,
+  "duration": 4.14,
+  "xp": 95,
+  "inputs": [
+   {
+    "item": "eel",
+    "qty": 1
+   },
+   {
+    "item": "oak_log",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "smoked_eel",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_smoked_eel",
+  "requires": {
+   "building": "smokehouse"
+  }
+ },
+ {
+  "id": "cook_honey_cake",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook honey cake",
+   "es": "Cocinar pastel de miel"
+  },
+  "level": 44,
+  "duration": 4.32,
+  "xp": 123,
+  "inputs": [
+   {
+    "item": "honey",
+    "qty": 1
+   },
+   {
+    "item": "flour",
+    "qty": 2
+   },
+   {
+    "item": "egg",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "honey_cake",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_honey_cake",
+  "requires": {
+   "building": "bakery",
+   "friendship": {
+    "villager": "odile",
+    "level": 3
+   }
+  }
+ },
+ {
+  "id": "cook_salmon_supper",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook salmon supper",
+   "es": "Cocinar cena de salmón"
+  },
+  "level": 50,
+  "duration": 4.5,
+  "xp": 143,
+  "inputs": [
+   {
+    "item": "salmon",
+    "qty": 1
+   },
+   {
+    "item": "garlic",
+    "qty": 1
+   },
+   {
+    "item": "tomato",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "salmon_supper",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_salmon_supper",
+  "requires": {
+   "friendship": {
+    "villager": "marisol",
+    "level": 3
+   }
+  }
+ },
+ {
+  "id": "cook_pumpkin_pie",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook pumpkin pie",
+   "es": "Cocinar tarta de calabaza"
+  },
+  "level": 56,
+  "duration": 4.68,
+  "xp": 164,
+  "inputs": [
+   {
+    "item": "pumpkin",
+    "qty": 1
+   },
+   {
+    "item": "flour",
+    "qty": 2
+   },
+   {
+    "item": "milk",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "pumpkin_pie",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_pumpkin_pie",
+  "requires": {
+   "building": "bakery"
+  }
+ },
+ {
+  "id": "cook_cheese_wheel",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook cheese wheel",
+   "es": "Cocinar rueda de queso"
+  },
+  "level": 62,
+  "duration": 4.86,
+  "xp": 154,
+  "inputs": [
+   {
+    "item": "milk",
+    "qty": 4
+   }
+  ],
+  "outputs": [
+   {
+    "item": "cheese_wheel",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_cheese_wheel",
+  "requires": {
+   "friendship": {
+    "villager": "hollis",
+    "level": 3
+   }
+  }
+ },
+ {
+  "id": "cook_festival_feast",
+  "skill": "cooking",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Cook festival feast",
+   "es": "Cocinar banquete de fiesta"
+  },
+  "level": 70,
+  "duration": 5.1,
+  "xp": 236,
+  "inputs": [
+   {
+    "item": "pumpkin_pie",
+    "qty": 1
+   },
+   {
+    "item": "honey_cake",
+    "qty": 1
+   },
+   {
+    "item": "cheese_wheel",
+    "qty": 1
+   },
+   {
+    "item": "salmon_supper",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "festival_feast",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_cook_festival_feast"
+ },
+ {
+  "id": "craft_pine_planks",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft pine planks",
+   "es": "Fabricar tablones de pino"
+  },
+  "level": 1,
+  "duration": 3.03,
+  "xp": 12,
+  "inputs": [
+   {
+    "item": "pine_log",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "pine_planks",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_pine_planks"
+ },
+ {
+  "id": "craft_nettle_twine",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft nettle twine",
+   "es": "Fabricar cordel de ortiga"
+  },
+  "level": 4,
+  "duration": 3.12,
+  "xp": 17,
+  "inputs": [
+   {
+    "item": "nettle",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "nettle_twine",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_nettle_twine"
+ },
+ {
+  "id": "craft_brick",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft brick",
+   "es": "Fabricar ladrillo"
+  },
+  "level": 8,
+  "duration": 3.24,
+  "xp": 23,
+  "inputs": [
+   {
+    "item": "clay",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "brick",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_brick"
+ },
+ {
+  "id": "craft_copper_ingot",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft copper ingot",
+   "es": "Fabricar lingote de cobre"
+  },
+  "level": 10,
+  "duration": 3.3,
+  "xp": 27,
+  "inputs": [
+   {
+    "item": "copper_ore",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "copper_ingot",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_copper_ingot"
+ },
+ {
+  "id": "craft_oak_planks",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft oak planks",
+   "es": "Fabricar tablones de roble"
+  },
+  "level": 16,
+  "duration": 3.48,
+  "xp": 38,
+  "inputs": [
+   {
+    "item": "oak_log",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "oak_planks",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_oak_planks"
+ },
+ {
+  "id": "craft_garden_fence",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft garden fence",
+   "es": "Fabricar valla de jardín"
+  },
+  "level": 18,
+  "duration": 3.54,
+  "xp": 46,
+  "inputs": [
+   {
+    "item": "pine_planks",
+    "qty": 2
+   },
+   {
+    "item": "nettle_twine",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "garden_fence",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_garden_fence"
+ },
+ {
+  "id": "craft_iron_ingot",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft iron ingot",
+   "es": "Fabricar lingote de hierro"
+  },
+  "level": 24,
+  "duration": 3.72,
+  "xp": 60,
+  "inputs": [
+   {
+    "item": "iron_ore",
+    "qty": 2
+   },
+   {
+    "item": "coal",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "iron_ingot",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_iron_ingot"
+ },
+ {
+  "id": "craft_pane_of_glass",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft pane of glass",
+   "es": "Fabricar panel de vidrio"
+  },
+  "level": 30,
+  "duration": 3.9,
+  "xp": 74,
+  "inputs": [
+   {
+    "item": "quartz",
+    "qty": 2
+   },
+   {
+    "item": "coal",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "pane_of_glass",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_pane_of_glass"
+ },
+ {
+  "id": "craft_woven_cloth",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft woven cloth",
+   "es": "Fabricar tela tejida"
+  },
+  "level": 34,
+  "duration": 4.02,
+  "xp": 77,
+  "inputs": [
+   {
+    "item": "wool",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "woven_cloth",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_woven_cloth"
+ },
+ {
+  "id": "craft_silver_ingot",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft silver ingot",
+   "es": "Fabricar lingote de plata"
+  },
+  "level": 40,
+  "duration": 4.2,
+  "xp": 101,
+  "inputs": [
+   {
+    "item": "silver_ore",
+    "qty": 2
+   },
+   {
+    "item": "coal",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "silver_ingot",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_silver_ingot"
+ },
+ {
+  "id": "craft_beeswax_candle",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft beeswax candle",
+   "es": "Fabricar vela de cera"
+  },
+  "level": 44,
+  "duration": 4.32,
+  "xp": 112,
+  "inputs": [
+   {
+    "item": "beeswax",
+    "qty": 2
+   },
+   {
+    "item": "nettle_twine",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "beeswax_candle",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_beeswax_candle"
+ },
+ {
+  "id": "craft_glass_lantern",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft glass lantern",
+   "es": "Fabricar farol de vidrio"
+  },
+  "level": 52,
+  "duration": 4.56,
+  "xp": 150,
+  "inputs": [
+   {
+    "item": "pane_of_glass",
+    "qty": 1
+   },
+   {
+    "item": "iron_ingot",
+    "qty": 1
+   },
+   {
+    "item": "beeswax_candle",
+    "qty": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "glass_lantern",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_glass_lantern"
+ },
+ {
+  "id": "craft_copper_hoe",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft copper hoe",
+   "es": "Fabricar azada de cobre"
+  },
+  "level": 10,
+  "duration": 6.0,
+  "xp": 270,
+  "inputs": [
+   {
+    "item": "copper_ingot",
+    "qty": 3
+   },
+   {
+    "item": "pine_planks",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "copper_hoe",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_copper_hoe",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_iron_hoe",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft iron hoe",
+   "es": "Fabricar azada de hierro"
+  },
+  "level": 28,
+  "duration": 6.0,
+  "xp": 540,
+  "inputs": [
+   {
+    "item": "iron_ingot",
+    "qty": 4
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "iron_hoe",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_iron_hoe",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_silver_hoe",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft silver hoe",
+   "es": "Fabricar azada de plata"
+  },
+  "level": 46,
+  "duration": 6.0,
+  "xp": 810,
+  "inputs": [
+   {
+    "item": "silver_ingot",
+    "qty": 5
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "silver_hoe",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_silver_hoe",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_copper_rod",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft copper rod",
+   "es": "Fabricar caña de cobre"
+  },
+  "level": 11,
+  "duration": 6.0,
+  "xp": 285,
+  "inputs": [
+   {
+    "item": "copper_ingot",
+    "qty": 3
+   },
+   {
+    "item": "pine_planks",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "copper_rod",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_copper_rod",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_iron_rod",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft iron rod",
+   "es": "Fabricar caña de hierro"
+  },
+  "level": 29,
+  "duration": 6.0,
+  "xp": 555,
+  "inputs": [
+   {
+    "item": "iron_ingot",
+    "qty": 4
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "iron_rod",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_iron_rod",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_silver_rod",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft silver rod",
+   "es": "Fabricar caña de plata"
+  },
+  "level": 47,
+  "duration": 6.0,
+  "xp": 825,
+  "inputs": [
+   {
+    "item": "silver_ingot",
+    "qty": 5
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "silver_rod",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_silver_rod",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_copper_basket",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft copper basket",
+   "es": "Fabricar cesta de cobre"
+  },
+  "level": 12,
+  "duration": 6.0,
+  "xp": 300,
+  "inputs": [
+   {
+    "item": "copper_ingot",
+    "qty": 3
+   },
+   {
+    "item": "pine_planks",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "copper_basket",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_copper_basket",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_iron_basket",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft iron basket",
+   "es": "Fabricar cesta de hierro"
+  },
+  "level": 30,
+  "duration": 6.0,
+  "xp": 570,
+  "inputs": [
+   {
+    "item": "iron_ingot",
+    "qty": 4
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "iron_basket",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_iron_basket",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_silver_basket",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft silver basket",
+   "es": "Fabricar cesta de plata"
+  },
+  "level": 48,
+  "duration": 6.0,
+  "xp": 840,
+  "inputs": [
+   {
+    "item": "silver_ingot",
+    "qty": 5
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "silver_basket",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_silver_basket",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_copper_axe",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft copper axe",
+   "es": "Fabricar hacha de cobre"
+  },
+  "level": 13,
+  "duration": 6.0,
+  "xp": 315,
+  "inputs": [
+   {
+    "item": "copper_ingot",
+    "qty": 3
+   },
+   {
+    "item": "pine_planks",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "copper_axe",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_copper_axe",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_iron_axe",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft iron axe",
+   "es": "Fabricar hacha de hierro"
+  },
+  "level": 31,
+  "duration": 6.0,
+  "xp": 585,
+  "inputs": [
+   {
+    "item": "iron_ingot",
+    "qty": 4
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "iron_axe",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_iron_axe",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_silver_axe",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft silver axe",
+   "es": "Fabricar hacha de plata"
+  },
+  "level": 49,
+  "duration": 6.0,
+  "xp": 855,
+  "inputs": [
+   {
+    "item": "silver_ingot",
+    "qty": 5
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "silver_axe",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_silver_axe",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_copper_pick",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft copper pick",
+   "es": "Fabricar pico de cobre"
+  },
+  "level": 14,
+  "duration": 6.0,
+  "xp": 330,
+  "inputs": [
+   {
+    "item": "copper_ingot",
+    "qty": 3
+   },
+   {
+    "item": "pine_planks",
+    "qty": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "copper_pick",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_copper_pick",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_iron_pick",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft iron pick",
+   "es": "Fabricar pico de hierro"
+  },
+  "level": 32,
+  "duration": 6.0,
+  "xp": 600,
+  "inputs": [
+   {
+    "item": "iron_ingot",
+    "qty": 4
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "iron_pick",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_iron_pick",
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "craft_silver_pick",
+  "skill": "crafting",
+  "zone": "farmhouse_kitchen",
+  "name": {
+   "en": "Craft silver pick",
+   "es": "Fabricar pico de plata"
+  },
+  "level": 50,
+  "duration": 6.0,
+  "xp": 870,
+  "inputs": [
+   {
+    "item": "silver_ingot",
+    "qty": 5
+   },
+   {
+    "item": "oak_planks",
+    "qty": 3
+   }
+  ],
+  "outputs": [
+   {
+    "item": "silver_pick",
+    "qty": 1
+   }
+  ],
+  "kind": "craft",
+  "art": "activity_craft_silver_pick",
+  "requires": {
+   "building": "workshop"
+  }
+ }
+]

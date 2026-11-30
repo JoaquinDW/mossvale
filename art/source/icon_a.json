@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-30T19:23:34.250336Z",
+    "display_name": "Recraft V4.1",
+    "id": "0026389d-dfd7-46c0-8f73-520195c634e7",
+    "job_type": "recraft_v4_1",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CryPjnRxOe7p1xUXiMnT5mZFrk/hf_20261130_192334_0026389d-dfd7-46c0-8f73-520195c634e7_min.webp",
+    "params": {
+      "aspect_ratio": "1:1",
+      "background_color": null,
+      "batch_size": 1,
+      "colors": [
+        "#6E8B5A",
+        "#A9B98F",
+        "#F3EAD7",
+        "#D9A84E",
+        "#7199A8",
+        "#C0704F"
+      ],
+      "height": 1024,
+      "model_type": "standard",
+      "prompt": "App icon, square, full bleed, no rounded corners, no text. A single small hand-painted wooden watermill with a mossy thatched roof beside a curling blue creek and one green sprout in the foreground, on a warm cream paper background with a soft sage green hill. Gouache storybook illustration, soft edges, subtle paper texture, muted low-saturation palette: moss green, sage, cream, honey yellow, creek blue, terracotta accent. Bold simple silhouette that reads at small size, centered composition.",
+      "resolution": "1k",
+      "width": 1024
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CryPjnRxOe7p1xUXiMnT5mZFrk/hf_20261130_192334_0026389d-dfd7-46c0-8f73-520195c634e7.png",
+    "status": "completed"
+  }
+]

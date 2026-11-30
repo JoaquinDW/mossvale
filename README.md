@@ -1,0 +1,57 @@
+# Mossvale (working name)
+
+A cozy, offline-first idle game for iPhone: restore a forgotten valley by farming, fishing, foraging and cooking. Progress keeps going while the app is closed.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `Packages/MossvaleEngine` | Pure Swift game engine (no UI): content loading, deterministic tick/offline simulation, XP, seeded drops, crafting queue, requests, buildings, goals/suggestions, projections. |
+| `Packages/MossvaleEngine/Sources/MossvaleEngine/Content/*.json` | **All game content**, versioned (`manifest.json`): skills, zones, 125 items, 108 activities (45 recipes), XP table, 12 buildings, 6 villagers, 40 requests, 7 collection pages, cosmetics, balance knobs. English + Spanish inline. |
+| `App/` | SwiftUI app (iOS 17+): screens, GameStore, SwiftData save, StoreKit 2, notifications, sound/haptics. |
+| `Widgets/` | WidgetKit: Home Screen (small/medium) and Lock Screen (circular/rectangular/inline). |
+| `Shared/` | The snapshot the app writes for widgets (App Group). |
+| `Config/Brand.xcconfig`, `App/Sources/Brand/` | **Branding single source of truth**: name and bundle IDs (xcconfig), palette and fonts (`Brand.swift`), all UI copy in EN/ES (`Copy.swift`, `{brand}` token). |
+| `art/` | Higgsfield prompts (`prompts.md`), credit log (`CREDITS.md`), generated art (`generated/`), icon sheets and raw tiles (`source/`), rejected cozy direction (`archive_cozy/`). |
+| `tools/` | `gen_content.py` (effort-based economy generator), `hf_generate.py` (budgeted Higgsfield batches), `slice_sheet.py` (icon sheets → icons), `import_art.py` (art → asset catalogs), `make_sounds.py` (placeholder audio). |
+| `docs/` | `RESEARCH.md` (reference study), `balance_report.md` (output of the 30-day simulation). |
+
+## Build and run
+
+```bash
+xcodegen generate
+```
+
+```bash
+open Mossvale.xcodeproj
+```
+
+Run the **Mossvale** scheme on an iPhone simulator. The scheme uses `App/Resources/Mossvale.storekit`, so the Pro purchase, cosmetics and tips can be tested locally.
+
+Debug aid: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet).
+
+## Engine tests and the balance simulation
+
+```bash
+cd Packages/MossvaleEngine && swift test
+```
+
+26 tests: content integrity and bilingual coverage, determinism (same seed → same result; chunked == single advance), offline cap (12h / 24h Pro), clock-backwards protection (time debt), craft queue and fallback, auto-refill when feed runs out, requests, buildings and stages, tools, mastery, collection pages, save migration, summary and projections.
+
+`BalanceSimulationTests` plays a free player for 30 days (5 check-ins a day) and writes `docs/balance_report.md` with time-to-milestone for every building, skill decade, request, page, tool and activity unlock, plus unlock spacing. It asserts: Garden Plots restored in the first session, 6–11 buildings by day 30 (finale in month two), and 90% of unlock gaps within 40 active minutes.
+
+## Content pipeline
+
+- Small edits (a line of dialogue, a price, a new request): edit the JSON directly and bump `contentVersion` in `manifest.json`.
+- Economy-wide rebalancing: edit the effort model in `tools/gen_content.py`, run `python3 tools/gen_content.py Packages/MossvaleEngine/Sources/MossvaleEngine/Content`, then run `swift test` and read the balance report. (Re-running the generator overwrites the JSON.)
+- Art lives in `art/generated/` by scheme name: board tiles `building_<id>.png` + `building_<id>_ruined.png`, `zone_<id>.png`, `tile_<name>.png`; `item_<id>.png`, `ui_<name>.png`, `skill_<id>.png`, `villager_<id>.png`, `char_*.png`, `pet_<id>.png`. Run `python3 tools/import_art.py` after adding or replacing files. Missing art falls back to placeholders automatically.
+- The valley board layout is data: `Content/board.json` (offset hex rows of `building:`, `zone:` and `tile:` cells).
+- Generating art: `python3 tools/hf_generate.py jobs.json` (checks real costs first and refuses to pass the 150-credit cap); icon sheets are sliced with `.venv-art/bin/python tools/slice_sheet.py`.
+
+## Before shipping
+
+- Set `DEVELOPMENT_TEAM` in `Config/Brand.xcconfig`.
+- iCloud backup: add the iCloud (CloudKit) capability with `ICLOUD_CONTAINER`, the Push Notifications capability and the `remote-notification` background mode, then set `ENABLE_ICLOUD = YES`. Until then saves are local-only (the toggle is there, the sync is off).
+- Create the in-app purchases in App Store Connect with the IDs in `Brand.Product` (`<bundle id>.pro`, `.cosmetic.autumn`, `.cosmetic.meadow`, `.tip.small/medium/large`).
+- Verify that the name is available (App Store, trademarks, domains) before launch. Renaming = `APP_DISPLAY_NAME` + `BUNDLE_ID` in the xcconfig.
+- Replace placeholder audio in `App/Resources/Audio` (same file names).

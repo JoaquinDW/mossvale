@@ -1,0 +1,86 @@
+[
+ {
+  "id": "crops",
+  "name": {
+   "en": "Crops",
+   "es": "Cultivos"
+  },
+  "bonus": {
+   "type": "speedBonus",
+   "skill": "farming",
+   "value": 0.05
+  }
+ },
+ {
+  "id": "fish",
+  "name": {
+   "en": "Fish",
+   "es": "Peces"
+  },
+  "bonus": {
+   "type": "speedBonus",
+   "skill": "fishing",
+   "value": 0.05
+  }
+ },
+ {
+  "id": "forage",
+  "name": {
+   "en": "Forageables",
+   "es": "Recolecta"
+  },
+  "bonus": {
+   "type": "speedBonus",
+   "skill": "foraging",
+   "value": 0.05
+  }
+ },
+ {
+  "id": "minerals",
+  "name": {
+   "en": "Timber & stone",
+   "es": "Madera y piedra"
+  },
+  "bonus": {
+   "type": "speedBonus",
+   "skill": "mining",
+   "value": 0.05
+  }
+ },
+ {
+  "id": "animal",
+  "name": {
+   "en": "Animal goods",
+   "es": "Productos de granja"
+  },
+  "bonus": {
+   "type": "speedBonus",
+   "skill": "husbandry",
+   "value": 0.05
+  }
+ },
+ {
+  "id": "dishes",
+  "name": {
+   "en": "Dishes",
+   "es": "Platos"
+  },
+  "bonus": {
+   "type": "xpBonus",
+   "skill": "cooking",
+   "value": 0.05
+  }
+ },
+ {
+  "id": "rare",
+  "name": {
+   "en": "Rare finds",
+   "es": "Hallazgos raros"
+  },
+  "bonus": {
+   "type": "xpBonus",
+   "skill": "all",
+   "value": 0.05
+  }
+ }
+]

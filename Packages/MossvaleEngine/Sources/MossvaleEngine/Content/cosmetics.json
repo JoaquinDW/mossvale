@@ -1,0 +1,85 @@
+{
+ "cosmetics": [
+  {
+   "id": "millers_cap",
+   "name": {
+    "en": "Miller's cap",
+    "es": "Gorra de molinero"
+   },
+   "source": "friendship"
+  },
+  {
+   "id": "leather_apron",
+   "name": {
+    "en": "Leather apron",
+    "es": "Delantal de cuero"
+   },
+   "source": "friendship"
+  },
+  {
+   "id": "flour_scarf",
+   "name": {
+    "en": "Flour-dusted scarf",
+    "es": "Bufanda enharinada"
+   },
+   "source": "friendship"
+  },
+  {
+   "id": "festival_bunting",
+   "name": {
+    "en": "Festival bunting",
+    "es": "Banderines de fiesta"
+   },
+   "source": "building"
+  },
+  {
+   "id": "pro_lantern_set",
+   "name": {
+    "en": "Lantern-keeper set",
+    "es": "Conjunto de farolero"
+   },
+   "source": "pro"
+  },
+  {
+   "id": "pack_autumn",
+   "name": {
+    "en": "Autumn outfit",
+    "es": "Ropa de otoño"
+   },
+   "source": "purchase",
+   "product": "cosmetic.autumn"
+  },
+  {
+   "id": "pack_meadow",
+   "name": {
+    "en": "Meadow decorations",
+    "es": "Adornos de pradera"
+   },
+   "source": "purchase",
+   "product": "cosmetic.meadow"
+  }
+ ],
+ "pets": [
+  {
+   "id": "otter",
+   "name": {
+    "en": "Otter",
+    "es": "Nutria"
+   }
+  },
+  {
+   "id": "hedgehog",
+   "name": {
+    "en": "Hedgehog",
+    "es": "Erizo"
+   }
+  },
+  {
+   "id": "sheepdog_pup",
+   "name": {
+    "en": "Sheepdog pup",
+    "es": "Cachorra pastora"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1229 @@
+[
+ {
+  "id": "tomas_1",
+  "villager": "tomas",
+  "order": 1,
+  "items": [
+   {
+    "item": "turnip",
+    "qty": 5
+   }
+  ],
+  "rewards": {
+   "coins": 10,
+   "xp": [
+    {
+     "skill": "farming",
+     "amount": 40
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Five turnips, if you can spare them. My soup pot has been empty for weeks.",
+   "es": "Cinco nabos, si puedes. Mi olla lleva semanas vacía."
+  }
+ },
+ {
+  "id": "tomas_2",
+  "villager": "tomas",
+  "order": 2,
+  "items": [
+   {
+    "item": "turnip_soup",
+    "qty": 3
+   }
+  ],
+  "rewards": {
+   "coins": 10,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 40
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Would you cook a little soup for an old man? Three bowls would be a feast.",
+   "es": "¿Cocinarías algo de sopa para un viejo? Tres cuencos serían un banquete."
+  }
+ },
+ {
+  "id": "tomas_3",
+  "villager": "tomas",
+  "order": 3,
+  "items": [
+   {
+    "item": "potato",
+    "qty": 150
+   },
+   {
+    "item": "carrot",
+    "qty": 160
+   }
+  ],
+  "rewards": {
+   "coins": 550,
+   "xp": [
+    {
+     "skill": "farming",
+     "amount": 1900
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "The cellar shelves look lonely. Potatoes and carrots would cheer them up.",
+   "es": "Las estanterías del sótano se ven solas. Patatas y zanahorias las alegrarían."
+  },
+  "requires": {
+   "building": "garden_plots"
+  }
+ },
+ {
+  "id": "tomas_4",
+  "villager": "tomas",
+  "order": 4,
+  "items": [
+   {
+    "item": "wheat",
+    "qty": 875
+   }
+  ],
+  "rewards": {
+   "coins": 1750,
+   "xp": [
+    {
+     "skill": "farming",
+     "amount": 6300
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Wheat, like the old days. I want to hear it rustle again.",
+   "es": "Trigo, como en los viejos tiempos. Quiero oírlo susurrar otra vez."
+  },
+  "requires": {
+   "level": {
+    "skill": "farming",
+    "level": 12
+   }
+  }
+ },
+ {
+  "id": "tomas_5",
+  "villager": "tomas",
+  "order": 5,
+  "items": [
+   {
+    "item": "pine_planks",
+    "qty": 575
+   }
+  ],
+  "rewards": {
+   "coins": 1850,
+   "xp": [
+    {
+     "skill": "crafting",
+     "amount": 5325
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "The mill door hangs crooked. A stack of planks and it might stand straight again.",
+   "es": "La puerta del molino cuelga torcida. Unos tablones y quizá se enderece."
+  },
+  "requires": {
+   "building": "workshop"
+  }
+ },
+ {
+  "id": "tomas_6",
+  "villager": "tomas",
+  "order": 6,
+  "items": [
+   {
+    "item": "flour",
+    "qty": 825
+   }
+  ],
+  "rewards": {
+   "coins": 7850,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 29525
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "First flour from my mill in twelve years. Would you bring me some to keep?",
+   "es": "La primera harina de mi molino en doce años. ¿Me traes un poco para guardar?"
+  },
+  "requires": {
+   "building": "mill"
+  }
+ },
+ {
+  "id": "tomas_7",
+  "villager": "tomas",
+  "order": 7,
+  "items": [
+   {
+    "item": "pumpkin_pie",
+    "qty": 875
+   }
+  ],
+  "rewards": {
+   "coins": 59900,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 252000
+    }
+   ],
+   "friendship": 25
+  },
+  "line": {
+   "en": "Pumpkin pie was my wife's favourite. I'd like to share it with the whole village, for her.",
+   "es": "La tarta de calabaza era la favorita de mi esposa. Quiero compartirla con todo el pueblo, por ella."
+  },
+  "requires": {
+   "level": {
+    "skill": "cooking",
+    "level": 56
+   }
+  }
+ },
+ {
+  "id": "marisol_1",
+  "villager": "marisol",
+  "order": 1,
+  "items": [
+   {
+    "item": "minnow",
+    "qty": 8
+   }
+  ],
+  "rewards": {
+   "coins": 10,
+   "xp": [
+    {
+     "skill": "fishing",
+     "amount": 40
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Bait first, dreams later. Eight minnows should do it.",
+   "es": "Primero cebo, luego sueños. Ocho pececillos bastarán."
+  }
+ },
+ {
+  "id": "marisol_2",
+  "villager": "marisol",
+  "order": 2,
+  "items": [
+   {
+    "item": "grilled_minnow",
+    "qty": 4
+   }
+  ],
+  "rewards": {
+   "coins": 15,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 40
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "I forgot lunch again, and grilled minnows sound perfect. You're a hero.",
+   "es": "Se me olvidó comer otra vez, y unos pececillos a la plancha suenan perfectos. Eres un héroe."
+  }
+ },
+ {
+  "id": "marisol_3",
+  "villager": "marisol",
+  "order": 3,
+  "items": [
+   {
+    "item": "trout",
+    "qty": 450
+   }
+  ],
+  "rewards": {
+   "coins": 800,
+   "xp": [
+    {
+     "skill": "fishing",
+     "amount": 2825
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "The trout are back in the deep bend. Prove it to me.",
+   "es": "Las truchas volvieron al recodo hondo. Demuéstramelo."
+  },
+  "requires": {
+   "level": {
+    "skill": "fishing",
+    "level": 10
+   }
+  }
+ },
+ {
+  "id": "marisol_4",
+  "villager": "marisol",
+  "order": 4,
+  "items": [
+   {
+    "item": "grilled_trout",
+    "qty": 675
+   }
+  ],
+  "rewards": {
+   "coins": 2625,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 9450
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "The fishing crew from upriver is visiting. Grilled trout for everyone, please, they eat like bears.",
+   "es": "Viene la cuadrilla de pesca del río. Truchas a la brasa para todos, que comen como osos."
+  },
+  "requires": {
+   "level": {
+    "skill": "cooking",
+    "level": 12
+   }
+  }
+ },
+ {
+  "id": "marisol_5",
+  "villager": "marisol",
+  "order": 5,
+  "items": [
+   {
+    "item": "eel",
+    "qty": 1325
+   },
+   {
+    "item": "nettle_twine",
+    "qty": 375
+   }
+  ],
+  "rewards": {
+   "coins": 8500,
+   "xp": [
+    {
+     "skill": "fishing",
+     "amount": 33475
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "I'm mending my grandfather's nets. Twine, and eels to test them on.",
+   "es": "Estoy remendando las redes de mi abuelo. Cordel, y anguilas para probarlas."
+  },
+  "requires": {
+   "level": {
+    "skill": "fishing",
+    "level": 26
+   }
+  }
+ },
+ {
+  "id": "marisol_6",
+  "villager": "marisol",
+  "order": 6,
+  "items": [
+   {
+    "item": "smoked_eel",
+    "qty": 1675
+   }
+  ],
+  "rewards": {
+   "coins": 22175,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 90550
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Smoked eel for the long nights at the dock. It keeps the cold away.",
+   "es": "Anguila ahumada para las noches largas en el muelle. Espanta el frío."
+  },
+  "requires": {
+   "building": "smokehouse"
+  }
+ },
+ {
+  "id": "marisol_7",
+  "villager": "marisol",
+  "order": 7,
+  "items": [
+   {
+    "item": "glass_lantern",
+    "qty": 325
+   },
+   {
+    "item": "salmon",
+    "qty": 6075
+   }
+  ],
+  "rewards": {
+   "coins": 67750,
+   "xp": [
+    {
+     "skill": "fishing",
+     "amount": 283500
+    }
+   ],
+   "friendship": 25
+  },
+  "line": {
+   "en": "Lanterns for the lighthouse stairs, and salmon for the keepers. It's really happening.",
+   "es": "Faroles para las escaleras del faro, y salmón para los guardianes. Está pasando de verdad."
+  },
+  "requires": {
+   "level": {
+    "skill": "fishing",
+    "level": 44
+   }
+  }
+ },
+ {
+  "id": "wren_1",
+  "villager": "wren",
+  "order": 1,
+  "items": [
+   {
+    "item": "wild_mint",
+    "qty": 70
+   }
+  ],
+  "rewards": {
+   "coins": 60,
+   "xp": [
+    {
+     "skill": "foraging",
+     "amount": 180
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Mint for my tea collection! I have forty jars and none of them is mint.",
+   "es": "¡Menta para mi colección de tés! Tengo cuarenta tarros y ninguno es de menta."
+  }
+ },
+ {
+  "id": "wren_2",
+  "villager": "wren",
+  "order": 2,
+  "items": [
+   {
+    "item": "blackberries",
+    "qty": 375
+   }
+  ],
+  "rewards": {
+   "coins": 475,
+   "xp": [
+    {
+     "skill": "foraging",
+     "amount": 1525
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "The brambles by the creek are ripe. Bring me some before the birds win.",
+   "es": "Las zarzas del arroyo están maduras. Tráeme moras antes de que ganen los pájaros."
+  },
+  "requires": {
+   "level": {
+    "skill": "foraging",
+    "level": 5
+   }
+  }
+ },
+ {
+  "id": "wren_3",
+  "villager": "wren",
+  "order": 3,
+  "items": [
+   {
+    "item": "mint_tea",
+    "qty": 170
+   },
+   {
+    "item": "bramble_jam",
+    "qty": 120
+   }
+  ],
+  "rewards": {
+   "coins": 1950,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 7250
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "I'm hosting a tea party for the hedgehogs. They're very particular guests.",
+   "es": "Doy una merienda para los erizos. Son invitados muy exigentes."
+  },
+  "requires": {
+   "level": {
+    "skill": "cooking",
+    "level": 15
+   }
+  }
+ },
+ {
+  "id": "wren_4",
+  "villager": "wren",
+  "order": 4,
+  "items": [
+   {
+    "item": "chanterelles",
+    "qty": 1725
+   }
+  ],
+  "rewards": {
+   "coins": 4200,
+   "xp": [
+    {
+     "skill": "foraging",
+     "amount": 15950
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Golden chanterelles! I'm drawing every one for my book.",
+   "es": "¡Rebozuelos dorados! Voy a dibujar cada uno para mi libro."
+  },
+  "requires": {
+   "level": {
+    "skill": "foraging",
+    "level": 19
+   }
+  }
+ },
+ {
+  "id": "wren_5",
+  "villager": "wren",
+  "order": 5,
+  "items": [
+   {
+    "item": "elderflower",
+    "qty": 1625
+   },
+   {
+    "item": "ramsons",
+    "qty": 1525
+   }
+  ],
+  "rewards": {
+   "coins": 10975,
+   "xp": [
+    {
+     "skill": "foraging",
+     "amount": 43700
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Elderflower cordial and wild garlic pesto. Not together, probably.",
+   "es": "Licor de saúco y pesto de ajo de oso. No juntos, probablemente."
+  },
+  "requires": {
+   "level": {
+    "skill": "foraging",
+    "level": 29
+   }
+  }
+ },
+ {
+  "id": "wren_6",
+  "villager": "wren",
+  "order": 6,
+  "items": [
+   {
+    "item": "lavender",
+    "qty": 3125
+   },
+   {
+    "item": "honey",
+    "qty": 2825
+   }
+  ],
+  "rewards": {
+   "coins": 32825,
+   "xp": [
+    {
+     "skill": "foraging",
+     "amount": 137025
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Lavender honey is the best medicine for grumpy smiths. Don't tell Bram.",
+   "es": "La miel de lavanda cura a los herreros gruñones. No se lo digas a Bram."
+  },
+  "requires": {
+   "building": "apiary"
+  }
+ },
+ {
+  "id": "wren_7",
+  "villager": "wren",
+  "order": 7,
+  "items": [
+   {
+    "item": "truffle",
+    "qty": 5950
+   },
+   {
+    "item": "starpetal",
+    "qty": 6150
+   }
+  ],
+  "rewards": {
+   "coins": 78100,
+   "xp": [
+    {
+     "skill": "foraging",
+     "amount": 330750
+    }
+   ],
+   "friendship": 25
+  },
+  "line": {
+   "en": "They say starpetals only open for patient people. Will you look for me?",
+   "es": "Dicen que los pétalos estelares solo se abren para gente paciente. ¿Los buscas por mí?"
+  },
+  "requires": {
+   "level": {
+    "skill": "foraging",
+    "level": 62
+   }
+  }
+ },
+ {
+  "id": "bram_1",
+  "villager": "bram",
+  "order": 1,
+  "items": [
+   {
+    "item": "stone",
+    "qty": 350
+   }
+  ],
+  "rewards": {
+   "coins": 375,
+   "xp": [
+    {
+     "skill": "mining",
+     "amount": 1075
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "I need good stone for a new forge wall. No pebbles.",
+   "es": "Necesito buena piedra para la pared de la fragua. Nada de guijarros."
+  }
+ },
+ {
+  "id": "bram_2",
+  "villager": "bram",
+  "order": 2,
+  "items": [
+   {
+    "item": "copper_ore",
+    "qty": 500
+   },
+   {
+    "item": "coal",
+    "qty": 525
+   }
+  ],
+  "rewards": {
+   "coins": 2525,
+   "xp": [
+    {
+     "skill": "mining",
+     "amount": 9450
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Copper and coal. I'll show you how a real ingot sings.",
+   "es": "Cobre y carbón. Te enseñaré cómo canta un buen lingote."
+  },
+  "requires": {
+   "level": {
+    "skill": "mining",
+    "level": 16
+   }
+  }
+ },
+ {
+  "id": "bram_3",
+  "villager": "bram",
+  "order": 3,
+  "items": [
+   {
+    "item": "copper_hoe",
+    "qty": 1
+   },
+   {
+    "item": "copper_axe",
+    "qty": 1
+   }
+  ],
+  "rewards": {
+   "coins": 70,
+   "xp": [
+    {
+     "skill": "crafting",
+     "amount": 250
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Make your own tools now. I want to see your work, not my own.",
+   "es": "Hazte tus herramientas. Quiero ver tu trabajo, no el mío."
+  },
+  "requires": {
+   "level": {
+    "skill": "crafting",
+    "level": 14
+   }
+  }
+ },
+ {
+  "id": "bram_4",
+  "villager": "bram",
+  "order": 4,
+  "items": [
+   {
+    "item": "iron_ingot",
+    "qty": 750
+   }
+  ],
+  "rewards": {
+   "coins": 9675,
+   "xp": [
+    {
+     "skill": "crafting",
+     "amount": 37800
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Iron for the stable hinges. They'll outlast us both.",
+   "es": "Hierro para las bisagras del establo. Durarán más que nosotros."
+  },
+  "requires": {
+   "level": {
+    "skill": "crafting",
+    "level": 24
+   }
+  }
+ },
+ {
+  "id": "bram_5",
+  "villager": "bram",
+  "order": 5,
+  "items": [
+   {
+    "item": "silver_ore",
+    "qty": 2875
+   },
+   {
+    "item": "quartz",
+    "qty": 3100
+   }
+  ],
+  "rewards": {
+   "coins": 27650,
+   "xp": [
+    {
+     "skill": "mining",
+     "amount": 113400
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Silver and quartz, for something nice on Odile's birthday. Not a word.",
+   "es": "Plata y cuarzo, para algo bonito en el cumpleaños de Odile. Ni una palabra."
+  },
+  "requires": {
+   "level": {
+    "skill": "mining",
+    "level": 40
+   }
+  }
+ },
+ {
+  "id": "bram_6",
+  "villager": "bram",
+  "order": 6,
+  "items": [
+   {
+    "item": "silver_pick",
+    "qty": 1
+   },
+   {
+    "item": "moonstone",
+    "qty": 7675
+   }
+  ],
+  "rewards": {
+   "coins": 50700,
+   "xp": [
+    {
+     "skill": "crafting",
+     "amount": 214200
+    }
+   ],
+   "friendship": 25
+  },
+  "line": {
+   "en": "A silver pick and moonstones. Now that's a smith's apprentice.",
+   "es": "Un pico de plata y piedras lunares. Eso sí es un aprendiz de herrero."
+  },
+  "requires": {
+   "level": {
+    "skill": "mining",
+    "level": 60
+   }
+  }
+ },
+ {
+  "id": "odile_1",
+  "villager": "odile",
+  "order": 1,
+  "items": [
+   {
+    "item": "flour",
+    "qty": 275
+   }
+  ],
+  "rewards": {
+   "coins": 2625,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 9850
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Bring me flour and I'll bake you something that makes you cry. Happy tears.",
+   "es": "Tráeme harina y te hornearé algo que te hará llorar. De alegría."
+  }
+ },
+ {
+  "id": "odile_2",
+  "villager": "odile",
+  "order": 2,
+  "items": [
+   {
+    "item": "egg",
+    "qty": 1000
+   }
+  ],
+  "rewards": {
+   "coins": 1250,
+   "xp": [
+    {
+     "skill": "husbandry",
+     "amount": 3550
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Eggs, please, lots of them! I'm making the fluffiest thing this valley has ever seen.",
+   "es": "¡Huevos, por favor, muchos! Voy a hacer lo más esponjoso que este valle ha visto."
+  },
+  "requires": {
+   "building": "stable"
+  }
+ },
+ {
+  "id": "odile_3",
+  "villager": "odile",
+  "order": 3,
+  "items": [
+   {
+    "item": "country_bread",
+    "qty": 250
+   }
+  ],
+  "rewards": {
+   "coins": 5575,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 21250
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Bread for every doorstep in the village. Let's surprise them.",
+   "es": "Pan para cada puerta del pueblo. Vamos a darles una sorpresa."
+  },
+  "requires": {
+   "building": "bakery"
+  }
+ },
+ {
+  "id": "odile_4",
+  "villager": "odile",
+  "order": 4,
+  "items": [
+   {
+    "item": "omelette",
+    "qty": 750
+   }
+  ],
+  "rewards": {
+   "coins": 9150,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 35450
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Breakfast for the market builders. Herb omelettes, extra herbs.",
+   "es": "Desayuno para los que montan el mercado. Tortillas de hierbas, con muchas hierbas."
+  },
+  "requires": {
+   "level": {
+    "skill": "cooking",
+    "level": 22
+   }
+  }
+ },
+ {
+  "id": "odile_5",
+  "villager": "odile",
+  "order": 5,
+  "items": [
+   {
+    "item": "carrot_cake",
+    "qty": 300
+   },
+   {
+    "item": "strawberry",
+    "qty": 2400
+   }
+  ],
+  "rewards": {
+   "coins": 20450,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 82700
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "A wedding cake! Well, carrot cakes stacked very bravely.",
+   "es": "¡Una tarta de boda! Bueno, bizcochos apilados con mucho valor."
+  },
+  "requires": {
+   "level": {
+    "skill": "cooking",
+    "level": 34
+   }
+  }
+ },
+ {
+  "id": "odile_6",
+  "villager": "odile",
+  "order": 6,
+  "items": [
+   {
+    "item": "honey_cake",
+    "qty": 675
+   }
+  ],
+  "rewards": {
+   "coins": 34675,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 143325
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Make my honey cake for the festival committee. If it's better than mine, I'll pretend it isn't.",
+   "es": "Haz mi pastel de miel para el comité. Si sale mejor que el mío, fingiré que no."
+  },
+  "requires": {
+   "friendship": {
+    "villager": "odile",
+    "level": 3
+   }
+  }
+ },
+ {
+  "id": "odile_7",
+  "villager": "odile",
+  "order": 7,
+  "items": [
+   {
+    "item": "festival_feast",
+    "qty": 2
+   }
+  ],
+  "rewards": {
+   "coins": 525,
+   "xp": [
+    {
+     "skill": "cooking",
+     "amount": 2250
+    }
+   ],
+   "friendship": 30
+  },
+  "line": {
+   "en": "Two feasts, one long table, everyone we know. I might cry first this time.",
+   "es": "Dos banquetes, una mesa larga, todos los que conocemos. Esta vez lloro yo primero."
+  },
+  "requires": {
+   "level": {
+    "skill": "cooking",
+    "level": 70
+   }
+  }
+ },
+ {
+  "id": "hollis_1",
+  "villager": "hollis",
+  "order": 1,
+  "items": [
+   {
+    "item": "wheat",
+    "qty": 875
+   }
+  ],
+  "rewards": {
+   "coins": 1750,
+   "xp": [
+    {
+     "skill": "husbandry",
+     "amount": 6300
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Wheat for the hens. They complain in a very polite way.",
+   "es": "Trigo para las gallinas. Se quejan con mucha educación."
+  }
+ },
+ {
+  "id": "hollis_2",
+  "villager": "hollis",
+  "order": 2,
+  "items": [
+   {
+    "item": "wool",
+    "qty": 750
+   }
+  ],
+  "rewards": {
+   "coins": 2775,
+   "xp": [
+    {
+     "skill": "husbandry",
+     "amount": 9450
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "The spring fleece. Soft as a held breath.",
+   "es": "El vellón de primavera. Suave como un suspiro contenido."
+  },
+  "requires": {
+   "level": {
+    "skill": "husbandry",
+    "level": 8
+   }
+  }
+ },
+ {
+  "id": "hollis_3",
+  "villager": "hollis",
+  "order": 3,
+  "items": [
+   {
+    "item": "woven_cloth",
+    "qty": 425
+   }
+  ],
+  "rewards": {
+   "coins": 12275,
+   "xp": [
+    {
+     "skill": "crafting",
+     "amount": 49600
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Blankets for the lambs before the cold nights. Bring all the cloth you can.",
+   "es": "Mantas para los corderos antes de las noches frías. Trae toda la tela que puedas."
+  },
+  "requires": {
+   "level": {
+    "skill": "crafting",
+    "level": 34
+   }
+  }
+ },
+ {
+  "id": "hollis_4",
+  "villager": "hollis",
+  "order": 4,
+  "items": [
+   {
+    "item": "milk",
+    "qty": 1250
+   },
+   {
+    "item": "goat_milk",
+    "qty": 825
+   }
+  ],
+  "rewards": {
+   "coins": 16125,
+   "xp": [
+    {
+     "skill": "husbandry",
+     "amount": 63000
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "I promised the village cheese. I underestimated how much the village eats.",
+   "es": "Prometí queso al pueblo. Subestimé cuánto come el pueblo."
+  },
+  "requires": {
+   "level": {
+    "skill": "husbandry",
+    "level": 24
+   }
+  }
+ },
+ {
+  "id": "hollis_5",
+  "villager": "hollis",
+  "order": 5,
+  "items": [
+   {
+    "item": "angora",
+    "qty": 2325
+   }
+  ],
+  "rewards": {
+   "coins": 33475,
+   "xp": [
+    {
+     "skill": "husbandry",
+     "amount": 137800
+    }
+   ],
+   "friendship": 15
+  },
+  "line": {
+   "en": "Angora for a scarf, for Odile. The sheep said I should.",
+   "es": "Angora para una bufanda, para Odile. Las ovejas dijeron que debía."
+  },
+  "requires": {
+   "level": {
+    "skill": "husbandry",
+    "level": 42
+   }
+  }
+ },
+ {
+  "id": "hollis_6",
+  "villager": "hollis",
+  "order": 6,
+  "items": [
+   {
+    "item": "cheese_wheel",
+    "qty": 650
+   },
+   {
+    "item": "duck_egg",
+    "qty": 2100
+   }
+  ],
+  "rewards": {
+   "coins": 78100,
+   "xp": [
+    {
+     "skill": "husbandry",
+     "amount": 330750
+    }
+   ],
+   "friendship": 25
+  },
+  "line": {
+   "en": "A harvest basket for the festival. The ducks insisted on contributing.",
+   "es": "Una cesta para la fiesta. Los patos insistieron en participar."
+  },
+  "requires": {
+   "level": {
+    "skill": "husbandry",
+    "level": 52
+   }
+  }
+ }
+]

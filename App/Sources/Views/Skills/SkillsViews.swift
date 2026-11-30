@@ -1,0 +1,214 @@
+import SwiftUI
+import MossvaleEngine
+
+struct SkillsView: View {
+    @Environment(GameStore.self) private var store
+
+    var body: some View {
+        @Bindable var store = store
+        NavigationStack(path: $store.skillPath) {
+            ScrollView {
+                if let s = store.state {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(L("skills.total", store.engine.totalLevel(s)))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight)
+                        ForEach(store.content.skills) { sk in
+                            NavigationLink(value: sk.id) { SkillRow(skill: sk, state: s) }.buttonStyle(.plain)
+                        }
+                    }
+                    .padding(12)
+                }
+            }
+            .background(BoardBackground())
+            .navigationTitle(L("skills.title"))
+            .navigationDestination(for: String.self) { SkillDetailView(skillID: $0) }
+        }
+    }
+}
+
+struct SkillRow: View {
+    @Environment(GameStore.self) private var store
+    let skill: SkillDef
+    let state: GameState
+    var body: some View {
+        let lv = store.engine.level(skill.id, state)
+        let xp = state.skillXP[skill.id] ?? 0
+        let next = store.engine.nextUnlock(skill.id, state)
+        let active = state.slots.contains { s in s.currentActivity.flatMap { store.content.activityByID[$0]?.skill } == skill.id }
+        PaperCard(padding: 10) {
+            HStack(spacing: 12) {
+                GameIcon(name: "skill_\(skill.id)", fallback: skill.symbol, size: 52, tint: Brand.Palette.skill(skill.id))
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(store.t(skill.name)).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.ink)
+                        if active {
+                            Text(L("doing")).font(.caption2.weight(.bold)).foregroundStyle(Brand.Palette.creamText)
+                                .padding(.horizontal, 6).padding(.vertical, 2).background(Capsule().fill(Brand.Palette.moss))
+                        }
+                        Spacer()
+                        Text(L("lv", lv)).font(Brand.Typeface.number(.headline)).foregroundStyle(Brand.Palette.ink)
+                    }
+                    LevelBar(progress: store.content.xpTable.progress(xp: xp), tint: Brand.Palette.skill(skill.id),
+                             label: "\(store.t(skill.name)) \(L("level", lv))")
+                    Text(next.map { L("skills.next", store.activityName($0.activity), $0.level) } ?? L("skills.allunlocked"))
+                        .font(.caption).foregroundStyle(Brand.Palette.inkSoft).lineLimit(1)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+struct SkillDetailView: View {
+    @Environment(GameStore.self) private var store
+    let skillID: String
+
+    var body: some View {
+        if let s = store.state, let sk = store.content.skillByID[skillID] {
+            let lv = store.engine.level(skillID, s)
+            let acts = store.content.activitiesBySkill[skillID] ?? []
+            let lock = store.engine.zoneLock(sk.zone, s)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .center, spacing: 12) {
+                        ArtImage(name: "zone_\(sk.zone)")
+                            .frame(width: 150, height: 150)
+                            .saturation(lock == nil ? 1 : 0.3)
+                            .shadow(color: .black.opacity(0.5), radius: 8, y: 4)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(store.zoneName(sk.zone)).font(Brand.Typeface.title(.title3)).foregroundStyle(Brand.Palette.creamText)
+                            Text(store.t(store.content.zoneByID[sk.zone]?.description)).font(.caption).foregroundStyle(Brand.Palette.creamText.opacity(0.8))
+                            HStack(spacing: 6) {
+                                GameIcon(name: "skill_\(skillID)", fallback: sk.symbol, size: 26)
+                                Text(L("level", lv)).font(Brand.Typeface.number(.headline)).foregroundStyle(Brand.Palette.goldLight)
+                            }
+                            LevelBar(progress: store.content.xpTable.progress(xp: s.skillXP[skillID] ?? 0), tint: Brand.Palette.skill(skillID),
+                                     label: "\(store.t(sk.name)) \(L("level", lv))")
+                            if let tool = store.engine.bestTool(skillID, s) {
+                                HStack(spacing: 4) {
+                                    ItemIcon(item: tool, size: 22)
+                                    Text(store.t(tool.name)).font(.caption).foregroundStyle(Brand.Palette.creamText.opacity(0.85))
+                                }
+                            }
+                        }
+                    }
+                    if let lock { Label(store.lockText(lock), systemImage: "lock.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight) }
+                    SectionTitle(text: acts.first?.kind == .craft ? L("skill.recipes") : L("skill.activities"))
+                    ForEach(acts) { a in ActivityCard(activity: a, state: s) }
+                }
+                .padding(12)
+                .environment(\.onDark, true)
+            }
+            .background(BoardBackground())
+            .navigationTitle(store.t(sk.name))
+            .navigationBarTitleDisplayMode(.inline)
+            .onAppear { store.feedback.setAmbient(sk.zone) }
+        }
+    }
+}
+
+struct ActivityCard: View {
+    @Environment(GameStore.self) private var store
+    let activity: ActivityDef
+    let state: GameState
+
+    var body: some View {
+        let lock = store.engine.lockReason(activity, state)
+        let running = state.slots.firstIndex { $0.currentActivity == activity.id }
+        let mastery = store.engine.masteryLevel(activity.id, state)
+        let mp = store.engine.masteryProgress(activity.id, state)
+        let out = store.activityIcon(activity)
+        PaperCard(padding: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                ZStack(alignment: .topTrailing) {
+                    ItemIcon(item: out, size: 56, silhouette: lock != nil && !state.discovered.contains(activity.primaryOutput))
+                        .frame(width: 66, height: 66)
+                        .background(Circle().fill(Brand.Palette.paperDeep.opacity(0.7)))
+                        .overlay(Circle().strokeBorder(running != nil ? Brand.Palette.moss : Brand.Palette.line.opacity(0.7), lineWidth: running != nil ? 2.5 : 1))
+                    if lock != nil { GameIcon(name: "ui_lock", fallback: "lock.fill", size: 22, tint: Brand.Palette.inkSoft) }
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text(store.t(activity.name)).font(Brand.Typeface.title(.headline)).foregroundStyle(lock == nil ? Brand.Palette.ink : Brand.Palette.inkSoft)
+                        Spacer()
+                        Text(L("lv", activity.level)).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                    }
+                    if let lock {
+                        Text(store.lockText(lock)).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
+                    } else {
+                        HStack(spacing: 12) {
+                            HStack(spacing: 3) {
+                                GameIcon(name: "ui_hourglass", fallback: "clock", size: 18)
+                                Text(L("per.action", formatSeconds(store.engine.actionDuration(activity, state))))
+                            }
+                            HStack(spacing: 3) {
+                                GameIcon(name: "ui_xp", fallback: "arrow.up.circle", size: 18)
+                                Text(L("xp", store.engine.xpPerAction(activity, state).formatted()))
+                            }
+                        }
+                        .font(.caption.weight(.semibold)).foregroundStyle(Brand.Palette.inkSoft)
+                        if !activity.inputs.isEmpty {
+                            HStack(spacing: 6) {
+                                Text(L("needs")).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                                ForEach(activity.inputs, id: \.item) { i in
+                                    ItemChip(item: i.item, qty: i.qty).opacity(state.count(i.item) >= i.qty ? 1 : 0.55)
+                                }
+                            }
+                        }
+                        let extras = activity.outputs.dropFirst()
+                        if !extras.isEmpty {
+                            HStack(spacing: 4) {
+                                ForEach(Array(extras), id: \.item) { o in
+                                    ItemIcon(item: store.content.itemByID[o.item], size: 22, silhouette: !state.discovered.contains(o.item))
+                                }
+                            }
+                            .accessibilityLabel(L("rare"))
+                        }
+                        HStack(spacing: 6) {
+                            GameIcon(name: "ui_star", fallback: "star.fill", size: 16)
+                            Text(L("mastery", mastery)).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.honey)
+                            if let next = mp.next {
+                                let prev = mastery == 0 ? 0 : store.content.balance.masteryThresholds[mastery - 1]
+                                LevelBar(progress: Double(mp.count - prev) / Double(max(1, next - prev)), tint: Brand.Palette.gold, height: 6, label: L("mastery.title"))
+                            } else {
+                                Text(L("mastery.max")).font(.caption2).foregroundStyle(Brand.Palette.inkSoft)
+                            }
+                        }
+                        actions(running: running)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func actions(running: Int?) -> some View {
+        let canStart = store.engine.missingInput(activity, state) == nil
+        HStack {
+            if activity.kind == .gather {
+                Button(running == 0 ? L("doing") : L("start")) { store.start(activity) }
+                    .buttonStyle(SoftButtonStyle())
+                    .disabled(running == 0 || !canStart)
+                if state.isPro {
+                    Button(L("home.helper")) { store.start(activity, slot: 1) }
+                        .buttonStyle(SoftButtonStyle(color: Brand.Palette.honey))
+                        .disabled(running == 1 || !canStart)
+                }
+            } else {
+                let max = store.engine.maxCrafts(activity, state)
+                Menu {
+                    ForEach([1, 10, 50, 100].filter { $0 <= max }, id: \.self) { n in
+                        Button("× \(n)") { store.enqueue(activity, count: n) }
+                    }
+                    Button(L("pantry.untilout")) { store.enqueue(activity, count: nil) }
+                } label: {
+                    Label(L("pantry.add"), systemImage: "plus")
+                }
+                .buttonStyle(SoftButtonStyle())
+                .disabled(!canStart || state.slots[0].queue.count >= Engine.maxQueue)
+                Text(canStart ? L("pantry.canmake", max) : L("pantry.cantmake")).font(.caption).foregroundStyle(Brand.Palette.inkSoft)
+            }
+            Spacer()
+        }
+    }
+}

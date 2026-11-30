@@ -1,0 +1,396 @@
+import Foundation
+
+/// Bilingual text stored in content JSON. Add a language by adding a key; missing keys fall back to English.
+public struct LocalizedText: Codable, Hashable, Sendable {
+    public var values: [String: String]
+    public init(en: String, es: String? = nil) {
+        values = ["en": en]
+        if let es { values["es"] = es }
+    }
+    public init(from decoder: Decoder) throws {
+        values = try decoder.singleValueContainer().decode([String: String].self)
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(values)
+    }
+    public func resolve(_ language: String) -> String {
+        values[language] ?? values["en"] ?? values.values.first ?? ""
+    }
+}
+
+public struct ItemQty: Codable, Hashable, Sendable {
+    public var item: String
+    public var qty: Int
+    public init(item: String, qty: Int) { self.item = item; self.qty = qty }
+}
+
+public struct Balance: Codable, Sendable {
+    public var offlineCapHours: Double
+    public var proOfflineCapHours: Double
+    public var clockBackwardToleranceSeconds: Double
+    public var maxTimeDebtHours: Double
+    public var masteryThresholds: [Int]
+    public var masterySpeedPerLevel: Double
+    public var masteryDoublePerLevel: Double
+    public var baseRequestSlots: Int
+    public var startingCoins: Int
+    public var friendshipThresholds: [Int]
+    public var proHelperEnabled: Bool
+    public var buildingStages: [Double]?
+    public var collectionStars: [Int]?
+}
+
+public struct SkillDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+    public var zone: String
+    public var symbol: String
+    public var art: String
+}
+
+public struct ZoneDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+    public var description: LocalizedText
+    public var art: String
+    public var ambient: String
+    public var unlockedBy: String?
+}
+
+public struct ToolInfo: Codable, Sendable {
+    public var skill: String
+    public var tier: Int
+    public var speed: Double
+}
+
+public enum ItemCategory: String, Codable, CaseIterable, Sendable {
+    case crop, fish, forage, log, ore, animal, rare, dish, material, tool
+}
+
+public struct ItemDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+    public var category: ItemCategory
+    public var value: Int
+    public var art: String
+    public var collection: String?
+    public var rare: Bool?
+    public var tool: ToolInfo?
+    public var description: LocalizedText?
+    public var isRare: Bool { rare ?? false }
+}
+
+public struct Output: Codable, Sendable {
+    public var item: String
+    public var qty: Int
+    public var chance: Double?
+    public var probability: Double { chance ?? 1 }
+}
+
+public struct FriendshipReq: Codable, Hashable, Sendable {
+    public var villager: String
+    public var level: Int
+}
+
+public struct LevelReq: Codable, Hashable, Sendable {
+    public var skill: String
+    public var level: Int
+}
+
+public struct Requirements: Codable, Hashable, Sendable {
+    public var building: String?
+    public var friendship: FriendshipReq?
+    public var level: LevelReq?
+    public init(building: String? = nil, friendship: FriendshipReq? = nil, level: LevelReq? = nil) {
+        self.building = building; self.friendship = friendship; self.level = level
+    }
+}
+
+public enum ActivityKind: String, Codable, Sendable { case gather, craft }
+
+public struct ActivityDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var skill: String
+    public var zone: String
+    public var name: LocalizedText
+    public var level: Int
+    public var duration: Double
+    public var xp: Int
+    public var inputs: [ItemQty]
+    public var outputs: [Output]
+    public var kind: ActivityKind
+    public var art: String
+    public var requires: Requirements?
+    /// The main (guaranteed) output.
+    public var primaryOutput: String { outputs.first?.item ?? "" }
+}
+
+public struct XPTable: Codable, Sendable {
+    public var maxLevel: Int
+    /// index 0 = XP needed to be level 1 (always 0)
+    public var cumulativeXP: [Int]
+}
+
+public struct Unlock: Codable, Sendable {
+    public var type: String          // zone | speedBonus | xpBonus | requestSlots | sellBonus | cosmetic | text
+    public var zone: String?
+    public var skill: String?
+    public var value: Double?
+    public var id: String?
+    public var text: LocalizedText?
+}
+
+public struct BuildingCost: Codable, Sendable {
+    public var coins: Int
+    public var items: [ItemQty]
+}
+
+public struct MapPoint: Codable, Sendable {
+    public var x: Double
+    public var y: Double
+    public init(x: Double, y: Double) { self.x = x; self.y = y }
+}
+
+public struct BuildingDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+    public var cost: BuildingCost
+    public var requires: Requirements
+    public var unlocks: [Unlock]
+    public var story: LocalizedText
+    public var order: Int
+    public var art: String
+    /// Normalized position of the building's pin on the valley key art.
+    public var map: MapPoint?
+}
+
+public struct Reward: Codable, Sendable {
+    public var type: String   // coins | item | recipe | cosmetic | pet
+    public var id: String?
+    public var amount: Int?
+}
+
+public struct FriendshipLevelDef: Codable, Sendable {
+    public var level: Int
+    public var line: LocalizedText?
+    public var reward: Reward?
+}
+
+public struct VillagerDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: String
+    public var requires: Requirements
+    public var role: LocalizedText
+    public var personality: LocalizedText
+    public var art: String
+    public var friendship: [FriendshipLevelDef]
+}
+
+public struct XPReward: Codable, Sendable {
+    public var skill: String
+    public var amount: Int
+}
+
+public struct RequestRewards: Codable, Sendable {
+    public var coins: Int
+    public var xp: [XPReward]
+    public var friendship: Int
+}
+
+public struct RequestDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var villager: String
+    public var order: Int
+    public var items: [ItemQty]
+    public var rewards: RequestRewards
+    public var line: LocalizedText
+    public var requires: Requirements?
+}
+
+public struct CollectionDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+    public var bonus: Unlock
+}
+
+public struct CosmeticDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+    public var source: String
+    public var product: String?
+}
+
+public struct PetDef: Codable, Identifiable, Sendable {
+    public var id: String
+    public var name: LocalizedText
+}
+
+/// The valley board: offset hex rows of building, zone and decorative tiles.
+public struct BoardDef: Codable, Sendable {
+    public var rows: [[String]]
+    public init(rows: [[String]]) { self.rows = rows }
+    public enum Cell: Equatable, Sendable { case building(String), zone(String), decor(String), empty }
+    public static func parse(_ raw: String) -> Cell {
+        let parts = raw.split(separator: ":", maxSplits: 1).map(String.init)
+        guard parts.count == 2 else { return .empty }
+        switch parts[0] {
+        case "building": return .building(parts[1])
+        case "zone": return .zone(parts[1])
+        case "tile": return .decor(parts[1])
+        default: return .empty
+        }
+    }
+}
+
+struct CosmeticsFile: Codable { var cosmetics: [CosmeticDef]; var pets: [PetDef] }
+struct Manifest: Codable { var contentVersion: Int; var schemaVersion: Int; var files: [String] }
+
+public enum ContentError: Error, CustomStringConvertible {
+    case missingFile(String)
+    case invalid(String)
+    public var description: String {
+        switch self {
+        case .missingFile(let f): return "Missing content file \(f)"
+        case .invalid(let m): return "Invalid content: \(m)"
+        }
+    }
+}
+
+/// All game data, loaded from versioned JSON. Nothing gameplay-specific is hard-coded.
+public final class GameContent: @unchecked Sendable {
+    public let contentVersion: Int
+    public let balance: Balance
+    public let skills: [SkillDef]
+    public let zones: [ZoneDef]
+    public let items: [ItemDef]
+    public let activities: [ActivityDef]
+    public let xpTable: XPTable
+    public let buildings: [BuildingDef]
+    public let villagers: [VillagerDef]
+    public let requests: [RequestDef]
+    public let collections: [CollectionDef]
+    public let cosmetics: [CosmeticDef]
+    public let pets: [PetDef]
+    public let board: BoardDef
+
+    public let itemByID: [String: ItemDef]
+    public let activityByID: [String: ActivityDef]
+    public let skillByID: [String: SkillDef]
+    public let zoneByID: [String: ZoneDef]
+    public let buildingByID: [String: BuildingDef]
+    public let villagerByID: [String: VillagerDef]
+    public let requestByID: [String: RequestDef]
+    public let activitiesBySkill: [String: [ActivityDef]]
+    /// Activities that produce a given item as an output.
+    public let producers: [String: [ActivityDef]]
+    public let collectionItems: [String: [ItemDef]]
+    public let requestsByVillager: [String: [RequestDef]]
+
+    /// Loads the content bundled with the engine.
+    public static func bundled() throws -> GameContent {
+        guard let url = Bundle.module.url(forResource: "Content", withExtension: nil) else {
+            throw ContentError.missingFile("Content folder")
+        }
+        return try GameContent(directory: url)
+    }
+
+    public convenience init(directory: URL) throws {
+        func data(_ name: String) throws -> Data {
+            let u = directory.appendingPathComponent("\(name).json")
+            guard let d = try? Data(contentsOf: u) else { throw ContentError.missingFile(name) }
+            return d
+        }
+        let dec = JSONDecoder()
+        let manifest = try dec.decode(Manifest.self, from: data("manifest"))
+        let cos = try dec.decode(CosmeticsFile.self, from: data("cosmetics"))
+        try self.init(
+            contentVersion: manifest.contentVersion,
+            balance: dec.decode(Balance.self, from: data("balance")),
+            skills: dec.decode([SkillDef].self, from: data("skills")),
+            zones: dec.decode([ZoneDef].self, from: data("zones")),
+            items: dec.decode([ItemDef].self, from: data("items")),
+            activities: dec.decode([ActivityDef].self, from: data("activities")),
+            xpTable: dec.decode(XPTable.self, from: data("xp_table")),
+            buildings: dec.decode([BuildingDef].self, from: data("buildings")),
+            villagers: dec.decode([VillagerDef].self, from: data("villagers")),
+            requests: dec.decode([RequestDef].self, from: data("requests")),
+            collections: dec.decode([CollectionDef].self, from: data("collections")),
+            cosmetics: cos.cosmetics, pets: cos.pets,
+            board: (try? dec.decode(BoardDef.self, from: data("board"))) ?? BoardDef(rows: []))
+    }
+
+    public init(contentVersion: Int, balance: Balance, skills: [SkillDef], zones: [ZoneDef], items: [ItemDef],
+                activities: [ActivityDef], xpTable: XPTable, buildings: [BuildingDef], villagers: [VillagerDef],
+                requests: [RequestDef], collections: [CollectionDef], cosmetics: [CosmeticDef], pets: [PetDef],
+                board: BoardDef = BoardDef(rows: [])) throws {
+        self.board = board
+        self.contentVersion = contentVersion
+        self.balance = balance; self.skills = skills; self.zones = zones; self.items = items
+        self.activities = activities; self.xpTable = xpTable
+        self.buildings = buildings.sorted { $0.order < $1.order }
+        self.villagers = villagers; self.requests = requests; self.collections = collections
+        self.cosmetics = cosmetics; self.pets = pets
+        itemByID = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+        activityByID = Dictionary(uniqueKeysWithValues: activities.map { ($0.id, $0) })
+        skillByID = Dictionary(uniqueKeysWithValues: skills.map { ($0.id, $0) })
+        zoneByID = Dictionary(uniqueKeysWithValues: zones.map { ($0.id, $0) })
+        buildingByID = Dictionary(uniqueKeysWithValues: buildings.map { ($0.id, $0) })
+        villagerByID = Dictionary(uniqueKeysWithValues: villagers.map { ($0.id, $0) })
+        requestByID = Dictionary(uniqueKeysWithValues: requests.map { ($0.id, $0) })
+        activitiesBySkill = Dictionary(grouping: activities, by: \.skill).mapValues { $0.sorted { $0.level < $1.level } }
+        var prod: [String: [ActivityDef]] = [:]
+        for a in activities { for o in a.outputs { prod[o.item, default: []].append(a) } }
+        producers = prod
+        collectionItems = Dictionary(grouping: items.filter { $0.collection != nil }, by: { $0.collection! })
+        requestsByVillager = Dictionary(grouping: requests, by: \.villager).mapValues { $0.sorted { $0.order < $1.order } }
+        try validate()
+    }
+
+    /// Referential integrity checks so a bad content drop fails loudly in tests, not in players' hands.
+    public func validate() throws {
+        func item(_ id: String, _ ctx: String) throws {
+            if itemByID[id] == nil { throw ContentError.invalid("\(ctx) references unknown item \(id)") }
+        }
+        func building(_ id: String?, _ ctx: String) throws {
+            if let id, buildingByID[id] == nil { throw ContentError.invalid("\(ctx) references unknown building \(id)") }
+        }
+        guard xpTable.cumulativeXP.count == xpTable.maxLevel else { throw ContentError.invalid("xp table length") }
+        for (a, b) in zip(xpTable.cumulativeXP, xpTable.cumulativeXP.dropFirst()) where b <= a {
+            throw ContentError.invalid("xp table not increasing")
+        }
+        for a in activities {
+            if skillByID[a.skill] == nil { throw ContentError.invalid("\(a.id) unknown skill") }
+            if zoneByID[a.zone] == nil { throw ContentError.invalid("\(a.id) unknown zone") }
+            if a.duration <= 0 { throw ContentError.invalid("\(a.id) duration") }
+            for i in a.inputs { try item(i.item, a.id) }
+            for o in a.outputs { try item(o.item, a.id) }
+            try building(a.requires?.building, a.id)
+        }
+        for b in buildings {
+            for i in b.cost.items { try item(i.item, b.id) }
+            try building(b.requires.building, b.id)
+        }
+        for r in requests {
+            if villagerByID[r.villager] == nil { throw ContentError.invalid("\(r.id) unknown villager") }
+            for i in r.items { try item(i.item, r.id) }
+            try building(r.requires?.building, r.id)
+        }
+        for z in zones { try building(z.unlockedBy, z.id) }
+        for row in board.rows {
+            for raw in row where !raw.isEmpty {
+                switch BoardDef.parse(raw) {
+                case .building(let b): try building(b, "board")
+                case .zone(let z): if zoneByID[z] == nil { throw ContentError.invalid("board references unknown zone \(z)") }
+                case .decor: break
+                case .empty: throw ContentError.invalid("bad board cell \(raw)")
+                }
+            }
+        }
+        for i in items where i.collection != nil {
+            if !collections.contains(where: { $0.id == i.collection }) { throw ContentError.invalid("\(i.id) unknown collection") }
+        }
+    }
+
+    public func itemName(_ id: String, _ lang: String) -> String { itemByID[id]?.name.resolve(lang) ?? id }
+}

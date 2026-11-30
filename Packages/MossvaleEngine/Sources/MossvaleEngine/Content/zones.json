@@ -1,0 +1,83 @@
+[
+ {
+  "id": "garden_plots",
+  "name": {
+   "en": "Garden Plots",
+   "es": "Los Huertos"
+  },
+  "description": {
+   "en": "Soft soil behind the farmhouse, waiting for seeds.",
+   "es": "Tierra blanda tras la granja, esperando semillas."
+  },
+  "art": "zone_garden_plots",
+  "ambient": "amb_garden_plots"
+ },
+ {
+  "id": "mill_creek",
+  "name": {
+   "en": "Mill Creek",
+   "es": "Arroyo del Molino"
+  },
+  "description": {
+   "en": "Clear water that still remembers the mill wheel.",
+   "es": "Agua clara que aún recuerda la rueda del molino."
+  },
+  "art": "zone_mill_creek",
+  "ambient": "amb_mill_creek"
+ },
+ {
+  "id": "farmhouse_kitchen",
+  "name": {
+   "en": "Farmhouse Kitchen",
+   "es": "Cocina de la Granja"
+  },
+  "description": {
+   "en": "A warm stove, a long table, a window full of light.",
+   "es": "Un fogón tibio, una mesa larga, una ventana llena de luz."
+  },
+  "art": "zone_farmhouse_kitchen",
+  "ambient": "amb_farmhouse_kitchen"
+ },
+ {
+  "id": "old_woods",
+  "name": {
+   "en": "Old Woods",
+   "es": "Bosque Viejo"
+  },
+  "description": {
+   "en": "Tall oaks and quiet paths across the creek.",
+   "es": "Robles altos y senderos callados al otro lado del arroyo."
+  },
+  "art": "zone_old_woods",
+  "ambient": "amb_old_woods",
+  "unlockedBy": "footbridge"
+ },
+ {
+  "id": "quarry",
+  "name": {
+   "en": "Hollow Quarry",
+   "es": "Cantera Hueca"
+  },
+  "description": {
+   "en": "Grey cliffs streaked with copper and moss.",
+   "es": "Acantilados grises con vetas de cobre y musgo."
+  },
+  "art": "zone_quarry",
+  "ambient": "amb_quarry",
+  "unlockedBy": "workshop"
+ },
+ {
+  "id": "meadow_corral",
+  "name": {
+   "en": "Meadow Corral",
+   "es": "Corral del Prado"
+  },
+  "description": {
+   "en": "Long grass, a mended fence, and curious animals.",
+   "es": "Hierba alta, una cerca arreglada y animales curiosos."
+  },
+  "art": "zone_meadow_corral",
+  "ambient": "amb_meadow_corral",
+  "unlockedBy": "stable"
+ }
+]

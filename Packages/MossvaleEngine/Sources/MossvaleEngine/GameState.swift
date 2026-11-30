@@ -1,0 +1,159 @@
+import Foundation
+
+/// One queued job. `remaining == nil` repeats until inputs run out (or forever for gathering).
+public struct TaskEntry: Codable, Equatable, Hashable, Sendable {
+    public var activity: String
+    public var remaining: Int?
+    public init(activity: String, remaining: Int? = nil) { self.activity = activity; self.remaining = remaining }
+}
+
+/// A worker: the farmer (slot 0) or the Pro helper (slot 1).
+/// Crafts run from `queue` in order; when it is empty the slot returns to `fallback` (a gathering activity).
+public struct Slot: Codable, Equatable, Sendable {
+    public var queue: [TaskEntry] = []
+    public var fallback: String?
+    /// Seconds already spent on the current action.
+    public var progress: Double = 0
+    public init(fallback: String? = nil) { self.fallback = fallback }
+    public var currentActivity: String? { queue.first?.activity ?? fallback }
+    public var isIdle: Bool { currentActivity == nil }
+}
+
+public struct BuildingProgress: Codable, Equatable, Sendable {
+    public var deposited: [String: Int] = [:]
+    public var coinsDeposited: Int = 0
+    public var restored: Bool = false
+    public var restoredAt: Date?
+    public init(deposited: [String: Int] = [:], coinsDeposited: Int = 0, restored: Bool = false, restoredAt: Date? = nil) {
+        self.deposited = deposited; self.coinsDeposited = coinsDeposited; self.restored = restored; self.restoredAt = restoredAt
+    }
+}
+
+/// The whole save game. Pure value type: encode it, sync it, simulate it.
+public struct GameState: Codable, Equatable, Sendable {
+    public static let currentVersion = 1
+    public var version: Int = GameState.currentVersion
+    public var contentVersion: Int
+    public var farmerName: String
+    public var createdAt: Date
+    /// Simulation has been applied up to this moment.
+    public var lastSimulatedAt: Date
+    /// Seconds of future time that will not be credited (accrued when the device clock moves backwards).
+    public var timeDebt: Double = 0
+    public var seed: UInt64
+    public var rngCounter: UInt64 = 0
+
+    public var coins: Int = 0
+    public var skillXP: [String: Int] = [:]
+    public var inventory: [String: Int] = [:]
+    /// Completed actions per activity (drives mastery).
+    public var actionCounts: [String: Int] = [:]
+    public var slots: [Slot] = [Slot()]
+    public var buildings: [String: BuildingProgress] = [:]
+    public var friendship: [String: Int] = [:]
+    public var completedRequests: Set<String> = []
+    public var discovered: Set<String> = []
+    public var completedPages: Set<String> = []
+    public var claimedFriendshipLevels: Set<String> = []
+    public var cosmetics: Set<String> = []
+    public var pets: Set<String> = []
+    public var equippedCosmetic: String?
+    public var activePet: String?
+    public var isPro: Bool = false
+    /// Optional future hook (e.g. rewarded "double harvest for 1 hour"). Never forced, unused in MVP.
+    public var boostUntil: Date?
+    public var totalActions: Int = 0
+    /// Lifetime amount obtained per item (drives collection stars).
+    public var lifetime: [String: Int] = [:]
+
+    public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
+        self.contentVersion = content.contentVersion
+        self.farmerName = farmerName
+        self.createdAt = now
+        self.lastSimulatedAt = now
+        self.seed = seed
+        self.coins = content.balance.startingCoins
+        for s in content.skills { skillXP[s.id] = 0 }
+        // Starter (wooden) tools are owned from the beginning.
+        for i in content.items where i.tool?.tier == 0 { inventory[i.id] = 1 }
+    }
+
+    // Tolerant decoding: fields added in later versions fall back to their defaults, so old saves always load.
+    enum CodingKeys: String, CodingKey {
+        case version, contentVersion, farmerName, createdAt, lastSimulatedAt, timeDebt, seed, rngCounter, coins, skillXP,
+             inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
+             claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime
+    }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        func v<T: Decodable>(_ k: CodingKeys, _ d: T) throws -> T { try c.decodeIfPresent(T.self, forKey: k) ?? d }
+        version = try v(.version, GameState.currentVersion)
+        contentVersion = try v(.contentVersion, 1)
+        farmerName = try v(.farmerName, "")
+        createdAt = try c.decode(Date.self, forKey: .createdAt)
+        lastSimulatedAt = try c.decode(Date.self, forKey: .lastSimulatedAt)
+        timeDebt = try v(.timeDebt, 0)
+        seed = try c.decode(UInt64.self, forKey: .seed)
+        rngCounter = try v(.rngCounter, 0)
+        coins = try v(.coins, 0)
+        skillXP = try v(.skillXP, [:])
+        inventory = try v(.inventory, [:])
+        actionCounts = try v(.actionCounts, [:])
+        slots = try v(.slots, [Slot()])
+        buildings = try v(.buildings, [:])
+        friendship = try v(.friendship, [:])
+        completedRequests = try v(.completedRequests, [])
+        discovered = try v(.discovered, [])
+        completedPages = try v(.completedPages, [])
+        claimedFriendshipLevels = try v(.claimedFriendshipLevels, [])
+        cosmetics = try v(.cosmetics, [])
+        pets = try v(.pets, [])
+        equippedCosmetic = try c.decodeIfPresent(String.self, forKey: .equippedCosmetic)
+        activePet = try c.decodeIfPresent(String.self, forKey: .activePet)
+        isPro = try v(.isPro, false)
+        boostUntil = try c.decodeIfPresent(Date.self, forKey: .boostUntil)
+        totalActions = try v(.totalActions, 0)
+        lifetime = try v(.lifetime, [:])
+    }
+
+    public func count(_ item: String) -> Int { inventory[item] ?? 0 }
+    public func isRestored(_ building: String) -> Bool { buildings[building]?.restored ?? false }
+}
+
+/// Deterministic, order-independent random numbers: draw N is a pure function of (seed, N).
+struct DeterministicRNG {
+    static func value(seed: UInt64, counter: UInt64) -> Double {
+        var z = seed &+ counter &* 0x9E37_79B9_7F4A_7C15
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        z = z ^ (z >> 31)
+        return Double(z >> 11) / Double(1 << 53)
+    }
+}
+
+extension GameState {
+    mutating func nextRandom() -> Double {
+        rngCounter &+= 1
+        return DeterministicRNG.value(seed: seed, counter: rngCounter)
+    }
+}
+
+public extension XPTable {
+    func level(forXP xp: Int) -> Int {
+        // binary search for highest level whose cumulative XP <= xp
+        var lo = 0, hi = cumulativeXP.count - 1
+        while lo < hi {
+            let mid = (lo + hi + 1) / 2
+            if cumulativeXP[mid] <= xp { lo = mid } else { hi = mid - 1 }
+        }
+        return lo + 1
+    }
+    func xp(forLevel level: Int) -> Int { cumulativeXP[max(0, min(maxLevel, level) - 1)] }
+    /// 0...1 progress through the current level.
+    func progress(xp: Int) -> Double {
+        let l = level(forXP: xp)
+        guard l < maxLevel else { return 1 }
+        let a = Double(self.xp(forLevel: l)), b = Double(self.xp(forLevel: l + 1))
+        return (Double(xp) - a) / (b - a)
+    }
+}

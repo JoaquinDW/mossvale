@@ -1,0 +1,107 @@
+{
+  "identifier": "8A1C2F7E",
+  "nonRenewingSubscriptions": [],
+  "subscriptionGroups": [],
+  "products": [
+    {
+      "displayPrice": "6.99",
+      "familyShareable": false,
+      "internalID": "3196122040",
+      "localizations": [
+        {
+          "description": "A helper, a 24-hour basket and the lantern-keeper outfit.",
+          "displayName": "Mossvale Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mossvale.app.pro",
+      "referenceName": "Mossvale Pro",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "2356507552",
+      "localizations": [
+        {
+          "description": "A cosy outfit for your farmer.",
+          "displayName": "Autumn outfit",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mossvale.app.cosmetic.autumn",
+      "referenceName": "Autumn outfit",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "2553701923",
+      "localizations": [
+        {
+          "description": "Wildflowers and lanterns for the valley.",
+          "displayName": "Meadow decorations",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mossvale.app.cosmetic.meadow",
+      "referenceName": "Meadow decorations",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "1526316959",
+      "localizations": [
+        {
+          "description": "A cup of tea for the developer.",
+          "displayName": "Small tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mossvale.app.tip.small",
+      "referenceName": "Small tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "2041043847",
+      "localizations": [
+        {
+          "description": "A slice of pie for the developer.",
+          "displayName": "Medium tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mossvale.app.tip.medium",
+      "referenceName": "Medium tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "2722774854",
+      "localizations": [
+        {
+          "description": "A whole festival feast.",
+          "displayName": "Large tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.mossvale.app.tip.large",
+      "referenceName": "Large tip",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
