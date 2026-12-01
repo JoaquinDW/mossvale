@@ -238,13 +238,18 @@ struct ActionAnimator: View {
     }
 
     /// Phase inside the current swing. Swings split each action evenly (about one per 1.2 s).
-    private func strikePhase(_ p: Double) -> Double {
+    private func strikePhase(_ p: Double) -> Double { Self.strikePhase(p, duration: duration) }
+
+    static func strikePhase(_ p: Double, duration: Double) -> Double {
         let n = max(1, (duration / 1.2).rounded())
         return fmod(p * n, 1)
     }
 
     /// Wind up slowly, strike fast, settle back.
-    private func swingAngle(_ q: Double) -> Double {
+    private func swingAngle(_ q: Double) -> Double { Self.swingAngle(q, skill: skill) }
+
+    static func swingAngle(_ q: Double, skill: String) -> Double {
+        func easeOut(_ x: Double) -> Double { 1 - pow(1 - min(max(x, 0), 1), 2) }
         switch skill {
         case "fishing", "cooking": return 2.5 * sin(q * 2 * .pi)      // gentle sway
         default: break

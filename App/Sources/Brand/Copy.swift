@@ -75,7 +75,7 @@ enum Copy {
         // Tabs
         "tab.valley": ["en": "Valley", "es": "Valle"],
         "tab.skills": ["en": "Skills", "es": "Oficios"],
-        "tab.pantry": ["en": "Kitchen", "es": "Cocina"],
+        "tab.pantry": ["en": "Workbench", "es": "Mesa"],
         "tab.villagers": ["en": "Villagers", "es": "Vecinos"],
         "tab.book": ["en": "Book", "es": "Libro"],
 
@@ -84,6 +84,7 @@ enum Copy {
         "home.idle": ["en": "Resting by the gate", "es": "Descansando junto a la puerta"],
         "home.pick": ["en": "Pick an activity", "es": "Elige una actividad"],
         "home.helper": ["en": "Helper", "es": "Ayudante"],
+        "map.worker": ["en": "%@: %@", "es": "%@: %@"],
         "home.helper.add": ["en": "Add a helper", "es": "Añadir ayudante"],
         "home.helper.add.sub": ["en": "Run a second activity at the same time", "es": "Haz una segunda actividad a la vez"],
         "home.next": ["en": "Next goal", "es": "Próxima meta"],
@@ -163,7 +164,7 @@ enum Copy {
         "skill.notool": ["en": "No tool needed", "es": "No necesita herramienta"],
 
         // Pantry
-        "pantry.title": ["en": "Kitchen & pantry", "es": "Cocina y despensa"],
+        "pantry.title": ["en": "Workbench", "es": "Mesa de trabajo"],
         "pantry.items": ["en": "What you have", "es": "Lo que tienes"],
         "pantry.kitchen": ["en": "Cook & craft", "es": "Cocinar y fabricar"],
         "pantry.empty": ["en": "Nothing here yet. Your farmer will fill these shelves.", "es": "Aún no hay nada. Tu personaje llenará estas estanterías."],

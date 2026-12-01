@@ -28,7 +28,9 @@ open Mossvale.xcodeproj
 
 Run the **Mossvale** scheme on an iPhone simulator. The scheme uses `App/Resources/Mossvale.storekit`, so the Pro purchase, cosmetics and tips can be tested locally.
 
-Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet), `-MVAnimatorGallery` to see every skill's activity vignette at once, `-MVDebugGift marisol` (a villager, or a gift id such as `tomas_keepsake`) to leave a gift at the door, `-MVDebugMoment footbridge` to replay a building's restoration moment, or `-MVDebugReveal 1` to show the workshop reveal for your best piece when opening Gear & stats.
+Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet), `-MVAnimatorGallery` to see every skill's activity vignette at once, `-MVDebugGift marisol` (a villager, or a gift id such as `tomas_keepsake`) to leave a gift at the door, `-MVDebugMoment footbridge` to replay a building's restoration moment, `-MVDebugReveal 1` to show the workshop reveal for your best piece when opening Gear & stats, or `-MVDebugPro 1` to turn Pro on (second worker) without StoreKit.
+
+Sounds: the UI sounds (all but `sfx_tap.wav`) and the seamless ambience loops come from `/usr/bin/python3 tools/synth_sfx.py`, which synthesizes them (no samples, no licences).
 
 ## Engine tests and the balance simulation
 

@@ -223,6 +223,16 @@ struct ValleyBoard: View {
                             .zIndex(Double(c.row))
                             .transition(reduceMotion ? .opacity : .scale(scale: 0.5, anchor: .bottom).combined(with: .opacity))
                     }
+                    // Workers sit above every tile so nothing painted in front can hide them.
+                    ForEach(MapWorker.placements(state, cells: cells, store: store), id: \.slot) { m in
+                        let p = BoardLayout.unit(m.cell)
+                        let size = MapWorker.size(tile: w)
+                        MapWorker(placement: m, tile: w, state: state)
+                            .frame(width: size.width, height: size.height)
+                            .offset(x: originX + (p.x - box.minX) * w + m.x * w - size.width / 2,
+                                    y: (p.y - box.minY) * w + 0.64 * w - size.height)
+                            .zIndex(1000)
+                    }
                 }
                 .animation(reduceMotion ? nil : .spring(response: 0.6, dampingFraction: 0.75), value: cells.count)
             }
@@ -283,9 +293,6 @@ struct ValleyBoard: View {
             .accessibilityLabel(L(restored ? "a11y.restored" : "a11y.ruined", b.map { store.t($0.name) } ?? id))
         case .zone(let z):
             let lock = store.engine.zoneLock(z, state)
-            let here = state.slots.indices.filter { i in
-                state.slots[i].currentActivity.flatMap { store.content.activityByID[$0]?.zone } == z
-            }
             Button {
                 if let sk = store.content.skills.first(where: { $0.zone == z }) { store.skillPath = [sk.id]; store.tab = .skills }
             } label: {
@@ -294,12 +301,6 @@ struct ValleyBoard: View {
                         .saturation(lock == nil ? 1 : 0.25)
                         .brightness(lock == nil ? 0 : -0.15)
                     if lock != nil { badge("ui_lock", "lock.fill", w).offset(y: -w * 0.04) }
-                    ForEach(here, id: \.self) { i in
-                        ArtImage(name: i == 0 ? "char_farmer_idle" : "char_helper_idle")
-                            .frame(width: w * 0.36, height: w * 0.48)
-                            .shadow(color: .black.opacity(0.5), radius: 2, y: 1)
-                            .offset(x: i == 0 ? -w * 0.02 : w * 0.2, y: w * 0.12)
-                    }
                 }
                 .contentShape(TileShape())
             }

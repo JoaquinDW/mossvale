@@ -88,6 +88,8 @@ enum GuideStep: Int, CaseIterable {
             s.lastSimulatedAt = s.lastSimulatedAt.addingTimeInterval(-away * 3600)
             state = s
         }
+        // `-MVDebugPro 1` turns Pro on (second worker and the rest) without StoreKit.
+        if UserDefaults.standard.bool(forKey: "MVDebugPro") { applyPro(true) }
         // `-MVDebugMoment footbridge` replays a building's restoration moment.
         if let b = UserDefaults.standard.string(forKey: "MVDebugMoment"), content.buildingByID[b] != nil { restorationMoment = b }
         // `-MVDebugGift marisol` (a villager) or `-MVDebugGift marisol_keepsake` (a gift entry) leaves a gift at the door.
@@ -495,11 +497,12 @@ enum GuideStep: Int, CaseIterable {
             case .giftLeft(let v):
                 if !quiet {
                     toast(L("gift.left", villagerName(v)), art: "villager_\(v)", symbol: "gift.fill", style: .celebrate)
-                    feedback.play(.collect)
+                    feedback.play(.unlock)
                 }
             case .gearFound(let id, let rarity):
                 if !quiet, let p = state?.gearBag.first(where: { $0.id == id }) {
                     toast(L("gear.found", gearName(p), rarityName(rarity)), art: engine.gearBase(p)?.art, style: rarity >= 2 ? .rare : .normal)
+                    if rarity >= 2 { feedback.play(.unlock) }
                 }
             case .gearSalvaged:
                 break

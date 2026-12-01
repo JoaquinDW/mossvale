@@ -224,9 +224,10 @@ enum Notifier {
         switch kind {
         case .tap: file = "sfx_tap"
         case .collect: file = "sfx_collect"
-        case .levelUp, .unlock: file = "sfx_levelup"
+        case .levelUp: file = "sfx_levelup"
+        case .unlock: file = "sfx_unlock"
         case .restore: file = "sfx_restore"
-        case .error: return
+        case .error: file = "sfx_error"
         }
         sound(file)
     }
