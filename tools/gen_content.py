@@ -341,6 +341,47 @@ for i, b in enumerate(buildings):
     b["order"] = i + 1; b["art"] = f"building_{b['id']}"
     b["map"] = {"x": MAP[b["id"]][0], "y": MAP[b["id"]][1]}
 
+# ---------------------------------------------------------------- building upgrades (levels 2-5)
+# Each restored building can be upgraded four times: half the effort in its own materials, half in coins.
+# Every level adds a small permanent bonus themed on the building, so coins always have something to buy.
+THEME = {"garden_plots": ("speedBonus", "farming", 0.05), "footbridge": ("speedBonus", "fishing", 0.05),
+         "workshop": ("speedBonus", "crafting", 0.05), "mill": ("xpBonus", "farming", 0.05),
+         "stable": ("speedBonus", "husbandry", 0.05), "bakery": ("speedBonus", "cooking", 0.05),
+         "market": ("sellBonus", None, 0.05), "apiary": ("speedBonus", "foraging", 0.05),
+         "smokehouse": ("xpBonus", "fishing", 0.05), "greenhouse": ("xpBonus", "farming", 0.04),
+         "lighthouse_dock": ("xpBonus", "fishing", 0.04), "festival_square": ("xpBonus", "all", 0.03)}
+STAGE = {"garden_plots": 1, "footbridge": 3, "workshop": 8, "mill": 14, "stable": 20, "bakery": 24, "market": 30,
+         "apiary": 40, "smokehouse": 44, "greenhouse": 50, "lighthouse_dock": 56, "festival_square": 65}
+for b in buildings:
+    E = sum(c["qty"] * sec(c["item"]) for c in b["cost"]["items"]) / 3600
+    mats = [c["item"] for c in b["cost"]["items"] if c["item"] != "festival_feast"][:2]
+    t, sk, v = THEME[b["id"]]
+    ups = []
+    for ul in range(2, 6):
+        eff = E * 0.15 * (ul - 1) + 0.25 * (ul - 1)
+        its = split(eff * 0.5, mats)
+        coins = nice(eff * 0.5 * 3600 * vps(STAGE[b["id"]]))
+        effect = {"type": t, "value": v}
+        if sk: effect["skill"] = sk
+        ups.append({"level": ul, "cost": {"coins": coins, "items": [{"item": i, "qty": q} for i, q in its]}, "effects": [effect]})
+    b["upgrades"] = ups
+
+# ---------------------------------------------------------------- valley level (renown)
+VALLEY = {
+    "thresholds": [0] + [int(round(40 * (n - 1) ** 1.85 / 5) * 5) for n in range(2, 41)],
+    "points": {"skillLevel": 5, "discovery": 10, "star": 5, "page": 100, "friendship": 25,
+               "requestBase": 20, "requestPerOrder": 15, "restorePerOrder": 100, "upgradePerLevel": 30},
+    "rewards": [],
+}
+for n in range(2, 41):
+    VALLEY["rewards"].append({"level": n, "reward": {"type": "coins", "amount": nice(30 * n ** 1.7)}})
+for n, eff in [(5, {"type": "requestSlots", "value": 1}), (10, {"type": "xpBonus", "skill": "all", "value": 0.02}),
+               (15, {"type": "requestSlots", "value": 1}), (20, {"type": "xpBonus", "skill": "all", "value": 0.02}),
+               (25, {"type": "sellBonus", "value": 0.05}), (30, {"type": "xpBonus", "skill": "all", "value": 0.02}),
+               (35, {"type": "speedBonus", "skill": "all", "value": 0.03})]:
+    VALLEY["rewards"].append({"level": n, "effect": eff})
+VALLEY["rewards"].sort(key=lambda r: (r["level"], "effect" in r))
+
 # ---------------------------------------------------------------- villagers
 villagers = [
     dict(id="tomas", name="Tomás", requires={}, role=L("The old miller", "El viejo molinero"),
@@ -475,7 +516,7 @@ pets = [{"id": "otter", "name": L("Otter", "Nutria")}, {"id": "hedgehog", "name"
 def dump(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
-dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board"]})
+dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley"]})
 dump("balance.json", BAL)
 dump("skills.json", [{"id": i, "name": n, "zone": z, "symbol": s, "art": f"skill_{i}"} for i, n, z, s in skills])
 dump("zones.json", [dict(id=i, name=n, description=d, art=f"zone_{i}", ambient=f"amb_{i}", **({"unlockedBy": u} if u else {})) for i, n, d, u in zones])
@@ -487,6 +528,7 @@ dump("villagers.json", villagers)
 dump("requests.json", R)
 dump("collections.json", collections)
 dump("cosmetics.json", {"cosmetics": cosmetics, "pets": pets})
+dump("valley.json", VALLEY)
 for r in []: print(r["id"], [(i["item"], i["qty"]) for i in r["items"]], r["rewards"]["coins"], r["rewards"]["xp"][0]["amount"] if r["rewards"]["xp"] else 0)
 
 print(f"items={len(items)} activities={len(acts)} recipes={sum(1 for a in acts if a['kind']=='craft')} buildings={len(buildings)} requests={len(R)}")

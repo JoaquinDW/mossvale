@@ -152,6 +152,30 @@ public struct MapPoint: Codable, Sendable {
     public init(x: Double, y: Double) { self.x = x; self.y = y }
 }
 
+/// One upgrade level of a restored building (levels 2…5).
+public struct UpgradeDef: Codable, Sendable {
+    public var level: Int
+    public var cost: BuildingCost
+    public var effects: [Unlock]
+}
+
+/// Valley level: renown thresholds, how renown is earned, and what each level gives.
+public struct ValleyDef: Codable, Sendable {
+    public struct Points: Codable, Sendable {
+        public var skillLevel: Int, discovery: Int, star: Int, page: Int, friendship: Int
+        public var requestBase: Int, requestPerOrder: Int, restorePerOrder: Int, upgradePerLevel: Int
+    }
+    public struct LevelReward: Codable, Sendable {
+        public var level: Int
+        public var reward: Reward?
+        public var effect: Unlock?
+    }
+    /// thresholds[i] = renown needed for level i + 1 (thresholds[0] == 0).
+    public var thresholds: [Int]
+    public var points: Points
+    public var rewards: [LevelReward]
+}
+
 public struct BuildingDef: Codable, Identifiable, Sendable {
     public var id: String
     public var name: LocalizedText
@@ -163,6 +187,7 @@ public struct BuildingDef: Codable, Identifiable, Sendable {
     public var art: String
     /// Normalized position of the building's pin on the valley key art.
     public var map: MapPoint?
+    public var upgrades: [UpgradeDef]?
 }
 
 public struct Reward: Codable, Sendable {
@@ -226,12 +251,22 @@ public struct PetDef: Codable, Identifiable, Sendable {
     public var name: LocalizedText
 }
 
-/// The valley board: offset hex rows of building, zone and decorative tiles.
+/// The valley board: cells on offset hex rows (odd rows shifted half a tile). It starts small and grows
+/// as buildings are restored; see `Engine.isRevealed`.
 public struct BoardDef: Codable, Sendable {
-    public var rows: [[String]]
-    public init(rows: [[String]]) { self.rows = rows }
-    public enum Cell: Equatable, Sendable { case building(String), zone(String), decor(String), empty }
-    public static func parse(_ raw: String) -> Cell {
+    public struct Cell: Codable, Sendable {
+        public var at: [Int]           // [row, col]
+        public var cell: String        // building:<id> | zone:<id> | tile:<art>
+        public var reveal: Int?        // decorative tiles: restored buildings needed to appear
+        public var row: Int { at.first ?? 0 }
+        public var col: Int { at.count > 1 ? at[1] : 0 }
+        public var kind: Kind { BoardDef.parse(cell) }
+    }
+    public enum Kind: Equatable, Sendable { case building(String), zone(String), decor(String), empty }
+    public var cells: [Cell]
+    public init(cells: [Cell]) { self.cells = cells }
+
+    public static func parse(_ raw: String) -> Kind {
         let parts = raw.split(separator: ":", maxSplits: 1).map(String.init)
         guard parts.count == 2 else { return .empty }
         switch parts[0] {
@@ -240,6 +275,12 @@ public struct BoardDef: Codable, Sendable {
         case "tile": return .decor(parts[1])
         default: return .empty
         }
+    }
+
+    /// Hex neighbours in odd-row offset coordinates.
+    public static func neighbors(row r: Int, col c: Int) -> [(Int, Int)] {
+        let d = r % 2 == 0 ? [(-1, -1), (-1, 0), (1, -1), (1, 0)] : [(-1, 0), (-1, 1), (1, 0), (1, 1)]
+        return [(r, c - 1), (r, c + 1)] + d.map { (r + $0.0, c + $0.1) }
     }
 }
 
@@ -273,6 +314,7 @@ public final class GameContent: @unchecked Sendable {
     public let cosmetics: [CosmeticDef]
     public let pets: [PetDef]
     public let board: BoardDef
+    public let valley: ValleyDef?
 
     public let itemByID: [String: ItemDef]
     public let activityByID: [String: ActivityDef]
@@ -317,14 +359,16 @@ public final class GameContent: @unchecked Sendable {
             requests: dec.decode([RequestDef].self, from: data("requests")),
             collections: dec.decode([CollectionDef].self, from: data("collections")),
             cosmetics: cos.cosmetics, pets: cos.pets,
-            board: (try? dec.decode(BoardDef.self, from: data("board"))) ?? BoardDef(rows: []))
+            board: (try? dec.decode(BoardDef.self, from: data("board"))) ?? BoardDef(cells: []),
+            valley: try? dec.decode(ValleyDef.self, from: data("valley")))
     }
 
     public init(contentVersion: Int, balance: Balance, skills: [SkillDef], zones: [ZoneDef], items: [ItemDef],
                 activities: [ActivityDef], xpTable: XPTable, buildings: [BuildingDef], villagers: [VillagerDef],
                 requests: [RequestDef], collections: [CollectionDef], cosmetics: [CosmeticDef], pets: [PetDef],
-                board: BoardDef = BoardDef(rows: [])) throws {
+                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil) throws {
         self.board = board
+        self.valley = valley
         self.contentVersion = contentVersion
         self.balance = balance; self.skills = skills; self.zones = zones; self.items = items
         self.activities = activities; self.xpTable = xpTable
@@ -369,6 +413,7 @@ public final class GameContent: @unchecked Sendable {
         }
         for b in buildings {
             for i in b.cost.items { try item(i.item, b.id) }
+            for u in b.upgrades ?? [] { for i in u.cost.items { try item(i.item, "\(b.id) upgrade \(u.level)") } }
             try building(b.requires.building, b.id)
         }
         for r in requests {
@@ -377,14 +422,12 @@ public final class GameContent: @unchecked Sendable {
             try building(r.requires?.building, r.id)
         }
         for z in zones { try building(z.unlockedBy, z.id) }
-        for row in board.rows {
-            for raw in row where !raw.isEmpty {
-                switch BoardDef.parse(raw) {
-                case .building(let b): try building(b, "board")
-                case .zone(let z): if zoneByID[z] == nil { throw ContentError.invalid("board references unknown zone \(z)") }
-                case .decor: break
-                case .empty: throw ContentError.invalid("bad board cell \(raw)")
-                }
+        for c in board.cells {
+            switch c.kind {
+            case .building(let b): try building(b, "board")
+            case .zone(let z): if zoneByID[z] == nil { throw ContentError.invalid("board references unknown zone \(z)") }
+            case .decor: break
+            case .empty: throw ContentError.invalid("bad board cell \(c.cell)")
             }
         }
         for i in items where i.collection != nil {

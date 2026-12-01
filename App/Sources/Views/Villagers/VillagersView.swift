@@ -93,13 +93,14 @@ struct RequestBlock: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("“\(store.t(request.line))”").font(.subheadline).italic().foregroundStyle(Brand.Palette.ink)
             ForEach(request.items, id: \.item) { i in ItemQtyRow(item: i.item, need: i.qty, have: state.count(i.item)) }
-            HStack(spacing: 10) {
+            FlowLayout(spacing: 10) {
                 Text(L("vill.rewards")).font(.caption.weight(.semibold)).foregroundStyle(Brand.Palette.inkSoft)
                 CoinLabel(amount: request.rewards.coins).font(.caption)
                 ForEach(request.rewards.xp, id: \.skill) { x in
                     Text("\(L("xp", x.amount.formatted())) \(store.skillName(x.skill))").font(.caption)
                 }
                 Text(L("reward.friendship", request.rewards.friendship)).font(.caption).foregroundStyle(Brand.Palette.terracotta)
+                Text(L("reward.renown", store.engine.renownFor(request))).font(.caption).foregroundStyle(Brand.Palette.honey)
             }
             let can = store.engine.canDeliver(request, state)
             Button(can ? L("vill.deliver") : L("vill.notyet")) { store.deliver(request) }

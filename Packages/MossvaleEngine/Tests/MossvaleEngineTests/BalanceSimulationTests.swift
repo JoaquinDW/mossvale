@@ -82,6 +82,7 @@ final class BalanceSimulationTests: XCTestCase {
         md += "- Requests completed: \(s.completedRequests.count) / \(content.requests.count)\n"
         md += "- Collection entries: \(s.discovered.filter { content.itemByID[$0]?.collection != nil }.count) / \(content.items.filter { $0.collection != nil }.count)\n"
         md += "- Collection pages: \(s.completedPages.count) / \(content.collections.count)\n"
+        md += "- Valley level: \(engine.valleyLevel(s)) (renown \(s.renown))\n- Building levels: \(content.buildings.map { "\($0.id) \(engine.buildingLevel($0.id, s))" }.joined(separator: ", "))\n"
         md += "- Coins: \(s.coins)\n- Total active hours: \(String(format: "%.0f", activeSeconds / 3600)) (idle: \(String(format: "%.1f", idleTotal / 3600)) h)\n\n"
         md += "## Unlock spacing (meaningful unlocks, active-equivalent minutes)\n\n"
         md += "- Unlocks: \(meaningful.count)\n- Median gap: \(String(format: "%.1f", pct(0.5))) min\n"
@@ -118,6 +119,7 @@ final class BalanceSimulationTests: XCTestCase {
             }
         }
         for r in content.requests { md += "| Request \(r.id) | \(fmt(when { $0 == .requestCompleted(r.id) })) |\n" }
+        for l in [2, 3, 5, 10, 15, 20, 25] { md += "| Valley level \(l) | \(fmt(when { $0 == .valleyLevelUp(level: l) })) |\n" }
         for c in content.collections { md += "| Page: \(c.name.resolve("en")) | \(fmt(when { $0 == .pageCompleted(c.id) })) |\n" }
         for i in content.items where i.tool != nil && i.tool!.tier > 0 {
             md += "| Tool: \(i.name.resolve("en")) | \(fmt(when { $0 == .toolUpgraded(skill: i.tool!.skill, item: i.id) })) |\n"
@@ -176,6 +178,13 @@ struct SimPlayer {
         // 2. Restore / contribute to the next building.
         if let b = engine.nextBuilding(s), engine.isBuildingAvailable(b, s) {
             if let x = try? engine.contribute(b.id, &s, at: now) { rep.merge(x) }
+        }
+        // 2b. Buy building upgrades when they don't eat into the next building's materials.
+        let reserve = neededItems(s)
+        for b in content.buildings {
+            guard let u = engine.nextUpgrade(b, s), s.coins >= u.cost.coins,
+                  u.cost.items.allSatisfy({ s.count($0.item) - (reserve[$0.item] ?? 0) >= $0.qty }) else { continue }
+            if let x = try? engine.upgrade(b.id, &s, at: now) { rep.merge(x) }
         }
         // 3. Sell surplus raw goods to fund buildings (keep a buffer of anything still needed).
         let needed = neededItems(s)

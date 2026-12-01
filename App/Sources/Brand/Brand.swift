@@ -40,6 +40,8 @@ enum Brand {
         static let mossDeep = Color(hex: 0x214F3B)
         static let sage = Color(hex: 0x8FAF8A)
         static let honey = Color(hex: 0xC9A04A)
+        /// Deep amber for upgrade buttons: honey hue with enough contrast for cream text.
+        static let amber = Color(hex: 0x9A6A22)
         static let wheat = Color(hex: 0xEACB7C)
         static let creek = Color(hex: 0x3F86A8)
         static let terracotta = Color(hex: 0xB0523A)

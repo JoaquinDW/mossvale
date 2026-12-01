@@ -13,6 +13,27 @@ struct Toast: Identifiable, Equatable {
 
 enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
 
+/// What the player just got for a delivery, shown as its own moment.
+struct RewardMoment: Identifiable {
+    let id = UUID()
+    let request: RequestDef
+    let coins: Int
+    let xp: [XPReward]
+    let friendshipBefore: Int
+    let friendshipAfter: Int
+    let renown: Int
+    let valleyBefore: Int
+    let valleyAfter: Int
+    let valleyCoins: Int
+    let unlocked: [GameEvent]
+}
+
+/// First-session guide, told by Tomás. Derived from the save, so it can't get out of sync.
+enum GuideStep: Int, CaseIterable {
+    case watch, deliver, restore, fish, away
+    var index: Int { rawValue + 1 }
+}
+
 /// The app's single source of game truth. Owns the save, runs the engine, turns events into UI moments.
 @MainActor @Observable final class GameStore {
     let content: GameContent
@@ -26,6 +47,8 @@ enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
     var awaySummary: AwaySummary?
     var toasts: [Toast] = []
     var restorationMoment: String?
+    var rewardMoment: RewardMoment?
+    var showValley = false
     var tab: AppTab = .valley
     var skillPath: [String] = []
     var showPaywall = false
@@ -33,6 +56,9 @@ enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
     var selectedBuilding: String?
     var selectedVillager: String?
 
+    var guideDone: Bool = UserDefaults.standard.bool(forKey: "mv.guideDone") {
+        didSet { UserDefaults.standard.set(guideDone, forKey: "mv.guideDone") }
+    }
     private var tickTask: Task<Void, Never>?
     private var lastSave = Date.distantPast
     private var lastWidgetWrite = Date.distantPast
@@ -67,6 +93,40 @@ enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
     func buildingName(_ id: String) -> String { t(content.buildingByID[id]?.name) }
     func zoneName(_ id: String) -> String { t(content.zoneByID[id]?.name) }
     func villagerName(_ id: String) -> String { content.villagerByID[id]?.name ?? id }
+
+    // MARK: Guide
+
+    var guideStep: GuideStep? {
+        guard !guideDone, let s = state else { return nil }
+        if !s.completedRequests.contains("tomas_1") {
+            return s.count("turnip") >= 5 ? .deliver : .watch
+        }
+        if !s.isRestored("garden_plots") { return .restore }
+        if (s.actionCounts["fish_minnow"] ?? 0) == 0 { return .fish }
+        return .away
+    }
+
+    /// Board cell the guide points at.
+    var guideHighlight: String? {
+        switch guideStep {
+        case .watch: return "zone:garden_plots"
+        case .restore: return "building:garden_plots"
+        case .fish: return "zone:mill_creek"
+        default: return nil
+        }
+    }
+
+    func performGuide() {
+        guard let step = guideStep, let s = state else { return }
+        switch step {
+        case .watch: break
+        case .deliver: if let r = content.requestByID["tomas_1"] { deliver(r) }
+        case .restore:
+            if let b = content.buildingByID["garden_plots"], engine.canRestore(b, s) { contribute(b) } else { selectedBuilding = "garden_plots" }
+        case .fish: if let a = content.activityByID["fish_minnow"] { start(a) }
+        case .away: guideDone = true; feedback.play(.unlock)
+        }
+    }
 
     // MARK: Lifecycle
 
@@ -174,9 +234,37 @@ enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
     func stopHelper() { mutate { s in engine.stop(slot: 1, &s); return nil } }
 
     func deliver(_ request: RequestDef) {
-        mutate { s in try engine.deliver(request.id, &s, at: .now) }
-        toast(L("toast.delivered", villagerName(request.villager)), art: "villager_\(request.villager)", style: .celebrate)
-        feedback.play(.unlock)
+        guard let s0 = state else { return }
+        let fBefore = s0.friendship[request.villager] ?? 0
+        let vBefore = engine.valleyLevel(s0)
+        let coinsBefore = s0.coins
+        var events: [GameEvent] = []
+        mutate { s in
+            let r = try engine.deliver(request.id, &s, at: .now)
+            events = r.events.map(\.event)
+            return nil   // the reward moment replaces the individual toasts
+        }
+        guard let s1 = state, s1.completedRequests.contains(request.id) else { return }
+        let moment = RewardMoment(
+            request: request, coins: request.rewards.coins, xp: request.rewards.xp,
+            friendshipBefore: fBefore, friendshipAfter: s1.friendship[request.villager] ?? 0,
+            renown: engine.renownFor(request), valleyBefore: vBefore, valleyAfter: engine.valleyLevel(s1),
+            valleyCoins: max(0, s1.coins - coinsBefore - request.rewards.coins),
+            unlocked: events.filter { if case .petUnlocked = $0 { return true }; if case .cosmeticUnlocked = $0 { return true }
+                                      if case .activityUnlocked = $0 { return true }; return false })
+        // Close the villager sheet first so the reward moment isn't stacked on top of it.
+        if selectedVillager != nil {
+            selectedVillager = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in self?.rewardMoment = moment }
+        } else {
+            rewardMoment = moment
+        }
+        feedback.play(.levelUp)
+    }
+
+    func upgrade(_ building: BuildingDef) {
+        mutate { s in try engine.upgrade(building.id, &s, at: .now) }
+        feedback.play(.restore)
     }
 
     func contribute(_ building: BuildingDef) {
@@ -205,7 +293,7 @@ enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
     func perform(_ suggestion: Suggestion) {
         switch suggestion {
         case .deliver(let r): if let req = content.requestByID[r] { selectedVillager = req.villager; tab = .villagers }
-        case .restore(let b): selectedBuilding = b; tab = .valley
+        case .restore(let b), .upgrade(let b): selectedBuilding = b; tab = .valley
         case .gatherFor(_, _, _, let a), .gatherForRequest(_, _, _, let a), .train(_, let a, _):
             if let act = content.activityByID[a] { start(act) }
         case .craftFor(_, _, _, let missing, let a):
@@ -242,6 +330,12 @@ enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
                 feedback.play(.restore)
             case .buildingStage(let b, _):
                 toast(L("toast.stage", buildingName(b)), art: "building_\(b)")
+            case .buildingUpgraded(let b, let lv):
+                toast(L("toast.upgraded", buildingName(b), lv), art: "building_\(b)", style: .celebrate)
+            case .valleyLevelUp(let lv):
+                let coins = content.valley?.rewards.first { $0.level == lv && $0.reward?.type == "coins" }?.reward?.amount ?? 0
+                toast(L("toast.valley", lv, coins.formatted()), art: "ui_tab_valley", style: .celebrate)
+                if !celebrated { feedback.play(.levelUp); celebrated = true }
             case .friendshipUp(let v, let lv):
                 toast(L("toast.friend", villagerName(v), lv), art: "villager_\(v)", symbol: "heart.fill", style: .celebrate)
             case .collectionStar(let i, let star):

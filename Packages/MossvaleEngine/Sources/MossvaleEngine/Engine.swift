@@ -15,6 +15,8 @@ public enum GameEvent: Equatable, Hashable, Sendable {
     case friendshipUp(villager: String, level: Int)
     case buildingRestored(String)
     case buildingStage(building: String, stage: Int)
+    case buildingUpgraded(building: String, level: Int)
+    case valleyLevelUp(level: Int)
     case toolUpgraded(skill: String, item: String)
     case cosmeticUnlocked(String)
     case petUnlocked(String)
@@ -23,7 +25,7 @@ public enum GameEvent: Equatable, Hashable, Sendable {
     public var isMeaningfulUnlock: Bool {
         switch self {
         case .activityUnlocked, .discovered, .masteryUp, .pageCompleted, .collectionStar, .requestCompleted, .friendshipUp,
-             .buildingRestored, .buildingStage, .toolUpgraded, .cosmeticUnlocked, .petUnlocked: return true
+             .buildingRestored, .buildingStage, .buildingUpgraded, .valleyLevelUp, .toolUpgraded, .cosmeticUnlocked, .petUnlocked: return true
         case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity: return false
         }
     }
@@ -43,6 +45,8 @@ public struct ProgressReport: Sendable {
     public var debtPaidSeconds: Double = 0
     public var clockWentBackward = false
     public var actions = 0
+    /// Valley renown earned.
+    public var renown: Int = 0
     /// Seconds the farmer (slot 0) spent with nothing to do.
     public var idleSeconds: Double = 0
     public var gained: [String: Int] = [:]
@@ -61,6 +65,7 @@ public struct ProgressReport: Sendable {
         clockWentBackward = clockWentBackward || o.clockWentBackward
         actions += o.actions
         idleSeconds += o.idleSeconds
+        renown += o.renown
         for (k, v) in o.gained { gained[k, default: 0] += v }
         for (k, v) in o.consumed { consumed[k, default: 0] += v }
         for (k, v) in o.xp { xp[k, default: 0] += v }
@@ -156,7 +161,15 @@ public struct Engine: Sendable {
             default: break
             }
         }
-        for b in content.buildings where s.isRestored(b.id) { b.unlocks.forEach(apply) }
+        for b in content.buildings where s.isRestored(b.id) {
+            b.unlocks.forEach(apply)
+            let lvl = s.buildings[b.id]?.level ?? 1
+            for u in b.upgrades ?? [] where u.level <= lvl { u.effects.forEach(apply) }
+        }
+        if let v = content.valley {
+            let vl = valleyLevel(s)
+            for r in v.rewards where r.level <= vl { if let e = r.effect { apply(e) } }
+        }
         for c in content.collections where s.completedPages.contains(c.id) { apply(c.bonus) }
         for i in content.items {
             guard let t = i.tool, s.count(i.id) > 0 else { continue }
@@ -367,16 +380,21 @@ public struct Engine: Sendable {
             s.lifetime[item] = before + qty
             for (k, t) in stars.enumerated() where before < t && before + qty >= t {
                 r.add(.collectionStar(item: item, star: k + 1), at: at)
+                addRenown(&s, content.valley?.points.star ?? 0, at: at, report: &r)
             }
         }
         if def.isRare { r.add(.rareFind(item), at: at) }
         if !s.discovered.contains(item) {
             s.discovered.insert(item)
-            if def.collection != nil { r.add(.discovered(item), at: at) }
+            if def.collection != nil {
+                r.add(.discovered(item), at: at)
+                addRenown(&s, content.valley?.points.discovery ?? 0, at: at, report: &r)
+            }
             if let c = def.collection, !s.completedPages.contains(c),
                (content.collectionItems[c] ?? []).allSatisfy({ s.discovered.contains($0.id) }) {
                 s.completedPages.insert(c)
                 r.add(.pageCompleted(c), at: at)
+                addRenown(&s, content.valley?.points.page ?? 0, at: at, report: &r)
                 changed = true
             }
         }
@@ -391,6 +409,7 @@ public struct Engine: Sendable {
         let after = level(skill, s)
         guard after > before else { return }
         r.add(.levelUp(skill: skill, level: after), at: at)
+        addRenown(&s, (after - before) * (content.valley?.points.skillLevel ?? 0), at: at, report: &r)
         for a in content.activitiesBySkill[skill] ?? [] where a.level > before && a.level <= after && lockReason(a, s) == nil {
             r.add(.activityUnlocked(a.id), at: at)
         }
@@ -493,6 +512,7 @@ public struct Engine: Sendable {
         s.completedRequests.insert(r.id)
         s.coins += r.rewards.coins
         rep.add(.requestCompleted(r.id), at: now)
+        addRenown(&s, renownFor(r), at: now, report: &rep)
         for x in r.rewards.xp { addXP(&s, skill: x.skill, amount: x.amount, at: now, report: &rep) }
         addFriendship(&s, villager: r.villager, points: r.rewards.friendship, at: now, report: &rep)
         return rep
@@ -505,6 +525,7 @@ public struct Engine: Sendable {
         guard after > before, let v = content.villagerByID[villager] else { return }
         for lvl in (before + 1)...after {
             r.add(.friendshipUp(villager: villager, level: lvl), at: at)
+            addRenown(&s, content.valley?.points.friendship ?? 0, at: at, report: &r)
             let key = "\(villager):\(lvl)"
             guard !s.claimedFriendshipLevels.contains(key) else { continue }
             s.claimedFriendshipLevels.insert(key)
@@ -608,6 +629,9 @@ public struct Engine: Sendable {
 
     func restore(_ b: BuildingDef, _ s: inout GameState, at now: Date, report r: inout ProgressReport) {
         s.buildings[b.id, default: BuildingProgress()].restored = true
+        let currentLevel = s.buildings[b.id]?.level ?? 1
+        s.buildings[b.id]?.level = max(1, currentLevel)
+        addRenown(&s, b.order * (content.valley?.points.restorePerOrder ?? 0), at: now, report: &r)
         s.buildings[b.id]?.restoredAt = now
         r.add(.buildingRestored(b.id), at: now)
         for u in b.unlocks where u.type == "cosmetic" {

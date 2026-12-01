@@ -35,7 +35,9 @@ Costs checked with `higgsfield generate cost` on 2026-11-30:
 | 5 | Game-direction tests: 6-tile sheet, 1 GPT tile, UI concept | 4.5 |
 | 6 | Game art: 11 restored buildings, 6 zones, 4 decor tiles, 10 icon sheets, farmer, helper, 3 pets, 6 villagers, app icon | 49.5 |
 | 7 | 12 ruined building tiles (each from its restored tile) | 15 |
-| | **Total** | **121.75 / 150** |
+| 8 | Audio: 4 UI sounds × 2 takes + 3 ambient loops (Seed Audio, priced by prompt length; estimate with a dummy prompt said 0.1 each) | 12.3 |
+| 9 | Activity vignettes: 8 skill scenes (GPT Image 2.5 medium 1k, 0.5 each) + 1 sheet of 8 farmer work poses (2k medium, 0.75) | 4.75 |
+| | **Total** | **138.80 / 150** |
 
-Account balance went 557.88 → 436.13 (121.75), matching the table. Per-job detail: `art/source/log.jsonl`. Remaining: 28.25.
+Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 11.20.
 Costs checked with `higgsfield generate cost`: GPT Image 2.5 high 1k = 1.25, 2k medium = 0.75; Nano Banana 2 1k = 1.5, 2k = 2.

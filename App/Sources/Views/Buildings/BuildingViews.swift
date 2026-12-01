@@ -20,7 +20,7 @@ struct BuildingSheet: View {
                                 .padding(12)
                                 .shadow(color: .black.opacity(0.5), radius: 10, y: 6)
                         }
-                        .frame(height: 280)
+                        .frame(height: restored ? 210 : 280)
                         .clipShape(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).strokeBorder(Brand.Palette.woodLight, lineWidth: 2))
                         .accessibilityLabel(L(restored ? "a11y.restored" : "a11y.ruined", store.t(b.name)))
@@ -31,6 +31,8 @@ struct BuildingSheet: View {
                                 .padding(.horizontal, 10).padding(.vertical, 4)
                                 .background(Capsule().fill(restored ? Brand.Palette.moss : Brand.Palette.woodLight))
                         }
+                        // Restored: the next upgrade is the actionable part, so it comes first.
+                        if restored { UpgradePanel(building: b, state: s) }
                         if restored {
                             Text(store.t(b.story)).font(.body).italic().foregroundStyle(Brand.Palette.inkSoft)
                         }
@@ -87,6 +89,106 @@ struct BuildingSheet: View {
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("close")) { dismiss() }.tint(Brand.Palette.wood) } }
             }
         }
+    }
+}
+
+/// Levels 2–5 of a restored building: stars, active bonuses, what the next level gives and costs.
+struct UpgradePanel: View {
+    @Environment(GameStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let building: BuildingDef
+    let state: GameState
+    @State private var burst = 0
+    @State private var pop = false
+
+    var body: some View {
+        let lvl = store.engine.buildingLevel(building.id, state)
+        let maxLvl = store.engine.maxBuildingLevel(building)
+        PaperCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    SectionTitle(text: L("bld.upgrade"))
+                    LevelStars(level: lvl, max: maxLvl, size: 18)
+                        .scaleEffect(pop ? 1.25 : 1)
+                        .overlay { if burst > 0 && !reduceMotion { Sparkles().scaleEffect(0.35).id(burst) } }
+                }
+                Text(L("bld.level", lvl, maxLvl)).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                let active = Self.merged((building.upgrades ?? []).filter { $0.level <= lvl }.flatMap(\.effects))
+                if !active.isEmpty {
+                    Text(L("bld.bonuses")).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                    ForEach(Array(active.enumerated()), id: \.offset) { _, e in
+                        Label(store.unlockText(e), systemImage: "checkmark.seal.fill").font(.subheadline).foregroundStyle(Brand.Palette.moss)
+                    }
+                }
+                if let next = store.engine.nextUpgrade(building, state) {
+                    Divider().overlay(Brand.Palette.line)
+                    Text(L("bld.upgrade.gives", next.level)).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                    ForEach(Array(next.effects.enumerated()), id: \.offset) { _, e in
+                        HStack(spacing: 8) {
+                            GameIcon(name: "ui_xp", fallback: "arrow.up.circle.fill", size: 22)
+                            Text(store.unlockText(e)).font(.subheadline.weight(.bold)).foregroundStyle(Brand.Palette.ink)
+                        }
+                    }
+                    ForEach(next.cost.items, id: \.item) { c in ItemQtyRow(item: c.item, need: c.qty, have: state.count(c.item)) }
+                    HStack(spacing: 10) {
+                        GameIcon(name: "ui_coin", fallback: "circle.circle.fill", size: 34)
+                        Text(L("bld.coins")).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.ink)
+                        Spacer()
+                        Text("\(min(state.coins, next.cost.coins).formatted()) / \(next.cost.coins.formatted())")
+                            .font(Brand.Typeface.number(.subheadline))
+                            .foregroundStyle(state.coins >= next.cost.coins ? Brand.Palette.moss : Brand.Palette.inkSoft)
+                    }
+                    Button(L("bld.upgrade.to", next.level)) { store.upgrade(building) }
+                        .buttonStyle(PrimaryButtonStyle(color: Brand.Palette.amber))
+                        .disabled(!store.engine.canUpgrade(building, state))
+                } else {
+                    Label(L("bld.upgrade.max"), systemImage: "crown.fill").font(.subheadline.weight(.bold)).foregroundStyle(Brand.Palette.amber)
+                }
+            }
+        }
+        .onChange(of: lvl) { old, new in
+            handleLevelChange(old: old, new: new)
+        }
+    }
+
+    /// Sums numeric bonuses of the same kind and target ("+5%" twice reads as "+10%").
+    static func merged(_ effects: [Unlock]) -> [Unlock] {
+        var out: [Unlock] = []
+        for e in effects {
+            if e.value != nil,
+               let i = out.firstIndex(where: { $0.type == e.type && $0.skill == e.skill && $0.zone == e.zone && $0.value != nil }) {
+                out[i].value = (out[i].value ?? 0) + (e.value ?? 0)
+            } else {
+                out.append(e)
+            }
+        }
+        return out
+    }
+
+    private func handleLevelChange(old: Int, new: Int) {
+        guard new > old else { return }
+        burst += 1
+        if reduceMotion { return }
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.5)) { pop = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { withAnimation(.easeOut(duration: 0.3)) { pop = false } }
+    }
+}
+
+/// Row of small gold stars for a building's level.
+struct LevelStars: View {
+    let level: Int
+    let max: Int
+    var size: CGFloat = 12
+    var body: some View {
+        HStack(spacing: 1) {
+            ForEach(1...Swift.max(1, max), id: \.self) { i in
+                Image(systemName: i <= level ? "star.fill" : "star")
+                    .font(.system(size: size, weight: .bold))
+                    .foregroundStyle(i <= level ? Brand.Palette.goldLight : Brand.Palette.inkSoft.opacity(0.5))
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(L("bld.level", level, max))
     }
 }
 

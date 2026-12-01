@@ -38,7 +38,85 @@
   "map": {
    "x": 0.83,
    "y": 0.8
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 100,
+     "items": [
+      {
+       "item": "turnip",
+       "qty": 140
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 200,
+     "items": [
+      {
+       "item": "turnip",
+       "qty": 275
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 300,
+     "items": [
+      {
+       "item": "turnip",
+       "qty": 425
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 400,
+     "items": [
+      {
+       "item": "turnip",
+       "qty": 575
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "footbridge",
@@ -77,7 +155,101 @@
   "map": {
    "x": 0.56,
    "y": 0.78
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 140,
+     "items": [
+      {
+       "item": "creek_pebble",
+       "qty": 15
+      },
+      {
+       "item": "driftwood",
+       "qty": 10
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 300,
+     "items": [
+      {
+       "item": "creek_pebble",
+       "qty": 25
+      },
+      {
+       "item": "driftwood",
+       "qty": 20
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 425,
+     "items": [
+      {
+       "item": "creek_pebble",
+       "qty": 40
+      },
+      {
+       "item": "driftwood",
+       "qty": 30
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 575,
+     "items": [
+      {
+       "item": "creek_pebble",
+       "qty": 50
+      },
+      {
+       "item": "driftwood",
+       "qty": 45
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "workshop",
@@ -123,7 +295,101 @@
   "map": {
    "x": 0.72,
    "y": 0.56
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 275,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 45
+      },
+      {
+       "item": "nettle_twine",
+       "qty": 35
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "crafting"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 550,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 90
+      },
+      {
+       "item": "nettle_twine",
+       "qty": 70
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "crafting"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 825,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 140
+      },
+      {
+       "item": "nettle_twine",
+       "qty": 110
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "crafting"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 1100,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 190
+      },
+      {
+       "item": "nettle_twine",
+       "qty": 140
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "crafting"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "mill",
@@ -174,7 +440,101 @@
   "map": {
    "x": 0.55,
    "y": 0.6
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 625,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 80
+      },
+      {
+       "item": "stone",
+       "qty": 250
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 1250,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 170
+      },
+      {
+       "item": "stone",
+       "qty": 475
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 1875,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 250
+      },
+      {
+       "item": "stone",
+       "qty": 725
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 2525,
+     "items": [
+      {
+       "item": "pine_planks",
+       "qty": 325
+      },
+      {
+       "item": "stone",
+       "qty": 950
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "farming"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "stable",
@@ -221,7 +581,101 @@
   "map": {
    "x": 0.34,
    "y": 0.58
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 1300,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 130
+      },
+      {
+       "item": "garden_fence",
+       "qty": 40
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "husbandry"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 2575,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 250
+      },
+      {
+       "item": "garden_fence",
+       "qty": 80
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "husbandry"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 3875,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 375
+      },
+      {
+       "item": "garden_fence",
+       "qty": 110
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "husbandry"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 5150,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 500
+      },
+      {
+       "item": "garden_fence",
+       "qty": 150
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "husbandry"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "bakery",
@@ -276,7 +730,101 @@
   "map": {
    "x": 0.86,
    "y": 0.57
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 2075,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 140
+      },
+      {
+       "item": "oak_planks",
+       "qty": 180
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "cooking"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 4150,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 275
+      },
+      {
+       "item": "oak_planks",
+       "qty": 375
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "cooking"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 6225,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 425
+      },
+      {
+       "item": "oak_planks",
+       "qty": 550
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "cooking"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 8300,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 550
+      },
+      {
+       "item": "oak_planks",
+       "qty": 725
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "cooking"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "market",
@@ -327,7 +875,97 @@
   "map": {
    "x": 0.79,
    "y": 0.69
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 3450,
+     "items": [
+      {
+       "item": "garden_fence",
+       "qty": 80
+      },
+      {
+       "item": "country_bread",
+       "qty": 90
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "sellBonus",
+      "value": 0.05
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 6900,
+     "items": [
+      {
+       "item": "garden_fence",
+       "qty": 160
+      },
+      {
+       "item": "country_bread",
+       "qty": 180
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "sellBonus",
+      "value": 0.05
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 10350,
+     "items": [
+      {
+       "item": "garden_fence",
+       "qty": 225
+      },
+      {
+       "item": "country_bread",
+       "qty": 275
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "sellBonus",
+      "value": 0.05
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 13825,
+     "items": [
+      {
+       "item": "garden_fence",
+       "qty": 300
+      },
+      {
+       "item": "country_bread",
+       "qty": 350
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "sellBonus",
+      "value": 0.05
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "apiary",
@@ -386,7 +1024,101 @@
   "map": {
    "x": 0.95,
    "y": 0.7
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 6825,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 425
+      },
+      {
+       "item": "lavender",
+       "qty": 1225
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "foraging"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 13625,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 850
+      },
+      {
+       "item": "lavender",
+       "qty": 2475
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "foraging"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 20450,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 1275
+      },
+      {
+       "item": "lavender",
+       "qty": 3700
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "foraging"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 27275,
+     "items": [
+      {
+       "item": "oak_planks",
+       "qty": 1675
+      },
+      {
+       "item": "lavender",
+       "qty": 4925
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "speedBonus",
+      "value": 0.05,
+      "skill": "foraging"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "smokehouse",
@@ -445,7 +1177,101 @@
   "map": {
    "x": 0.64,
    "y": 0.48
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 10825,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 475
+      },
+      {
+       "item": "oak_log",
+       "qty": 1850
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 21675,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 950
+      },
+      {
+       "item": "oak_log",
+       "qty": 3700
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 32500,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 1425
+      },
+      {
+       "item": "oak_log",
+       "qty": 5550
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 43325,
+     "items": [
+      {
+       "item": "brick",
+       "qty": 1900
+      },
+      {
+       "item": "oak_log",
+       "qty": 7400
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.05,
+      "skill": "fishing"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "greenhouse",
@@ -508,7 +1334,101 @@
   "map": {
    "x": 0.92,
    "y": 0.85
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 17125,
+     "items": [
+      {
+       "item": "pane_of_glass",
+       "qty": 650
+      },
+      {
+       "item": "maple_log",
+       "qty": 2500
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 34225,
+     "items": [
+      {
+       "item": "pane_of_glass",
+       "qty": 1275
+      },
+      {
+       "item": "maple_log",
+       "qty": 5025
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 51350,
+     "items": [
+      {
+       "item": "pane_of_glass",
+       "qty": 1925
+      },
+      {
+       "item": "maple_log",
+       "qty": 7525
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "farming"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 68450,
+     "items": [
+      {
+       "item": "pane_of_glass",
+       "qty": 2550
+      },
+      {
+       "item": "maple_log",
+       "qty": 10025
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "farming"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "lighthouse_dock",
@@ -566,7 +1486,101 @@
   "map": {
    "x": 0.48,
    "y": 0.29
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 25675,
+     "items": [
+      {
+       "item": "glass_lantern",
+       "qty": 190
+      },
+      {
+       "item": "cedar_log",
+       "qty": 3150
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 51375,
+     "items": [
+      {
+       "item": "glass_lantern",
+       "qty": 375
+      },
+      {
+       "item": "cedar_log",
+       "qty": 6275
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 77050,
+     "items": [
+      {
+       "item": "glass_lantern",
+       "qty": 575
+      },
+      {
+       "item": "cedar_log",
+       "qty": 9425
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "fishing"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 102725,
+     "items": [
+      {
+       "item": "glass_lantern",
+       "qty": 775
+      },
+      {
+       "item": "cedar_log",
+       "qty": 12550
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.04,
+      "skill": "fishing"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "festival_square",
@@ -630,6 +1644,100 @@
   "map": {
    "x": 0.68,
    "y": 0.71
-  }
+  },
+  "upgrades": [
+   {
+    "level": 2,
+    "cost": {
+     "coins": 41750,
+     "items": [
+      {
+       "item": "woven_cloth",
+       "qty": 700
+      },
+      {
+       "item": "glass_lantern",
+       "qty": 275
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.03,
+      "skill": "all"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "cost": {
+     "coins": 83500,
+     "items": [
+      {
+       "item": "woven_cloth",
+       "qty": 1400
+      },
+      {
+       "item": "glass_lantern",
+       "qty": 550
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.03,
+      "skill": "all"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "cost": {
+     "coins": 125275,
+     "items": [
+      {
+       "item": "woven_cloth",
+       "qty": 2100
+      },
+      {
+       "item": "glass_lantern",
+       "qty": 825
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.03,
+      "skill": "all"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "cost": {
+     "coins": 167025,
+     "items": [
+      {
+       "item": "woven_cloth",
+       "qty": 2800
+      },
+      {
+       "item": "glass_lantern",
+       "qty": 1100
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "xpBonus",
+      "value": 0.03,
+      "skill": "all"
+     }
+    ]
+   }
+  ]
  }
 ]

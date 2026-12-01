@@ -26,7 +26,13 @@ struct MossvaleApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            Group {
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-MVAnimatorGallery") { AnimatorGallery() } else { RootView() }
+                #else
+                RootView()
+                #endif
+            }
                 .environment(store)
                 .environment(\.locale, Locale(identifier: store.settings.language))
                 .preferredColorScheme(.light)
@@ -75,20 +81,37 @@ struct MainTabs: View {
     var body: some View {
         @Bindable var store = store
         TabView(selection: $store.tab) {
-            HomeView().toolbar(.hidden, for: .tabBar).tag(AppTab.valley)
-            SkillsView().toolbar(.hidden, for: .tabBar).tag(AppTab.skills)
-            PantryView().toolbar(.hidden, for: .tabBar).tag(AppTab.pantry)
-            VillagersView().toolbar(.hidden, for: .tabBar).tag(AppTab.villagers)
-            CollectionBookView().toolbar(.hidden, for: .tabBar).tag(AppTab.book)
+            HomeView().gameTab(.valley)
+            SkillsView().gameTab(.skills)
+            PantryView().gameTab(.pantry)
+            VillagersView().gameTab(.villagers)
+            CollectionBookView().gameTab(.book)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { GameTabBar() }
+        .overlay(alignment: .bottom) { GameTabBar() }
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
+        .sheet(isPresented: $store.showValley) { ValleySheet() }
+        .sheet(item: $store.rewardMoment) { m in RewardMomentView(moment: m).presentationDetents([.large]) }
+    }
+}
+
+extension View {
+    /// A tab page under the custom wooden bar: hides the system bar and reserves room so the
+    /// last rows of every scroll view can be scrolled above the bar.
+    func gameTab(_ tab: AppTab) -> some View {
+        self
+            .toolbar(.hidden, for: .tabBar)
+            // Inherited by every scroll view in the tab (also pushed screens), so content clears the bar.
+            .contentMargins(.bottom, GameTabBar.height + 16, for: .scrollContent)
+            .contentMargins(.bottom, GameTabBar.height, for: .scrollIndicators)
+            .tag(tab)
     }
 }
 
 /// Wooden tab bar with painted icons; the selected tab sits in a gold frame.
 struct GameTabBar: View {
+    /// Height of the bar above the home indicator (icon + label + padding).
+    static let height: CGFloat = 84
     @Environment(GameStore.self) private var store
     private let tabs: [(AppTab, String, String, String)] = [
         (.valley, "tab.valley", "ui_tab_valley", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
@@ -134,3 +157,29 @@ struct GameTabBar: View {
         )
     }
 }
+
+#if DEBUG
+/// Debug aid (launch argument `-MVAnimatorGallery`): every skill's activity vignette at once,
+/// including skills that are still locked in the current save.
+struct AnimatorGallery: View {
+    @Environment(GameStore.self) private var store
+    private let skills = ["farming", "fishing", "foraging", "woodcutting", "mining", "cooking", "crafting", "husbandry"]
+    var body: some View {
+        ZStack {
+            BoardBackground()
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 28) {
+                ForEach(skills, id: \.self) { sk in
+                    if let a = store.content.activitiesBySkill[sk]?.first {
+                        VStack(spacing: 4) {
+                            ActionAnimator(activity: a, start: .now, duration: 3, completed: 0, size: 110)
+                                .padding(.trailing, 22)
+                            Text(sk).font(.caption).foregroundStyle(Brand.Palette.creamText)
+                        }
+                    }
+                }
+            }
+            .padding()
+        }
+    }
+}
+#endif

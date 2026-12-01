@@ -11,6 +11,7 @@ public struct SkillUnlockGoal: Equatable, Sendable {
 public enum Suggestion: Equatable, Sendable {
     case deliver(request: String)
     case restore(building: String)
+    case upgrade(building: String)
     case gatherFor(building: String, item: String, missing: Int, activity: String)
     case gatherForRequest(request: String, item: String, missing: Int, activity: String)
     case craftFor(request: String?, building: String?, item: String, missing: Int, activity: String)
@@ -68,6 +69,7 @@ public extension Engine {
         let active = activeRequests(s)
         if let r = active.first(where: { canDeliver($0, s) }) { return .deliver(request: r.id) }
         if let b = content.buildings.first(where: { canRestore($0, s) }) { return .restore(building: b.id) }
+        if let b = affordableUpgrade(s) { return .upgrade(building: b.id) }
 
         func plan(for needs: [ItemQty], request: String?, building: String?) -> Suggestion? {
             for need in needs {
@@ -135,6 +137,8 @@ public struct AwaySummary: Sendable {
     public var ranOut: [(activity: String, missing: String)]
     public var switched: [(from: String, to: String)]
     public var pagesCompleted: [String]
+    public var renown: Int
+    public var valleyLevels: [Int]
     public var nextUnlock: SkillUnlockGoal?
     public var suggestion: Suggestion
 
@@ -155,6 +159,7 @@ public extension Engine {
         var rare: [String] = [], disc: [String] = [], unl: [String] = [], mast: [GameEvent] = [], fin: [String] = [], pages: [String] = []
         var ran: [(String, String)] = []
         var sw: [(String, String)] = []
+        var vls: [Int] = []
         for e in r.events {
             switch e.event {
             case .rareFind(let i): if !rare.contains(i) { rare.append(i) }
@@ -165,6 +170,7 @@ public extension Engine {
             case .ranOut(let a, let m): ran.append((a, m))
             case .pageCompleted(let p): pages.append(p)
             case .switchedActivity(let a, let b): sw.append((a, b))
+            case .valleyLevelUp(let l): vls.append(l)
             default: break
             }
         }
@@ -176,7 +182,7 @@ public extension Engine {
             clockAdjusted: r.clockWentBackward || r.debtPaidSeconds > 0,
             gained: gained, consumed: r.consumed.map { ItemQty(item: $0.key, qty: $0.value) }.sorted { $0.qty > $1.qty },
             xp: r.xp, levels: levels, rareFinds: rare, discoveries: disc, unlockedActivities: unl, masteryUps: mast,
-            finishedCrafts: fin, ranOut: ran, switched: sw, pagesCompleted: pages, nextUnlock: next, suggestion: suggestion(s))
+            finishedCrafts: fin, ranOut: ran, switched: sw, pagesCompleted: pages, renown: r.renown, valleyLevels: vls, nextUnlock: next, suggestion: suggestion(s))
     }
 
     /// Snapshot of levels, taken before advancing, so the summary can show "Fishing 11 → 13".
@@ -222,4 +228,29 @@ public extension Engine {
         }
         return Projection(offlineCapAt: capAt, queueDoneAt: queueDone, stopsAt: stops)
     }
+}
+
+// MARK: - Valley board
+
+public extension Engine {
+    /// Whether a board cell is visible yet. The board starts with a handful of tiles and grows:
+    /// buildings show once they're the next goal (or restored), zones once open or about to open,
+    /// decorative tiles after a number of restorations.
+    func isRevealed(_ cell: BoardDef.Cell, _ s: GameState) -> Bool {
+        switch cell.kind {
+        case .building(let id):
+            guard let b = content.buildingByID[id] else { return false }
+            return s.isRestored(id) || requirementsMet(b.requires, s) == nil
+        case .zone(let z):
+            guard let by = content.zoneByID[z]?.unlockedBy else { return true }
+            guard let b = content.buildingByID[by] else { return false }
+            return s.isRestored(by) || requirementsMet(b.requires, s) == nil
+        case .decor:
+            return content.buildings.filter { s.isRestored($0.id) }.count >= (cell.reveal ?? 0)
+        case .empty:
+            return false
+        }
+    }
+
+    func revealedCells(_ s: GameState) -> [BoardDef.Cell] { content.board.cells.filter { isRevealed($0, s) } }
 }

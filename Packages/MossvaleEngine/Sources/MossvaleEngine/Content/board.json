@@ -1,11 +1,195 @@
 {
- "comment": "Valley board, back row first. Each row is drawn as offset hex rows; odd rows are shifted half a tile. Entries: building:<id>, zone:<id>, tile:<art suffix>, or empty string for a gap.",
- "rows": [
-  ["building:lighthouse_dock", "tile:lake", "tile:hills", "zone:quarry", "tile:hills"],
-  ["tile:forest", "building:festival_square", "building:greenhouse", "building:workshop"],
-  ["zone:old_woods", "building:footbridge", "zone:mill_creek", "building:mill", "building:smokehouse"],
-  ["tile:forest", "zone:meadow_corral", "building:stable", "building:market"],
-  ["tile:meadow", "building:apiary", "zone:farmhouse_kitchen", "building:bakery", "building:garden_plots"],
-  ["tile:forest", "zone:garden_plots", "tile:meadow", "tile:lake"]
+ "comment": "Valley board in offset hex rows (odd rows shifted half a tile right). 'at' = [row, col]. Buildings appear when they become available (the next goal) or restored; zones appear when open or when the building that opens them appears; decorative tiles appear once 'reveal' buildings are restored. So the board starts small and grows.",
+ "cells": [
+  {
+   "at": [
+    4,
+    2
+   ],
+   "cell": "zone:farmhouse_kitchen"
+  },
+  {
+   "at": [
+    4,
+    3
+   ],
+   "cell": "zone:garden_plots"
+  },
+  {
+   "at": [
+    3,
+    1
+   ],
+   "cell": "zone:mill_creek"
+  },
+  {
+   "at": [
+    3,
+    2
+   ],
+   "cell": "building:garden_plots"
+  },
+  {
+   "at": [
+    5,
+    2
+   ],
+   "cell": "tile:meadow",
+   "reveal": 0
+  },
+  {
+   "at": [
+    2,
+    1
+   ],
+   "cell": "building:footbridge"
+  },
+  {
+   "at": [
+    2,
+    0
+   ],
+   "cell": "zone:old_woods"
+  },
+  {
+   "at": [
+    1,
+    0
+   ],
+   "cell": "tile:forest",
+   "reveal": 1
+  },
+  {
+   "at": [
+    2,
+    2
+   ],
+   "cell": "building:workshop"
+  },
+  {
+   "at": [
+    1,
+    2
+   ],
+   "cell": "zone:quarry"
+  },
+  {
+   "at": [
+    0,
+    2
+   ],
+   "cell": "tile:hills",
+   "reveal": 3
+  },
+  {
+   "at": [
+    3,
+    3
+   ],
+   "cell": "building:mill"
+  },
+  {
+   "at": [
+    5,
+    1
+   ],
+   "cell": "building:stable"
+  },
+  {
+   "at": [
+    4,
+    1
+   ],
+   "cell": "zone:meadow_corral"
+  },
+  {
+   "at": [
+    6,
+    2
+   ],
+   "cell": "tile:forest",
+   "reveal": 4
+  },
+  {
+   "at": [
+    5,
+    3
+   ],
+   "cell": "building:bakery"
+  },
+  {
+   "at": [
+    6,
+    3
+   ],
+   "cell": "tile:lake",
+   "reveal": 5
+  },
+  {
+   "at": [
+    4,
+    4
+   ],
+   "cell": "building:market"
+  },
+  {
+   "at": [
+    3,
+    0
+   ],
+   "cell": "building:apiary"
+  },
+  {
+   "at": [
+    2,
+    3
+   ],
+   "cell": "building:smokehouse"
+  },
+  {
+   "at": [
+    1,
+    3
+   ],
+   "cell": "tile:forest",
+   "reveal": 8
+  },
+  {
+   "at": [
+    2,
+    4
+   ],
+   "cell": "tile:hills",
+   "reveal": 8
+  },
+  {
+   "at": [
+    5,
+    4
+   ],
+   "cell": "building:greenhouse"
+  },
+  {
+   "at": [
+    1,
+    1
+   ],
+   "cell": "building:lighthouse_dock"
+  },
+  {
+   "at": [
+    0,
+    1
+   ],
+   "cell": "tile:lake",
+   "reveal": 10
+  },
+  {
+   "at": [
+    3,
+    4
+   ],
+   "cell": "building:festival_square"
+  }
  ]
 }

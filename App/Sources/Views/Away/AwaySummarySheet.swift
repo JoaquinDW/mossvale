@@ -45,6 +45,21 @@ struct AwaySummarySheet: View {
                     }
                 }
 
+                if summary.renown > 0 {
+                    HStack(spacing: 12) {
+                        GameIcon(name: "ui_tab_valley", fallback: "shield.fill", size: 40)
+                        VStack(alignment: .leading, spacing: 2) {
+                            if let top = summary.valleyLevels.max() {
+                                Text(L("reward.valleyup", top)).font(.headline).foregroundStyle(Brand.Palette.ink)
+                            }
+                            Text(L("reward.renown", summary.renown)).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.honey)
+                        }
+                        Spacer()
+                    }
+                    .padding(10)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Brand.Palette.wheat.opacity(0.35)))
+                }
+
                 if !summary.gained.isEmpty {
                     section(L("away.gathered")) {
                         FlowLayout(spacing: 8) {
@@ -68,7 +83,7 @@ struct AwaySummarySheet: View {
                             if !summary.finishedCrafts.isEmpty {
                                 line("ui_chest", "checkmark.circle.fill", L("toast.crafted", Set(summary.finishedCrafts).map(store.activityName).joined(separator: ", ")))
                             }
-                            if !summary.masteryUps.isEmpty { line("ui_star", "star.fill", L("away.mastery", summary.masteryUps.count)) }
+                            if !summary.masteryUps.isEmpty { line("ui_star", "star.fill", (summary.masteryUps.count == 1 ? L("away.mastery.one") : L("away.mastery", summary.masteryUps.count))) }
                         }
                     }
                 }

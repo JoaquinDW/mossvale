@@ -24,8 +24,20 @@ public struct BuildingProgress: Codable, Equatable, Sendable {
     public var coinsDeposited: Int = 0
     public var restored: Bool = false
     public var restoredAt: Date?
-    public init(deposited: [String: Int] = [:], coinsDeposited: Int = 0, restored: Bool = false, restoredAt: Date? = nil) {
+    /// 0 = ruined, 1 = restored, 2…5 = upgraded.
+    public var level: Int = 0
+    public init(deposited: [String: Int] = [:], coinsDeposited: Int = 0, restored: Bool = false, restoredAt: Date? = nil, level: Int? = nil) {
         self.deposited = deposited; self.coinsDeposited = coinsDeposited; self.restored = restored; self.restoredAt = restoredAt
+        self.level = level ?? (restored ? 1 : 0)
+    }
+    enum CodingKeys: String, CodingKey { case deposited, coinsDeposited, restored, restoredAt, level }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        deposited = try c.decodeIfPresent([String: Int].self, forKey: .deposited) ?? [:]
+        coinsDeposited = try c.decodeIfPresent(Int.self, forKey: .coinsDeposited) ?? 0
+        restored = try c.decodeIfPresent(Bool.self, forKey: .restored) ?? false
+        restoredAt = try c.decodeIfPresent(Date.self, forKey: .restoredAt)
+        level = try c.decodeIfPresent(Int.self, forKey: .level) ?? (restored ? 1 : 0)
     }
 }
 
@@ -65,6 +77,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public var totalActions: Int = 0
     /// Lifetime amount obtained per item (drives collection stars).
     public var lifetime: [String: Int] = [:]
+    /// Valley renown: earned by everything you do; drives the Valley level.
+    public var renown: Int = 0
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -82,7 +96,7 @@ public struct GameState: Codable, Equatable, Sendable {
     enum CodingKeys: String, CodingKey {
         case version, contentVersion, farmerName, createdAt, lastSimulatedAt, timeDebt, seed, rngCounter, coins, skillXP,
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
-             claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime
+             claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -114,6 +128,7 @@ public struct GameState: Codable, Equatable, Sendable {
         boostUntil = try c.decodeIfPresent(Date.self, forKey: .boostUntil)
         totalActions = try v(.totalActions, 0)
         lifetime = try v(.lifetime, [:])
+        renown = try v(.renown, 0)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }

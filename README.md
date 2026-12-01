@@ -13,7 +13,7 @@ A cozy, offline-first idle game for iPhone: restore a forgotten valley by farmin
 | `Shared/` | The snapshot the app writes for widgets (App Group). |
 | `Config/Brand.xcconfig`, `App/Sources/Brand/` | **Branding single source of truth**: name and bundle IDs (xcconfig), palette and fonts (`Brand.swift`), all UI copy in EN/ES (`Copy.swift`, `{brand}` token). |
 | `art/` | Higgsfield prompts (`prompts.md`), credit log (`CREDITS.md`), generated art (`generated/`), icon sheets and raw tiles (`source/`), rejected cozy direction (`archive_cozy/`). |
-| `tools/` | `gen_content.py` (effort-based economy generator), `hf_generate.py` (budgeted Higgsfield batches), `slice_sheet.py` (icon sheets → icons), `import_art.py` (art → asset catalogs), `make_sounds.py` (placeholder audio). |
+| `tools/` | `gen_content.py` (effort-based economy generator), `hf_generate.py` (budgeted Higgsfield batches), `slice_sheet.py` (icon sheets → icons), `slice_poses.py` (character pose sheets → pose sprites on one shared canvas), `import_art.py` (art → asset catalogs), `hf_audio.py` (Seed Audio sounds; raw takes in `art/source/audio`). |
 | `docs/` | `RESEARCH.md` (reference study), `balance_report.md` (output of the 30-day simulation). |
 
 ## Build and run
@@ -28,7 +28,7 @@ open Mossvale.xcodeproj
 
 Run the **Mossvale** scheme on an iPhone simulator. The scheme uses `App/Resources/Mossvale.storekit`, so the Pro purchase, cosmetics and tips can be tested locally.
 
-Debug aid: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet).
+Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet), or `-MVAnimatorGallery` to see every skill's activity vignette at once.
 
 ## Engine tests and the balance simulation
 
@@ -54,4 +54,4 @@ cd Packages/MossvaleEngine && swift test
 - iCloud backup: add the iCloud (CloudKit) capability with `ICLOUD_CONTAINER`, the Push Notifications capability and the `remote-notification` background mode, then set `ENABLE_ICLOUD = YES`. Until then saves are local-only (the toggle is there, the sync is off).
 - Create the in-app purchases in App Store Connect with the IDs in `Brand.Product` (`<bundle id>.pro`, `.cosmetic.autumn`, `.cosmetic.meadow`, `.tip.small/medium/large`).
 - Verify that the name is available (App Store, trademarks, domains) before launch. Renaming = `APP_DISPLAY_NAME` + `BUNDLE_ID` in the xcconfig.
-- Replace placeholder audio in `App/Resources/Audio` (same file names).
+- Audio: UI sounds and two ambient loops come from Seed Audio (`tools/hf_audio.py`); zones without their own loop use the farm loop. Replace any file in `App/Resources/Audio` keeping its name.

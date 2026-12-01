@@ -446,6 +446,7 @@ extension GameStore {
         switch s {
         case .deliver(let r): return L("sug.deliver", villagerName(content.requestByID[r]?.villager ?? ""))
         case .restore(let b): return L("sug.restore", buildingName(b))
+        case .upgrade(let b): return L("sug.upgrade", buildingName(b), engine.buildingLevel(b, state!) + 1)
         case .gatherFor(let b, let i, let n, _): return L("sug.gather.building", n.formatted(), itemName(i), buildingName(b))
         case .gatherForRequest(let r, let i, let n, _): return L("sug.gather.request", n.formatted(), itemName(i), villagerName(content.requestByID[r]?.villager ?? ""))
         case .craftFor(_, _, let i, let n, _): return L("sug.craft", n.formatted(), itemName(i))
@@ -457,7 +458,7 @@ extension GameStore {
     func suggestionArt(_ s: Suggestion) -> String {
         switch s {
         case .deliver(let r): return "villager_\(content.requestByID[r]?.villager ?? "")"
-        case .restore(let b): return buildingTileArt(b, restored: true)
+        case .restore(let b), .upgrade(let b): return buildingTileArt(b, restored: true)
         case .gatherFor(_, let i, _, _), .gatherForRequest(_, let i, _, _), .craftFor(_, _, let i, _, _): return "item_\(i)"
         case .train(_, let a, _): return content.activityByID[a].map { "item_\($0.primaryOutput)" } ?? ""
         case .pickActivity: return "char_farmer_idle"

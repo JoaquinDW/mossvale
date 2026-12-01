@@ -49,33 +49,32 @@ struct WelcomeView: View {
     }
 }
 
-/// The board drawn from board.json without a save (welcome, marketing). All buildings in one state.
+/// The whole board from board.json without a save (welcome screen): the valley as it could be.
 struct StaticBoard: View {
     @Environment(GameStore.self) private var store
     var restored: Bool
     var body: some View {
-        let rows = store.content.board.rows
-        let cols = CGFloat(rows.map(\.count).max() ?? 5)
+        let cells = store.content.board.cells
+        let box = BoardLayout.bounds(cells)
         GeometryReader { g in
-            let w = g.size.width / (cols * 0.9 + 0.15)
+            let w = g.size.width / box.width
             ZStack(alignment: .topLeading) {
-                ForEach(Array(rows.enumerated()), id: \.offset) { r, row in
-                    ForEach(Array(row.enumerated()), id: \.offset) { c, raw in
-                        Group {
-                            switch BoardDef.parse(raw) {
-                            case .building(let id): ArtImage(name: store.buildingTileArt(id, restored: restored))
-                            case .zone(let z): ArtImage(name: "zone_\(z)")
-                            case .decor(let n): ArtImage(name: "tile_\(n)")
-                            case .empty: Color.clear
-                            }
+                ForEach(cells, id: \.at) { c in
+                    let p = BoardLayout.unit(c)
+                    Group {
+                        switch c.kind {
+                        case .building(let id): ArtImage(name: store.buildingTileArt(id, restored: restored))
+                        case .zone(let z): ArtImage(name: "zone_\(z)")
+                        case .decor(let n): ArtImage(name: "tile_\(n)")
+                        case .empty: Color.clear
                         }
-                        .frame(width: w, height: w)
-                        .offset(x: CGFloat(c) * w * 0.9 + (r % 2 == 1 ? w * 0.45 : 0), y: CGFloat(r) * w * 0.5)
-                        .zIndex(Double(r))
                     }
+                    .frame(width: w, height: w)
+                    .offset(x: (p.x - box.minX) * w, y: (p.y - box.minY) * w)
+                    .zIndex(Double(c.row))
                 }
             }
         }
-        .aspectRatio((cols * 0.9 + 0.15) / (CGFloat(rows.count - 1) * 0.5 + 1), contentMode: .fit)
+        .aspectRatio(box.width / box.height, contentMode: .fit)
     }
 }

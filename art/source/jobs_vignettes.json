@@ -1,0 +1,129 @@
+[
+ {
+  "name": "vignette_farming",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a freshly hoed bed of dark soil with a few young turnip leaves sprouting, a wooden fence and green hedge behind, grass around."
+ },
+ {
+  "name": "vignette_fishing",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is the clear water of a creek filling the left half, gentle ripples, reeds and mossy stones at the water edge, a grassy bank on the right."
+ },
+ {
+  "name": "vignette_foraging",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a lush berry bush and wild herbs with a few mushrooms at its foot, at the edge of a sunlit forest, ferns behind."
+ },
+ {
+  "name": "vignette_woodcutting",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a wide tree stump with a log standing on it ready to be split, a few wood chips on the ground, tall trunks of an old forest behind."
+ },
+ {
+  "name": "vignette_mining",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a large grey boulder with streaks of copper ore, small rock chips on the ground, the wall of a stone quarry behind."
+ },
+ {
+  "name": "vignette_cooking",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a black iron cooking pot hanging over a small crackling campfire on a ring of stones, a rustic farmhouse kitchen wall with shelves of jars behind."
+ },
+ {
+  "name": "vignette_crafting",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a sturdy wooden workbench with an anvil-like block, a few planks and tools on it, a timber workshop wall with hanging tools behind."
+ },
+ {
+  "name": "vignette_husbandry",
+  "model": "gpt_image_2_5",
+  "params": {
+   "quality": "medium",
+   "resolution": "1k",
+   "aspect_ratio": "1:1",
+   "background": "opaque"
+  },
+  "refs": [
+   "art/generated/zone_mill_creek.png"
+  ],
+  "prompt": "Square close-up scene painting used as the round background of a small activity vignette in a mobile idle farming game. Seen from a low three-quarter angle, like a camera standing a few metres away. Full bleed, the painting fills the whole square, no border, no frame, no hex tile, no earth base, no people, no animals unless stated, no text. Keep the right third of the picture as open, plain ground where a character will be drawn later, and put the work spot described below in the centre-left. Edges can be simple because the image will be cropped to a circle. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. The scene: the work spot is a patch of straw-covered ground with two brown hens pecking and a wooden feed trough, a small red chicken coop and fence behind."
+ },
+ {
+  "name": "sheet_farmer_poses",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "3:2",
+   "background": "transparent"
+  },
+  "refs": [
+   "art/generated/char_farmer_idle.png"
+  ],
+  "prompt": "Character sprite sheet for a mobile idle farming game: the SAME young farmer as the reference image (straw hat, green work jacket, white shirt, brown trousers, boots, canvas shoulder bag), drawn eight times in a clean 4 columns by 2 rows grid, each pose centred in its cell, full body from hat to boots, all at the same scale, every pose turned in three-quarter view facing LEFT, with generous empty space between poses. Transparent background, no ground, no shadows, no props other than the tool, no text, no labels. Highly detailed hand-painted digital game art, semi-realistic, rich natural colours, soft warm daylight, in exactly the same painting style, palette and level of detail as the reference image. Row 1, left to right: 1) hoeing the soil, both hands on a long wooden hoe raised over the shoulder; 2) fishing, holding a bamboo fishing rod forward with both hands, the line hanging down; 3) foraging, crouching with one knee down, reaching forward with one hand, a wicker basket on the other arm; 4) woodcutting, swinging a wood axe raised high above the shoulder with both hands. Row 2, left to right: 5) mining, a pickaxe raised high with both hands; 6) cooking, stirring with a long wooden spoon held in front at waist height; 7) crafting, a carpenter's hammer raised in one hand, the other hand forward as if holding a plank; 8) feeding animals, scattering grain from a small sack with one hand thrown forward."
+ }
+]

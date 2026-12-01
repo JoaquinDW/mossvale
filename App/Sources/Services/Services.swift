@@ -234,7 +234,7 @@ enum Notifier {
     private func sound(_ name: String) {
         if players[name] == nil, let url = Bundle.main.url(forResource: name, withExtension: "wav") ?? Bundle.main.url(forResource: name, withExtension: "caf") {
             players[name] = try? AVAudioPlayer(contentsOf: url)
-            players[name]?.volume = 0.5
+            players[name]?.volume = 0.7
         }
         players[name]?.currentTime = 0
         players[name]?.play()
@@ -243,14 +243,16 @@ enum Notifier {
     /// Soft zone loop while the app is open. Missing files are simply silent.
     func setAmbient(_ zone: String?) {
         guard settings.ambientSound, let zone else { ambient?.stop(); ambientName = nil; return }
-        let name = "amb_\(zone)"
+        // Zones without their own loop share the farm one.
+        let own = "amb_\(zone)"
+        let name = Bundle.main.url(forResource: own, withExtension: "m4a") != nil ? own : "amb_garden_plots"
         guard name != ambientName else { return }
         ambient?.stop()
         ambientName = name
-        guard let url = Bundle.main.url(forResource: name, withExtension: "m4a") ?? Bundle.main.url(forResource: name, withExtension: "wav") else { ambient = nil; return }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "m4a") else { ambient = nil; return }
         ambient = try? AVAudioPlayer(contentsOf: url)
         ambient?.numberOfLoops = -1
-        ambient?.volume = 0.25
+        ambient?.volume = 0.35
         ambient?.play()
     }
 

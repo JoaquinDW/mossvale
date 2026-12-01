@@ -1,0 +1,383 @@
+{
+ "thresholds": [
+  0,
+  40,
+  145,
+  305,
+  520,
+  785,
+  1100,
+  1465,
+  1875,
+  2330,
+  2830,
+  3380,
+  3970,
+  4600,
+  5275,
+  5995,
+  6755,
+  7560,
+  8400,
+  9285,
+  10210,
+  11175,
+  12175,
+  13220,
+  14305,
+  15425,
+  16585,
+  17785,
+  19025,
+  20300,
+  21615,
+  22965,
+  24355,
+  25780,
+  27245,
+  28745,
+  30285,
+  31860,
+  33470,
+  35120
+ ],
+ "points": {
+  "skillLevel": 5,
+  "discovery": 10,
+  "star": 5,
+  "page": 100,
+  "friendship": 25,
+  "requestBase": 20,
+  "requestPerOrder": 15,
+  "restorePerOrder": 100,
+  "upgradePerLevel": 30
+ },
+ "rewards": [
+  {
+   "level": 2,
+   "reward": {
+    "type": "coins",
+    "amount": 100
+   }
+  },
+  {
+   "level": 3,
+   "reward": {
+    "type": "coins",
+    "amount": 190
+   }
+  },
+  {
+   "level": 4,
+   "reward": {
+    "type": "coins",
+    "amount": 325
+   }
+  },
+  {
+   "level": 5,
+   "reward": {
+    "type": "coins",
+    "amount": 475
+   }
+  },
+  {
+   "level": 5,
+   "effect": {
+    "type": "requestSlots",
+    "value": 1
+   }
+  },
+  {
+   "level": 6,
+   "reward": {
+    "type": "coins",
+    "amount": 625
+   }
+  },
+  {
+   "level": 7,
+   "reward": {
+    "type": "coins",
+    "amount": 825
+   }
+  },
+  {
+   "level": 8,
+   "reward": {
+    "type": "coins",
+    "amount": 1025
+   }
+  },
+  {
+   "level": 9,
+   "reward": {
+    "type": "coins",
+    "amount": 1250
+   }
+  },
+  {
+   "level": 10,
+   "reward": {
+    "type": "coins",
+    "amount": 1500
+   }
+  },
+  {
+   "level": 10,
+   "effect": {
+    "type": "xpBonus",
+    "skill": "all",
+    "value": 0.02
+   }
+  },
+  {
+   "level": 11,
+   "reward": {
+    "type": "coins",
+    "amount": 1775
+   }
+  },
+  {
+   "level": 12,
+   "reward": {
+    "type": "coins",
+    "amount": 2050
+   }
+  },
+  {
+   "level": 13,
+   "reward": {
+    "type": "coins",
+    "amount": 2350
+   }
+  },
+  {
+   "level": 14,
+   "reward": {
+    "type": "coins",
+    "amount": 2675
+   }
+  },
+  {
+   "level": 15,
+   "reward": {
+    "type": "coins",
+    "amount": 3000
+   }
+  },
+  {
+   "level": 15,
+   "effect": {
+    "type": "requestSlots",
+    "value": 1
+   }
+  },
+  {
+   "level": 16,
+   "reward": {
+    "type": "coins",
+    "amount": 3350
+   }
+  },
+  {
+   "level": 17,
+   "reward": {
+    "type": "coins",
+    "amount": 3700
+   }
+  },
+  {
+   "level": 18,
+   "reward": {
+    "type": "coins",
+    "amount": 4075
+   }
+  },
+  {
+   "level": 19,
+   "reward": {
+    "type": "coins",
+    "amount": 4475
+   }
+  },
+  {
+   "level": 20,
+   "reward": {
+    "type": "coins",
+    "amount": 4875
+   }
+  },
+  {
+   "level": 20,
+   "effect": {
+    "type": "xpBonus",
+    "skill": "all",
+    "value": 0.02
+   }
+  },
+  {
+   "level": 21,
+   "reward": {
+    "type": "coins",
+    "amount": 5300
+   }
+  },
+  {
+   "level": 22,
+   "reward": {
+    "type": "coins",
+    "amount": 5750
+   }
+  },
+  {
+   "level": 23,
+   "reward": {
+    "type": "coins",
+    "amount": 6200
+   }
+  },
+  {
+   "level": 24,
+   "reward": {
+    "type": "coins",
+    "amount": 6650
+   }
+  },
+  {
+   "level": 25,
+   "reward": {
+    "type": "coins",
+    "amount": 7150
+   }
+  },
+  {
+   "level": 25,
+   "effect": {
+    "type": "sellBonus",
+    "value": 0.05
+   }
+  },
+  {
+   "level": 26,
+   "reward": {
+    "type": "coins",
+    "amount": 7625
+   }
+  },
+  {
+   "level": 27,
+   "reward": {
+    "type": "coins",
+    "amount": 8125
+   }
+  },
+  {
+   "level": 28,
+   "reward": {
+    "type": "coins",
+    "amount": 8650
+   }
+  },
+  {
+   "level": 29,
+   "reward": {
+    "type": "coins",
+    "amount": 9200
+   }
+  },
+  {
+   "level": 30,
+   "reward": {
+    "type": "coins",
+    "amount": 9725
+   }
+  },
+  {
+   "level": 30,
+   "effect": {
+    "type": "xpBonus",
+    "skill": "all",
+    "value": 0.02
+   }
+  },
+  {
+   "level": 31,
+   "reward": {
+    "type": "coins",
+    "amount": 10300
+   }
+  },
+  {
+   "level": 32,
+   "reward": {
+    "type": "coins",
+    "amount": 10850
+   }
+  },
+  {
+   "level": 33,
+   "reward": {
+    "type": "coins",
+    "amount": 11450
+   }
+  },
+  {
+   "level": 34,
+   "reward": {
+    "type": "coins",
+    "amount": 12050
+   }
+  },
+  {
+   "level": 35,
+   "reward": {
+    "type": "coins",
+    "amount": 12650
+   }
+  },
+  {
+   "level": 35,
+   "effect": {
+    "type": "speedBonus",
+    "skill": "all",
+    "value": 0.03
+   }
+  },
+  {
+   "level": 36,
+   "reward": {
+    "type": "coins",
+    "amount": 13275
+   }
+  },
+  {
+   "level": 37,
+   "reward": {
+    "type": "coins",
+    "amount": 13900
+   }
+  },
+  {
+   "level": 38,
+   "reward": {
+    "type": "coins",
+    "amount": 14550
+   }
+  },
+  {
+   "level": 39,
+   "reward": {
+    "type": "coins",
+    "amount": 15200
+   }
+  },
+  {
+   "level": 40,
+   "reward": {
+    "type": "coins",
+    "amount": 15875
+   }
+  }
+ ]
+}

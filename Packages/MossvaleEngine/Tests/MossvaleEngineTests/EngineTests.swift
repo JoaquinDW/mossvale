@@ -21,7 +21,7 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(c.requests.count, 40)
         XCTAssertEqual(c.xpTable.maxLevel, 99)
         // every building and zone appears on the valley board exactly once
-        let cells = c.board.rows.flatMap { $0 }.map(BoardDef.parse)
+        let cells = c.board.cells.map(\.kind)
         for b in c.buildings { XCTAssertEqual(cells.filter { $0 == .building(b.id) }.count, 1, b.id) }
         for z in c.zones { XCTAssertEqual(cells.filter { $0 == .zone(z.id) }.count, 1, z.id) }
     }
@@ -63,6 +63,28 @@ final class EngineTests: XCTestCase {
         c.buildings.forEach { $0.cost.items.forEach { needed.insert($0.item) } }
         c.activities.forEach { $0.inputs.forEach { needed.insert($0.item) } }
         for i in needed { XCTAssertNotNil(c.producers[i], "nothing produces \(i)") }
+    }
+
+    func testBoardStartsSmallAndGrowsConnected() {
+        let c = Self.content
+        var s = newGame()
+        let start = Set(engine.revealedCells(s).map(\.cell))
+        XCTAssertEqual(start, ["zone:farmhouse_kitchen", "zone:garden_plots", "zone:mill_creek", "building:garden_plots", "tile:meadow"])
+        var previous = start.count
+        for b in c.buildings {
+            let shown = engine.revealedCells(s)
+            let pos = Set(shown.map { "\($0.row),\($0.col)" })
+            XCTAssertEqual(pos.count, shown.count, "two tiles on one spot")
+            for cell in shown where shown.count > 1 {
+                let touching = BoardDef.neighbors(row: cell.row, col: cell.col).contains { pos.contains("\($0.0),\($0.1)") }
+                XCTAssertTrue(touching, "\(cell.cell) floats alone after \(b.order - 1) restorations")
+            }
+            s.buildings[b.id] = BuildingProgress(restored: true)
+            let now = engine.revealedCells(s).count
+            if b.id != c.buildings.last?.id { XCTAssertGreaterThan(now, previous, "restoring \(b.id) should reveal something") }
+            previous = now
+        }
+        XCTAssertEqual(previous, c.board.cells.count, "everything visible at the end")
     }
 
     func testXPTable() {
@@ -196,7 +218,10 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(Set(active), ["tomas_1", "marisol_1"])
         s.inventory["turnip"] = 5
         let r = try engine.deliver("tomas_1", &s, at: t0)
-        XCTAssertEqual(s.coins, Self.content.requestByID["tomas_1"]!.rewards.coins)
+        // request coins, plus any Valley level reward the renown from this delivery unlocked
+        let valleyCoins = Self.content.valley!.rewards.filter { $0.level <= engine.valleyLevel(s) && $0.reward?.type == "coins" }.compactMap { $0.reward?.amount }.reduce(0, +)
+        XCTAssertEqual(s.coins, Self.content.requestByID["tomas_1"]!.rewards.coins + valleyCoins)
+        XCTAssertGreaterThan(s.renown, 0)
         XCTAssertEqual(s.count("turnip"), 0)
         XCTAssertTrue(r.events.contains { $0.event == .requestCompleted("tomas_1") })
         XCTAssertEqual(engine.friendshipLevel("tomas", s), 1)
@@ -216,7 +241,9 @@ final class EngineTests: XCTestCase {
         try engine.contribute("garden_plots", &s, at: t0)
         XCTAssertTrue(s.isRestored("garden_plots"))
         XCTAssertEqual(s.count("turnip"), turnips - (turnips - turnips / 2))
-        XCTAssertEqual(s.coins, 100 - garden.cost.coins)
+        let valleyCoins = Self.content.valley!.rewards.filter { $0.level <= engine.valleyLevel(s) && $0.reward?.type == "coins" }.compactMap { $0.reward?.amount }.reduce(0, +)
+        XCTAssertEqual(s.coins, 100 - garden.cost.coins + valleyCoins)
+        XCTAssertEqual(engine.buildingLevel("garden_plots", s), 1)
         // Footbridge opens Old Woods
         let bridge = Self.content.buildingByID["footbridge"]!
         for c in bridge.cost.items { s.inventory[c.item] = c.qty }
@@ -225,6 +252,35 @@ final class EngineTests: XCTestCase {
         XCTAssertTrue(r.events.contains { $0.event == .buildingRestored("footbridge") })
         XCTAssertTrue(r.events.contains { $0.event == .activityUnlocked("chop_pine_log") })
         XCTAssertNoThrow(try engine.startGathering("chop_pine_log", &s))
+    }
+
+    func testBuildingUpgradeAddsBonusAndRenown() throws {
+        var s = newGame()
+        s.buildings["garden_plots"] = BuildingProgress(restored: true)
+        let garden = Self.content.buildingByID["garden_plots"]!
+        let a = Self.content.activityByID["grow_turnip"]!
+        let before = engine.actionDuration(a, s)
+        let up = engine.nextUpgrade(garden, s)!
+        XCTAssertEqual(up.level, 2)
+        XCTAssertFalse(engine.canUpgrade(garden, s))
+        for c in up.cost.items { s.inventory[c.item] = c.qty }
+        s.coins = up.cost.coins
+        let r = try engine.upgrade("garden_plots", &s, at: t0)
+        XCTAssertTrue(r.events.contains { $0.event == .buildingUpgraded(building: "garden_plots", level: 2) })
+        XCTAssertEqual(engine.buildingLevel("garden_plots", s), 2)
+        XCTAssertLessThan(engine.actionDuration(a, s), before)
+        XCTAssertGreaterThan(s.renown, 0)
+        XCTAssertEqual(engine.maxBuildingLevel(garden), 5)
+    }
+
+    func testValleyLevelsAndRates() {
+        var s = newGame()
+        XCTAssertEqual(engine.valleyLevel(s), 1)
+        s.renown = Self.content.valley!.thresholds[4]
+        XCTAssertEqual(engine.valleyLevel(s), 5)
+        XCTAssertEqual(engine.requestSlots(s), Self.content.balance.baseRequestSlots + 1, "level 5 adds a request slot")
+        let a = Self.content.activityByID["fish_minnow"]!
+        XCTAssertEqual(engine.itemsPerHour(a, s), 3600 / engine.actionDuration(a, s), accuracy: 0.001)
     }
 
     func testFeedRunsOutThenFarmerGrowsMore() throws {

@@ -36,8 +36,13 @@ def args_for(job):
     return a
 
 def cost(job):
-    p = subprocess.run(["higgsfield", "generate", "cost", job["model"], "--prompt", "x", *args_for(job)], capture_output=True, text=True)
-    return float(p.stdout.strip().split()[0])
+    # Estimate with the real prompt: some models (e.g. audio) price by prompt length.
+    for _ in range(3):   # the cost endpoint occasionally returns nothing; retry before giving up
+        p = subprocess.run(["higgsfield", "generate", "cost", job["model"], "--prompt", job["prompt"], *args_for(job)], capture_output=True, text=True)
+        out = p.stdout.strip().split()
+        if out:
+            return float(out[0])
+    raise RuntimeError(f"no cost for {job['name']}: {p.stderr[-200:]}")
 
 def run(job):
     cmd = ["higgsfield", "generate", "create", job["model"], "--prompt", job["prompt"], *args_for(job), "--wait", "--wait-timeout", "20m", "--json"]
