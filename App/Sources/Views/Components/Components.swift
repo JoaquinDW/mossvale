@@ -438,6 +438,15 @@ extension GameStore {
         case "requestSlots": return L("unlock.slots", Int(u.value ?? 1))
         case "sellBonus": return L("unlock.sell", pct(u.value))
         case "cosmetic": return L("unlock.cosmetic", t(content.cosmetics.first { $0.id == u.id }?.name))
+        case "doubleChance": return L("unlock.double", GameStore.percent(u.value ?? 0), skillName(u.skill ?? "all"))
+        case "rareFind": return L("unlock.rare", GameStore.percent(u.value ?? 0))
+        case "gearDrop": return L("unlock.gearDrop", GameStore.percent(u.value ?? 0))
+        case "dropLuck": return L("unlock.dropLuck", GameStore.percent(u.value ?? 0))
+        case "craftLuck": return L("unlock.craftLuck", GameStore.percent(u.value ?? 0))
+        case "craftIlvl": return L("unlock.craftIlvl", Int(u.value ?? 0))
+        case "giftChance": return L("unlock.giftChance", GameStore.percent(u.value ?? 0))
+        case "bagSize": return L("unlock.bagSize", Int(u.value ?? 0))
+        case "offlineHours": return L("unlock.offline", Int(u.value ?? 0))
         default: return t(u.text)
         }
     }

@@ -7,7 +7,7 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CONTENT_VERSION = 3  # 2: villager gifts, 3: gear
+CONTENT_VERSION = 4  # 2: villager gifts, 3: gear, 4: talents
 
 def L(en, es): return {"en": en, "es": es}
 
@@ -530,6 +530,59 @@ gbase("clover_charm", "charm", L("Pressed clover", "Trébol prensado"), ["foragi
 gbase("honey_amulet", "charm", L("Honey amulet", "Amuleto de miel"), ["husbandry", "cooking"], "double", 22, 300, [("beeswax", 4), ("honey", 6)])
 gbase("moonstone_pendant", "charm", L("Moonstone pendant", "Colgante de piedra lunar"), ["all"], "xp", 30, 500, [("moonstone", 3), ("silver_ingot", 2)])
 
+# ---------------------------------------------------------------- talent tree ("Roots of the valley")
+# Points: 1 per Valley level above 1, plus 1 each time a skill reaches a multiple of 10 (computed, never stored).
+# Five branches; a tier opens once that many points are spent in the branch. Each rank applies the node's effects once.
+# Effect types beyond the usual speedBonus / xpBonus / sellBonus: doubleChance, rareFind, gearDrop (more drops),
+# dropLuck / craftLuck (rarer pieces), craftIlvl (+item level when crafting), giftChance, bagSize, offlineHours.
+TALENTS = {"tiers": [0, 4, 9], "respecCoinsPerPoint": 60, "pointsPerValleyLevel": 1, "pointsEverySkillLevels": 10, "branches": []}
+def branch(id, name, desc, art, nodes):
+    TALENTS["branches"].append({"id": id, "name": name, "description": desc, "art": art, "nodes": nodes})
+def node(id, tier, name, ranks, effects, keystone=False):
+    d = {"id": id, "tier": tier, "name": name, "maxRank": ranks, "effects": effects}
+    if keystone: d["keystone"] = True
+    return d
+def fx(type, value, skill=None):
+    e = {"type": type, "value": value}
+    if skill: e["skill"] = skill
+    return e
+branch("harvest", L("Harvest", "Cosecha"), L("Farming and foraging", "Cultivo y recolección"), "skill_farming", [
+    node("green_hands", 0, L("Green hands", "Manos verdes"), 5, [fx("speedBonus", 0.02, "farming")]),
+    node("forager_eye", 0, L("Forager's eye", "Ojo de recolector"), 5, [fx("speedBonus", 0.02, "foraging")]),
+    node("double_furrow", 1, L("Double furrow", "Surco doble"), 5, [fx("doubleChance", 0.01, "farming")]),
+    node("generous_basket", 1, L("Generous basket", "Cesta generosa"), 5, [fx("doubleChance", 0.01, "foraging")]),
+    node("seasons", 1, L("Know the seasons", "Saber de estaciones"), 3, [fx("xpBonus", 0.03, "farming"), fx("xpBonus", 0.03, "foraging")]),
+    node("fertile_ground", 2, L("Fertile ground", "Tierra fértil"), 1, [fx("speedBonus", 0.08, "farming"), fx("speedBonus", 0.08, "foraging")], True),
+])
+branch("water", L("Water", "Agua"), L("Fishing", "Pesca"), "skill_fishing", [
+    node("steady_line", 0, L("Steady line", "Sedal firme"), 5, [fx("speedBonus", 0.02, "fishing")]),
+    node("river_lore", 0, L("River lore", "Saber del río"), 5, [fx("xpBonus", 0.02, "fishing")]),
+    node("full_net", 1, L("Full net", "Red llena"), 5, [fx("doubleChance", 0.012, "fishing")]),
+    node("glint", 1, L("A glint in the water", "Un brillo en el agua"), 5, [fx("rareFind", 0.04)]),
+    node("patience", 2, L("Fisher's patience", "Paciencia de pescador"), 1, [fx("speedBonus", 0.10, "fishing")], True),
+])
+branch("fire", L("Fire", "Fuego"), L("Cooking and crafting", "Cocina y artesanía"), "skill_cooking", [
+    node("warm_stove", 0, L("Warm stove", "Fogón tibio"), 5, [fx("speedBonus", 0.02, "cooking")]),
+    node("steady_hands", 0, L("Steady hands", "Pulso firme"), 5, [fx("speedBonus", 0.02, "crafting")]),
+    node("second_helping", 1, L("Second helping", "Repetir plato"), 5, [fx("doubleChance", 0.01, "cooking"), fx("doubleChance", 0.01, "crafting")]),
+    node("makers_luck", 1, L("Maker's luck", "Suerte de artesano"), 5, [fx("craftLuck", 0.12)]),
+    node("master_forge", 2, L("Master forge", "Forja maestra"), 1, [fx("craftIlvl", 5), fx("craftLuck", 0.25)], True),
+])
+branch("earth", L("Earth", "Tierra"), L("Woodcutting and mining", "Leñador y minería"), "skill_mining", [
+    node("sharp_edge", 0, L("Sharp edge", "Filo afilado"), 5, [fx("speedBonus", 0.02, "woodcutting")]),
+    node("good_swing", 0, L("Good swing", "Buen golpe"), 5, [fx("speedBonus", 0.02, "mining")]),
+    node("vein_and_grain", 1, L("Vein and grain", "Veta y fibra"), 5, [fx("doubleChance", 0.01, "woodcutting"), fx("doubleChance", 0.01, "mining")]),
+    node("treasure_nose", 1, L("Nose for treasure", "Olfato de tesoro"), 5, [fx("gearDrop", 0.10)]),
+    node("lucky_find", 2, L("Lucky find", "Hallazgo afortunado"), 1, [fx("dropLuck", 0.40), fx("gearDrop", 0.20)], True),
+])
+branch("home", L("Home", "Hogar"), L("Husbandry and the valley", "Granja y el valle"), "skill_husbandry", [
+    node("gentle_hand", 0, L("Gentle hand", "Mano suave"), 5, [fx("speedBonus", 0.02, "husbandry")]),
+    node("open_door", 0, L("Open door", "Puerta abierta"), 5, [fx("giftChance", 0.10)]),
+    node("big_pantry", 1, L("Big chest", "Arcón grande"), 2, [fx("bagSize", 5)]),
+    node("market_smile", 1, L("Market smile", "Sonrisa de mercado"), 5, [fx("sellBonus", 0.02)]),
+    node("long_nap", 2, L("Long nap", "Siesta larga"), 1, [fx("offlineHours", 2)], True),
+])
+
 # ---------------------------------------------------------------- requests (40)
 R = []
 def req(vid, spec, hours, xp_skill, line, req_=None, fr=15):
@@ -620,7 +673,7 @@ pets = [{"id": "otter", "name": L("Otter", "Nutria")}, {"id": "hedgehog", "name"
 def dump(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
-dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear"]})
+dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear", "talents"]})
 dump("balance.json", BAL)
 dump("skills.json", [{"id": i, "name": n, "zone": z, "symbol": s, "art": f"skill_{i}"} for i, n, z, s in skills])
 dump("zones.json", [dict(id=i, name=n, description=d, art=f"zone_{i}", ambient=f"amb_{i}", **({"unlockedBy": u} if u else {})) for i, n, d, u in zones])
@@ -635,6 +688,7 @@ dump("cosmetics.json", {"cosmetics": cosmetics, "pets": pets})
 dump("valley.json", VALLEY)
 dump("gifts.json", GIFTS)
 dump("gear.json", GEAR)
+dump("talents.json", TALENTS)
 for r in []: print(r["id"], [(i["item"], i["qty"]) for i in r["items"]], r["rewards"]["coins"], r["rewards"]["xp"][0]["amount"] if r["rewards"]["xp"] else 0)
 
 print(f"items={len(items)} activities={len(acts)} recipes={sum(1 for a in acts if a['kind']=='craft')} buildings={len(buildings)} requests={len(R)}")

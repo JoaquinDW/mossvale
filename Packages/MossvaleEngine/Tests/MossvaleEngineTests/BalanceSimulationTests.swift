@@ -87,6 +87,7 @@ final class BalanceSimulationTests: XCTestCase {
         let worn = engine.equippedSlots.compactMap { engine.equippedPiece($0, s) }
         md += "- Gear worn at day 30: \(worn.map { "\($0.base) (\(content.gear!.rarities[$0.rarity].id), ilvl \($0.ilvl))" }.joined(separator: ", ")); "
         md += "fishing speed \(Int((engine.skillStats("fishing", s).effectiveSpeed * 100).rounded()))%, farming speed \(Int((engine.skillStats("farming", s).effectiveSpeed * 100).rounded()))%; coins from salvage \(player.gearSalvaged)\n"
+        md += "- Talent points at day 30: \(engine.talentPointsEarned(s)) (spent \(engine.talentPointsSpent(s)) of \(content.talents?.branches.flatMap(\.nodes).reduce(0) { $0 + $1.maxRank } ?? 0) ranks)\n"
         md += "- Coins: \(s.coins)\n- Total active hours: \(String(format: "%.0f", activeSeconds / 3600)) (idle: \(String(format: "%.1f", idleTotal / 3600)) h)\n\n"
         md += "## Unlock spacing (meaningful unlocks, active-equivalent minutes)\n\n"
         md += "- Unlocks: \(meaningful.count)\n- Median gap: \(String(format: "%.1f", pct(0.5))) min\n"
@@ -186,6 +187,16 @@ struct SimPlayer {
         }
         if s.gearBag.count > 20 {
             for p in s.gearBag where !s.equipped.values.contains(p.id) { if let c = try? engine.salvage(p.id, &s) { gearSalvaged += c } }
+        }
+        // 0c. Spend talent points: speed first, then everything else in tree order.
+        if let t = content.talents {
+            let nodes = t.branches.flatMap(\.nodes)
+            let order = nodes.filter { $0.effects.contains { $0.type == "speedBonus" } } + nodes.filter { !$0.effects.contains { $0.type == "speedBonus" } }
+            var learned = true
+            while learned && engine.talentPointsAvailable(s) > 0 {
+                learned = false
+                if let n = order.first(where: { engine.canLearn($0.id, s) }) { try? engine.learnTalent(n.id, &s); learned = true }
+            }
         }
         // 1. Deliver everything deliverable.
         var delivered = true

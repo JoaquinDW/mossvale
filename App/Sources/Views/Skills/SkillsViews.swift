@@ -11,6 +11,7 @@ struct SkillsView: View {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 10) {
                         NavigationLink(value: GearView.route) { GearEntryCard(state: s) }.buttonStyle(.plain)
+                        NavigationLink(value: TalentTreeView.route) { TalentEntryCard(state: s) }.buttonStyle(.plain)
                         Text(L("skills.total", store.engine.totalLevel(s)))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight)
                         ForEach(store.content.skills) { sk in
@@ -23,7 +24,9 @@ struct SkillsView: View {
             .background(BoardBackground())
             .navigationTitle(L("skills.title"))
             .navigationDestination(for: String.self) { id in
-                if id == GearView.route { GearView() } else { SkillDetailView(skillID: id) }
+                if id == GearView.route { GearView() }
+                else if id == TalentTreeView.route { TalentTreeView() }
+                else { SkillDetailView(skillID: id) }
             }
         }
     }

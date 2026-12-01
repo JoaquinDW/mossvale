@@ -341,6 +341,7 @@ public final class GameContent: @unchecked Sendable {
     public let valley: ValleyDef?
     public let gifts: GiftsDef?
     public let gear: GearDef?
+    public let talents: TalentsDef?
 
     public let itemByID: [String: ItemDef]
     public let activityByID: [String: ActivityDef]
@@ -388,17 +389,19 @@ public final class GameContent: @unchecked Sendable {
             board: (try? dec.decode(BoardDef.self, from: data("board"))) ?? BoardDef(cells: []),
             valley: try? dec.decode(ValleyDef.self, from: data("valley")),
             gifts: try? dec.decode(GiftsDef.self, from: data("gifts")),
-            gear: try? dec.decode(GearDef.self, from: data("gear")))
+            gear: try? dec.decode(GearDef.self, from: data("gear")),
+            talents: try? dec.decode(TalentsDef.self, from: data("talents")))
     }
 
     public init(contentVersion: Int, balance: Balance, skills: [SkillDef], zones: [ZoneDef], items: [ItemDef],
                 activities: [ActivityDef], xpTable: XPTable, buildings: [BuildingDef], villagers: [VillagerDef],
                 requests: [RequestDef], collections: [CollectionDef], cosmetics: [CosmeticDef], pets: [PetDef],
-                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil, gear: GearDef? = nil) throws {
+                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil, gear: GearDef? = nil, talents: TalentsDef? = nil) throws {
         self.board = board
         self.valley = valley
         self.gifts = gifts
         self.gear = gear
+        self.talents = talents
         self.contentVersion = contentVersion
         self.balance = balance; self.skills = skills; self.zones = zones; self.items = items
         self.activities = activities; self.xpTable = xpTable
@@ -462,6 +465,19 @@ public final class GameContent: @unchecked Sendable {
         }
         for i in items where i.collection != nil {
             if !collections.contains(where: { $0.id == i.collection }) { throw ContentError.invalid("\(i.id) unknown collection") }
+        }
+        if let t = talents {
+            let known: Set<String> = ["speedBonus", "xpBonus", "sellBonus", "doubleChance", "rareFind", "gearDrop", "dropLuck",
+                                      "craftLuck", "craftIlvl", "giftChance", "bagSize", "offlineHours"]
+            var ids = Set<String>()
+            for b in t.branches {
+                for n in b.nodes {
+                    if !ids.insert(n.id).inserted { throw ContentError.invalid("talent \(n.id) duplicated") }
+                    if !t.tiers.indices.contains(n.tier) || n.maxRank < 1 { throw ContentError.invalid("talent \(n.id) tier/rank") }
+                    for e in n.effects where !known.contains(e.type) { throw ContentError.invalid("talent \(n.id) effect \(e.type)") }
+                    for e in n.effects { if let sk = e.skill, sk != "all", skillByID[sk] == nil { throw ContentError.invalid("talent \(n.id) skill \(sk)") } }
+                }
+            }
         }
         if let g = gear {
             for b in g.bases {

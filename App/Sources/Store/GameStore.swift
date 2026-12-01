@@ -158,6 +158,18 @@ enum GuideStep: Int, CaseIterable {
         if let made { gearReveal = made; feedback.play(made.rarity >= 2 ? .levelUp : .collect) }
     }
 
+    // MARK: Talents
+
+    func learnTalent(_ id: String) {
+        mutate { s in try engine.learnTalent(id, &s); return nil }
+        feedback.play(.collect)
+    }
+    func respecTalents() {
+        mutate { s in try engine.respecTalents(&s); return nil }
+        feedback.play(.tap)
+    }
+    func talentName(_ id: String) -> String { t(content.talents?.node(id)?.1.name) }
+
     // MARK: What's new
 
     /// Unlocked activities the player hasn't looked at yet.

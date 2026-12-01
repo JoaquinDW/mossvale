@@ -11,7 +11,8 @@ public extension Engine {
     func giftChancePerHour(_ villager: String, _ s: GameState) -> Double {
         guard let g = content.gifts, let v = content.villagerByID[villager], isVillagerPresent(v, s) else { return 0 }
         let lvl = friendshipLevel(villager, s)
-        return g.chancePerHour.isEmpty ? 0 : g.chancePerHour[min(lvl, g.chancePerHour.count - 1)]
+        let base = g.chancePerHour.isEmpty ? 0 : g.chancePerHour[min(lvl, g.chancePerHour.count - 1)]
+        return base * (1 + talentValue("giftChance", s))
     }
 
     /// What a villager could leave at their current friendship level (keepsakes already owned are left out).

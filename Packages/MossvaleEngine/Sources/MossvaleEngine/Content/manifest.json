@@ -1,5 +1,5 @@
 {
- "contentVersion": 3,
+ "contentVersion": 4,
  "schemaVersion": 1,
  "files": [
   "balance",
@@ -16,6 +16,7 @@
   "board",
   "valley",
   "gifts",
-  "gear"
+  "gear",
+  "talents"
  ]
 }

@@ -330,6 +330,7 @@ struct StatsCard: View {
         case .page(let p): return store.t(store.content.collections.first { $0.id == p }?.name)
         case .gear(let id): return state.gearBag.first { $0.id == id }.map(store.gearName) ?? ""
         case .tool(let i): return store.itemName(i)
+        case .talent(let n): return store.talentName(n)
         }
     }
 }

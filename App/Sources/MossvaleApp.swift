@@ -124,7 +124,7 @@ struct GameTabBar: View {
         guard let s = store.state else { return nil }
         switch tab {
         case .villagers: return s.gifts.count
-        case .skills: return store.newCount(recipes: false, s) + store.newGearCount(s)
+        case .skills: return store.newCount(recipes: false, s) + store.newGearCount(s) + (store.engine.talentPointsAvailable(s) > 0 ? 1 : 0)
         case .pantry: return store.newCount(recipes: true, s)
         default: return nil
         }

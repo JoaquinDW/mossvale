@@ -106,6 +106,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public var gearBag: [GearPiece] = []
     public var equipped: [String: String] = [:]
     public var gearCounter: UInt64 = 0
+    /// Talent ranks learned (node id → rank).
+    public var talents: [String: Int] = [:]
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -124,7 +126,7 @@ public struct GameState: Codable, Equatable, Sendable {
         case version, contentVersion, farmerName, createdAt, lastSimulatedAt, timeDebt, seed, rngCounter, coins, skillXP,
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
-             gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter
+             gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -164,6 +166,7 @@ public struct GameState: Codable, Equatable, Sendable {
         gearBag = try v(.gearBag, [])
         equipped = try v(.equipped, [:])
         gearCounter = try v(.gearCounter, 0)
+        talents = try v(.talents, [:])
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }

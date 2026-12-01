@@ -102,6 +102,8 @@ struct Modifiers {
     /// From equipment: extra chance to double an action's main output, and a multiplier on rare-find chances.
     var doubleChance: [String: Double] = [:]
     var rareFind: Double = 0
+    /// From talents: more equipment drops (+0.1 = 10% more often).
+    var gearDrop: Double = 0
 }
 
 /// Pure game rules. Holds only immutable content; all state is passed in.
@@ -177,6 +179,14 @@ public struct Engine: Sendable {
             for r in v.rewards where r.level <= vl { if let e = r.effect { apply(e) } }
         }
         for c in content.collections where s.completedPages.contains(c.id) { apply(c.bonus) }
+        for (_, e) in learnedTalentEffects(s) {
+            switch e.type {
+            case "doubleChance": m.doubleChance[e.skill ?? "all", default: 0] += e.value ?? 0
+            case "rareFind": m.rareFind += e.value ?? 0
+            case "gearDrop": m.gearDrop += e.value ?? 0
+            default: apply(e)
+            }
+        }
         for slot in equippedSlots {
             guard let p = equippedPiece(slot, s) else { continue }
             for st in p.stats {
@@ -227,7 +237,7 @@ public struct Engine: Sendable {
     }
 
     public func offlineCap(_ s: GameState) -> Double {
-        (s.isPro ? content.balance.proOfflineCapHours : content.balance.offlineCapHours) * 3600
+        ((s.isPro ? content.balance.proOfflineCapHours : content.balance.offlineCapHours) + talentValue("offlineHours", s)) * 3600
     }
 
     public func missingInput(_ a: ActivityDef, _ s: GameState) -> String? {
@@ -370,7 +380,7 @@ public struct Engine: Sendable {
         }
         let xp = Int((Double(a.xp) * xpMultiplier(a.skill, mods)).rounded())
         addXP(&s, skill: a.skill, amount: xp, at: at, report: &r)
-        maybeDropGear(&s, activity: a, duration: duration(a, s, mods), at: at, report: &r)
+        maybeDropGear(&s, activity: a, duration: duration(a, s, mods), dropBonus: mods.gearDrop, at: at, report: &r)
         let before = mastery
         s.actionCounts[a.id, default: 0] += 1
         s.totalActions += 1

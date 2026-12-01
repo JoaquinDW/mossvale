@@ -101,6 +101,8 @@ public extension Engine {
         }
     }
 
+    func gearBagSize(_ s: GameState) -> Int { (content.gear?.bagSize ?? 30) + Int(talentValue("bagSize", s)) }
+
     func canCraftGear(_ s: GameState) -> Bool {
         guard let g = content.gear else { return false }
         return g.craftRequires.map { s.isRestored($0) } ?? true
@@ -135,7 +137,7 @@ public extension Engine {
         var r = ProgressReport(from: now, to: now)
         s.coins -= cost.coins
         for i in cost.items { s.inventory[i.item, default: 0] -= i.qty; r.consumed[i.item, default: 0] += i.qty }
-        let piece = rollGear(&s, base: base, ilvl: level("crafting", s), craft: true)
+        let piece = rollGear(&s, base: base, ilvl: level("crafting", s) + Int(talentValue("craftIlvl", s)), craft: true)
         storeGear(piece, &s, at: now, report: &r)
         return (piece, r)
     }
@@ -173,9 +175,9 @@ public extension Engine {
 
 extension Engine {
     /// A drop while working: about one per `dropEveryMinutes` of activity, item level = that skill's level.
-    func maybeDropGear(_ s: inout GameState, activity a: ActivityDef, duration: Double, at: Date, report r: inout ProgressReport) {
+    func maybeDropGear(_ s: inout GameState, activity a: ActivityDef, duration: Double, dropBonus: Double, at: Date, report r: inout ProgressReport) {
         guard let g = content.gear, g.dropEveryMinutes > 0 else { return }
-        guard s.nextGearRandom() < duration / (g.dropEveryMinutes * 60) else { return }
+        guard s.nextGearRandom() < duration / (g.dropEveryMinutes * 60) * (1 + dropBonus) else { return }
         // Prefer things made for this skill: half the time the base must fit it.
         let fitting = g.bases.filter { $0.skills.contains(a.skill) || $0.skills.contains("all") }
         let pool = (!fitting.isEmpty && s.nextGearRandom() < 0.5) ? fitting : g.bases
@@ -187,7 +189,9 @@ extension Engine {
     func rollGear(_ s: inout GameState, base: GearDef.Base, ilvl: Int, craft: Bool) -> GearPiece {
         let g = content.gear!
         // rarity
-        let weights = g.rarities.map { craft ? $0.craft : $0.drop }
+        // Luck (from talents) makes every rarer tier more likely: weight × (1 + luck)^tier.
+        let luck = talentValue(craft ? "craftLuck" : "dropLuck", s)
+        let weights = g.rarities.enumerated().map { i, r in (craft ? r.craft : r.drop) * pow(1 + luck, Double(i)) }
         var x = s.nextGearRandom() * weights.reduce(0, +)
         var rarity = 0
         for (i, w) in weights.enumerated() { x -= w; if x < 0 { rarity = i; break } }
@@ -219,7 +223,7 @@ extension Engine {
 
     /// Puts a new piece in the bag, or salvages it straight away when the bag is full.
     func storeGear(_ piece: GearPiece, _ s: inout GameState, at: Date, report r: inout ProgressReport) {
-        let cap = content.gear?.bagSize ?? 30
+        let cap = gearBagSize(s)
         if s.gearBag.count >= cap {
             s.coins += salvageValue(piece)
             r.add(.gearSalvaged(piece: piece.base, rarity: piece.rarity), at: at)
@@ -238,7 +242,7 @@ extension Array {
 
 /// One contribution to a stat: where it comes from and how much.
 public struct StatSource: Sendable, Identifiable {
-    public enum Kind: Sendable { case building(String), valley, page(String), gear(String), tool(String) }
+    public enum Kind: Sendable { case building(String), valley, page(String), gear(String), tool(String), talent(String) }
     public var id: String
     public var kind: Kind
     public var value: Double
@@ -279,6 +283,18 @@ public extension Engine {
         for c in content.collections where s.completedPages.contains(c.id) { add(c.bonus, .page(c.id), "p-\(c.id)") }
         if let t = bestTool(skill, s), let speed = t.tool?.speed, speed < 1 {
             st.speed.append(.init(id: "t-\(t.id)", kind: .tool(t.id), value: 1 / speed - 1))
+        }
+        for (i, t) in learnedTalentEffects(s).enumerated() {
+            let e = t.effect
+            guard e.skill == nil || e.skill == skill || e.skill == "all", let v = e.value else { continue }
+            let src = StatSource(id: "t-\(t.node)-\(i)", kind: .talent(t.node), value: v)
+            switch e.type {
+            case "speedBonus": st.speed.append(src)
+            case "xpBonus": st.xp.append(src)
+            case "doubleChance": st.double.append(src)
+            case "rareFind": st.rare.append(src)
+            default: break
+            }
         }
         for slot in equippedSlots {
             guard let p = equippedPiece(slot, s) else { continue }

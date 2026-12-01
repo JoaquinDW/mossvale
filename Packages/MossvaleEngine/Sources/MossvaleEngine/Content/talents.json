@@ -1,0 +1,522 @@
+{
+ "tiers": [
+  0,
+  4,
+  9
+ ],
+ "respecCoinsPerPoint": 60,
+ "pointsPerValleyLevel": 1,
+ "pointsEverySkillLevels": 10,
+ "branches": [
+  {
+   "id": "harvest",
+   "name": {
+    "en": "Harvest",
+    "es": "Cosecha"
+   },
+   "description": {
+    "en": "Farming and foraging",
+    "es": "Cultivo y recolección"
+   },
+   "art": "skill_farming",
+   "nodes": [
+    {
+     "id": "green_hands",
+     "tier": 0,
+     "name": {
+      "en": "Green hands",
+      "es": "Manos verdes"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "farming"
+      }
+     ]
+    },
+    {
+     "id": "forager_eye",
+     "tier": 0,
+     "name": {
+      "en": "Forager's eye",
+      "es": "Ojo de recolector"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "foraging"
+      }
+     ]
+    },
+    {
+     "id": "double_furrow",
+     "tier": 1,
+     "name": {
+      "en": "Double furrow",
+      "es": "Surco doble"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "doubleChance",
+       "value": 0.01,
+       "skill": "farming"
+      }
+     ]
+    },
+    {
+     "id": "generous_basket",
+     "tier": 1,
+     "name": {
+      "en": "Generous basket",
+      "es": "Cesta generosa"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "doubleChance",
+       "value": 0.01,
+       "skill": "foraging"
+      }
+     ]
+    },
+    {
+     "id": "seasons",
+     "tier": 1,
+     "name": {
+      "en": "Know the seasons",
+      "es": "Saber de estaciones"
+     },
+     "maxRank": 3,
+     "effects": [
+      {
+       "type": "xpBonus",
+       "value": 0.03,
+       "skill": "farming"
+      },
+      {
+       "type": "xpBonus",
+       "value": 0.03,
+       "skill": "foraging"
+      }
+     ]
+    },
+    {
+     "id": "fertile_ground",
+     "tier": 2,
+     "name": {
+      "en": "Fertile ground",
+      "es": "Tierra fértil"
+     },
+     "maxRank": 1,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.08,
+       "skill": "farming"
+      },
+      {
+       "type": "speedBonus",
+       "value": 0.08,
+       "skill": "foraging"
+      }
+     ],
+     "keystone": true
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "name": {
+    "en": "Water",
+    "es": "Agua"
+   },
+   "description": {
+    "en": "Fishing",
+    "es": "Pesca"
+   },
+   "art": "skill_fishing",
+   "nodes": [
+    {
+     "id": "steady_line",
+     "tier": 0,
+     "name": {
+      "en": "Steady line",
+      "es": "Sedal firme"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "fishing"
+      }
+     ]
+    },
+    {
+     "id": "river_lore",
+     "tier": 0,
+     "name": {
+      "en": "River lore",
+      "es": "Saber del río"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "xpBonus",
+       "value": 0.02,
+       "skill": "fishing"
+      }
+     ]
+    },
+    {
+     "id": "full_net",
+     "tier": 1,
+     "name": {
+      "en": "Full net",
+      "es": "Red llena"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "doubleChance",
+       "value": 0.012,
+       "skill": "fishing"
+      }
+     ]
+    },
+    {
+     "id": "glint",
+     "tier": 1,
+     "name": {
+      "en": "A glint in the water",
+      "es": "Un brillo en el agua"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "rareFind",
+       "value": 0.04
+      }
+     ]
+    },
+    {
+     "id": "patience",
+     "tier": 2,
+     "name": {
+      "en": "Fisher's patience",
+      "es": "Paciencia de pescador"
+     },
+     "maxRank": 1,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.1,
+       "skill": "fishing"
+      }
+     ],
+     "keystone": true
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "name": {
+    "en": "Fire",
+    "es": "Fuego"
+   },
+   "description": {
+    "en": "Cooking and crafting",
+    "es": "Cocina y artesanía"
+   },
+   "art": "skill_cooking",
+   "nodes": [
+    {
+     "id": "warm_stove",
+     "tier": 0,
+     "name": {
+      "en": "Warm stove",
+      "es": "Fogón tibio"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "cooking"
+      }
+     ]
+    },
+    {
+     "id": "steady_hands",
+     "tier": 0,
+     "name": {
+      "en": "Steady hands",
+      "es": "Pulso firme"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "crafting"
+      }
+     ]
+    },
+    {
+     "id": "second_helping",
+     "tier": 1,
+     "name": {
+      "en": "Second helping",
+      "es": "Repetir plato"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "doubleChance",
+       "value": 0.01,
+       "skill": "cooking"
+      },
+      {
+       "type": "doubleChance",
+       "value": 0.01,
+       "skill": "crafting"
+      }
+     ]
+    },
+    {
+     "id": "makers_luck",
+     "tier": 1,
+     "name": {
+      "en": "Maker's luck",
+      "es": "Suerte de artesano"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "craftLuck",
+       "value": 0.12
+      }
+     ]
+    },
+    {
+     "id": "master_forge",
+     "tier": 2,
+     "name": {
+      "en": "Master forge",
+      "es": "Forja maestra"
+     },
+     "maxRank": 1,
+     "effects": [
+      {
+       "type": "craftIlvl",
+       "value": 5
+      },
+      {
+       "type": "craftLuck",
+       "value": 0.25
+      }
+     ],
+     "keystone": true
+    }
+   ]
+  },
+  {
+   "id": "earth",
+   "name": {
+    "en": "Earth",
+    "es": "Tierra"
+   },
+   "description": {
+    "en": "Woodcutting and mining",
+    "es": "Leñador y minería"
+   },
+   "art": "skill_mining",
+   "nodes": [
+    {
+     "id": "sharp_edge",
+     "tier": 0,
+     "name": {
+      "en": "Sharp edge",
+      "es": "Filo afilado"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "woodcutting"
+      }
+     ]
+    },
+    {
+     "id": "good_swing",
+     "tier": 0,
+     "name": {
+      "en": "Good swing",
+      "es": "Buen golpe"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "mining"
+      }
+     ]
+    },
+    {
+     "id": "vein_and_grain",
+     "tier": 1,
+     "name": {
+      "en": "Vein and grain",
+      "es": "Veta y fibra"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "doubleChance",
+       "value": 0.01,
+       "skill": "woodcutting"
+      },
+      {
+       "type": "doubleChance",
+       "value": 0.01,
+       "skill": "mining"
+      }
+     ]
+    },
+    {
+     "id": "treasure_nose",
+     "tier": 1,
+     "name": {
+      "en": "Nose for treasure",
+      "es": "Olfato de tesoro"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "gearDrop",
+       "value": 0.1
+      }
+     ]
+    },
+    {
+     "id": "lucky_find",
+     "tier": 2,
+     "name": {
+      "en": "Lucky find",
+      "es": "Hallazgo afortunado"
+     },
+     "maxRank": 1,
+     "effects": [
+      {
+       "type": "dropLuck",
+       "value": 0.4
+      },
+      {
+       "type": "gearDrop",
+       "value": 0.2
+      }
+     ],
+     "keystone": true
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "name": {
+    "en": "Home",
+    "es": "Hogar"
+   },
+   "description": {
+    "en": "Husbandry and the valley",
+    "es": "Granja y el valle"
+   },
+   "art": "skill_husbandry",
+   "nodes": [
+    {
+     "id": "gentle_hand",
+     "tier": 0,
+     "name": {
+      "en": "Gentle hand",
+      "es": "Mano suave"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "speedBonus",
+       "value": 0.02,
+       "skill": "husbandry"
+      }
+     ]
+    },
+    {
+     "id": "open_door",
+     "tier": 0,
+     "name": {
+      "en": "Open door",
+      "es": "Puerta abierta"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "giftChance",
+       "value": 0.1
+      }
+     ]
+    },
+    {
+     "id": "big_pantry",
+     "tier": 1,
+     "name": {
+      "en": "Big chest",
+      "es": "Arcón grande"
+     },
+     "maxRank": 2,
+     "effects": [
+      {
+       "type": "bagSize",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "id": "market_smile",
+     "tier": 1,
+     "name": {
+      "en": "Market smile",
+      "es": "Sonrisa de mercado"
+     },
+     "maxRank": 5,
+     "effects": [
+      {
+       "type": "sellBonus",
+       "value": 0.02
+      }
+     ]
+    },
+    {
+     "id": "long_nap",
+     "tier": 2,
+     "name": {
+      "en": "Long nap",
+      "es": "Siesta larga"
+     },
+     "maxRank": 1,
+     "effects": [
+      {
+       "type": "offlineHours",
+       "value": 2
+      }
+     ],
+     "keystone": true
+    }
+   ]
+  }
+ ]
+}
