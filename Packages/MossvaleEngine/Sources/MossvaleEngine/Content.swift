@@ -340,6 +340,7 @@ public final class GameContent: @unchecked Sendable {
     public let board: BoardDef
     public let valley: ValleyDef?
     public let gifts: GiftsDef?
+    public let gear: GearDef?
 
     public let itemByID: [String: ItemDef]
     public let activityByID: [String: ActivityDef]
@@ -386,16 +387,18 @@ public final class GameContent: @unchecked Sendable {
             cosmetics: cos.cosmetics, pets: cos.pets,
             board: (try? dec.decode(BoardDef.self, from: data("board"))) ?? BoardDef(cells: []),
             valley: try? dec.decode(ValleyDef.self, from: data("valley")),
-            gifts: try? dec.decode(GiftsDef.self, from: data("gifts")))
+            gifts: try? dec.decode(GiftsDef.self, from: data("gifts")),
+            gear: try? dec.decode(GearDef.self, from: data("gear")))
     }
 
     public init(contentVersion: Int, balance: Balance, skills: [SkillDef], zones: [ZoneDef], items: [ItemDef],
                 activities: [ActivityDef], xpTable: XPTable, buildings: [BuildingDef], villagers: [VillagerDef],
                 requests: [RequestDef], collections: [CollectionDef], cosmetics: [CosmeticDef], pets: [PetDef],
-                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil) throws {
+                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil, gear: GearDef? = nil) throws {
         self.board = board
         self.valley = valley
         self.gifts = gifts
+        self.gear = gear
         self.contentVersion = contentVersion
         self.balance = balance; self.skills = skills; self.zones = zones; self.items = items
         self.activities = activities; self.xpTable = xpTable
@@ -459,6 +462,16 @@ public final class GameContent: @unchecked Sendable {
         }
         for i in items where i.collection != nil {
             if !collections.contains(where: { $0.id == i.collection }) { throw ContentError.invalid("\(i.id) unknown collection") }
+        }
+        if let g = gear {
+            for b in g.bases {
+                if !g.slots.contains(b.slot) { throw ContentError.invalid("gear \(b.id) unknown slot") }
+                if g.stat(b.main) == nil { throw ContentError.invalid("gear \(b.id) unknown stat") }
+                for sk in b.skills where sk != "all" && skillByID[sk] == nil { throw ContentError.invalid("gear \(b.id) unknown skill \(sk)") }
+                for i in b.craft.items { try item(i.item, "gear \(b.id)") }
+            }
+            try building(g.craftRequires, "gear")
+            if g.rarities.isEmpty || g.slots.isEmpty { throw ContentError.invalid("gear tables empty") }
         }
         for g in gifts?.entries ?? [] {
             if villagerByID[g.villager] == nil { throw ContentError.invalid("gift \(g.id) unknown villager") }

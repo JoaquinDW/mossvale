@@ -136,3 +136,31 @@ final class GiftTests: XCTestCase {
         XCTAssertEqual(old.giftClock, 0)
     }
 }
+
+final class RestorationPreviewTests: XCTestCase {
+    static let content = try! GameContent.bundled()
+    var engine: Engine { Engine(content: Self.content) }
+
+    func testFootbridgePreviewNamesTheWoodsItsCraftsWrenAndTheWorkshop() {
+        let p = engine.restorationPreview(Self.content.buildingByID["footbridge"]!)
+        XCTAssertEqual(p.places.map(\.zone), ["old_woods"])
+        XCTAssertEqual(Set(p.places[0].skills), ["foraging", "woodcutting"])
+        XCTAssertEqual(p.places[0].activities, 19)
+        XCTAssertEqual(p.activities.count, 19)
+        XCTAssertEqual(p.villagers, ["wren"])
+        XCTAssertEqual(p.nextBuildings, ["workshop"])
+        XCTAssertTrue(p.bonuses.isEmpty)
+    }
+
+    func testEveryBuildingExplainsSomething() {
+        for b in Self.content.buildings {
+            let p = engine.restorationPreview(b)
+            XCTAssertFalse(p.isEmpty, b.id)
+            XCTAssertFalse(p.bonuses.contains { $0.type == "zone" }, b.id)
+        }
+        // the workshop opens the quarry and every tool recipe
+        let w = engine.restorationPreview(Self.content.buildingByID["workshop"]!)
+        XCTAssertTrue(w.activities.contains { $0.id == "craft_copper_hoe" })
+        XCTAssertTrue(w.activities.contains { $0.zone == "quarry" })
+    }
+}

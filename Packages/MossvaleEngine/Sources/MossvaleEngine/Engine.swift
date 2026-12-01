@@ -21,13 +21,15 @@ public enum GameEvent: Equatable, Hashable, Sendable {
     case cosmeticUnlocked(String)
     case petUnlocked(String)
     case giftLeft(villager: String)
+    case gearFound(piece: String, rarity: Int)
+    case gearSalvaged(piece: String, rarity: Int)
 
     /// Events that count as a "meaningful unlock" for pacing analysis.
     public var isMeaningfulUnlock: Bool {
         switch self {
         case .activityUnlocked, .discovered, .masteryUp, .pageCompleted, .collectionStar, .requestCompleted, .friendshipUp,
              .buildingRestored, .buildingStage, .buildingUpgraded, .valleyLevelUp, .toolUpgraded, .cosmeticUnlocked, .petUnlocked: return true
-        case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity, .giftLeft: return false
+        case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity, .giftLeft, .gearFound, .gearSalvaged: return false
         }
     }
 }
@@ -97,6 +99,9 @@ struct Modifiers {
     var toolSpeed: [String: Double] = [:]
     var sellBonus: Double = 0
     var extraRequestSlots = 0
+    /// From equipment: extra chance to double an action's main output, and a multiplier on rare-find chances.
+    var doubleChance: [String: Double] = [:]
+    var rareFind: Double = 0
 }
 
 /// Pure game rules. Holds only immutable content; all state is passed in.
@@ -172,6 +177,18 @@ public struct Engine: Sendable {
             for r in v.rewards where r.level <= vl { if let e = r.effect { apply(e) } }
         }
         for c in content.collections where s.completedPages.contains(c.id) { apply(c.bonus) }
+        for slot in equippedSlots {
+            guard let p = equippedPiece(slot, s) else { continue }
+            for st in p.stats {
+                switch st.type {
+                case "speed": m.speedBonus[st.skill, default: 0] += st.value
+                case "xp": m.xpBonus[st.skill, default: 0] += st.value
+                case "double": m.doubleChance[st.skill, default: 0] += st.value
+                case "rare": m.rareFind += st.value
+                default: break
+                }
+            }
+        }
         for i in content.items {
             guard let t = i.tool, s.count(i.id) > 0 else { continue }
             m.toolSpeed[t.skill] = min(m.toolSpeed[t.skill] ?? 1, t.speed)
@@ -340,15 +357,20 @@ public struct Engine: Sendable {
             r.consumed[inp.item, default: 0] += inp.qty
         }
         let mastery = masteryLevel(a.id, s)
+        let doubleChance = Double(mastery) * content.balance.masteryDoublePerLevel + (mods.doubleChance[a.skill] ?? 0) + (mods.doubleChance["all"] ?? 0)
         for (idx, o) in a.outputs.enumerated() {
-            if let c = o.chance, s.nextRandom() >= c { continue }
+            if let c = o.chance {
+                let boosted = (content.itemByID[o.item]?.isRare ?? false) ? c * (1 + mods.rareFind) : c
+                if s.nextRandom() >= boosted { continue }
+            }
             var qty = o.qty
-            if idx == 0, mastery > 0, s.nextRandom() < Double(mastery) * content.balance.masteryDoublePerLevel { qty *= 2 }
+            if idx == 0, doubleChance > 0, s.nextRandom() < doubleChance { qty *= 2 }
             if let boost = s.boostUntil, at < boost, idx == 0 { qty *= 2 }
             changed = gain(&s, item: o.item, qty: qty, at: at, report: &r) || changed
         }
         let xp = Int((Double(a.xp) * xpMultiplier(a.skill, mods)).rounded())
         addXP(&s, skill: a.skill, amount: xp, at: at, report: &r)
+        maybeDropGear(&s, activity: a, duration: duration(a, s, mods), at: at, report: &r)
         let before = mastery
         s.actionCounts[a.id, default: 0] += 1
         s.totalActions += 1

@@ -50,6 +50,8 @@ enum GuideStep: Int, CaseIterable {
     var rewardMoment: RewardMoment?
     /// The gift being shown (kept here, because opening it removes it from the save).
     var giftMoment: PendingGift?
+    /// A piece just made at the workshop, shown with its rarity.
+    var gearReveal: GearPiece?
     var showValley = false
     var tab: AppTab = .valley
     var skillPath: [String] = []
@@ -57,6 +59,11 @@ enum GuideStep: Int, CaseIterable {
     var showSettings = false
     var selectedBuilding: String?
     var selectedVillager: String?
+
+    /// Activities and recipes the player has already looked at since they unlocked (drives the "New" badges).
+    private(set) var seenActivities: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenActivities") ?? []) {
+        didSet { UserDefaults.standard.set(Array(seenActivities), forKey: "mv.seenActivities") }
+    }
 
     var guideDone: Bool = UserDefaults.standard.bool(forKey: "mv.guideDone") {
         didSet { UserDefaults.standard.set(guideDone, forKey: "mv.guideDone") }
@@ -81,6 +88,8 @@ enum GuideStep: Int, CaseIterable {
             s.lastSimulatedAt = s.lastSimulatedAt.addingTimeInterval(-away * 3600)
             state = s
         }
+        // `-MVDebugMoment footbridge` replays a building's restoration moment.
+        if let b = UserDefaults.standard.string(forKey: "MVDebugMoment"), content.buildingByID[b] != nil { restorationMoment = b }
         // `-MVDebugGift marisol` (a villager) or `-MVDebugGift marisol_keepsake` (a gift entry) leaves a gift at the door.
         if let key = UserDefaults.standard.string(forKey: "MVDebugGift"), var s = state,
            let e = content.gifts?.entries.first(where: { $0.id == key || $0.villager == key }) {
@@ -91,8 +100,100 @@ enum GuideStep: Int, CaseIterable {
             state = s
         }
         #endif
+        // First run with "New" badges: what's already unlocked isn't news.
+        if UserDefaults.standard.object(forKey: "mv.seenActivities") == nil, let s = state {
+            seenActivities = engine.unlockedActivityIDs(s)
+        }
         purchases.onProChanged = { [weak self] pro in self?.applyPro(pro) }
         purchases.start()
+    }
+
+    // MARK: Equipment
+
+    /// Pieces the player has already looked at (drives the "new gear" badge).
+    private(set) var seenGear: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenGear") ?? []) {
+        didSet { UserDefaults.standard.set(Array(seenGear), forKey: "mv.seenGear") }
+    }
+    func newGearCount(_ s: GameState) -> Int { s.gearBag.filter { !seenGear.contains($0.id) }.count }
+    func markGearSeen() { if let s = state { seenGear = Set(s.gearBag.map(\.id)) } }
+
+    func gearName(_ p: GearPiece) -> String { t(engine.gearBase(p)?.name) }
+    func rarityName(_ i: Int) -> String { t(content.gear?.rarities[safeIndex: i]?.name) }
+
+    /// "+4.5% Fishing speed", "+2% XP (all crafts)", "+8% rare finds"…
+    func statText(_ st: GearStat) -> String {
+        let pct = Self.percent(st.value)
+        let sk = st.skill == "all" ? L("stat.allskills") : skillName(st.skill)
+        switch st.type {
+        case "speed": return L("stat.speed", pct, sk)
+        case "xp": return L("stat.xp", pct, sk)
+        case "double": return L("stat.double", pct, sk)
+        default: return L("stat.rare", pct)
+        }
+    }
+    static func percent(_ v: Double) -> String {
+        let p = v * 100
+        return (p >= 10 || p == p.rounded() ? String(format: "%.0f", p) : String(format: "%.1f", p)) + "%"
+    }
+
+    func equip(_ piece: GearPiece) { mutate { s in try engine.equip(piece.id, &s); return nil }; feedback.play(.collect) }
+    func unequip(_ slot: String) { mutate { s in engine.unequip(slot, &s); return nil } }
+    func salvage(_ piece: GearPiece) {
+        var coins = 0
+        mutate { s in coins = try engine.salvage(piece.id, &s); return nil }
+        if coins > 0 { toast(L("gear.salvaged", coins.formatted()), symbol: "hammer.fill") }
+    }
+    /// Salvages every piece you don't wear up to a rarity (inclusive).
+    func salvageAll(upTo rarity: Int) {
+        var coins = 0
+        mutate { s in
+            for p in s.gearBag where p.rarity <= rarity && !s.equipped.values.contains(p.id) { coins += (try? engine.salvage(p.id, &s)) ?? 0 }
+            return nil
+        }
+        if coins > 0 { toast(L("gear.salvaged", coins.formatted()), symbol: "hammer.fill"); feedback.play(.collect) }
+    }
+    func craftGear(_ base: GearDef.Base) {
+        var made: GearPiece?
+        mutate { s in let (p, r) = try engine.craftGear(base.id, &s, at: .now); made = p; return r }
+        if let made { gearReveal = made; feedback.play(made.rarity >= 2 ? .levelUp : .collect) }
+    }
+
+    // MARK: What's new
+
+    /// Unlocked activities the player hasn't looked at yet.
+    func newActivities(_ s: GameState) -> Set<String> { engine.unlockedActivityIDs(s).subtracting(seenActivities) }
+
+    /// New gathering activities (Skills tab) or new recipes (Kitchen tab).
+    func newCount(recipes: Bool, _ s: GameState) -> Int {
+        newActivities(s).filter { (content.activityByID[$0]?.kind == .craft) == recipes }.count
+    }
+
+    func markSeen(_ ids: [String]) {
+        guard let s = state else { return }
+        let fresh = Set(ids).intersection(engine.unlockedActivityIDs(s)).subtracting(seenActivities)
+        if !fresh.isEmpty { seenActivities.formUnion(fresh) }
+    }
+
+    /// Where an ingredient comes from: the quickest gathering activity, or else a recipe that makes it.
+    func source(of item: String) -> ActivityDef? {
+        guard let s = state else { return nil }
+        if let g = engine.refillActivity(for: item, s) { return g }
+        return (content.producers[item] ?? []).first { engine.lockReason($0, s) == nil }
+    }
+
+    /// "Get more": sends the farmer to gather it, or queues the recipe that makes it.
+    func fetch(_ item: String, missing: Int) {
+        guard let a = source(of: item) else { return }
+        if a.kind == .gather {
+            start(a)
+            toast(L("kitchen.going", activityName(a.id)), art: "item_\(item)")
+        } else if let s = state {
+            let per = max(1, a.outputs.first { $0.item == item }?.qty ?? 1)
+            let n = min(engine.maxCrafts(a, s), (missing + per - 1) / per)
+            guard n > 0 else { return }
+            enqueue(a, count: n)
+            toast(L("kitchen.queued", activityName(a.id), n), art: "item_\(item)")
+        }
     }
 
     var hasGame: Bool { state != nil }
@@ -104,6 +205,11 @@ enum GuideStep: Int, CaseIterable {
     func buildingName(_ id: String) -> String { t(content.buildingByID[id]?.name) }
     func zoneName(_ id: String) -> String { t(content.zoneByID[id]?.name) }
     func villagerName(_ id: String) -> String { content.villagerByID[id]?.name ?? id }
+    /// "A", "A and B", "A, B and C" in the app's language.
+    func joined(_ parts: [String]) -> String {
+        guard parts.count > 1 else { return parts.first ?? "" }
+        return parts.dropLast().joined(separator: ", ") + " \(L("and")) " + parts.last!
+    }
 
     // MARK: Guide
 
@@ -147,6 +253,7 @@ enum GuideStep: Int, CaseIterable {
                           seed: UInt64.random(in: 1...UInt64.max))
         if purchases.ownsPro { engine.setPro(true, &s) }
         try? engine.startGathering("grow_turnip", &s)
+        seenActivities = engine.unlockedActivityIDs(s)
         state = s
         save(force: true)
         startTicking()
@@ -234,10 +341,12 @@ enum GuideStep: Int, CaseIterable {
         }
         feedback.play(.tap)
         feedback.setAmbient(currentZone)
+        markSeen([activity.id])
     }
 
     func enqueue(_ activity: ActivityDef, count: Int?, slot: Int = 0) {
         mutate { s in try engine.enqueue(activity.id, count: count, slot: slot, &s); return nil }
+        markSeen([activity.id])
         feedback.play(.tap)
     }
 
@@ -376,6 +485,12 @@ enum GuideStep: Int, CaseIterable {
                     toast(L("gift.left", villagerName(v)), art: "villager_\(v)", symbol: "gift.fill", style: .celebrate)
                     feedback.play(.collect)
                 }
+            case .gearFound(let id, let rarity):
+                if !quiet, let p = state?.gearBag.first(where: { $0.id == id }) {
+                    toast(L("gear.found", gearName(p), rarityName(rarity)), art: engine.gearBase(p)?.art, style: rarity >= 2 ? .rare : .normal)
+                }
+            case .gearSalvaged:
+                break
             case .masteryUp, .switchedActivity, .cosmeticUnlocked, .petUnlocked, .requestCompleted:
                 break
             }
@@ -427,4 +542,9 @@ enum GuideStep: Int, CaseIterable {
         Notifier.schedule(capAt: settings.notifyCap ? p.offlineCapAt : nil,
                           queueDoneAt: settings.notifyCraft ? (p.queueDoneAt ?? nil) : nil)
     }
+}
+
+extension Array {
+    /// nil instead of a crash when the index is out of range.
+    subscript(safeIndex i: Int) -> Element? { indices.contains(i) ? self[i] : nil }
 }

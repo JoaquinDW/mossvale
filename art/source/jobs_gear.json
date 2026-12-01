@@ -1,0 +1,15 @@
+[
+ {
+  "name": "sheet_gear",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {
+   "quality": "medium",
+   "resolution": "2k",
+   "aspect_ratio": "1:1",
+   "background": "transparent"
+  },
+  "refs": [],
+  "prompt": "A sheet of 16 game equipment icons arranged in an evenly spaced 4 by 4 grid on a transparent background. Premium hand-painted mobile game inventory icons: semi-realistic, rich colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. Row 1 left to right: a woven straw sun hat with a dark ribbon, a fisherman's knitted cap with a small hook pinned to it, a miner's leather helmet with a small brass lamp, a tall white chef's toque. Row 2 left to right: a pair of green canvas gardening gloves, a pair of quilted red oven mitts, a pair of sturdy brown leather work gloves, a pair of cream knitted wool gloves. Row 3 left to right: a pair of carved wooden clogs, a pair of tall dark green rubber wading boots, a pair of laced brown hiking boots, a pair of heavy steel-toed work boots. Row 4 left to right: a smooth polished river stone on a leather cord, a pressed four-leaf clover in a small glass locket, a golden honey-drop amulet with a tiny bee, a pale glowing moonstone pendant on a silver chain."
+ }
+]

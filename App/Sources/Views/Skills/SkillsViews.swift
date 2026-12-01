@@ -10,6 +10,7 @@ struct SkillsView: View {
             ScrollView {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 10) {
+                        NavigationLink(value: GearView.route) { GearEntryCard(state: s) }.buttonStyle(.plain)
                         Text(L("skills.total", store.engine.totalLevel(s)))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight)
                         ForEach(store.content.skills) { sk in
@@ -21,7 +22,9 @@ struct SkillsView: View {
             }
             .background(BoardBackground())
             .navigationTitle(L("skills.title"))
-            .navigationDestination(for: String.self) { SkillDetailView(skillID: $0) }
+            .navigationDestination(for: String.self) { id in
+                if id == GearView.route { GearView() } else { SkillDetailView(skillID: id) }
+            }
         }
     }
 }
@@ -41,6 +44,8 @@ struct SkillRow: View {
                 VStack(alignment: .leading, spacing: 5) {
                     HStack {
                         Text(store.t(skill.name)).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.ink)
+                        let fresh = (store.content.activitiesBySkill[skill.id] ?? []).filter { store.newActivities(state).contains($0.id) }.count
+                        if fresh > 0 { NewBadge(text: fresh == 1 ? L("skills.new.one") : L("skills.new", fresh)) }
                         if active {
                             Text(L("doing")).font(.caption2.weight(.bold)).foregroundStyle(Brand.Palette.creamText)
                                 .padding(.horizontal, 6).padding(.vertical, 2).background(Capsule().fill(Brand.Palette.moss))
@@ -94,8 +99,14 @@ struct SkillDetailView: View {
                         }
                     }
                     if let lock { Label(store.lockText(lock), systemImage: "lock.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight) }
-                    SectionTitle(text: acts.first?.kind == .craft ? L("skill.recipes") : L("skill.activities"))
-                    ForEach(acts) { a in ActivityCard(activity: a, state: s) }
+                    if acts.first?.kind == .craft {
+                        // Same kitchen as the Kitchen tab, for this one craft.
+                        KitchenNowCard(state: s)
+                        RecipeSections(skill: skillID, state: s)
+                    } else {
+                        SectionTitle(text: L("skill.activities"))
+                        ForEach(acts) { a in ActivityCard(activity: a, state: s) }
+                    }
                 }
                 .padding(12)
                 .environment(\.onDark, true)
@@ -104,6 +115,7 @@ struct SkillDetailView: View {
             .navigationTitle(store.t(sk.name))
             .navigationBarTitleDisplayMode(.inline)
             .onAppear { store.feedback.setAmbient(sk.zone) }
+            .onDisappear { store.markSeen(acts.map(\.id)) }
         }
     }
 }
@@ -131,6 +143,7 @@ struct ActivityCard: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Text(store.t(activity.name)).font(Brand.Typeface.title(.headline)).foregroundStyle(lock == nil ? Brand.Palette.ink : Brand.Palette.inkSoft)
+                        if store.newActivities(state).contains(activity.id) { NewBadge() }
                         Spacer()
                         Text(L("lv", activity.level)).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
                     }

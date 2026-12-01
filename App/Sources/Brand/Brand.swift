@@ -46,6 +46,11 @@ enum Brand {
         static let creek = Color(hex: 0x3F86A8)
         static let terracotta = Color(hex: 0xB0523A)
 
+        /// Equipment rarity: common, uncommon, rare, epic, legendary.
+        static func rarity(_ i: Int) -> Color {
+            [Color(hex: 0x8C8577), Color(hex: 0x4E9A4A), Color(hex: 0x3F7FC4), Color(hex: 0x8E4FC2), Color(hex: 0xD98C1F)][max(0, min(4, i))]
+        }
+
         static func skill(_ id: String) -> Color {
             switch id {
             case "farming": return Color(hex: 0x4F8A3C)

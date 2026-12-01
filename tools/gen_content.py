@@ -7,7 +7,7 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CONTENT_VERSION = 2  # 2: villager gifts
+CONTENT_VERSION = 3  # 2: villager gifts, 3: gear
 
 def L(en, es): return {"en": en, "es": es}
 
@@ -486,6 +486,50 @@ gift("hollis", "cheese", 3, 6, L("A wheel of cheese. It took its time. Worth it.
 gift("hollis", "owl", 4, 3, L("An owl dropped this over the pasture. She was watching you too.", "Una lechuza dejó caer esto sobre el prado. También te miraba."), "owl_feather", [1, 1])
 gift("hollis", "keepsake", 5, 8, L("My old crook. It knows the way home.", "Mi viejo cayado. Conoce el camino a casa."), cosmetic="hollis_crook")
 
+# ---------------------------------------------------------------- gear (equipment with rolled stats)
+# Four slots, each with its own main stat (hat: XP, gloves: double harvest, boots: speed, charm: per charm).
+# Pieces drop while working (about one per `dropEveryMinutes` of activity, item level = that skill's level) or are
+# made at the Workshop (item level = Crafting level). Rarity decides how many stat lines and how strong they are;
+# item level scales them: value = random(min..max) * rarity mult * (1 + (ilvl - 1) / ilvlScale), "all skills" lines * allFactor.
+GEAR = {
+    "dropEveryMinutes": 240, "bagSize": 30, "ilvlScale": 40, "allFactor": 0.5, "allChance": 0.15,
+    "craftRequires": "workshop",
+    "slots": ["hat", "gloves", "boots", "charm"],
+    "rarities": [
+        {"id": "common", "name": L("Common", "Común"), "lines": 1, "mult": 1.0, "drop": 60, "craft": 50, "salvage": 15},
+        {"id": "uncommon", "name": L("Uncommon", "Poco común"), "lines": 2, "mult": 1.25, "drop": 26, "craft": 30, "salvage": 30},
+        {"id": "rare", "name": L("Rare", "Rara"), "lines": 2, "mult": 1.6, "drop": 10, "craft": 14, "salvage": 60},
+        {"id": "epic", "name": L("Epic", "Épica"), "lines": 3, "mult": 2.0, "drop": 3.5, "craft": 5, "salvage": 120},
+        {"id": "legendary", "name": L("Legendary", "Legendaria"), "lines": 4, "mult": 2.6, "drop": 0.5, "craft": 1, "salvage": 250},
+    ],
+    "stats": [
+        {"id": "speed", "min": 0.02, "max": 0.04},
+        {"id": "xp", "min": 0.02, "max": 0.04},
+        {"id": "double", "min": 0.01, "max": 0.02},
+        {"id": "rare", "min": 0.05, "max": 0.10},
+    ],
+    "bases": [],
+}
+def gbase(id, slot, name, skills, main, lvl, coins, items):
+    GEAR["bases"].append({"id": id, "slot": slot, "name": name, "skills": skills, "main": main, "art": f"gear_{id}",
+                          "craft": {"level": lvl, "coins": coins, "items": [{"item": i, "qty": q} for i, q in items]}})
+gbase("straw_hat", "hat", L("Straw hat", "Sombrero de paja"), ["farming", "foraging"], "xp", 1, 60, [("wheat", 20)])
+gbase("fishers_cap", "hat", L("Fisher's cap", "Gorra de pescador"), ["fishing"], "xp", 6, 80, [("nettle_twine", 6)])
+gbase("miners_helmet", "hat", L("Miner's helmet", "Casco de minero"), ["mining", "woodcutting"], "xp", 12, 150, [("copper_ingot", 8), ("coal", 10)])
+gbase("chef_hat", "hat", L("Chef's hat", "Gorro de cocinero"), ["cooking", "husbandry"], "xp", 15, 200, [("woven_cloth", 3)])
+gbase("garden_gloves", "gloves", L("Garden gloves", "Guantes de jardín"), ["farming", "husbandry"], "double", 3, 70, [("nettle_twine", 4), ("carrot", 10)])
+gbase("oven_mitts", "gloves", L("Oven mitts", "Manoplas de horno"), ["cooking"], "double", 8, 100, [("nettle_twine", 6), ("wheat", 10)])
+gbase("work_gloves", "gloves", L("Work gloves", "Guantes de trabajo"), ["woodcutting", "crafting"], "double", 10, 120, [("nettle_twine", 8), ("copper_ingot", 3)])
+gbase("wool_gloves", "gloves", L("Wool gloves", "Guantes de lana"), ["fishing", "foraging"], "double", 20, 260, [("wool", 10), ("woven_cloth", 1)])
+gbase("clogs", "boots", L("Wooden clogs", "Zuecos de madera"), ["farming", "husbandry"], "speed", 2, 60, [("pine_planks", 8)])
+gbase("wading_boots", "boots", L("Wading boots", "Botas de agua"), ["fishing"], "speed", 5, 90, [("pine_planks", 6), ("nettle_twine", 5)])
+gbase("hiking_boots", "boots", L("Hiking boots", "Botas de monte"), ["foraging", "woodcutting"], "speed", 9, 120, [("oak_planks", 4), ("nettle_twine", 6)])
+gbase("work_boots", "boots", L("Work boots", "Botas de trabajo"), ["mining", "crafting", "cooking"], "speed", 14, 180, [("iron_ingot", 4), ("oak_planks", 6)])
+gbase("river_stone", "charm", L("Polished river stone", "Piedra de río pulida"), ["fishing"], "speed", 4, 70, [("creek_pebble", 10), ("nettle_twine", 2)])
+gbase("clover_charm", "charm", L("Pressed clover", "Trébol prensado"), ["foraging", "farming"], "rare", 7, 90, [("blackberries", 20), ("nettle_twine", 2)])
+gbase("honey_amulet", "charm", L("Honey amulet", "Amuleto de miel"), ["husbandry", "cooking"], "double", 22, 300, [("beeswax", 4), ("honey", 6)])
+gbase("moonstone_pendant", "charm", L("Moonstone pendant", "Colgante de piedra lunar"), ["all"], "xp", 30, 500, [("moonstone", 3), ("silver_ingot", 2)])
+
 # ---------------------------------------------------------------- requests (40)
 R = []
 def req(vid, spec, hours, xp_skill, line, req_=None, fr=15):
@@ -576,7 +620,7 @@ pets = [{"id": "otter", "name": L("Otter", "Nutria")}, {"id": "hedgehog", "name"
 def dump(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
-dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts"]})
+dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear"]})
 dump("balance.json", BAL)
 dump("skills.json", [{"id": i, "name": n, "zone": z, "symbol": s, "art": f"skill_{i}"} for i, n, z, s in skills])
 dump("zones.json", [dict(id=i, name=n, description=d, art=f"zone_{i}", ambient=f"amb_{i}", **({"unlockedBy": u} if u else {})) for i, n, d, u in zones])
@@ -590,6 +634,7 @@ dump("collections.json", collections)
 dump("cosmetics.json", {"cosmetics": cosmetics, "pets": pets})
 dump("valley.json", VALLEY)
 dump("gifts.json", GIFTS)
+dump("gear.json", GEAR)
 for r in []: print(r["id"], [(i["item"], i["qty"]) for i in r["items"]], r["rewards"]["coins"], r["rewards"]["xp"][0]["amount"] if r["rewards"]["xp"] else 0)
 
 print(f"items={len(items)} activities={len(acts)} recipes={sum(1 for a in acts if a['kind']=='craft')} buildings={len(buildings)} requests={len(R)}")

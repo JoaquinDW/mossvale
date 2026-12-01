@@ -67,6 +67,14 @@ struct AwaySummarySheet: View {
                     }
                 }
 
+                if !summary.gear.isEmpty, let s = store.state {
+                    section(L("away.gear")) {
+                        ForEach(summary.gear.compactMap { id in s.gearBag.first { $0.id == id } }) { p in
+                            GearRow(piece: p, state: s, compact: true)
+                        }
+                    }
+                }
+
                 if !summary.gained.isEmpty {
                     section(L("away.gathered")) {
                         FlowLayout(spacing: 8) {

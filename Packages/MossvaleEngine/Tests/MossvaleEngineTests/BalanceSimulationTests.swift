@@ -84,6 +84,9 @@ final class BalanceSimulationTests: XCTestCase {
         md += "- Collection pages: \(s.completedPages.count) / \(content.collections.count)\n"
         md += "- Valley level: \(engine.valleyLevel(s)) (renown \(s.renown))\n- Building levels: \(content.buildings.map { "\($0.id) \(engine.buildingLevel($0.id, s))" }.joined(separator: ", "))\n"
         md += "- Gifts opened: \(player.giftsOpened) (coins \(player.giftCoins), items worth \(player.giftValue) coins, keepsakes \(content.cosmetics.filter { $0.source == "gift" && s.cosmetics.contains($0.id) }.count))\n"
+        let worn = engine.equippedSlots.compactMap { engine.equippedPiece($0, s) }
+        md += "- Gear worn at day 30: \(worn.map { "\($0.base) (\(content.gear!.rarities[$0.rarity].id), ilvl \($0.ilvl))" }.joined(separator: ", ")); "
+        md += "fishing speed \(Int((engine.skillStats("fishing", s).effectiveSpeed * 100).rounded()))%, farming speed \(Int((engine.skillStats("farming", s).effectiveSpeed * 100).rounded()))%; coins from salvage \(player.gearSalvaged)\n"
         md += "- Coins: \(s.coins)\n- Total active hours: \(String(format: "%.0f", activeSeconds / 3600)) (idle: \(String(format: "%.1f", idleTotal / 3600)) h)\n\n"
         md += "## Unlock spacing (meaningful unlocks, active-equivalent minutes)\n\n"
         md += "- Unlocks: \(meaningful.count)\n- Median gap: \(String(format: "%.1f", pct(0.5))) min\n"
@@ -164,7 +167,7 @@ final class BalanceSimulationTests: XCTestCase {
 struct SimPlayer {
     let engine: Engine
     var sessionIndex = 0
-    var giftsOpened = 0, giftCoins = 0, giftValue = 0
+    var giftsOpened = 0, giftCoins = 0, giftValue = 0, gearSalvaged = 0
     var content: GameContent { engine.content }
 
     mutating func act(_ s: inout GameState, at now: Date, newSession: Bool = true) -> ProgressReport {
@@ -175,6 +178,14 @@ struct SimPlayer {
                 rep.merge(x); giftsOpened += 1; giftCoins += g.coins
                 giftValue += g.items.reduce(0) { $0 + (content.itemByID[$1.item]?.value ?? 0) * $1.qty }
             }
+        }
+        // 0b. Wear the best piece for each slot (overall score) and salvage the rest when the bag fills up.
+        for slot in engine.equippedSlots {
+            let best = s.gearBag.filter { engine.slot(of: $0) == slot }.max { engine.gearScore($0) < engine.gearScore($1) }
+            if let best, s.equipped[slot] != best.id { try? engine.equip(best.id, &s) }
+        }
+        if s.gearBag.count > 20 {
+            for p in s.gearBag where !s.equipped.values.contains(p.id) { if let c = try? engine.salvage(p.id, &s) { gearSalvaged += c } }
         }
         // 1. Deliver everything deliverable.
         var delivered = true

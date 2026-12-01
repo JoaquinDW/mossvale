@@ -1,0 +1,528 @@
+{
+ "dropEveryMinutes": 240,
+ "bagSize": 30,
+ "ilvlScale": 40,
+ "allFactor": 0.5,
+ "allChance": 0.15,
+ "craftRequires": "workshop",
+ "slots": [
+  "hat",
+  "gloves",
+  "boots",
+  "charm"
+ ],
+ "rarities": [
+  {
+   "id": "common",
+   "name": {
+    "en": "Common",
+    "es": "Común"
+   },
+   "lines": 1,
+   "mult": 1.0,
+   "drop": 60,
+   "craft": 50,
+   "salvage": 15
+  },
+  {
+   "id": "uncommon",
+   "name": {
+    "en": "Uncommon",
+    "es": "Poco común"
+   },
+   "lines": 2,
+   "mult": 1.25,
+   "drop": 26,
+   "craft": 30,
+   "salvage": 30
+  },
+  {
+   "id": "rare",
+   "name": {
+    "en": "Rare",
+    "es": "Rara"
+   },
+   "lines": 2,
+   "mult": 1.6,
+   "drop": 10,
+   "craft": 14,
+   "salvage": 60
+  },
+  {
+   "id": "epic",
+   "name": {
+    "en": "Epic",
+    "es": "Épica"
+   },
+   "lines": 3,
+   "mult": 2.0,
+   "drop": 3.5,
+   "craft": 5,
+   "salvage": 120
+  },
+  {
+   "id": "legendary",
+   "name": {
+    "en": "Legendary",
+    "es": "Legendaria"
+   },
+   "lines": 4,
+   "mult": 2.6,
+   "drop": 0.5,
+   "craft": 1,
+   "salvage": 250
+  }
+ ],
+ "stats": [
+  {
+   "id": "speed",
+   "min": 0.02,
+   "max": 0.04
+  },
+  {
+   "id": "xp",
+   "min": 0.02,
+   "max": 0.04
+  },
+  {
+   "id": "double",
+   "min": 0.01,
+   "max": 0.02
+  },
+  {
+   "id": "rare",
+   "min": 0.05,
+   "max": 0.1
+  }
+ ],
+ "bases": [
+  {
+   "id": "straw_hat",
+   "slot": "hat",
+   "name": {
+    "en": "Straw hat",
+    "es": "Sombrero de paja"
+   },
+   "skills": [
+    "farming",
+    "foraging"
+   ],
+   "main": "xp",
+   "art": "gear_straw_hat",
+   "craft": {
+    "level": 1,
+    "coins": 60,
+    "items": [
+     {
+      "item": "wheat",
+      "qty": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "fishers_cap",
+   "slot": "hat",
+   "name": {
+    "en": "Fisher's cap",
+    "es": "Gorra de pescador"
+   },
+   "skills": [
+    "fishing"
+   ],
+   "main": "xp",
+   "art": "gear_fishers_cap",
+   "craft": {
+    "level": 6,
+    "coins": 80,
+    "items": [
+     {
+      "item": "nettle_twine",
+      "qty": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "miners_helmet",
+   "slot": "hat",
+   "name": {
+    "en": "Miner's helmet",
+    "es": "Casco de minero"
+   },
+   "skills": [
+    "mining",
+    "woodcutting"
+   ],
+   "main": "xp",
+   "art": "gear_miners_helmet",
+   "craft": {
+    "level": 12,
+    "coins": 150,
+    "items": [
+     {
+      "item": "copper_ingot",
+      "qty": 8
+     },
+     {
+      "item": "coal",
+      "qty": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "chef_hat",
+   "slot": "hat",
+   "name": {
+    "en": "Chef's hat",
+    "es": "Gorro de cocinero"
+   },
+   "skills": [
+    "cooking",
+    "husbandry"
+   ],
+   "main": "xp",
+   "art": "gear_chef_hat",
+   "craft": {
+    "level": 15,
+    "coins": 200,
+    "items": [
+     {
+      "item": "woven_cloth",
+      "qty": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "garden_gloves",
+   "slot": "gloves",
+   "name": {
+    "en": "Garden gloves",
+    "es": "Guantes de jardín"
+   },
+   "skills": [
+    "farming",
+    "husbandry"
+   ],
+   "main": "double",
+   "art": "gear_garden_gloves",
+   "craft": {
+    "level": 3,
+    "coins": 70,
+    "items": [
+     {
+      "item": "nettle_twine",
+      "qty": 4
+     },
+     {
+      "item": "carrot",
+      "qty": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "oven_mitts",
+   "slot": "gloves",
+   "name": {
+    "en": "Oven mitts",
+    "es": "Manoplas de horno"
+   },
+   "skills": [
+    "cooking"
+   ],
+   "main": "double",
+   "art": "gear_oven_mitts",
+   "craft": {
+    "level": 8,
+    "coins": 100,
+    "items": [
+     {
+      "item": "nettle_twine",
+      "qty": 6
+     },
+     {
+      "item": "wheat",
+      "qty": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "work_gloves",
+   "slot": "gloves",
+   "name": {
+    "en": "Work gloves",
+    "es": "Guantes de trabajo"
+   },
+   "skills": [
+    "woodcutting",
+    "crafting"
+   ],
+   "main": "double",
+   "art": "gear_work_gloves",
+   "craft": {
+    "level": 10,
+    "coins": 120,
+    "items": [
+     {
+      "item": "nettle_twine",
+      "qty": 8
+     },
+     {
+      "item": "copper_ingot",
+      "qty": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "wool_gloves",
+   "slot": "gloves",
+   "name": {
+    "en": "Wool gloves",
+    "es": "Guantes de lana"
+   },
+   "skills": [
+    "fishing",
+    "foraging"
+   ],
+   "main": "double",
+   "art": "gear_wool_gloves",
+   "craft": {
+    "level": 20,
+    "coins": 260,
+    "items": [
+     {
+      "item": "wool",
+      "qty": 10
+     },
+     {
+      "item": "woven_cloth",
+      "qty": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "clogs",
+   "slot": "boots",
+   "name": {
+    "en": "Wooden clogs",
+    "es": "Zuecos de madera"
+   },
+   "skills": [
+    "farming",
+    "husbandry"
+   ],
+   "main": "speed",
+   "art": "gear_clogs",
+   "craft": {
+    "level": 2,
+    "coins": 60,
+    "items": [
+     {
+      "item": "pine_planks",
+      "qty": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "wading_boots",
+   "slot": "boots",
+   "name": {
+    "en": "Wading boots",
+    "es": "Botas de agua"
+   },
+   "skills": [
+    "fishing"
+   ],
+   "main": "speed",
+   "art": "gear_wading_boots",
+   "craft": {
+    "level": 5,
+    "coins": 90,
+    "items": [
+     {
+      "item": "pine_planks",
+      "qty": 6
+     },
+     {
+      "item": "nettle_twine",
+      "qty": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "hiking_boots",
+   "slot": "boots",
+   "name": {
+    "en": "Hiking boots",
+    "es": "Botas de monte"
+   },
+   "skills": [
+    "foraging",
+    "woodcutting"
+   ],
+   "main": "speed",
+   "art": "gear_hiking_boots",
+   "craft": {
+    "level": 9,
+    "coins": 120,
+    "items": [
+     {
+      "item": "oak_planks",
+      "qty": 4
+     },
+     {
+      "item": "nettle_twine",
+      "qty": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "work_boots",
+   "slot": "boots",
+   "name": {
+    "en": "Work boots",
+    "es": "Botas de trabajo"
+   },
+   "skills": [
+    "mining",
+    "crafting",
+    "cooking"
+   ],
+   "main": "speed",
+   "art": "gear_work_boots",
+   "craft": {
+    "level": 14,
+    "coins": 180,
+    "items": [
+     {
+      "item": "iron_ingot",
+      "qty": 4
+     },
+     {
+      "item": "oak_planks",
+      "qty": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "river_stone",
+   "slot": "charm",
+   "name": {
+    "en": "Polished river stone",
+    "es": "Piedra de río pulida"
+   },
+   "skills": [
+    "fishing"
+   ],
+   "main": "speed",
+   "art": "gear_river_stone",
+   "craft": {
+    "level": 4,
+    "coins": 70,
+    "items": [
+     {
+      "item": "creek_pebble",
+      "qty": 10
+     },
+     {
+      "item": "nettle_twine",
+      "qty": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "clover_charm",
+   "slot": "charm",
+   "name": {
+    "en": "Pressed clover",
+    "es": "Trébol prensado"
+   },
+   "skills": [
+    "foraging",
+    "farming"
+   ],
+   "main": "rare",
+   "art": "gear_clover_charm",
+   "craft": {
+    "level": 7,
+    "coins": 90,
+    "items": [
+     {
+      "item": "blackberries",
+      "qty": 20
+     },
+     {
+      "item": "nettle_twine",
+      "qty": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "honey_amulet",
+   "slot": "charm",
+   "name": {
+    "en": "Honey amulet",
+    "es": "Amuleto de miel"
+   },
+   "skills": [
+    "husbandry",
+    "cooking"
+   ],
+   "main": "double",
+   "art": "gear_honey_amulet",
+   "craft": {
+    "level": 22,
+    "coins": 300,
+    "items": [
+     {
+      "item": "beeswax",
+      "qty": 4
+     },
+     {
+      "item": "honey",
+      "qty": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "moonstone_pendant",
+   "slot": "charm",
+   "name": {
+    "en": "Moonstone pendant",
+    "es": "Colgante de piedra lunar"
+   },
+   "skills": [
+    "all"
+   ],
+   "main": "xp",
+   "art": "gear_moonstone_pendant",
+   "craft": {
+    "level": 30,
+    "coins": 500,
+    "items": [
+     {
+      "item": "moonstone",
+      "qty": 3
+     },
+     {
+      "item": "silver_ingot",
+      "qty": 2
+     }
+    ]
+   }
+  }
+ ]
+}

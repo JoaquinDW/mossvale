@@ -116,9 +116,20 @@ struct GameTabBar: View {
     @Environment(GameStore.self) private var store
     private let tabs: [(AppTab, String, String, String)] = [
         (.valley, "tab.valley", "ui_tab_valley", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
-        (.pantry, "tab.pantry", "ui_tab_pantry", "basket"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
+        (.pantry, "tab.pantry", "skill_cooking", "flame"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
         (.book, "tab.book", "ui_tab_book", "book.closed"),
     ]
+    /// Gifts waiting (Villagers), new activities (Skills), new recipes (Kitchen).
+    private func badge(_ tab: AppTab) -> Int? {
+        guard let s = store.state else { return nil }
+        switch tab {
+        case .villagers: return s.gifts.count
+        case .skills: return store.newCount(recipes: false, s) + store.newGearCount(s)
+        case .pantry: return store.newCount(recipes: true, s)
+        default: return nil
+        }
+    }
+
     var body: some View {
         HStack(spacing: 2) {
             ForEach(tabs, id: \.0) { tab, key, icon, symbol in
@@ -133,7 +144,7 @@ struct GameTabBar: View {
                             .saturation(selected ? 1 : 0.75)
                             .overlay(alignment: .topTrailing) {
                                 // gifts waiting with a villager
-                                if tab == .villagers, let n = store.state?.gifts.count, n > 0 {
+                                if let n = badge(tab), n > 0 {
                                     Text("\(n)").font(.caption2.weight(.heavy)).foregroundStyle(.white)
                                         .frame(minWidth: 18, minHeight: 18)
                                         .background(Circle().fill(Brand.Palette.terracotta))

@@ -11,14 +11,12 @@ struct PantryView: View {
             ScrollView {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 14) {
-                        Picker("", selection: $mode) {
-                            Text(L("pantry.items")).tag(0)
-                            Text(L("pantry.kitchen")).tag(1)
+                        // Cooking & crafting first: it's what this tab is for. The pantry (what you own) is the second tab.
+                        HStack(spacing: 8) {
+                            modeButton(0, L("pantry.kitchen"), "skill_cooking", "flame.fill")
+                            modeButton(1, L("pantry.items"), "ui_tab_pantry", "basket.fill")
                         }
-                        .pickerStyle(.segmented)
-                        .padding(3)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(Brand.Palette.card))
-                        if mode == 0 { items(s) } else { kitchen(s) }
+                        if mode == 0 { KitchenView(state: s) } else { items(s) }
                     }
                     .padding()
                 }
@@ -68,75 +66,20 @@ struct PantryView: View {
         }
     }
 
-    @ViewBuilder private func kitchen(_ s: GameState) -> some View {
-        let q = s.slots[0].queue
-        PaperCard {
-            VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(text: L("pantry.queue"), trailing: L("pantry.queue.count", q.count, Engine.maxQueue))
-                if q.isEmpty {
-                    Text(L("pantry.queue.empty", s.slots[0].fallback.map(store.activityName) ?? L("home.idle")))
-                        .font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
-                }
-                ForEach(Array(q.enumerated()), id: \.offset) { idx, e in
-                    HStack {
-                        ItemIcon(item: store.content.activityByID[e.activity].flatMap { store.content.itemByID[$0.primaryOutput] }, size: 28)
-                        Text(store.activityName(e.activity)).font(.subheadline)
-                        Spacer()
-                        Text(e.remaining.map { "× \($0)" } ?? "∞").font(Brand.Typeface.number(.subheadline))
-                        Button { store.removeQueued(idx) } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Brand.Palette.inkSoft) }
-                            .accessibilityLabel(L("cancel"))
-                    }
-                }
+    private func modeButton(_ m: Int, _ title: String, _ icon: String, _ symbol: String) -> some View {
+        let on = mode == m
+        return Button { mode = m; store.feedback.play(.tap) } label: {
+            HStack(spacing: 8) {
+                GameIcon(name: icon, fallback: symbol, size: 28)
+                Text(title).font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.8)
             }
+            .foregroundStyle(on ? Brand.Palette.ink : Brand.Palette.creamText)
+            .frame(maxWidth: .infinity).padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Brand.Palette.goldLight : Color.black.opacity(0.25)))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Brand.Palette.goldLight.opacity(on ? 1 : 0.5), lineWidth: 1.5))
         }
-        ForEach(["cooking", "crafting"], id: \.self) { sk in
-            SectionTitle(text: store.skillName(sk), trailing: L("lv", store.engine.level(sk, s)))
-            ForEach(store.content.activitiesBySkill[sk] ?? []) { a in RecipeRow(activity: a, state: s) }
-        }
-    }
-}
-
-struct RecipeRow: View {
-    @Environment(GameStore.self) private var store
-    let activity: ActivityDef
-    let state: GameState
-    var body: some View {
-        let lock = store.engine.lockReason(activity, state)
-        let out = store.content.itemByID[activity.primaryOutput]
-        let max = store.engine.maxCrafts(activity, state)
-        PaperCard(padding: 10) {
-            HStack(alignment: .top, spacing: 12) {
-                ItemIcon(item: out, size: 40, silhouette: lock != nil)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(store.t(out?.name)).font(.subheadline.weight(.semibold)).foregroundStyle(lock == nil ? Brand.Palette.ink : Brand.Palette.inkSoft)
-                    if let lock {
-                        Label(store.lockText(lock), systemImage: "lock.fill").font(.caption).foregroundStyle(Brand.Palette.inkSoft)
-                    } else {
-                        HStack(spacing: 6) {
-                            ForEach(activity.inputs, id: \.item) { i in
-                                ItemChip(item: i.item, qty: i.qty)
-                                    .opacity(state.count(i.item) >= i.qty ? 1 : 0.5)
-                            }
-                        }
-                        if out?.tool != nil && state.count(activity.primaryOutput) > 0 {
-                            Text(L("pantry.tool.owned")).font(.caption).foregroundStyle(Brand.Palette.moss)
-                        }
-                    }
-                }
-                Spacer()
-                if lock == nil {
-                    Menu {
-                        ForEach([1, 10, 50, 100].filter { $0 <= max }, id: \.self) { n in Button("× \(n)") { store.enqueue(activity, count: n) } }
-                        Button(L("pantry.untilout")) { store.enqueue(activity, count: nil) }
-                    } label: {
-                        Image(systemName: "plus.circle.fill").font(.title2).foregroundStyle(max > 0 ? Brand.Palette.moss : Brand.Palette.line)
-                            .frame(width: 44, height: 44)
-                    }
-                    .disabled(max == 0 || state.slots[0].queue.count >= Engine.maxQueue)
-                    .accessibilityLabel(L("pantry.add"))
-                }
-            }
-        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 

@@ -7,7 +7,7 @@ A cozy, offline-first idle game for iPhone: restore a forgotten valley by farmin
 | Path | What it is |
 |---|---|
 | `Packages/MossvaleEngine` | Pure Swift game engine (no UI): content loading, deterministic tick/offline simulation, XP, seeded drops, crafting queue, requests, buildings, goals/suggestions, projections. |
-| `Packages/MossvaleEngine/Sources/MossvaleEngine/Content/*.json` | **All game content**, versioned (`manifest.json`): skills, zones, 125 items, 108 activities (45 recipes), XP table, 12 buildings, 6 villagers, 40 requests, 7 collection pages, cosmetics, villager gifts (`gifts.json`), balance knobs. English + Spanish inline. |
+| `Packages/MossvaleEngine/Sources/MossvaleEngine/Content/*.json` | **All game content**, versioned (`manifest.json`): skills, zones, 125 items, 108 activities (45 recipes), XP table, 12 buildings, 6 villagers, 40 requests, 7 collection pages, cosmetics, villager gifts (`gifts.json`), equipment (`gear.json`: slots, rarities, stat ranges, 16 craftable bases), balance knobs. English + Spanish inline. |
 | `App/` | SwiftUI app (iOS 17+): screens, GameStore, SwiftData save, StoreKit 2, notifications, sound/haptics. |
 | `Widgets/` | WidgetKit: Home Screen (small/medium) and Lock Screen (circular/rectangular/inline). |
 | `Shared/` | The snapshot the app writes for widgets (App Group). |
@@ -28,7 +28,7 @@ open Mossvale.xcodeproj
 
 Run the **Mossvale** scheme on an iPhone simulator. The scheme uses `App/Resources/Mossvale.storekit`, so the Pro purchase, cosmetics and tips can be tested locally.
 
-Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet), `-MVAnimatorGallery` to see every skill's activity vignette at once, or `-MVDebugGift marisol` (a villager, or a gift id such as `tomas_keepsake`) to leave a gift at the door.
+Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours (shows the "While you were away" sheet), `-MVAnimatorGallery` to see every skill's activity vignette at once, `-MVDebugGift marisol` (a villager, or a gift id such as `tomas_keepsake`) to leave a gift at the door, `-MVDebugMoment footbridge` to replay a building's restoration moment, or `-MVDebugReveal 1` to show the workshop reveal for your best piece when opening Gear & stats.
 
 ## Engine tests and the balance simulation
 
@@ -36,7 +36,7 @@ Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was
 cd Packages/MossvaleEngine && swift test
 ```
 
-37 tests: content integrity and bilingual coverage, determinism (same seed → same result; chunked == single advance), offline cap (12h / 24h Pro), clock-backwards protection (time debt), craft queue and fallback, auto-refill when feed runs out, requests, buildings and stages, tools, mastery, collection pages, save migration, summary and projections, villager gifts (rates, cooldown, keepsakes, chunked == single advance, old saves).
+45 tests: content integrity and bilingual coverage, determinism (same seed → same result; chunked == single advance), offline cap (12h / 24h Pro), clock-backwards protection (time debt), craft queue and fallback, auto-refill when feed runs out, requests, buildings and stages, tools, mastery, collection pages, save migration, summary and projections, villager gifts (rates, cooldown, keepsakes, chunked == single advance, old saves), equipment (drop rate, rolled lines, equip/salvage, crafting cost, stats sheet, full bag).
 
 `BalanceSimulationTests` plays a free player for 30 days (5 check-ins a day) and writes `docs/balance_report.md` with time-to-milestone for every building, skill decade, request, page, tool and activity unlock, plus unlock spacing. It asserts: Garden Plots restored in the first session, 6–11 buildings by day 30 (finale in month two), and 90% of unlock gaps within 40 active minutes.
 
