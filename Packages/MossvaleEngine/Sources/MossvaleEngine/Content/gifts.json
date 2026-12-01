@@ -1,0 +1,528 @@
+{
+ "chancePerHour": [
+  0,
+  0.03,
+  0.05,
+  0.08,
+  0.12,
+  0.18
+ ],
+ "cooldownHours": 16,
+ "entries": [
+  {
+   "id": "tomas_flour",
+   "villager": "tomas",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Extra flour from the old stones. Bake something nice.",
+    "es": "Harina de sobra de las piedras viejas. Hornea algo rico."
+   },
+   "item": "flour",
+   "qty": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "tomas_wheat",
+   "villager": "tomas",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "The wind bent these too early. Still good for the mill.",
+    "es": "El viento los dobló antes de tiempo. Aún sirven para el molino."
+   },
+   "item": "wheat",
+   "qty": [
+    12,
+    20
+   ]
+  },
+  {
+   "id": "tomas_coins",
+   "villager": "tomas",
+   "minLevel": 2,
+   "weight": 8,
+   "line": {
+    "en": "Found these in a coat I haven't worn in years. Take them.",
+    "es": "Encontré esto en un abrigo que no uso hace años. Tómalo."
+   },
+   "coins": [
+    80,
+    160
+   ]
+  },
+  {
+   "id": "tomas_planks",
+   "villager": "tomas",
+   "minLevel": 3,
+   "weight": 6,
+   "line": {
+    "en": "Spare planks from the mill loft. I won't climb up there again.",
+    "es": "Tablones que sobraban en el altillo del molino. Yo ya no subo ahí."
+   },
+   "item": "oak_planks",
+   "qty": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "tomas_clover",
+   "villager": "tomas",
+   "minLevel": 4,
+   "weight": 3,
+   "line": {
+    "en": "Found it by the millrace. Luck should be shared.",
+    "es": "La encontré junto al canal del molino. La suerte hay que compartirla."
+   },
+   "item": "four_leaf_clover",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tomas_keepsake",
+   "villager": "tomas",
+   "minLevel": 5,
+   "weight": 8,
+   "line": {
+    "en": "This weathervane sat on the mill for forty years. It should watch over you now.",
+    "es": "Esta veleta estuvo cuarenta años sobre el molino. Ahora que te cuide a ti."
+   },
+   "cosmetic": "tomas_weathervane"
+  },
+  {
+   "id": "marisol_minnows",
+   "villager": "marisol",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Caught too many. Don't tell the river.",
+    "es": "Pesqué de más. No se lo digas al río."
+   },
+   "item": "minnow",
+   "qty": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "marisol_perch",
+   "villager": "marisol",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "These perch practically jumped into my bucket.",
+    "es": "Estas percas prácticamente saltaron a mi cubo."
+   },
+   "item": "perch",
+   "qty": [
+    8,
+    14
+   ]
+  },
+  {
+   "id": "marisol_driftwood",
+   "villager": "marisol",
+   "minLevel": 2,
+   "weight": 8,
+   "line": {
+    "en": "Driftwood from the far bend. It's travelled more than me. For now.",
+    "es": "Madera de deriva del recodo lejano. Ha viajado más que yo. Por ahora."
+   },
+   "item": "driftwood",
+   "qty": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "marisol_trout",
+   "villager": "marisol",
+   "minLevel": 3,
+   "weight": 6,
+   "line": {
+    "en": "Grilled them on the bank at sunrise. Saved you some.",
+    "es": "Las asé en la orilla al amanecer. Te guardé unas."
+   },
+   "item": "grilled_trout",
+   "qty": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "marisol_pearl",
+   "villager": "marisol",
+   "minLevel": 4,
+   "weight": 3,
+   "line": {
+    "en": "A pearl, from the oyster bed nobody believes in. Except us.",
+    "es": "Una perla del banco de ostras en el que nadie cree. Menos nosotras."
+   },
+   "item": "river_pearl",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "marisol_keepsake",
+   "villager": "marisol",
+   "minLevel": 5,
+   "weight": 8,
+   "line": {
+    "en": "Sea glass from every shore I've reached. One day there'll be more.",
+    "es": "Vidrio de mar de cada orilla a la que llegué. Algún día habrá más."
+   },
+   "cosmetic": "marisol_seaglass"
+  },
+  {
+   "id": "wren_mint",
+   "villager": "wren",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Mint! I talked to it nicely, so it should be extra minty.",
+    "es": "¡Menta! Le hablé bonito, así que debería estar extra mentolada."
+   },
+   "item": "wild_mint",
+   "qty": [
+    10,
+    18
+   ]
+  },
+  {
+   "id": "wren_nettle",
+   "villager": "wren",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Nettles, picked politely. Mostly no stings.",
+    "es": "Ortigas, recogidas con educación. Casi sin picaduras."
+   },
+   "item": "nettle",
+   "qty": [
+    10,
+    18
+   ]
+  },
+  {
+   "id": "wren_elderflower",
+   "villager": "wren",
+   "minLevel": 2,
+   "weight": 8,
+   "line": {
+    "en": "Elderflowers smell like the start of summer. I bottled a little.",
+    "es": "Las flores de saúco huelen a comienzo de verano. Embotellé un poquito."
+   },
+   "item": "elderflower",
+   "qty": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "wren_tea",
+   "villager": "wren",
+   "minLevel": 3,
+   "weight": 6,
+   "line": {
+    "en": "Mint tea for long days. I wrote the recipe on the jar. Badly.",
+    "es": "Té de menta para días largos. Escribí la receta en el frasco. Mal."
+   },
+   "item": "mint_tea",
+   "qty": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "wren_fairy",
+   "villager": "wren",
+   "minLevel": 4,
+   "weight": 3,
+   "line": {
+    "en": "I found a fairy ring! I only took one. They don't mind one.",
+    "es": "¡Encontré un anillo de hadas! Solo tomé uno. Uno no les molesta."
+   },
+   "item": "fairy_ring_cap",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "wren_keepsake",
+   "villager": "wren",
+   "minLevel": 5,
+   "weight": 8,
+   "line": {
+    "en": "A flower crown. It's for you, and also for the flowers.",
+    "es": "Una corona de flores. Es para ti, y también para las flores."
+   },
+   "cosmetic": "wren_flower_crown"
+  },
+  {
+   "id": "bram_stone",
+   "villager": "bram",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Good stone. Don't waste it.",
+    "es": "Piedra buena. No la desperdicies."
+   },
+   "item": "stone",
+   "qty": [
+    15,
+    25
+   ]
+  },
+  {
+   "id": "bram_coal",
+   "villager": "bram",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Coal. Forge had extra. That's all.",
+    "es": "Carbón. A la forja le sobraba. Eso es todo."
+   },
+   "item": "coal",
+   "qty": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "bram_copper",
+   "villager": "bram",
+   "minLevel": 2,
+   "weight": 8,
+   "line": {
+    "en": "Copper bars. Mine were cooling anyway.",
+    "es": "Lingotes de cobre. Los míos se estaban enfriando igual."
+   },
+   "item": "copper_ingot",
+   "qty": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "bram_iron",
+   "villager": "bram",
+   "minLevel": 3,
+   "weight": 6,
+   "line": {
+    "en": "Iron. You'll need it. Don't thank me.",
+    "es": "Hierro. Lo vas a necesitar. No me lo agradezcas."
+   },
+   "item": "iron_ingot",
+   "qty": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "bram_fossil",
+   "villager": "bram",
+   "minLevel": 4,
+   "weight": 3,
+   "line": {
+    "en": "Split a rock and this was inside. Older than both of us.",
+    "es": "Partí una roca y esto estaba dentro. Más viejo que tú y yo."
+   },
+   "item": "fossil_shell",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bram_keepsake",
+   "villager": "bram",
+   "minLevel": 5,
+   "weight": 8,
+   "line": {
+    "en": "Forged a horseshoe for your door. For luck. Hm.",
+    "es": "Forjé una herradura para tu puerta. Para la suerte. Hm."
+   },
+   "cosmetic": "bram_horseshoe"
+  },
+  {
+   "id": "odile_bread",
+   "villager": "odile",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Still warm! Eat it now, not later. Later is for crumbs.",
+    "es": "¡Todavía caliente! Cómelo ahora, no después. Después es para las migas."
+   },
+   "item": "country_bread",
+   "qty": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "odile_eggs",
+   "villager": "odile",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Eggs! I bought too many again. It's a lifestyle.",
+    "es": "¡Huevos! Volví a comprar de más. Es un estilo de vida."
+   },
+   "item": "egg",
+   "qty": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "odile_jam",
+   "villager": "odile",
+   "minLevel": 2,
+   "weight": 8,
+   "line": {
+    "en": "Bramble jam, the jar with the wobbly lid. The best one.",
+    "es": "Mermelada de moras, el frasco de la tapa torcida. El mejor."
+   },
+   "item": "bramble_jam",
+   "qty": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "odile_cake",
+   "villager": "odile",
+   "minLevel": 3,
+   "weight": 6,
+   "line": {
+    "en": "A whole honey cake. Don't share it. Okay, share it.",
+    "es": "Un pastel de miel entero. No lo compartas. Bueno, compártelo."
+   },
+   "item": "honey_cake",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "odile_golden",
+   "villager": "odile",
+   "minLevel": 4,
+   "weight": 3,
+   "line": {
+    "en": "One of the hens laid gold! I'm not even joking. Look!",
+    "es": "¡Una gallina puso oro! Y no es broma. ¡Mira!"
+   },
+   "item": "golden_egg",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "odile_keepsake",
+   "villager": "odile",
+   "minLevel": 5,
+   "weight": 8,
+   "line": {
+    "en": "My picnic basket. Fill it with good days.",
+    "es": "Mi cesta de picnic. Llénala de días buenos."
+   },
+   "cosmetic": "odile_picnic_basket"
+  },
+  {
+   "id": "hollis_wool",
+   "villager": "hollis",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Spring wool. The flock wanted you to have it.",
+    "es": "Lana de primavera. El rebaño quería que fuera tuya."
+   },
+   "item": "wool",
+   "qty": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "hollis_eggs",
+   "villager": "hollis",
+   "minLevel": 1,
+   "weight": 10,
+   "line": {
+    "en": "Eggs. The hens were generous.",
+    "es": "Huevos. Las gallinas fueron generosas."
+   },
+   "item": "egg",
+   "qty": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "hollis_milk",
+   "villager": "hollis",
+   "minLevel": 2,
+   "weight": 8,
+   "line": {
+    "en": "Fresh milk. Drink it before the cat finds out.",
+    "es": "Leche fresca. Bébela antes de que se entere el gato."
+   },
+   "item": "milk",
+   "qty": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "hollis_cheese",
+   "villager": "hollis",
+   "minLevel": 3,
+   "weight": 6,
+   "line": {
+    "en": "A wheel of cheese. It took its time. Worth it.",
+    "es": "Una rueda de queso. Se tomó su tiempo. Valió la pena."
+   },
+   "item": "cheese_wheel",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "hollis_owl",
+   "villager": "hollis",
+   "minLevel": 4,
+   "weight": 3,
+   "line": {
+    "en": "An owl dropped this over the pasture. She was watching you too.",
+    "es": "Una lechuza dejó caer esto sobre el prado. También te miraba."
+   },
+   "item": "owl_feather",
+   "qty": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "hollis_keepsake",
+   "villager": "hollis",
+   "minLevel": 5,
+   "weight": 8,
+   "line": {
+    "en": "My old crook. It knows the way home.",
+    "es": "Mi viejo cayado. Conoce el camino a casa."
+   },
+   "cosmetic": "hollis_crook"
+  }
+ ]
+}

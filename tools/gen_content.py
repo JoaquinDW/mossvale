@@ -7,7 +7,7 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CONTENT_VERSION = 1
+CONTENT_VERSION = 2  # 2: villager gifts
 
 def L(en, es): return {"en": en, "es": es}
 
@@ -432,6 +432,60 @@ for v in villagers:
     v["friendship"] = fr
     del v["beats"]; del v["rewards"]
 
+# ---------------------------------------------------------------- gifts (friendship)
+# Villagers sometimes leave a gift at your door. Checked once per simulated hour per present villager with at
+# least one heart; the chance grows with friendship and a cooldown keeps it to about one a day at five hearts.
+# Each entry: who, from which heart level, weight, what (item + qty range, coins range, or a keepsake cosmetic), line.
+GIFTS = {"chancePerHour": [0, 0.03, 0.05, 0.08, 0.12, 0.18], "cooldownHours": 16, "entries": []}
+def gift(vid, gid, lvl, w, line, item=None, qty=None, coins=None, cosmetic=None):
+    e = {"id": f"{vid}_{gid}", "villager": vid, "minLevel": lvl, "weight": w, "line": line}
+    if item: e["item"] = item; e["qty"] = qty
+    if coins: e["coins"] = coins
+    if cosmetic: e["cosmetic"] = cosmetic
+    GIFTS["entries"].append(e)
+# Tomás, the miller
+gift("tomas", "flour", 1, 10, L("Extra flour from the old stones. Bake something nice.", "Harina de sobra de las piedras viejas. Hornea algo rico."), "flour", [4, 8])
+gift("tomas", "wheat", 1, 10, L("The wind bent these too early. Still good for the mill.", "El viento los dobló antes de tiempo. Aún sirven para el molino."), "wheat", [12, 20])
+gift("tomas", "coins", 2, 8, L("Found these in a coat I haven't worn in years. Take them.", "Encontré esto en un abrigo que no uso hace años. Tómalo."), coins=[80, 160])
+gift("tomas", "planks", 3, 6, L("Spare planks from the mill loft. I won't climb up there again.", "Tablones que sobraban en el altillo del molino. Yo ya no subo ahí."), "oak_planks", [6, 10])
+gift("tomas", "clover", 4, 3, L("Found it by the millrace. Luck should be shared.", "La encontré junto al canal del molino. La suerte hay que compartirla."), "four_leaf_clover", [1, 1])
+gift("tomas", "keepsake", 5, 8, L("This weathervane sat on the mill for forty years. It should watch over you now.", "Esta veleta estuvo cuarenta años sobre el molino. Ahora que te cuide a ti."), cosmetic="tomas_weathervane")
+# Marisol, fisher
+gift("marisol", "minnows", 1, 10, L("Caught too many. Don't tell the river.", "Pesqué de más. No se lo digas al río."), "minnow", [10, 20])
+gift("marisol", "perch", 1, 10, L("These perch practically jumped into my bucket.", "Estas percas prácticamente saltaron a mi cubo."), "perch", [8, 14])
+gift("marisol", "driftwood", 2, 8, L("Driftwood from the far bend. It's travelled more than me. For now.", "Madera de deriva del recodo lejano. Ha viajado más que yo. Por ahora."), "driftwood", [2, 4])
+gift("marisol", "trout", 3, 6, L("Grilled them on the bank at sunrise. Saved you some.", "Las asé en la orilla al amanecer. Te guardé unas."), "grilled_trout", [2, 4])
+gift("marisol", "pearl", 4, 3, L("A pearl, from the oyster bed nobody believes in. Except us.", "Una perla del banco de ostras en el que nadie cree. Menos nosotras."), "river_pearl", [1, 1])
+gift("marisol", "keepsake", 5, 8, L("Sea glass from every shore I've reached. One day there'll be more.", "Vidrio de mar de cada orilla a la que llegué. Algún día habrá más."), cosmetic="marisol_seaglass")
+# Wren, herbalist
+gift("wren", "mint", 1, 10, L("Mint! I talked to it nicely, so it should be extra minty.", "¡Menta! Le hablé bonito, así que debería estar extra mentolada."), "wild_mint", [10, 18])
+gift("wren", "nettle", 1, 10, L("Nettles, picked politely. Mostly no stings.", "Ortigas, recogidas con educación. Casi sin picaduras."), "nettle", [10, 18])
+gift("wren", "elderflower", 2, 8, L("Elderflowers smell like the start of summer. I bottled a little.", "Las flores de saúco huelen a comienzo de verano. Embotellé un poquito."), "elderflower", [6, 10])
+gift("wren", "tea", 3, 6, L("Mint tea for long days. I wrote the recipe on the jar. Badly.", "Té de menta para días largos. Escribí la receta en el frasco. Mal."), "mint_tea", [2, 4])
+gift("wren", "fairy", 4, 3, L("I found a fairy ring! I only took one. They don't mind one.", "¡Encontré un anillo de hadas! Solo tomé uno. Uno no les molesta."), "fairy_ring_cap", [1, 1])
+gift("wren", "keepsake", 5, 8, L("A flower crown. It's for you, and also for the flowers.", "Una corona de flores. Es para ti, y también para las flores."), cosmetic="wren_flower_crown")
+# Bram, smith
+gift("bram", "stone", 1, 10, L("Good stone. Don't waste it.", "Piedra buena. No la desperdicies."), "stone", [15, 25])
+gift("bram", "coal", 1, 10, L("Coal. Forge had extra. That's all.", "Carbón. A la forja le sobraba. Eso es todo."), "coal", [8, 12])
+gift("bram", "copper", 2, 8, L("Copper bars. Mine were cooling anyway.", "Lingotes de cobre. Los míos se estaban enfriando igual."), "copper_ingot", [3, 5])
+gift("bram", "iron", 3, 6, L("Iron. You'll need it. Don't thank me.", "Hierro. Lo vas a necesitar. No me lo agradezcas."), "iron_ingot", [2, 4])
+gift("bram", "fossil", 4, 3, L("Split a rock and this was inside. Older than both of us.", "Partí una roca y esto estaba dentro. Más viejo que tú y yo."), "fossil_shell", [1, 1])
+gift("bram", "keepsake", 5, 8, L("Forged a horseshoe for your door. For luck. Hm.", "Forjé una herradura para tu puerta. Para la suerte. Hm."), cosmetic="bram_horseshoe")
+# Odile, baker
+gift("odile", "bread", 1, 10, L("Still warm! Eat it now, not later. Later is for crumbs.", "¡Todavía caliente! Cómelo ahora, no después. Después es para las migas."), "country_bread", [1, 2])
+gift("odile", "eggs", 1, 10, L("Eggs! I bought too many again. It's a lifestyle.", "¡Huevos! Volví a comprar de más. Es un estilo de vida."), "egg", [6, 10])
+gift("odile", "jam", 2, 8, L("Bramble jam, the jar with the wobbly lid. The best one.", "Mermelada de moras, el frasco de la tapa torcida. El mejor."), "bramble_jam", [2, 3])
+gift("odile", "cake", 3, 6, L("A whole honey cake. Don't share it. Okay, share it.", "Un pastel de miel entero. No lo compartas. Bueno, compártelo."), "honey_cake", [1, 1])
+gift("odile", "golden", 4, 3, L("One of the hens laid gold! I'm not even joking. Look!", "¡Una gallina puso oro! Y no es broma. ¡Mira!"), "golden_egg", [1, 1])
+gift("odile", "keepsake", 5, 8, L("My picnic basket. Fill it with good days.", "Mi cesta de picnic. Llénala de días buenos."), cosmetic="odile_picnic_basket")
+# Hollis, shepherd
+gift("hollis", "wool", 1, 10, L("Spring wool. The flock wanted you to have it.", "Lana de primavera. El rebaño quería que fuera tuya."), "wool", [4, 8])
+gift("hollis", "eggs", 1, 10, L("Eggs. The hens were generous.", "Huevos. Las gallinas fueron generosas."), "egg", [8, 12])
+gift("hollis", "milk", 2, 8, L("Fresh milk. Drink it before the cat finds out.", "Leche fresca. Bébela antes de que se entere el gato."), "milk", [4, 6])
+gift("hollis", "cheese", 3, 6, L("A wheel of cheese. It took its time. Worth it.", "Una rueda de queso. Se tomó su tiempo. Valió la pena."), "cheese_wheel", [1, 1])
+gift("hollis", "owl", 4, 3, L("An owl dropped this over the pasture. She was watching you too.", "Una lechuza dejó caer esto sobre el prado. También te miraba."), "owl_feather", [1, 1])
+gift("hollis", "keepsake", 5, 8, L("My old crook. It knows the way home.", "Mi viejo cayado. Conoce el camino a casa."), cosmetic="hollis_crook")
+
 # ---------------------------------------------------------------- requests (40)
 R = []
 def req(vid, spec, hours, xp_skill, line, req_=None, fr=15):
@@ -507,6 +561,12 @@ cosmetics = [
     {"id": "leather_apron", "name": L("Leather apron", "Delantal de cuero"), "source": "friendship"},
     {"id": "flour_scarf", "name": L("Flour-dusted scarf", "Bufanda enharinada"), "source": "friendship"},
     {"id": "festival_bunting", "name": L("Festival bunting", "Banderines de fiesta"), "source": "building"},
+    {"id": "tomas_weathervane", "name": L("Mill weathervane", "Veleta del molino"), "source": "gift"},
+    {"id": "marisol_seaglass", "name": L("Sea-glass necklace", "Collar de vidrio de mar"), "source": "gift"},
+    {"id": "wren_flower_crown", "name": L("Flower crown", "Corona de flores"), "source": "gift"},
+    {"id": "bram_horseshoe", "name": L("Lucky horseshoe", "Herradura de la suerte"), "source": "gift"},
+    {"id": "odile_picnic_basket", "name": L("Picnic basket", "Cesta de picnic"), "source": "gift"},
+    {"id": "hollis_crook", "name": L("Shepherd's crook", "Cayado de pastor"), "source": "gift"},
     {"id": "pro_lantern_set", "name": L("Lantern-keeper set", "Conjunto de farolero"), "source": "pro"},
     {"id": "pack_autumn", "name": L("Autumn outfit", "Ropa de otoño"), "source": "purchase", "product": "cosmetic.autumn"},
     {"id": "pack_meadow", "name": L("Meadow decorations", "Adornos de pradera"), "source": "purchase", "product": "cosmetic.meadow"},
@@ -516,7 +576,7 @@ pets = [{"id": "otter", "name": L("Otter", "Nutria")}, {"id": "hedgehog", "name"
 def dump(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
-dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley"]})
+dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts"]})
 dump("balance.json", BAL)
 dump("skills.json", [{"id": i, "name": n, "zone": z, "symbol": s, "art": f"skill_{i}"} for i, n, z, s in skills])
 dump("zones.json", [dict(id=i, name=n, description=d, art=f"zone_{i}", ambient=f"amb_{i}", **({"unlockedBy": u} if u else {})) for i, n, d, u in zones])
@@ -529,6 +589,7 @@ dump("requests.json", R)
 dump("collections.json", collections)
 dump("cosmetics.json", {"cosmetics": cosmetics, "pets": pets})
 dump("valley.json", VALLEY)
+dump("gifts.json", GIFTS)
 for r in []: print(r["id"], [(i["item"], i["qty"]) for i in r["items"]], r["rewards"]["coins"], r["rewards"]["xp"][0]["amount"] if r["rewards"]["xp"] else 0)
 
 print(f"items={len(items)} activities={len(acts)} recipes={sum(1 for a in acts if a['kind']=='craft')} buildings={len(buildings)} requests={len(R)}")

@@ -33,6 +33,54 @@
    "source": "building"
   },
   {
+   "id": "tomas_weathervane",
+   "name": {
+    "en": "Mill weathervane",
+    "es": "Veleta del molino"
+   },
+   "source": "gift"
+  },
+  {
+   "id": "marisol_seaglass",
+   "name": {
+    "en": "Sea-glass necklace",
+    "es": "Collar de vidrio de mar"
+   },
+   "source": "gift"
+  },
+  {
+   "id": "wren_flower_crown",
+   "name": {
+    "en": "Flower crown",
+    "es": "Corona de flores"
+   },
+   "source": "gift"
+  },
+  {
+   "id": "bram_horseshoe",
+   "name": {
+    "en": "Lucky horseshoe",
+    "es": "Herradura de la suerte"
+   },
+   "source": "gift"
+  },
+  {
+   "id": "odile_picnic_basket",
+   "name": {
+    "en": "Picnic basket",
+    "es": "Cesta de picnic"
+   },
+   "source": "gift"
+  },
+  {
+   "id": "hollis_crook",
+   "name": {
+    "en": "Shepherd's crook",
+    "es": "Cayado de pastor"
+   },
+   "source": "gift"
+  },
+  {
    "id": "pro_lantern_set",
    "name": {
     "en": "Lantern-keeper set",

@@ -48,6 +48,8 @@ enum GuideStep: Int, CaseIterable {
     var toasts: [Toast] = []
     var restorationMoment: String?
     var rewardMoment: RewardMoment?
+    /// The gift being shown (kept here, because opening it removes it from the save).
+    var giftMoment: PendingGift?
     var showValley = false
     var tab: AppTab = .valley
     var skillPath: [String] = []
@@ -77,6 +79,15 @@ enum GuideStep: Int, CaseIterable {
         let away = UserDefaults.standard.double(forKey: "MVDebugAwayHours")
         if away > 0, var s = state {
             s.lastSimulatedAt = s.lastSimulatedAt.addingTimeInterval(-away * 3600)
+            state = s
+        }
+        // `-MVDebugGift marisol` (a villager) or `-MVDebugGift marisol_keepsake` (a gift entry) leaves a gift at the door.
+        if let key = UserDefaults.standard.string(forKey: "MVDebugGift"), var s = state,
+           let e = content.gifts?.entries.first(where: { $0.id == key || $0.villager == key }) {
+            s.gifts.removeAll { $0.villager == e.villager }
+            s.gifts.append(PendingGift(id: "debug-\(e.id)", villager: e.villager, entry: e.id, at: .now,
+                                       items: e.item.map { [ItemQty(item: $0, qty: e.qty?.last ?? 1)] } ?? [],
+                                       coins: e.coins?.last ?? 0, cosmetic: e.cosmetic))
             state = s
         }
         #endif
@@ -262,6 +273,24 @@ enum GuideStep: Int, CaseIterable {
         feedback.play(.levelUp)
     }
 
+    /// Shows a waiting gift (wrapped). Closes the villager or away sheet first so the moment isn't stacked on it.
+    func showGift(_ gift: PendingGift) {
+        if selectedVillager != nil || awaySummary != nil {
+            if awaySummary != nil { collectSummary() }
+            selectedVillager = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in self?.giftMoment = gift }
+        } else {
+            giftMoment = gift
+        }
+        feedback.play(.tap)
+    }
+
+    /// Unwraps it: the contents go to the inventory (the moment view keeps showing them).
+    func openGift(_ gift: PendingGift) {
+        mutate { s in try engine.openGift(gift.id, &s, at: .now) }
+        feedback.play(.levelUp)
+    }
+
     func upgrade(_ building: BuildingDef) {
         mutate { s in try engine.upgrade(building.id, &s, at: .now) }
         feedback.play(.restore)
@@ -342,6 +371,11 @@ enum GuideStep: Int, CaseIterable {
                 if !quiet && star >= 2 { toast(L("toast.star", L("star.\(star)"), itemName(i)), art: "item_\(i)", symbol: "star.fill") }
             case .toolUpgraded(_, let i):
                 if !quiet { toast(L("toast.unlocked", itemName(i)), art: "item_\(i)", style: .celebrate) }
+            case .giftLeft(let v):
+                if !quiet {
+                    toast(L("gift.left", villagerName(v)), art: "villager_\(v)", symbol: "gift.fill", style: .celebrate)
+                    feedback.play(.collect)
+                }
             case .masteryUp, .switchedActivity, .cosmeticUnlocked, .petUnlocked, .requestCompleted:
                 break
             }

@@ -41,6 +41,21 @@ public struct BuildingProgress: Codable, Equatable, Sendable {
     }
 }
 
+/// A gift a villager left at the door, waiting to be opened. Its contents are rolled when it is left.
+public struct PendingGift: Codable, Equatable, Identifiable, Sendable {
+    public var id: String
+    public var villager: String
+    /// The `GiftEntry` it came from (for the villager's line).
+    public var entry: String
+    public var at: Date
+    public var items: [ItemQty]
+    public var coins: Int
+    public var cosmetic: String?
+    public init(id: String, villager: String, entry: String, at: Date, items: [ItemQty], coins: Int, cosmetic: String?) {
+        self.id = id; self.villager = villager; self.entry = entry; self.at = at; self.items = items; self.coins = coins; self.cosmetic = cosmetic
+    }
+}
+
 /// The whole save game. Pure value type: encode it, sync it, simulate it.
 public struct GameState: Codable, Equatable, Sendable {
     public static let currentVersion = 1
@@ -79,6 +94,14 @@ public struct GameState: Codable, Equatable, Sendable {
     public var lifetime: [String: Int] = [:]
     /// Valley renown: earned by everything you do; drives the Valley level.
     public var renown: Int = 0
+    /// Gifts waiting at the door (at most one per villager).
+    public var gifts: [PendingGift] = []
+    /// When each villager last left a gift (cooldown).
+    public var lastGiftAt: [String: Date] = [:]
+    /// Simulated seconds since the last hourly gift check.
+    public var giftClock: Double = 0
+    /// Draws taken from the gift random stream (separate from actions, so gifts never shift action results).
+    public var giftCounter: UInt64 = 0
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -96,7 +119,8 @@ public struct GameState: Codable, Equatable, Sendable {
     enum CodingKeys: String, CodingKey {
         case version, contentVersion, farmerName, createdAt, lastSimulatedAt, timeDebt, seed, rngCounter, coins, skillXP,
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
-             claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown
+             claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
+             gifts, lastGiftAt, giftClock, giftCounter
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -129,6 +153,10 @@ public struct GameState: Codable, Equatable, Sendable {
         totalActions = try v(.totalActions, 0)
         lifetime = try v(.lifetime, [:])
         renown = try v(.renown, 0)
+        gifts = try v(.gifts, [])
+        lastGiftAt = try v(.lastGiftAt, [:])
+        giftClock = try v(.giftClock, 0)
+        giftCounter = try v(.giftCounter, 0)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }
@@ -150,6 +178,11 @@ extension GameState {
     mutating func nextRandom() -> Double {
         rngCounter &+= 1
         return DeterministicRNG.value(seed: seed, counter: rngCounter)
+    }
+    /// Separate stream for gifts: same seed, different salt and counter.
+    mutating func nextGiftRandom() -> Double {
+        giftCounter &+= 1
+        return DeterministicRNG.value(seed: seed ^ 0x6A09_E667_F3BC_C909, counter: giftCounter)
     }
 }
 

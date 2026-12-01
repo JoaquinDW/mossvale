@@ -239,6 +239,30 @@ public struct CollectionDef: Codable, Identifiable, Sendable {
     public var bonus: Unlock
 }
 
+/// Villager gifts: how often they come (per friendship level) and what each villager can leave.
+public struct GiftsDef: Codable, Sendable {
+    /// Chance per simulated hour, indexed by friendship level (0 = no gifts).
+    public var chancePerHour: [Double]
+    /// Minimum hours between two gifts from the same villager.
+    public var cooldownHours: Double
+    public var entries: [GiftEntry]
+}
+
+public struct GiftEntry: Codable, Identifiable, Sendable {
+    public var id: String
+    public var villager: String
+    public var minLevel: Int
+    public var weight: Int
+    public var line: LocalizedText
+    public var item: String?
+    /// Inclusive [min, max] quantity of `item`.
+    public var qty: [Int]?
+    /// Inclusive [min, max] coins.
+    public var coins: [Int]?
+    /// A keepsake cosmetic: given once, then the entry is skipped.
+    public var cosmetic: String?
+}
+
 public struct CosmeticDef: Codable, Identifiable, Sendable {
     public var id: String
     public var name: LocalizedText
@@ -315,6 +339,7 @@ public final class GameContent: @unchecked Sendable {
     public let pets: [PetDef]
     public let board: BoardDef
     public let valley: ValleyDef?
+    public let gifts: GiftsDef?
 
     public let itemByID: [String: ItemDef]
     public let activityByID: [String: ActivityDef]
@@ -360,15 +385,17 @@ public final class GameContent: @unchecked Sendable {
             collections: dec.decode([CollectionDef].self, from: data("collections")),
             cosmetics: cos.cosmetics, pets: cos.pets,
             board: (try? dec.decode(BoardDef.self, from: data("board"))) ?? BoardDef(cells: []),
-            valley: try? dec.decode(ValleyDef.self, from: data("valley")))
+            valley: try? dec.decode(ValleyDef.self, from: data("valley")),
+            gifts: try? dec.decode(GiftsDef.self, from: data("gifts")))
     }
 
     public init(contentVersion: Int, balance: Balance, skills: [SkillDef], zones: [ZoneDef], items: [ItemDef],
                 activities: [ActivityDef], xpTable: XPTable, buildings: [BuildingDef], villagers: [VillagerDef],
                 requests: [RequestDef], collections: [CollectionDef], cosmetics: [CosmeticDef], pets: [PetDef],
-                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil) throws {
+                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil) throws {
         self.board = board
         self.valley = valley
+        self.gifts = gifts
         self.contentVersion = contentVersion
         self.balance = balance; self.skills = skills; self.zones = zones; self.items = items
         self.activities = activities; self.xpTable = xpTable
@@ -432,6 +459,16 @@ public final class GameContent: @unchecked Sendable {
         }
         for i in items where i.collection != nil {
             if !collections.contains(where: { $0.id == i.collection }) { throw ContentError.invalid("\(i.id) unknown collection") }
+        }
+        for g in gifts?.entries ?? [] {
+            if villagerByID[g.villager] == nil { throw ContentError.invalid("gift \(g.id) unknown villager") }
+            if let i = g.item { try item(i, "gift \(g.id)") }
+            if let c = g.cosmetic, !cosmetics.contains(where: { $0.id == c }) { throw ContentError.invalid("gift \(g.id) unknown cosmetic \(c)") }
+            if g.item == nil && g.coins == nil && g.cosmetic == nil { throw ContentError.invalid("gift \(g.id) gives nothing") }
+            if g.weight <= 0 { throw ContentError.invalid("gift \(g.id) weight") }
+            for r in [g.qty, g.coins].compactMap({ $0 }) where r.count != 2 || r[0] < 1 || r[1] < r[0] {
+                throw ContentError.invalid("gift \(g.id) range")
+            }
         }
     }
 

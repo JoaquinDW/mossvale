@@ -92,6 +92,7 @@ struct MainTabs: View {
         .sheet(isPresented: $store.showSettings) { SettingsView() }
         .sheet(isPresented: $store.showValley) { ValleySheet() }
         .sheet(item: $store.rewardMoment) { m in RewardMomentView(moment: m).presentationDetents([.large]) }
+        .sheet(item: $store.giftMoment) { g in GiftMomentView(gift: g).presentationDetents([.large]) }
     }
 }
 
@@ -130,6 +131,17 @@ struct GameTabBar: View {
                         GameIcon(name: icon, fallback: symbol, size: 38, tint: Brand.Palette.goldLight)
                             .scaleEffect(selected ? 1.08 : 0.94)
                             .saturation(selected ? 1 : 0.75)
+                            .overlay(alignment: .topTrailing) {
+                                // gifts waiting with a villager
+                                if tab == .villagers, let n = store.state?.gifts.count, n > 0 {
+                                    Text("\(n)").font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                                        .frame(minWidth: 18, minHeight: 18)
+                                        .background(Circle().fill(Brand.Palette.terracotta))
+                                        .overlay(Circle().strokeBorder(Brand.Palette.goldLight, lineWidth: 1.5))
+                                        .offset(x: 6, y: -2)
+                                        .accessibilityHidden(true)
+                                }
+                            }
                         Text(L(key)).font(.caption2.weight(.bold)).foregroundStyle(selected ? Brand.Palette.goldLight : Brand.Palette.creamText.opacity(0.85))
                             .lineLimit(1).minimumScaleFactor(0.7)
                     }

@@ -17,6 +17,7 @@ struct HomeView: View {
                             GuideCard(step: step, state: s)
                             ActivityPanel(slot: 0)
                         } else {
+                            if !s.gifts.isEmpty { GiftBanner(gifts: s.gifts) }
                             ActivityPanel(slot: 0)
                             SuggestionCard(suggestion: store.engine.suggestion(s))
                             helperSlot(s)

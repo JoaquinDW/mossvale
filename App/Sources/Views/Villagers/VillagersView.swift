@@ -65,6 +65,7 @@ struct VillagerCard: View {
                     }
                 }
                 .buttonStyle(.plain)
+                if let g = state.gifts.first(where: { $0.villager == villager.id }) { VillagerGiftRow(gift: g) }
                 if !present {
                     if let lock = store.engine.requirementsMet(villager.requires, state) {
                         Label(L("vill.arrives", store.lockText(lock).lowercased()), systemImage: "clock").font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
@@ -131,9 +132,11 @@ struct VillagerSheet: View {
                             }
                         }
                         Text(store.t(v.personality)).font(.body).foregroundStyle(Brand.Palette.ink)
+                        if let g = s.gifts.first(where: { $0.villager == v.id }) { VillagerGiftRow(gift: g) }
                         if let (r, lock) = store.engine.nextRequest(v.id, s), lock == nil, store.engine.activeRequests(s).contains(where: { $0.id == r.id }) {
                             PaperCard { RequestBlock(request: r, state: s) }
                         }
+                        if store.engine.isVillagerPresent(v, s) { VillagerGiftsInfo(villager: v, state: s) }
                         SectionTitle(text: L("vill.beats"))
                         ForEach(v.friendship, id: \.level) { f in
                             let reached = fl >= f.level

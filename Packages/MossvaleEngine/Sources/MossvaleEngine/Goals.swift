@@ -139,10 +139,12 @@ public struct AwaySummary: Sendable {
     public var pagesCompleted: [String]
     public var renown: Int
     public var valleyLevels: [Int]
+    /// Villagers who left a gift while you were away.
+    public var gifts: [String]
     public var nextUnlock: SkillUnlockGoal?
     public var suggestion: Suggestion
 
-    public var hasContent: Bool { !gained.isEmpty || !levels.isEmpty || !ranOut.isEmpty || clockAdjusted }
+    public var hasContent: Bool { !gained.isEmpty || !levels.isEmpty || !ranOut.isEmpty || !gifts.isEmpty || clockAdjusted }
 }
 
 public extension Engine {
@@ -160,6 +162,7 @@ public extension Engine {
         var ran: [(String, String)] = []
         var sw: [(String, String)] = []
         var vls: [Int] = []
+        var gifts: [String] = []
         for e in r.events {
             switch e.event {
             case .rareFind(let i): if !rare.contains(i) { rare.append(i) }
@@ -171,6 +174,7 @@ public extension Engine {
             case .pageCompleted(let p): pages.append(p)
             case .switchedActivity(let a, let b): sw.append((a, b))
             case .valleyLevelUp(let l): vls.append(l)
+            case .giftLeft(let v): if !gifts.contains(v) { gifts.append(v) }
             default: break
             }
         }
@@ -182,7 +186,7 @@ public extension Engine {
             clockAdjusted: r.clockWentBackward || r.debtPaidSeconds > 0,
             gained: gained, consumed: r.consumed.map { ItemQty(item: $0.key, qty: $0.value) }.sorted { $0.qty > $1.qty },
             xp: r.xp, levels: levels, rareFinds: rare, discoveries: disc, unlockedActivities: unl, masteryUps: mast,
-            finishedCrafts: fin, ranOut: ran, switched: sw, pagesCompleted: pages, renown: r.renown, valleyLevels: vls, nextUnlock: next, suggestion: suggestion(s))
+            finishedCrafts: fin, ranOut: ran, switched: sw, pagesCompleted: pages, renown: r.renown, valleyLevels: vls, gifts: gifts, nextUnlock: next, suggestion: suggestion(s))
     }
 
     /// Snapshot of levels, taken before advancing, so the summary can show "Fishing 11 → 13".

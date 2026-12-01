@@ -60,6 +60,13 @@ struct AwaySummarySheet: View {
                     .background(RoundedRectangle(cornerRadius: 12).fill(Brand.Palette.wheat.opacity(0.35)))
                 }
 
+                if !summary.gifts.isEmpty, let s = store.state {
+                    let waiting = summary.gifts.compactMap { v in s.gifts.first { $0.villager == v } }
+                    section(L("away.gifts")) {
+                        ForEach(waiting) { g in VillagerGiftRow(gift: g) }
+                    }
+                }
+
                 if !summary.gained.isEmpty {
                     section(L("away.gathered")) {
                         FlowLayout(spacing: 8) {

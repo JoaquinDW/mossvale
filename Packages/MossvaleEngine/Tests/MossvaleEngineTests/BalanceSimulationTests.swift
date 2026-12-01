@@ -83,6 +83,7 @@ final class BalanceSimulationTests: XCTestCase {
         md += "- Collection entries: \(s.discovered.filter { content.itemByID[$0]?.collection != nil }.count) / \(content.items.filter { $0.collection != nil }.count)\n"
         md += "- Collection pages: \(s.completedPages.count) / \(content.collections.count)\n"
         md += "- Valley level: \(engine.valleyLevel(s)) (renown \(s.renown))\n- Building levels: \(content.buildings.map { "\($0.id) \(engine.buildingLevel($0.id, s))" }.joined(separator: ", "))\n"
+        md += "- Gifts opened: \(player.giftsOpened) (coins \(player.giftCoins), items worth \(player.giftValue) coins, keepsakes \(content.cosmetics.filter { $0.source == "gift" && s.cosmetics.contains($0.id) }.count))\n"
         md += "- Coins: \(s.coins)\n- Total active hours: \(String(format: "%.0f", activeSeconds / 3600)) (idle: \(String(format: "%.1f", idleTotal / 3600)) h)\n\n"
         md += "## Unlock spacing (meaningful unlocks, active-equivalent minutes)\n\n"
         md += "- Unlocks: \(meaningful.count)\n- Median gap: \(String(format: "%.1f", pct(0.5))) min\n"
@@ -163,10 +164,18 @@ final class BalanceSimulationTests: XCTestCase {
 struct SimPlayer {
     let engine: Engine
     var sessionIndex = 0
+    var giftsOpened = 0, giftCoins = 0, giftValue = 0
     var content: GameContent { engine.content }
 
     mutating func act(_ s: inout GameState, at now: Date, newSession: Bool = true) -> ProgressReport {
         var rep = ProgressReport(from: now, to: now)
+        // 0. Open the gifts villagers left at the door.
+        for g in s.gifts {
+            if let x = try? engine.openGift(g.id, &s, at: now) {
+                rep.merge(x); giftsOpened += 1; giftCoins += g.coins
+                giftValue += g.items.reduce(0) { $0 + (content.itemByID[$1.item]?.value ?? 0) * $1.qty }
+            }
+        }
         // 1. Deliver everything deliverable.
         var delivered = true
         while delivered {

@@ -20,13 +20,14 @@ public enum GameEvent: Equatable, Hashable, Sendable {
     case toolUpgraded(skill: String, item: String)
     case cosmeticUnlocked(String)
     case petUnlocked(String)
+    case giftLeft(villager: String)
 
     /// Events that count as a "meaningful unlock" for pacing analysis.
     public var isMeaningfulUnlock: Bool {
         switch self {
         case .activityUnlocked, .discovered, .masteryUp, .pageCompleted, .collectionStar, .requestCompleted, .friendshipUp,
              .buildingRestored, .buildingStage, .buildingUpgraded, .valleyLevelUp, .toolUpgraded, .cosmeticUnlocked, .petUnlocked: return true
-        case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity: return false
+        case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity, .giftLeft: return false
         }
     }
 }
@@ -248,6 +249,7 @@ public struct Engine: Sendable {
         r.cappedSeconds = elapsed - seconds
         r.simulatedSeconds = seconds
         run(&s, seconds: seconds, start: s.lastSimulatedAt, report: &r)
+        rollGifts(&s, seconds: seconds, start: s.lastSimulatedAt, report: &r)
         s.lastSimulatedAt = now
         return r
     }
