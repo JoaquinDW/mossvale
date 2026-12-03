@@ -497,13 +497,7 @@ enum GuideStep: Int, CaseIterable {
 
     func plant(_ crop: String, bed: Int) {
         mutate { s in try engine.plant(crop, bed: bed, &s, at: .now); return nil }
-        feedback.play(.tap)
-        scheduleNotifications()
-    }
-
-    func water(bed: Int) {
-        mutate { s in try engine.water(bed: bed, &s, at: .now); return nil }
-        feedback.play(.tap)
+        feedback.play(.plant)
         scheduleNotifications()
     }
 
@@ -543,7 +537,7 @@ enum GuideStep: Int, CaseIterable {
             }
             return nil
         }
-        if n > 0 { feedback.play(.tap) }
+        if n > 0 { feedback.play(.plant) }
         scheduleNotifications()
     }
 
@@ -585,13 +579,13 @@ enum GuideStep: Int, CaseIterable {
 
     func startPot(_ dish: String, stove: Int) {
         mutate { s in try engine.startPot(dish, stove: stove, &s, at: .now); return nil }
-        feedback.play(.tap)
+        feedback.play(.potIn)
         scheduleNotifications()
     }
 
     func stir(stove: Int) {
         mutate { s in try engine.stir(stove: stove, &s, at: .now); return nil }
-        feedback.play(.tap)
+        feedback.play(.stir)
         scheduleNotifications()
     }
 
@@ -600,7 +594,7 @@ enum GuideStep: Int, CaseIterable {
     func takeOut(stove: Int) -> PotResult? {
         var res: PotResult?
         mutate { s in let (p, r) = try engine.takeOut(stove: stove, &s, at: .now); res = p; return r }
-        if res != nil { feedback.play(.collect) }
+        if res != nil { feedback.play(.potOut) }
         return res
     }
 
@@ -616,7 +610,13 @@ enum GuideStep: Int, CaseIterable {
             }
             return all
         }
-        if !out.isEmpty { feedback.play(.collect) }
+        if !out.isEmpty {
+            feedback.play(.potOut)
+            // and a rising run, one note per pot, like harvesting
+            for i in 0..<out.count {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15 + Double(i) * 0.08) { [feedback] in feedback.harvestNote(i) }
+            }
+        }
         return out
     }
 
@@ -630,7 +630,7 @@ enum GuideStep: Int, CaseIterable {
             }
             return nil
         }
-        if n > 0 { feedback.play(.tap) }
+        if n > 0 { feedback.play(.potIn) }
         scheduleNotifications()
     }
 

@@ -213,7 +213,7 @@ enum Notifier {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
     }
 
-    enum Kind { case tap, collect, levelUp, unlock, restore, error, cast, plop, reel, catchFish, perfect, clouds, sheet }
+    enum Kind { case tap, collect, levelUp, unlock, restore, error, cast, plop, reel, catchFish, perfect, clouds, sheet, plant, potIn, potOut, stir }
 
     func play(_ kind: Kind) {
         if settings.haptics {
@@ -229,6 +229,9 @@ enum Notifier {
             case .catchFish: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             case .perfect: UINotificationFeedbackGenerator().notificationOccurred(.success)
             case .clouds, .sheet: break
+            case .plant, .stir: UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.7)
+            case .potIn: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            case .potOut: UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.8)
             }
         }
         guard settings.uiSounds else { return }
@@ -247,6 +250,10 @@ enum Notifier {
         case .perfect: file = "sfx_perfect"
         case .clouds: file = "sfx_clouds"
         case .sheet: file = "sfx_sheet"
+        case .plant: file = "sfx_plant"
+        case .potIn: file = "sfx_pot_in"
+        case .potOut: file = "sfx_pot_out"
+        case .stir: file = "sfx_stir"
         }
         sound(file, volume: kind == .sheet ? 0.45 : kind == .clouds ? 0.6 : 0.7)
     }

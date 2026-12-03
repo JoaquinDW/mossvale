@@ -289,14 +289,14 @@ struct SpacePicker: View {
         }
     }
 
-    /// Beds or pots waiting on the player: ripe, thirsty, done or boiling.
+    /// Beds or pots waiting on the player: ripe, done or boiling.
     private func needs(_ sp: FarmSpace, _ now: Date) -> Int? {
         switch sp {
         case .garden:
             return store.engine.beds(state).filter {
                 switch store.engine.phase($0, at: now) {
                 case .ripe: return true
-                case .growing(_, _, let thirsty): return thirsty
+                case .growing: return false
                 case .empty: return false
                 }
             }.count

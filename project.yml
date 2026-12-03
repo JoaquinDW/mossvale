@@ -40,6 +40,9 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        # Marks the app as a game so iOS turns on Game Mode when it's in front.
+        LSApplicationCategoryType: public.app-category.simulation-games
+        GCSupportsGameMode: true
     entitlements:
       path: App/Mossvale.entitlements
       properties:

@@ -2,15 +2,16 @@ import SwiftUI
 import MossvaleEngine
 
 /// The Valley tab: one big painted map of the valley to scroll and pinch around. Restored buildings are in full
-/// colour with their name and stars; the next one to restore is faded with a hammer and its progress; anything
-/// further ahead is still under the clouds. Work areas show their craft, the farmer stands where they're working,
-/// and villagers who've arrived stroll along the paths. Arriving, the clouds part.
+/// colour with their name and stars; the rest are greyed, the next one to restore with a hammer and its progress,
+/// the ones further ahead with a padlock. Work areas show their craft, the farmer stands where they're working,
+/// and villagers who've arrived stroll along the paths. Arriving, a bank of clouds parts and is gone.
 struct ValleyMapView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var zoom: CGFloat = 1.7
     @GestureState private var pinch: CGFloat = 1
     @State private var parted = false
+    @State private var curtain = false
 
     private static let minZoom: CGFloat = 1.05
     private static let maxZoom: CGFloat = 3.2
@@ -44,11 +45,16 @@ struct ValleyMapView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 if let s = store.state { header(s) }
             }
-            .overlay { CloudCurtain(parted: parted || reduceMotion).allowsHitTesting(!parted && !reduceMotion) }
+            .overlay {
+                // Only while arriving: once the clouds have parted they're gone from the screen entirely.
+                if curtain && !reduceMotion { CloudCurtain(parted: parted).allowsHitTesting(false) }
+            }
             .onAppear {
+                curtain = true
                 parted = false
                 store.feedback.play(.clouds)
                 withAnimation(.easeInOut(duration: 1.1).delay(0.15)) { parted = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { curtain = false }
             }
             .background(Color(hex: 0x2C4A2A))
             .toolbar(.hidden, for: .navigationBar)
@@ -137,6 +143,7 @@ private struct ValleyCanvas: View {
         let restored = Set(store.content.buildings.filter { state.isRestored($0.id) }.map(\.id))
         let available = Set(store.content.buildings.filter { !restored.contains($0.id) && store.engine.isBuildingAvailable($0, state) }.map(\.id))
         let lockedZones = Set(ValleyLayout.zones.keys.filter { store.engine.zoneLock($0, state) != nil })
+        let unrestored = Set(store.content.buildings.map(\.id)).subtracting(restored)
         ZStack(alignment: .topLeading) {
             ArtImage(name: "map_valley", fallback: .tile, contentMode: .fill)
                 .frame(width: width, height: h)
@@ -146,14 +153,14 @@ private struct ValleyCanvas: View {
                 .saturation(0.05).brightness(-0.12).contrast(0.9)
                 .mask {
                     ZStack(alignment: .topLeading) {
-                        ForEach(Array(available), id: \.self) { id in
+                        ForEach(Array(unrestored), id: \.self) { id in
                             if let p = ValleyLayout.buildings[id] { softSpot(p, w: width, h: h) }
                         }
                     }
                     .frame(width: width, height: h, alignment: .topLeading)
                 }
                 .allowsHitTesting(false)
-                .animation(.easeInOut(duration: 1.2), value: available)
+                .animation(.easeInOut(duration: 1.2), value: unrestored)
 
             Color.clear.frame(width: 1, height: 1)
                 .position(x: ValleyLayout.zones["farmhouse_kitchen"]!.x * width, y: ValleyLayout.zones["farmhouse_kitchen"]!.y * h)
@@ -162,21 +169,6 @@ private struct ValleyCanvas: View {
             Walkers(state: state, width: width, height: h)
             Farmers(state: state, width: width, height: h)
 
-            // Still to discover: soft clouds sit over what isn't available yet.
-            ForEach(store.content.buildings.filter { !restored.contains($0.id) && !available.contains($0.id) }) { b in
-                if let p = ValleyLayout.buildings[b.id] {
-                    CloudCluster(seed: b.id.hashValue, size: p.r * width * 2.1)
-                        .position(x: p.x * width, y: p.y * h)
-                        .transition(reduceMotion ? .opacity : .scale(scale: 1.6).combined(with: .opacity))
-                }
-            }
-            ForEach(Array(lockedZones.sorted()), id: \.self) { z in
-                if let p = ValleyLayout.zones[z], ValleyLayout.buildings.values.allSatisfy({ abs($0.x - p.x) + abs($0.y - p.y) > 0.02 }) {
-                    CloudCluster(seed: z.hashValue, size: p.r * width * 1.9)
-                        .position(x: p.x * width, y: p.y * h)
-                        .transition(.opacity)
-                }
-            }
             ForEach(Array(ValleyLayout.zones.keys.sorted()), id: \.self) { z in
                 if let p = ValleyLayout.zones[z] {
                     ZoneMarker(zone: z, locked: lockedZones.contains(z), highlighted: store.guideHighlight == "zone:\(z)")
@@ -184,8 +176,8 @@ private struct ValleyCanvas: View {
                 }
             }
             ForEach(store.content.buildings) { b in
-                if let p = ValleyLayout.buildings[b.id], restored.contains(b.id) || available.contains(b.id) {
-                    BuildingMarker(building: b, state: state, restored: restored.contains(b.id),
+                if let p = ValleyLayout.buildings[b.id] {
+                    BuildingMarker(building: b, state: state, restored: restored.contains(b.id), locked: !restored.contains(b.id) && !available.contains(b.id),
                                    highlighted: store.guideHighlight == "building:\(b.id)")
                         .position(x: p.x * width, y: p.y * h + p.r * width * 0.35)
                         .id("map.\(b.id)")
@@ -214,6 +206,8 @@ private struct BuildingMarker: View {
     let building: BuildingDef
     let state: GameState
     let restored: Bool
+    /// Not available yet: a padlock and the name, nothing to do there.
+    let locked: Bool
     let highlighted: Bool
 
     var body: some View {
@@ -222,7 +216,12 @@ private struct BuildingMarker: View {
         let ready = store.engine.canRestore(building, state)
         Button { store.selectedBuilding = building.id } label: {
             VStack(spacing: 3) {
-                if !restored {
+                if locked {
+                    GameIcon(name: "ui_lock", fallback: "lock.fill", size: 20, tint: Brand.Palette.creamText)
+                        .padding(5)
+                        .background(Circle().fill(Brand.Palette.woodDark.opacity(0.9)))
+                        .overlay(Circle().strokeBorder(Brand.Palette.gold.opacity(0.7), lineWidth: 1.2))
+                } else if !restored {
                     GameIcon(name: "ui_hammer", fallback: "hammer.fill", size: 30, tint: Brand.Palette.creamText)
                         .padding(7)
                         .background(Circle().fill(LinearGradient(colors: [ready ? Brand.Palette.terracotta : Brand.Palette.woodLight, Brand.Palette.woodDark], startPoint: .top, endPoint: .bottom)))
@@ -242,7 +241,7 @@ private struct BuildingMarker: View {
                         .lineLimit(1).fixedSize()
                     if restored {
                         if lvl >= 2 { LevelStars(level: lvl, max: store.engine.maxBuildingLevel(building), size: 8) }
-                    } else {
+                    } else if !locked {
                         LevelBar(progress: progress, tint: ready ? Brand.Palette.goldLight : Brand.Palette.sage, height: 6, label: store.t(building.name))
                             .frame(width: 70)
                     }
@@ -261,6 +260,7 @@ private struct BuildingMarker: View {
             }
         }
         .buttonStyle(SquishButtonStyle())
+        .opacity(locked ? 0.85 : 1)
         .accessibilityLabel(L(restored ? "a11y.restored" : "a11y.ruined", store.t(building.name)))
     }
 }

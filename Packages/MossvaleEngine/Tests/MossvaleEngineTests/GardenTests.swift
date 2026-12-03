@@ -73,17 +73,15 @@ final class GardenTests: XCTestCase {
         XCTAssertNoThrow(try engine.plant("grow_carrot", bed: 1, &s, at: t0))
     }
 
-    func testWateringOnlyWhenThirstyAndSkipsAQuarter() throws {
+    func testCropsJustGrowWithNothingToTendInBetween() throws {
         var s = openGame()
         s.skillXP["farming"] = Self.content.xpTable.xp(forLevel: 12)
         s.inventory["wheat"] = 1
         try engine.plant("grow_wheat", bed: 1, &s, at: t0)   // 300 s
-        XCTAssertThrowsError(try engine.water(bed: 1, &s, at: t0.addingTimeInterval(100))) { XCTAssertEqual($0 as? GardenError, .notThirsty) }
-        guard case .growing(_, _, let thirsty) = engine.phase(s.beds[1], at: t0.addingTimeInterval(150)) else { return XCTFail() }
-        XCTAssertTrue(thirsty)
-        try engine.water(bed: 1, &s, at: t0.addingTimeInterval(150))
-        XCTAssertThrowsError(try engine.water(bed: 1, &s, at: t0.addingTimeInterval(160)))
-        XCTAssertEqual(engine.ripeAt(s.beds[1]), t0.addingTimeInterval(225))
+        guard case .growing(let p, let left) = engine.phase(s.beds[1], at: t0.addingTimeInterval(150)) else { return XCTFail() }
+        XCTAssertEqual(p, 0.5, accuracy: 0.001)
+        XCTAssertEqual(left, 150, accuracy: 0.001)
+        XCTAssertEqual(engine.ripeAt(s.beds[1]), t0.addingTimeInterval(300))
     }
 
     func testFreshHarvestGivesMoreThanALateOne() throws {

@@ -1,7 +1,7 @@
 import SwiftUI
 import MossvaleEngine
 
-/// The garden beds on the home screen: tap to plant, water when a drop shows up, harvest when it shines.
+/// The garden beds on the home screen: tap to plant, harvest when it shines (or sweep a finger across them).
 struct GardenCard: View {
     @Environment(GameStore.self) private var store
     let state: GameState
@@ -11,7 +11,7 @@ struct GardenCard: View {
     @State private var bedFrames: [Int: CGRect] = [:]
     @State private var sweep: Sweep?
 
-    /// One finger dragged across the beds: harvest what's ripe, water what's thirsty, sow what's empty.
+    /// One finger dragged across the beds: harvest what's ripe, sow what's empty.
     struct Sweep { var at: CGPoint; var tool: String; var visited: Set<Int> = []; var notes = 0 }
 
     struct BedPick: Identifiable { let id: Int }
@@ -99,8 +99,8 @@ struct GardenCard: View {
         case .empty:
             picking = BedPick(id: i)
             store.feedback.play(.tap)
-        case .growing(_, _, let thirsty):
-            if thirsty { store.water(bed: i) } else { store.feedback.play(.tap) }
+        case .growing:
+            store.feedback.play(.tap)
         case .ripe:
             if let h = store.harvest(bed: i) { addPop(i, h) }
         }
@@ -110,7 +110,7 @@ struct GardenCard: View {
     private func action(for i: Int, _ bed: Bed, _ now: Date) -> String? {
         switch store.engine.phase(bed, at: now) {
         case .ripe: return "ui_basket"
-        case .growing(_, _, let thirsty): return thirsty ? "ui_watering_can" : nil
+        case .growing: return nil
         case .empty:
             guard let c = bed.lastCrop, store.engine.cropLock(c, state) == nil, let item = store.engine.cropItem(c),
                   state.count(item) > 0 || store.engine.isFreeSeed(c, state) else { return nil }
@@ -140,8 +140,8 @@ struct GardenCard: View {
                         store.feedback.harvestNote(sweep?.notes ?? 0)
                         sweep?.notes += 1
                     }
-                case .growing(_, _, let thirsty):
-                    if thirsty { store.water(bed: i) }
+                case .growing:
+                    break
                 case .empty:
                     if action(for: i, bed, .now) != nil, let c = bed.lastCrop { store.plant(c, bed: i) }
                 }
@@ -201,13 +201,12 @@ struct BedTile: View {
         .accessibilityLabel(a11y(phase, item: item))
     }
 
-    /// The painted bed for each moment: tilled, sown, sprouting, leafy, grown; dry when it asks for water.
+    /// The painted bed for each moment: tilled, sown, sprouting, leafy, grown.
     static func art(_ phase: BedPhase) -> String {
         switch phase {
         case .empty: return "bed_empty"
         case .ripe: return "bed_grown"
-        case .growing(let p, _, let thirsty):
-            if thirsty { return "bed_dry" }
+        case .growing(let p, _):
             return p < 0.2 ? "bed_seeded" : p < 0.45 ? "bed_sprout" : p < 0.75 ? "bed_young" : "bed_grown"
         }
     }
@@ -219,15 +218,8 @@ struct BedTile: View {
                 .rotationEffect(.degrees(-8 + 4 * sin(t * 2 + Double(index))))
                 .offset(y: -6 - 2 * abs(sin(t * 2 + Double(index))))
                 .shadow(color: .black.opacity(0.45), radius: 2, y: 2)
-        case .growing(_, _, let thirsty):
-            if thirsty {
-                GameIcon(name: "ui_watering_can", fallback: "drop.fill", size: 32, tint: Brand.Palette.creek)
-                    .rotationEffect(.degrees(-14 + 8 * sin(t * 3.2)), anchor: .bottomLeading)
-                    .shadow(color: .black.opacity(0.45), radius: 2, y: 2)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .offset(x: 4, y: -6)
-                    .accessibilityHidden(true)
-            }
+        case .growing:
+            EmptyView()
         case .ripe(let freshLeft):
             ItemIcon(item: item, size: 38)
                 .shadow(color: freshLeft > 0 ? Brand.Palette.goldLight.opacity(0.9) : .black.opacity(0.5), radius: freshLeft > 0 ? 6 : 2, y: freshLeft > 0 ? 0 : 2)
@@ -245,22 +237,18 @@ struct BedTile: View {
         switch phase {
         case .empty:
             timerPill(L("garden.plant"), fill: Brand.Palette.goldLight, text: Brand.Palette.ink)
-        case .growing(let p, let remaining, let thirsty):
-            if thirsty {
-                timerPill(L("garden.water"), fill: Brand.Palette.creek, text: Brand.Palette.creamText)
-            } else {
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Brand.Palette.woodDark.opacity(0.9))
-                    Capsule().fill(Brand.Palette.sage.opacity(0.85))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .scaleEffect(x: max(0.08, p), anchor: .leading)
-                    Text(clock(remaining)).font(.system(size: 12, weight: .heavy, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(Brand.Palette.creamText).shadow(color: .black.opacity(0.6), radius: 1)
-                        .frame(maxWidth: .infinity)
-                }
-                .frame(height: 18)
-                .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.5), lineWidth: 1))
+        case .growing(let p, let remaining):
+            ZStack(alignment: .leading) {
+                Capsule().fill(Brand.Palette.woodDark.opacity(0.9))
+                Capsule().fill(Brand.Palette.sage.opacity(0.85))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .scaleEffect(x: max(0.08, p), anchor: .leading)
+                Text(clock(remaining)).font(.system(size: 12, weight: .heavy, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(Brand.Palette.creamText).shadow(color: .black.opacity(0.6), radius: 1)
+                    .frame(maxWidth: .infinity)
             }
+            .frame(height: 18)
+            .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.5), lineWidth: 1))
         case .ripe(let freshLeft):
             if freshLeft > 0 {
                 timerPill(L("garden.fresh", clock(freshLeft)), fill: Brand.Palette.goldLight, text: Brand.Palette.ink)
@@ -281,7 +269,7 @@ struct BedTile: View {
         let name = item.map { store.itemName($0.id) } ?? ""
         switch phase {
         case .empty: return L("garden.a11y.empty") + ". " + L("garden.plant")
-        case .growing(_, let r, let thirsty): return thirsty ? L("garden.a11y.thirsty", name) : L("garden.a11y.growing", name, formatDuration(r))
+        case .growing(_, let r): return L("garden.a11y.growing", name, formatDuration(r))
         case .ripe: return L("garden.a11y.ripe", name)
         }
     }

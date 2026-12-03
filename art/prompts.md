@@ -471,3 +471,23 @@ Scene `scene_fishing.png` (reference `zone_mill_creek.png`), four poses sliced w
 - Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 0.9 credits · file `art/source/audio/sfx_sheet_1.wav`
 
 > A soft paper rustle of a parchment card being unfolded on a wooden table, short and gentle, about half a second, no music, no voice.
+
+## sfx_plant_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 1.0 credits · file `art/source/audio/sfx_plant_1.wav`
+
+> Seeds sprinkled into soft garden soil and a gentle pat of the earth with a hand, close and natural, about half a second, no music, no voice.
+
+## sfx_pot_in_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 1.1 credits · file `art/source/audio/sfx_pot_in_1.wav`
+
+> Chopped vegetables tumbling into a big pot of warm water with a soft splash and the first gentle bubbles, cozy kitchen, about one second, no music, no voice.
+
+## sfx_pot_out_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 1.1 credits · file `art/source/audio/sfx_pot_out_1.wav`
+
+> A wooden ladle scooping hot stew into a clay bowl with a soft clink and a little puff of steam, warm and satisfying, about one second, no music, no voice.
+
+## sfx_stir_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 0.9 credits · file `art/source/audio/sfx_stir_1.wav`
+
+> A wooden spoon stirring a thick bubbling stew in an iron pot, a few slow rounds, cozy and close, about one second, no music, no voice.

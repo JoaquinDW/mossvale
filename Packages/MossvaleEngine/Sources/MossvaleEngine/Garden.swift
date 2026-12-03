@@ -1,7 +1,7 @@
 import Foundation
 
 /// The garden beds: an active loop beside the idle one. Plant a crop (one of it is the seed), wait in real time,
-/// water it once when it asks, and harvest. Harvesting right after it ripens ("fresh") gives more and can turn
+/// and harvest. Harvesting right after it ripens ("fresh") gives more and can turn
 /// the harvest golden; after that the crop just waits, it never withers.
 public struct GardenDef: Codable, Sendable {
     public struct Crop: Codable, Sendable {
@@ -22,10 +22,6 @@ public struct GardenDef: Codable, Sendable {
     public var upgradeCosts: [Int]
     /// Extra yield per bed level above 1 (0.15 = +15%).
     public var yieldPerLevel: Double
-    /// The crop asks for water from this share of its growth on.
-    public var waterAt: Double
-    /// Watering skips this share of the total grow time.
-    public var waterSkip: Double
     /// How long a ripe crop stays fresh: this share of its grow time, clamped to [freshMin, freshMax] seconds.
     public var freshFraction: Double
     public var freshMin: Double
@@ -47,19 +43,17 @@ public struct Bed: Codable, Equatable, Sendable {
     /// The crop growing here (an activity id), nil when empty.
     public var crop: String?
     public var plantedAt: Date?
-    public var watered: Bool = false
     public var level: Int = 1
     /// What was planted last (for "plant again").
     public var lastCrop: String?
-    public init(crop: String? = nil, plantedAt: Date? = nil, watered: Bool = false, level: Int = 1, lastCrop: String? = nil) {
-        self.crop = crop; self.plantedAt = plantedAt; self.watered = watered; self.level = level; self.lastCrop = lastCrop
+    public init(crop: String? = nil, plantedAt: Date? = nil, level: Int = 1, lastCrop: String? = nil) {
+        self.crop = crop; self.plantedAt = plantedAt; self.level = level; self.lastCrop = lastCrop
     }
 }
 
 public enum BedPhase: Equatable, Sendable {
     case empty
-    /// `thirsty`: it can be watered now.
-    case growing(progress: Double, remaining: Double, thirsty: Bool)
+    case growing(progress: Double, remaining: Double)
     /// `freshLeft`: seconds left in the fresh window (0 = no longer fresh).
     case ripe(freshLeft: Double)
 
@@ -75,7 +69,7 @@ public struct HarvestResult: Equatable, Sendable {
     public var coins: Int
 }
 
-public enum GardenError: Error, Equatable { case locked, noSeed, busy, notRipe, alreadyWatered, notThirsty, notEnoughCoins, maxed, unknown }
+public enum GardenError: Error, Equatable { case locked, noSeed, busy, notRipe, notEnoughCoins, maxed, unknown }
 
 public extension Engine {
     var garden: GardenDef? { content.garden }
@@ -113,10 +107,10 @@ public extension Engine {
         return lockReason(a, s)
     }
 
-    /// Grow time of the crop now in a bed, after watering.
+    /// Grow time of the crop now in a bed.
     func growSeconds(_ bed: Bed) -> Double {
         guard let c = bed.crop, let g = garden, let crop = g.crop(c) else { return 0 }
-        return crop.seconds * (bed.watered ? 1 - g.waterSkip : 1)
+        return crop.seconds
     }
 
     func ripeAt(_ bed: Bed) -> Date? {
@@ -130,15 +124,14 @@ public extension Engine {
     }
 
     func phase(_ bed: Bed, at now: Date) -> BedPhase {
-        guard let c = bed.crop, let planted = bed.plantedAt, let g = garden, let crop = g.crop(c), let ripe = ripeAt(bed) else { return .empty }
+        guard let c = bed.crop, let planted = bed.plantedAt, let ripe = ripeAt(bed) else { return .empty }
         if now >= ripe {
             return .ripe(freshLeft: max(0, freshWindow(c) - now.timeIntervalSince(ripe)))
         }
         let elapsed = max(0, now.timeIntervalSince(planted))
         let total = growSeconds(bed)
         let progress = min(1, elapsed / max(1, total))
-        let thirsty = !bed.watered && elapsed >= crop.seconds * g.waterAt
-        return .growing(progress: progress, remaining: ripe.timeIntervalSince(now), thirsty: thirsty)
+        return .growing(progress: progress, remaining: ripe.timeIntervalSince(now))
     }
 
     /// Items a harvest gives before the fresh and golden bonuses: the crop's yield, the bed's level, and how
@@ -176,17 +169,7 @@ public extension Engine {
         }
         s.beds[i].crop = activity
         s.beds[i].plantedAt = now
-        s.beds[i].watered = false
         s.beds[i].lastCrop = activity
-    }
-
-    func water(bed i: Int, _ s: inout GameState, at now: Date) throws {
-        try openBeds(&s)
-        guard s.beds.indices.contains(i) else { throw GardenError.unknown }
-        guard case .growing(_, _, let thirsty) = phase(s.beds[i], at: now) else { throw GardenError.notThirsty }
-        if s.beds[i].watered { throw GardenError.alreadyWatered }
-        guard thirsty else { throw GardenError.notThirsty }
-        s.beds[i].watered = true
     }
 
     /// Harvests a ripe bed: items, farming XP (as if grown by hand) and, when golden, coins.
@@ -215,7 +198,6 @@ public extension Engine {
         s.actionCounts[activity, default: 0] += qty     // crops build mastery as they're harvested
         s.beds[i].crop = nil
         s.beds[i].plantedAt = nil
-        s.beds[i].watered = false
         s.gardenHarvests += 1
         return (HarvestResult(item: item, qty: qty, fresh: ph.isFresh, golden: golden, coins: coins), r)
     }

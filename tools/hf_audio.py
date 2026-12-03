@@ -8,13 +8,12 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "art", "source", "log.jsonl")
 SOUNDS = {
- # Music and the swipe-harvest chime (phase 16). Earlier batches: see art/prompts.md.
+ # Planting and cooking (phase 17). Earlier batches: see art/prompts.md.
  # name: (prompt, takes, model, extra params)
- "music_farm": ("A gentle, cheerful acoustic loop for a cozy farming game's home screen: plucked nylon guitar and soft accordion over a light upright bass, a little glockenspiel sparkle now and then, warm and homely, unhurried 86 BPM, F major, rustic European countryside feel, no vocals, only a soft shaker for rhythm, steady energy from start to end so it can loop.", 1, "sonilo_music", {"duration": 60}),
- "music_valley": ("A calm, airy exploration theme for a painted valley map in a cozy game: soft sustained string pads, a wooden flute melody with gentle vibrato, light harp arpeggios, peaceful and a little wistful, slow 72 BPM, D minor turning to F major, no vocals, no percussion, even dynamics so it can loop.", 1, "sonilo_music", {"duration": 60}),
- "sfx_harvest": ("One soft bright pluck-and-bell note, like a glockenspiel struck with a felt mallet over a tiny harp pluck, warm and round, a single clear pitch, quick attack and short gentle decay, about half a second, no music, no voice.", 2, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
- "sfx_clouds": ("A soft airy whoosh of clouds parting with a light breeze, a gentle rising swish and a faint magical shimmer at the end, about one and a half seconds, no music, no voice.", 1, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
- "sfx_sheet": ("A soft paper rustle of a parchment card being unfolded on a wooden table, short and gentle, about half a second, no music, no voice.", 1, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
+ "sfx_plant": ("Seeds sprinkled into soft garden soil and a gentle pat of the earth with a hand, close and natural, about half a second, no music, no voice.", 1, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
+ "sfx_pot_in": ("Chopped vegetables tumbling into a big pot of warm water with a soft splash and the first gentle bubbles, cozy kitchen, about one second, no music, no voice.", 1, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
+ "sfx_pot_out": ("A wooden ladle scooping hot stew into a clay bowl with a soft clink and a little puff of steam, warm and satisfying, about one second, no music, no voice.", 1, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
+ "sfx_stir": ("A wooden spoon stirring a thick bubbling stew in an iron pot, a few slow rounds, cozy and close, about one second, no music, no voice.", 1, "seed_audio", {"format": "wav", "sample_rate": "44100"}),
 }
 def flags(params):
     out = []

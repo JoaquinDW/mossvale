@@ -21,8 +21,6 @@
   6000
  ],
  "yieldPerLevel": 0.15,
- "waterAt": 0.5,
- "waterSkip": 0.25,
  "freshFraction": 0.25,
  "freshMin": 20,
  "freshMax": 1200,
