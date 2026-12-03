@@ -1,0 +1,26 @@
+[
+ {
+  "name": "scene_fishing",
+  "model": "gpt_image_2_5",
+  "out": "generated",
+  "params": {"quality": "high", "resolution": "2k", "aspect_ratio": "9:16"},
+  "refs": ["art/generated/zone_mill_creek.png"],
+  "prompt": "A tall vertical background painting for the fishing scene of a cozy farming mobile game, in exactly the same hand-painted style, palette and level of detail as the reference image: semi-realistic, rich warm colours, soft painterly texture. Golden late-afternoon light. The camera stands just behind and slightly above someone at the end of a wooden fishing dock, looking straight out across a wide, calm millpond. Bottom fifth: the end of a weathered wooden dock seen from above, warm planks running away from the viewer, a coiled rope, a small bait tin and an old lantern at the left and right edges, the centre of the planks left clear. The middle half: open calm water receding in perspective toward the horizon, gently rippled, deep teal near the dock turning golden with sky reflections further away, soft sparkles of light, a few lily pads only at the far left and right edges, the centre of the water clear and uncluttered. Top quarter: the far bank with tall reeds, a weeping willow, a small stone watermill with a wheel, soft green hills and a warm sky with a few clouds. No people, no animals, no boats, no fishing line, no text, no frame."
+ },
+ {
+  "name": "sheet_cast_poses",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"},
+  "refs": ["art/generated/char_farmer_idle.png"],
+  "prompt": "Character sprite sheet for a mobile farming game: the SAME young farmer as the reference image (straw hat, green work jacket, white shirt, brown trousers, boots, canvas shoulder bag), drawn four times in a clean 2 by 2 grid, each pose centred in its cell, full body from hat to boots, all at exactly the same scale, with generous empty space between poses. Every pose is seen FROM BEHIND, the back of the farmer toward the viewer, facing away into the picture, standing on the spot, holding a long thin bamboo fishing rod with a small reel, and NO fishing line. Row 1, left: ready, both hands holding the rod forward and up at about 45 degrees. Row 1, right: wind-up, the rod swung far back over the right shoulder, body twisted, weight on the back foot. Row 2, left: cast follow-through, both arms stretched forward, the rod pointing far forward and up, weight on the front foot. Row 2, right: reeling in, the rod held up and bent with tension, one hand turning the reel. Transparent background, no ground, no shadows, no water, no text, no labels. Hand-painted digital game art, semi-realistic, rich natural colours, warm golden light, in exactly the same painting style and detail as the reference image."
+ },
+ {
+  "name": "sheet_fishing_fx",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"},
+  "refs": [],
+  "prompt": "A sheet of 9 game effect assets arranged in an evenly spaced 3 by 3 grid on a transparent background. Premium hand-painted cozy farming mobile game art: semi-realistic, rich warm colours, soft top-left lighting, each a single object centred in its own cell with empty space around it, no overlap, no frames, no grid lines, no text. Row 1 left to right: a classic round fishing bobber float, red top half and white bottom half with a thin dark band and a short antenna, side view; a lively white and pale-blue water splash crown bursting upward with droplets; a single thin bright ripple ring on water seen in perspective as a flat wide ellipse. Row 2 left to right: the dark soft shadow of a fish seen from above under water, blurry and elongated; a burst of golden sparkles and small four-pointed stars; an arc of small water droplets flying to the right. Row 3 left to right: a small wooden fishing reel with brass fittings; a glowing golden ring of light seen in perspective as a flat wide ellipse; a green lily pad with one pink water-lily flower."
+ }
+]

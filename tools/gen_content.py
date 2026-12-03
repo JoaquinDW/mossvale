@@ -7,7 +7,7 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CONTENT_VERSION = 4  # 2: villager gifts, 3: gear, 4: talents
+CONTENT_VERSION = 7  # 2: villager gifts, 3: gear, 4: talents
 
 def L(en, es): return {"en": en, "es": es}
 
@@ -386,37 +386,49 @@ VALLEY["rewards"].sort(key=lambda r: (r["level"], "effect" in r))
 villagers = [
     dict(id="tomas", name="Tomás", requires={}, role=L("The old miller", "El viejo molinero"),
          personality=L("Gentle, wistful, slow to ask for help.", "Amable, nostálgico, le cuesta pedir ayuda."),
-         beats={1: L("You remind me of someone who used to farm here. In a good way.", "Me recuerdas a alguien que cultivaba aquí. Para bien."),
+         beats={2: L("I whistled while sweeping today. First time in years.", "Hoy he silbado mientras barría. Hacía años."),
+                4: L("Elena would have named one of the sails after you.", "Elena le habría puesto tu nombre a una de las aspas."),
+                1: L("You remind me of someone who used to farm here. In a good way.", "Me recuerdas a alguien que cultivaba aquí. Para bien."),
                 3: L("I kept the mill key all these years. Just in case.", "Guardé la llave del molino todos estos años. Por si acaso."),
                 5: L("Take my old cap. It always knew where the wind was going.", "Toma mi gorra vieja. Siempre supo hacia dónde iba el viento.")},
          rewards={2: {"type": "coins", "amount": 150}, 5: {"type": "cosmetic", "id": "millers_cap"}}),
     dict(id="marisol", name="Marisol", requires={}, role=L("Fisher and dreamer", "Pescadora y soñadora"),
          personality=L("Bold, restless, always looking at the far shore.", "Valiente, inquieta, siempre mirando la otra orilla."),
-         beats={1: L("Most people hear water. I hear directions.", "La gente oye agua. Yo oigo caminos."),
+         beats={2: L("I put you on my map. A little X that says ‘good people’.", "Te he puesto en mi mapa. Una X pequeña que dice «buena gente»."),
+                4: L("When the wind blows off the sea, it smells like a promise.", "Cuando el viento sopla del mar, huele a promesa."),
+                1: L("Most people hear water. I hear directions.", "La gente oye agua. Yo oigo caminos."),
                 3: L("My grandfather's salmon recipe. Don't tell anyone it's mostly garlic.", "La receta de salmón de mi abuelo. No digas que es casi todo ajo."),
                 5: L("Someday the lighthouse will shine again. I want to be the one who lights it.", "Algún día el faro volverá a brillar. Quiero ser yo quien lo encienda.")},
          rewards={3: {"type": "recipe", "id": "cook_salmon_supper"}, 5: {"type": "pet", "id": "otter"}}),
     dict(id="wren", name="Wren", requires={"building": "footbridge"}, role=L("Young herbalist", "Joven herbolaria"),
          personality=L("Curious, chatty, pockets full of seeds.", "Curiosa, parlanchina, con los bolsillos llenos de semillas."),
-         beats={1: L("Did you know nettles are nicer when you're polite to them? I'm mostly sure.", "¿Sabías que las ortigas son más amables si les hablas bien? Casi seguro."),
+         beats={2: L("I pressed a flower for you. It is a bit squashed. That is how pressing works.", "Te he prensado una flor. Está un poco aplastada. Así se prensan."),
+                4: L("Grandma would have liked you. She liked patient people.", "A la abuela le habrías caído bien. Le gustaba la gente paciente."),
+                1: L("Did you know nettles are nicer when you're polite to them? I'm mostly sure.", "¿Sabías que las ortigas son más amables si les hablas bien? Casi seguro."),
                 3: L("This little hedgehog follows me everywhere. I think he likes you more.", "Este erizo me sigue a todas partes. Creo que tú le gustas más."),
                 5: L("I wrote your name in my plant book. Under 'good things that grow'.", "Escribí tu nombre en mi libro de plantas. En 'cosas buenas que crecen'.")},
          rewards={3: {"type": "pet", "id": "hedgehog"}, 4: {"type": "coins", "amount": 600}}),
     dict(id="bram", name="Bram", requires={"building": "workshop"}, role=L("The smith", "El herrero"),
          personality=L("Gruff, honest, secretly soft-hearted.", "Gruñón, honrado, tierno en secreto."),
-         beats={1: L("Hm. Good grip. You can stay.", "Hm. Buen pulso. Puedes quedarte."),
+         beats={2: L("You can use my anvil. If you clean it.", "Puedes usar mi yunque. Si lo limpias."),
+                4: L("Here, ingots. I had spares. Do not ask.", "Toma, lingotes. Me sobraban. No preguntes."),
+                1: L("Hm. Good grip. You can stay.", "Hm. Buen pulso. Puedes quedarte."),
                 3: L("Made you an apron. Don't make it a whole thing.", "Te hice un delantal. No hagas un drama."),
                 5: L("My father built that bridge. You fixed it. We're even, I suppose.", "Mi padre construyó ese puente. Tú lo arreglaste. Estamos en paz, supongo.")},
          rewards={3: {"type": "cosmetic", "id": "leather_apron"}, 4: {"type": "item", "id": "iron_ingot", "amount": 15}}),
     dict(id="odile", name="Odile", requires={"building": "mill"}, role=L("The baker", "La panadera"),
          personality=L("Warm, loud, laughs before the joke ends.", "Cálida, ruidosa, se ríe antes de que acabe el chiste."),
-         beats={1: L("Flour on my nose? Always. It's my signature look.", "¿Harina en la nariz? Siempre. Es mi estilo."),
+         beats={2: L("I always save you the biggest bun. Do not tell Wren.", "Siempre te guardo el bollo más grande. No se lo digas a Wren."),
+                4: L("You are family now. That means you help with the dishes.", "Ya eres de la familia. Eso significa que ayudas a fregar."),
+                1: L("Flour on my nose? Always. It's my signature look.", "¿Harina en la nariz? Siempre. Es mi estilo."),
                 3: L("My honey cake recipe. Guard it with your life, or at least your apron.", "Mi receta de pastel de miel. Protégela con tu vida, o al menos con tu delantal."),
                 5: L("Here, a scarf. It's dusty, like everything I love.", "Toma, una bufanda. Tiene harina, como todo lo que quiero.")},
          rewards={3: {"type": "recipe", "id": "cook_honey_cake"}, 5: {"type": "cosmetic", "id": "flour_scarf"}}),
     dict(id="hollis", name="Hollis", requires={"building": "stable"}, role=L("The shepherd", "El pastor"),
          personality=L("Quiet, patient, speaks mostly to sheep.", "Callado, paciente, habla sobre todo con ovejas."),
-         beats={1: L("The flock trusts you. That's rare.", "El rebaño confía en ti. Eso es raro."),
+         beats={2: L("The dog wags at you. He hardly ever does.", "El perro te mueve la cola. Casi nunca lo hace."),
+                4: L("I will teach you to whistle to the sheep. It is easy. It took me twenty years.", "Te enseñaré a silbarles a las ovejas. Es fácil. Yo tardé veinte años."),
+                1: L("The flock trusts you. That's rare.", "El rebaño confía en ti. Eso es raro."),
                 3: L("Cheese takes patience. You have plenty.", "El queso pide paciencia. Tú tienes de sobra."),
                 5: L("This pup was the smallest of the litter. She chose you.", "Esta cachorra era la más pequeña. Ella te eligió.")},
          rewards={3: {"type": "recipe", "id": "cook_cheese_wheel"}, 5: {"type": "pet", "id": "sheepdog_pup"}}),
@@ -585,13 +597,20 @@ branch("home", L("Home", "Hogar"), L("Husbandry and the valley", "Granja y el va
 
 # ---------------------------------------------------------------- requests (40)
 R = []
+def shrink(h):
+    """Villager asks are a session or two of work, not a whole day: past 24 minutes, only 30% of the planned hours."""
+    return h if h <= 0.4 else 0.4 + (h - 0.4) * 0.3
 def req(vid, spec, hours, xp_skill, line, req_=None, fr=15):
-    """spec: item ids (scaled to `hours` of effort) or (id, n) for fixed amounts."""
+    """spec: item ids (scaled to `hours` of effort) or (id, n) for fixed amounts. Each request is also a story
+    chapter (stories.json). Asks are shrunk; coins shrink less, so helping pays better per minute than before."""
     n = sum(1 for r in R if r["villager"] == vid) + 1
+    planned = hours
+    hours = shrink(hours)
+    coin_hours = hours * (planned / hours) ** 0.5 if hours else 0
     its = split(hours, spec)
     lv = max(item_level(i) for i, _ in its)
     d = {"id": f"{vid}_{n}", "villager": vid, "order": n, "items": [{"item": i, "qty": q} for i, q in its],
-         "rewards": {"coins": nice(max(10, (hours or sum(q * sec(i) for i, q in its) / 3600) * 3600 * vps(lv) * 1.6)),
+         "rewards": {"coins": nice(max(10, (coin_hours or sum(q * sec(i) for i, q in its) / 3600) * 3600 * vps(lv) * 1.6)),
                      "xp": [{"skill": xp_skill, "amount": nice(max(40, (hours or sum(q * sec(i) for i, q in its) / 3600) * xph(lv) * 0.35))}] if xp_skill else [], "friendship": fr},
          "line": line}
     if req_: d["requires"] = req_
@@ -673,7 +692,7 @@ pets = [{"id": "otter", "name": L("Otter", "Nutria")}, {"id": "hedgehog", "name"
 def dump(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
-dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear", "talents"]})
+dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear", "talents", "garden", "kitchen", "stories", "fishing"]})
 dump("balance.json", BAL)
 dump("skills.json", [{"id": i, "name": n, "zone": z, "symbol": s, "art": f"skill_{i}"} for i, n, z, s in skills])
 dump("zones.json", [dict(id=i, name=n, description=d, art=f"zone_{i}", ambient=f"amb_{i}", **({"unlockedBy": u} if u else {})) for i, n, d, u in zones])

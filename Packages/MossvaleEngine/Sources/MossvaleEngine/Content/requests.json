@@ -88,15 +88,15 @@
   "items": [
    {
     "item": "wheat",
-    "qty": 875
+    "qty": 575
    }
   ],
   "rewards": {
-   "coins": 1750,
+   "coins": 1400,
    "xp": [
     {
      "skill": "farming",
-     "amount": 6300
+     "amount": 4100
     }
    ],
    "friendship": 15
@@ -119,15 +119,15 @@
   "items": [
    {
     "item": "pine_planks",
-    "qty": 575
+    "qty": 275
    }
   ],
   "rewards": {
-   "coins": 1850,
+   "coins": 1300,
    "xp": [
     {
      "skill": "crafting",
-     "amount": 5325
+     "amount": 2575
     }
    ],
    "friendship": 15
@@ -147,15 +147,15 @@
   "items": [
    {
     "item": "flour",
-    "qty": 825
+    "qty": 325
    }
   ],
   "rewards": {
-   "coins": 7850,
+   "coins": 4925,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 29525
+     "amount": 11625
     }
    ],
    "friendship": 15
@@ -175,15 +175,15 @@
   "items": [
    {
     "item": "pumpkin_pie",
-    "qty": 875
+    "qty": 275
    }
   ],
   "rewards": {
-   "coins": 59900,
+   "coins": 34300,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 252000
+     "amount": 82650
     }
    ],
    "friendship": 25
@@ -287,15 +287,15 @@
   "items": [
    {
     "item": "grilled_trout",
-    "qty": 675
+    "qty": 375
    }
   ],
   "rewards": {
-   "coins": 2625,
+   "coins": 1925,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 9450
+     "amount": 5050
     }
    ],
    "friendship": 15
@@ -318,19 +318,19 @@
   "items": [
    {
     "item": "eel",
-    "qty": 1325
+    "qty": 550
    },
    {
     "item": "nettle_twine",
-    "qty": 375
+    "qty": 150
    }
   ],
   "rewards": {
-   "coins": 8500,
+   "coins": 5450,
    "xp": [
     {
      "skill": "fishing",
-     "amount": 33475
+     "amount": 13800
     }
    ],
    "friendship": 15
@@ -353,15 +353,15 @@
   "items": [
    {
     "item": "smoked_eel",
-    "qty": 1675
+    "qty": 600
    }
   ],
   "rewards": {
-   "coins": 22175,
+   "coins": 13225,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 90550
+     "amount": 32250
     }
    ],
    "friendship": 15
@@ -381,19 +381,19 @@
   "items": [
    {
     "item": "glass_lantern",
-    "qty": 325
+    "qty": 110
    },
    {
     "item": "salmon",
-    "qty": 6075
+    "qty": 1975
    }
   ],
   "rewards": {
-   "coins": 67750,
+   "coins": 38525,
    "xp": [
     {
      "skill": "fishing",
-     "amount": 283500
+     "amount": 91675
     }
    ],
    "friendship": 25
@@ -472,19 +472,19 @@
   "items": [
    {
     "item": "mint_tea",
-    "qty": 170
+    "qty": 110
    },
    {
     "item": "bramble_jam",
-    "qty": 120
+    "qty": 80
    }
   ],
   "rewards": {
-   "coins": 1950,
+   "coins": 1575,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 7250
+     "amount": 4700
     }
    ],
    "friendship": 15
@@ -507,15 +507,15 @@
   "items": [
    {
     "item": "chanterelles",
-    "qty": 1725
+    "qty": 850
    }
   ],
   "rewards": {
-   "coins": 4200,
+   "coins": 2925,
    "xp": [
     {
      "skill": "foraging",
-     "amount": 15950
+     "amount": 7750
     }
    ],
    "friendship": 15
@@ -538,19 +538,19 @@
   "items": [
    {
     "item": "elderflower",
-    "qty": 1625
+    "qty": 650
    },
    {
     "item": "ramsons",
-    "qty": 1525
+    "qty": 600
    }
   ],
   "rewards": {
-   "coins": 10975,
+   "coins": 6875,
    "xp": [
     {
      "skill": "foraging",
-     "amount": 43700
+     "amount": 17200
     }
    ],
    "friendship": 15
@@ -573,19 +573,19 @@
   "items": [
    {
     "item": "lavender",
-    "qty": 3125
+    "qty": 1075
    },
    {
     "item": "honey",
-    "qty": 2825
+    "qty": 975
    }
   ],
   "rewards": {
-   "coins": 32825,
+   "coins": 19325,
    "xp": [
     {
      "skill": "foraging",
-     "amount": 137025
+     "amount": 47500
     }
    ],
    "friendship": 15
@@ -605,19 +605,19 @@
   "items": [
    {
     "item": "truffle",
-    "qty": 5950
+    "qty": 1925
    },
    {
     "item": "starpetal",
-    "qty": 6150
+    "qty": 2000
    }
   ],
   "rewards": {
-   "coins": 78100,
+   "coins": 44425,
    "xp": [
     {
      "skill": "foraging",
-     "amount": 330750
+     "amount": 106950
     }
    ],
    "friendship": 25
@@ -665,19 +665,19 @@
   "items": [
    {
     "item": "copper_ore",
-    "qty": 500
+    "qty": 300
    },
    {
     "item": "coal",
-    "qty": 525
+    "qty": 300
    }
   ],
   "rewards": {
-   "coins": 2525,
+   "coins": 1925,
    "xp": [
     {
      "skill": "mining",
-     "amount": 9450
+     "amount": 5475
     }
    ],
    "friendship": 15
@@ -735,15 +735,15 @@
   "items": [
    {
     "item": "iron_ingot",
-    "qty": 750
+    "qty": 300
    }
   ],
   "rewards": {
-   "coins": 9675,
+   "coins": 6075,
    "xp": [
     {
      "skill": "crafting",
-     "amount": 37800
+     "amount": 14875
     }
    ],
    "friendship": 15
@@ -766,19 +766,19 @@
   "items": [
    {
     "item": "silver_ore",
-    "qty": 2875
+    "qty": 1000
    },
    {
     "item": "quartz",
-    "qty": 3100
+    "qty": 1075
    }
   ],
   "rewards": {
-   "coins": 27650,
+   "coins": 16275,
    "xp": [
     {
      "skill": "mining",
-     "amount": 113400
+     "amount": 39300
     }
    ],
    "friendship": 15
@@ -805,15 +805,15 @@
    },
    {
     "item": "moonstone",
-    "qty": 7675
+    "qty": 2550
    }
   ],
   "rewards": {
-   "coins": 50700,
+   "coins": 29350,
    "xp": [
     {
      "skill": "crafting",
-     "amount": 214200
+     "amount": 71750
     }
    ],
    "friendship": 25
@@ -836,15 +836,15 @@
   "items": [
    {
     "item": "flour",
-    "qty": 275
+    "qty": 160
    }
   ],
   "rewards": {
-   "coins": 2625,
+   "coins": 2000,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 9850
+     "amount": 5700
     }
    ],
    "friendship": 15
@@ -861,15 +861,15 @@
   "items": [
    {
     "item": "egg",
-    "qty": 1000
+    "qty": 575
    }
   ],
   "rewards": {
-   "coins": 1250,
+   "coins": 950,
    "xp": [
     {
      "skill": "husbandry",
-     "amount": 3550
+     "amount": 2050
     }
    ],
    "friendship": 15
@@ -889,15 +889,15 @@
   "items": [
    {
     "item": "country_bread",
-    "qty": 250
+    "qty": 110
    }
   ],
   "rewards": {
-   "coins": 5575,
+   "coins": 3700,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 21250
+     "amount": 9350
     }
    ],
    "friendship": 15
@@ -917,15 +917,15 @@
   "items": [
    {
     "item": "omelette",
-    "qty": 750
+    "qty": 300
    }
   ],
   "rewards": {
-   "coins": 9150,
+   "coins": 5750,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 35450
+     "amount": 13950
     }
    ],
    "friendship": 15
@@ -948,19 +948,19 @@
   "items": [
    {
     "item": "carrot_cake",
-    "qty": 300
+    "qty": 100
    },
    {
     "item": "strawberry",
-    "qty": 2400
+    "qty": 850
    }
   ],
   "rewards": {
-   "coins": 20450,
+   "coins": 12200,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 82700
+     "amount": 29425
     }
    ],
    "friendship": 15
@@ -983,15 +983,15 @@
   "items": [
    {
     "item": "honey_cake",
-    "qty": 675
+    "qty": 225
    }
   ],
   "rewards": {
-   "coins": 34675,
+   "coins": 20225,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 143325
+     "amount": 48725
     }
    ],
    "friendship": 15
@@ -1045,15 +1045,15 @@
   "items": [
    {
     "item": "wheat",
-    "qty": 875
+    "qty": 575
    }
   ],
   "rewards": {
-   "coins": 1750,
+   "coins": 1400,
    "xp": [
     {
      "skill": "husbandry",
-     "amount": 6300
+     "amount": 4100
     }
    ],
    "friendship": 15
@@ -1070,15 +1070,15 @@
   "items": [
    {
     "item": "wool",
-    "qty": 750
+    "qty": 375
    }
   ],
   "rewards": {
-   "coins": 2775,
+   "coins": 1925,
    "xp": [
     {
      "skill": "husbandry",
-     "amount": 9450
+     "amount": 4600
     }
    ],
    "friendship": 15
@@ -1101,15 +1101,15 @@
   "items": [
    {
     "item": "woven_cloth",
-    "qty": 425
+    "qty": 170
    }
   ],
   "rewards": {
-   "coins": 12275,
+   "coins": 7700,
    "xp": [
     {
      "skill": "crafting",
-     "amount": 49600
+     "amount": 19525
     }
    ],
    "friendship": 15
@@ -1132,19 +1132,19 @@
   "items": [
    {
     "item": "milk",
-    "qty": 1250
+    "qty": 450
    },
    {
     "item": "goat_milk",
-    "qty": 825
+    "qty": 300
    }
   ],
   "rewards": {
-   "coins": 16125,
+   "coins": 9625,
    "xp": [
     {
      "skill": "husbandry",
-     "amount": 63000
+     "amount": 22425
     }
    ],
    "friendship": 15
@@ -1167,15 +1167,15 @@
   "items": [
    {
     "item": "angora",
-    "qty": 2325
+    "qty": 800
    }
   ],
   "rewards": {
-   "coins": 33475,
+   "coins": 19525,
    "xp": [
     {
      "skill": "husbandry",
-     "amount": 137800
+     "amount": 46850
     }
    ],
    "friendship": 15
@@ -1198,19 +1198,19 @@
   "items": [
    {
     "item": "cheese_wheel",
-    "qty": 650
+    "qty": 200
    },
    {
     "item": "duck_egg",
-    "qty": 2100
+    "qty": 675
    }
   ],
   "rewards": {
-   "coins": 78100,
+   "coins": 44425,
    "xp": [
     {
      "skill": "husbandry",
-     "amount": 330750
+     "amount": 106950
     }
    ],
    "friendship": 25

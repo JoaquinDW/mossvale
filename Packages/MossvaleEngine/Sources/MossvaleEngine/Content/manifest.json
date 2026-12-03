@@ -1,5 +1,5 @@
 {
- "contentVersion": 6,
+ "contentVersion": 7,
  "schemaVersion": 1,
  "files": [
   "balance",
@@ -19,6 +19,8 @@
   "gear",
   "talents",
   "garden",
-  "kitchen"
+  "kitchen",
+  "stories",
+  "fishing"
  ]
 }

@@ -118,6 +118,10 @@ public struct GameState: Codable, Equatable, Sendable {
     public var orderCounter: UInt64 = 0
     public var ordersFilled: Int = 0
     public var potsCooked: Int = 0
+    /// Fishing casts: when the last bonus cast was, and how many casts (and perfect ones) so far.
+    public var lastCastAt: Date?
+    public var casts: Int = 0
+    public var perfectCasts: Int = 0
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -137,7 +141,7 @@ public struct GameState: Codable, Equatable, Sendable {
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
              gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests,
-             stoves, orders, orderCounter, ordersFilled, potsCooked
+             stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -186,6 +190,9 @@ public struct GameState: Codable, Equatable, Sendable {
         orderCounter = try v(.orderCounter, 0)
         ordersFilled = try v(.ordersFilled, 0)
         potsCooked = try v(.potsCooked, 0)
+        lastCastAt = try c.decodeIfPresent(Date.self, forKey: .lastCastAt)
+        casts = try v(.casts, 0)
+        perfectCasts = try v(.perfectCasts, 0)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }

@@ -1,0 +1,1586 @@
+{
+ "arcs": {
+  "tomas": {
+   "title": {
+    "en": "Let the mill sing again",
+    "es": "Que el molino vuelva a cantar"
+   },
+   "goal": {
+    "en": "Tomás and his late wife Elena ran the mill. It has been silent for twelve years.",
+    "es": "Tomás y su difunta esposa, Elena, llevaban el molino. Lleva doce años en silencio."
+   }
+  },
+  "marisol": {
+   "title": {
+    "en": "Light the lighthouse",
+    "es": "Encender el faro"
+   },
+   "goal": {
+    "en": "Marisol's grandfather kept the lighthouse on the coast. It has been dark for years.",
+    "es": "El abuelo de Marisol cuidaba el faro de la costa. Lleva años apagado."
+   }
+  },
+  "wren": {
+   "title": {
+    "en": "Grandma's plant book",
+    "es": "El libro de la abuela"
+   },
+   "goal": {
+    "en": "Wren is finishing the book of valley plants her grandmother left half-written.",
+    "es": "Wren está terminando el libro de plantas del valle que su abuela dejó a medias."
+   }
+  },
+  "bram": {
+   "title": {
+    "en": "The forge and the bridge",
+    "es": "La fragua y el puente"
+   },
+   "goal": {
+    "en": "Bram's father built the footbridge. Bram let the forge go cold; you might warm it up again.",
+    "es": "El padre de Bram construyó el puente. Bram dejó enfriar la fragua; quizá tú la vuelvas a encender."
+   }
+  },
+  "odile": {
+   "title": {
+    "en": "A long table for everyone",
+    "es": "Una mesa larga para todos"
+   },
+   "goal": {
+    "en": "Odile dreams of a festival with the whole valley at one long table.",
+    "es": "Odile sueña con una fiesta con todo el valle sentado a una mesa larga."
+   }
+  },
+  "hollis": {
+   "title": {
+    "en": "A winter without losses",
+    "es": "Un invierno sin pérdidas"
+   },
+   "goal": {
+    "en": "Last winter Hollis lost lambs to the cold. This year he wants every one through it.",
+    "es": "El invierno pasado Hollis perdió corderos por el frío. Este año quiere que pasen todos."
+   }
+  }
+ },
+ "chapters": {
+  "tomas_1": {
+   "title": {
+    "en": "An empty pot",
+    "es": "Una olla vacía"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Sorry to bother you. I haven't lit my stove in weeks.",
+      "es": "Perdona que te moleste. Hace semanas que no enciendo la cocina."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "If you had five turnips to spare... no, never mind. Well. Five.",
+      "es": "Si te sobraran cinco nabos... no, olvídalo. Bueno. Cinco."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "My Elena always put a bay leaf in. I always forget it.",
+      "es": "Mi Elena siempre le ponía una hoja de laurel. Yo siempre la olvido."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Not today. Thank you.",
+      "es": "Hoy no. Gracias."
+     }
+    }
+   ]
+  },
+  "tomas_2": {
+   "title": {
+    "en": "Soup for two",
+    "es": "Sopa para dos"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Yesterday I cooked for two. Forty years of habit.",
+      "es": "Ayer cociné para dos. Cuarenta años de costumbre."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Would you make three bowls of soup? Then neither of us eats alone.",
+      "es": "¿Me harías tres cuencos de sopa? Así ninguno de los dos come solo."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Elena and I ran the mill together. Since she left, the sails haven't turned.",
+      "es": "Elena y yo llevábamos el molino juntos. Desde que se fue, las aspas no giran."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Twelve years. It sounds quick when you say it.",
+      "es": "Doce años. Dicho así parece poco."
+     }
+    }
+   ]
+  },
+  "tomas_3": {
+   "title": {
+    "en": "The cellar",
+    "es": "El sótano"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "This winter I want the cellar full, like it used to be.",
+      "es": "Este invierno quiero el sótano lleno, como antes."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Potatoes and carrots. Fill the shelves and maybe I'll open the other door.",
+      "es": "Patatas y zanahorias. Si llenas las estanterías, quizá me anime a abrir la otra puerta."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "The other door is the mill's. I still have the key.",
+      "es": "La otra puerta es la del molino. Todavía tengo la llave."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Don't look at me like that. I haven't said I'll open it.",
+      "es": "No me mires así. No he dicho que la vaya a abrir."
+     }
+    }
+   ]
+  },
+  "tomas_4": {
+   "title": {
+    "en": "The wheat whispers",
+    "es": "El trigo susurra"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Last night I dreamed of the wheat field. It sounded like Elena humming.",
+      "es": "Anoche soñé con el campo de trigo. Sonaba como Elena tarareando."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Bring me wheat. I want to hear it for real.",
+      "es": "Tráeme trigo. Quiero oírlo de verdad."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "There. Just like back then.",
+      "es": "Ahí está. Igual que entonces."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Tomorrow I'll walk up to the mill and see how it's doing. Just to look.",
+      "es": "Mañana subo al molino a ver cómo está. Solo a mirar."
+     }
+    }
+   ]
+  },
+  "tomas_5": {
+   "title": {
+    "en": "A crooked door",
+    "es": "Una puerta torcida"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "The mill door hangs crooked and the wood is rotten through.",
+      "es": "La puerta del molino cuelga torcida y la madera está podrida."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "Bring planks and I'll straighten it. Don't tell anyone I work for free.",
+      "es": "Trae tablones y la enderezo. No le digas a nadie que trabajo gratis."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Done. It'll hold another hundred years. The door, not me.",
+      "es": "Hecho. Aguantará otros cien años. La puerta, no yo."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Thank you, Bram. And thank you. Tomorrow I oil the sails.",
+      "es": "Gracias, Bram. Y gracias a ti. Mañana engraso las aspas."
+     }
+    }
+   ]
+  },
+  "tomas_6": {
+   "title": {
+    "en": "The first flour",
+    "es": "La primera harina"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "The sails are turning! Twelve years, and they turn.",
+      "es": "¡Las aspas giran! Doce años, y giran."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "I want to keep the first flour. You bring it to me. This is as much yours as mine.",
+      "es": "Quiero guardar la primera harina. Tráemela tú, que esto es tan tuyo como mío."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Flour from this mill? Real bread in the valley at last!",
+      "es": "¿Harina de este molino? ¡Por fin pan de verdad en el valle!"
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "One jar stays on the shelf, next to Elena's picture. She would have loved to meet you.",
+      "es": "Un tarro se queda en la repisa, junto a la foto de Elena. Le habría encantado conocerte."
+     }
+    }
+   ]
+  },
+  "tomas_7": {
+   "title": {
+    "en": "Elena's pie",
+    "es": "La tarta de Elena"
+   },
+   "intro": [
+    {
+     "who": "tomas",
+     "text": {
+      "en": "Every autumn Elena baked pumpkin pie for the whole village.",
+      "es": "Cada otoño Elena hacía tarta de calabaza para todo el pueblo."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "This year I want to do it. Well, we do. You have the better hand.",
+      "es": "Este año quiero hacerlo yo. Bueno, nosotros. Tú tienes mejor mano."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Long table in the square! Nobody is late for Elena's pie.",
+      "es": "¡Mesa larga en la plaza! Nadie llega tarde a la tarta de Elena."
+     }
+    },
+    {
+     "who": "tomas",
+     "text": {
+      "en": "The mill sings and the village eats together. She'd be laughing. Thank you, truly.",
+      "es": "El molino canta y el pueblo come junto. Ella se estaría riendo. Gracias, de verdad."
+     }
+    }
+   ]
+  },
+  "marisol_1": {
+   "title": {
+    "en": "Bait and dreams",
+    "es": "Cebo y sueños"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "See that tower far off on the coast? My grandfather's lighthouse.",
+      "es": "¿Ves esa torre a lo lejos, en la costa? Es el faro de mi abuelo."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "One day I'll light it. Today: bait. Eight minnows.",
+      "es": "Un día lo encenderé. Hoy: cebo. Ocho pececillos."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Perfect. With these I'll pull something big out of the bend.",
+      "es": "Perfecto. Con esto saco algo grande del recodo."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "And if not, at least I tried. I always try.",
+      "es": "Y si no, al menos lo intenté. Siempre lo intento."
+     }
+    }
+   ]
+  },
+  "marisol_2": {
+   "title": {
+    "en": "I forgot lunch",
+    "es": "Se me olvidó comer"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "I've been drawing maps of the current since dawn.",
+      "es": "Llevo desde el amanecer dibujando mapas de la corriente."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "And I forgot to eat. Again. Grilled minnows?",
+      "es": "Y se me olvidó comer. Otra vez. ¿Unos pececillos a la plancha?"
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Grandpa said a hungry fisher sees fish where there are none.",
+      "es": "Mi abuelo decía que un pescador con hambre ve peces donde no los hay."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "On a full stomach I see the way to the sea. Down the river, all the way to the light.",
+      "es": "Con la tripa llena veo el camino al mar. Río abajo, hasta el faro."
+     }
+    }
+   ]
+  },
+  "marisol_3": {
+   "title": {
+    "en": "The deep bend",
+    "es": "El recodo hondo"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "They say the trout are back in the deep bend. I'll believe it when I see it.",
+      "es": "Dicen que las truchas volvieron al recodo hondo. Lo creeré cuando lo vea."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "If the river is healthy, the way to the coast is too.",
+      "es": "Si el río está sano, el camino a la costa también."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Real trout! The river is healing.",
+      "es": "¡Truchas de verdad! El río se está curando."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "I'm writing to the crew upriver. They have to see this.",
+      "es": "Voy a escribir a la cuadrilla de río arriba. Tienen que ver esto."
+     }
+    }
+   ]
+  },
+  "marisol_4": {
+   "title": {
+    "en": "The river crew",
+    "es": "La cuadrilla del río"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "The crew is coming! Rowers, fishers, and the appetite of bears.",
+      "es": "¡Viene la cuadrilla! Remeros, pescadores y un hambre de osos."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Grilled trout for everyone. They're bringing news from the coast.",
+      "es": "Truchas a la brasa para todos. Traen noticias de la costa."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "They say the lighthouse stairs are still standing. Standing!",
+      "es": "Dicen que la escalera del faro sigue en pie. ¡En pie!"
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "All we need is nets, lanterns, and nerve. I'll bring the nerve.",
+      "es": "Solo faltan redes, faroles y valor. El valor lo pongo yo."
+     }
+    }
+   ]
+  },
+  "marisol_5": {
+   "title": {
+    "en": "Grandpa's nets",
+    "es": "Las redes del abuelo"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "I found my grandfather's nets in the attic. They're in tatters.",
+      "es": "Encontré las redes de mi abuelo en el desván. Están hechas jirones."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Twine to mend them and eels to test them. That's how he did it.",
+      "es": "Cordel para remendarlas y anguilas para probarlas. Él lo hacía así."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "They hold. I shook them hard and not one knot gave.",
+      "es": "Aguantan. Las sacudí fuerte y no cedió ni un nudo."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "They smell of salt and pipe smoke. Like him.",
+      "es": "Huelen a sal y a tabaco de pipa. Como él."
+     }
+    }
+   ]
+  },
+  "marisol_6": {
+   "title": {
+    "en": "Nights on the dock",
+    "es": "Noches en el muelle"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Nights on the dock are long. I sit and look toward the coast.",
+      "es": "Las noches en el muelle son largas. Me siento a mirar hacia la costa."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Smoked eel, the kind that keeps the cold away. And someone to talk to.",
+      "es": "Anguila ahumada, de la que espanta el frío. Y alguien con quien hablar."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "Grandpa didn't vanish in a storm, you know. He moved across the sea to live with my aunt.",
+      "es": "Mi abuelo no desapareció en una tormenta, ¿sabes? Se fue al otro lado del mar, a vivir con mi tía."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "He writes every winter. I promised he'd see the light from his window.",
+      "es": "Me escribe cada invierno. Le prometí que vería la luz desde su ventana."
+     }
+    }
+   ]
+  },
+  "marisol_7": {
+   "title": {
+    "en": "Light on the coast",
+    "es": "Luz en la costa"
+   },
+   "intro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "It's time. Lanterns for the stairs, salmon for the keepers.",
+      "es": "Ha llegado el momento. Faroles para la escalera y salmón para los guardianes."
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "If there's light tonight across the sea, Grandpa will know it was me. That it was us.",
+      "es": "Si esta noche se ve luz al otro lado del mar, el abuelo sabrá que fui yo. Que fuimos nosotros."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "marisol",
+     "text": {
+      "en": "It's shining! Do you see it? It's shining!",
+      "es": "¡Brilla! ¿Lo ves? ¡Brilla!"
+     }
+    },
+    {
+     "who": "marisol",
+     "text": {
+      "en": "I owe you a lighthouse. I'll think of how to pay you back.",
+      "es": "Te debo un faro. Ya pensaré cómo pagártelo."
+     }
+    }
+   ]
+  },
+  "wren_1": {
+   "title": {
+    "en": "Forty jars",
+    "es": "Cuarenta tarros"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Hi! I'm Wren. I have forty jars of tea and not one is mint. It's a scandal.",
+      "es": "¡Hola! Soy Wren. Tengo cuarenta tarros de té y ninguno es de menta. Es un escándalo."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "I'm making a book of every plant in the valley. It starts with mint.",
+      "es": "Estoy haciendo un libro con todas las plantas del valle. Empieza por la menta."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Mint! Page one. It smells like rain and grandma.",
+      "es": "¡Menta! Página uno. Huele a lluvia y a abuela."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "Grandma started this book. She left it half-done.",
+      "es": "Mi abuela empezó este libro. Lo dejó a medias."
+     }
+    }
+   ]
+  },
+  "wren_2": {
+   "title": {
+    "en": "Before the birds",
+    "es": "Antes que los pájaros"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "The brambles by the creek are ripe and the birds are getting organised.",
+      "es": "Las zarzas del arroyo están maduras y los pájaros se están organizando."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "Beat them to the berries and I'll draw you on the bramble page.",
+      "es": "Si les ganas a las moras, te dibujo en la página de las zarzas."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "We beat the birds. Well, I left them a few. Manners.",
+      "es": "Les ganamos a los pájaros. Bueno, les dejé unas pocas. Por educación."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "Look: you, a blackberry and a very cross bird. It's art.",
+      "es": "Mira: tú, una mora y un pájaro muy enfadado. Es arte."
+     }
+    }
+   ]
+  },
+  "wren_3": {
+   "title": {
+    "en": "A hedgehog tea party",
+    "es": "Merienda para erizos"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Today I'm hosting a tea party for the hedgehogs in the hedge.",
+      "es": "Hoy doy una merienda para los erizos del seto."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "Mint tea and jam. Very particular guests, and they never say thank you.",
+      "es": "Té de menta y mermelada. Son invitados muy exigentes y nunca dan las gracias."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Seven came. Seven! One fell asleep in the jam.",
+      "es": "Vinieron siete. ¡Siete! Uno se quedó dormido en la mermelada."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "Grandma said hedgehogs only visit quiet places. The valley is one again.",
+      "es": "La abuela decía que los erizos solo visitan sitios tranquilos. El valle vuelve a serlo."
+     }
+    }
+   ]
+  },
+  "wren_4": {
+   "title": {
+    "en": "Golden chanterelles",
+    "es": "Rebozuelos dorados"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Grandma's book has a blank page with one word on it: chanterelles.",
+      "es": "En el libro de la abuela hay una página en blanco con una sola palabra: rebozuelos."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "I want to fill it. Bring me lots and I'll draw them one by one.",
+      "es": "Quiero llenarla. Tráeme muchos y los dibujo uno a uno."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Page full. And on the back... a map! Grandma drew it.",
+      "es": "Página llena. Y en el reverso... ¡un mapa! Lo dibujó la abuela."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "It marks a clearing in the old woods and a flower I don't know: starpetal.",
+      "es": "Marca un claro en el bosque viejo y una flor que no conozco: pétalo estelar."
+     }
+    }
+   ]
+  },
+  "wren_5": {
+   "title": {
+    "en": "Elderflower and wild garlic",
+    "es": "Saúco y ajo de oso"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "The map says starpetals grow where it smells of elderflower and wild garlic.",
+      "es": "El mapa dice que el pétalo estelar crece donde huele a saúco y a ajo de oso."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "I need both to follow the trail. And for cordial and pesto. Not together, probably.",
+      "es": "Necesito los dos para seguir el rastro. Y para licor y pesto. No juntos, probablemente."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "The trail runs deep into the woods. We'll need more time.",
+      "es": "El rastro llega a lo más hondo del bosque. Vamos a necesitar más tiempo."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "And honey. Grandma always carried honey.",
+      "es": "Y miel. La abuela siempre llevaba miel."
+     }
+    }
+   ]
+  },
+  "wren_6": {
+   "title": {
+    "en": "Lavender honey",
+    "es": "Miel de lavanda"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Lavender and honey: Grandma brought them to calm the bees in the clearing.",
+      "es": "Lavanda y miel: la abuela las llevaba para calmar a las abejas del claro."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "And to calm me down too, I hear. People talk.",
+      "es": "Y para calmarme a mí también, he oído. La gente habla."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Bram tasted the honey and smiled! I saw it. It's going in the book.",
+      "es": "¡Bram probó la miel y sonrió! Lo vi. Lo apunto en el libro."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "I did not smile. Something in my eye.",
+      "es": "No sonreí. Se me metió algo en el ojo."
+     }
+    }
+   ]
+  },
+  "wren_7": {
+   "title": {
+    "en": "The starpetal",
+    "es": "El pétalo estelar"
+   },
+   "intro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "Full moon tonight. The map says starpetals only open for patient people.",
+      "es": "Esta noche hay luna llena. El mapa dice que el pétalo estelar solo se abre para la gente paciente."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "Truffles for the walk and petals for the last page. You're the most patient person I know.",
+      "es": "Trufas para el camino y pétalos para la última página. Eres la persona más paciente que conozco."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": {
+      "en": "The last page of Grandma's book. Complete.",
+      "es": "La última página del libro de la abuela. Completo."
+     }
+    },
+    {
+     "who": "wren",
+     "text": {
+      "en": "I wrote your name next to hers. Now the book is ours.",
+      "es": "Escribí tu nombre al lado del suyo. Ahora el libro es nuestro."
+     }
+    }
+   ]
+  },
+  "bram_1": {
+   "title": {
+    "en": "No pebbles",
+    "es": "Nada de guijarros"
+   },
+   "intro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Hm. You're the one who fixed the bridge.",
+      "es": "Hm. Tú arreglaste el puente."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "The forge wall is cracked. I need good stone. No pebbles.",
+      "es": "La pared de la fragua está rota. Necesito piedra buena. Nada de guijarros."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Decent stone. My father would have approved.",
+      "es": "Piedra decente. Mi padre la habría aprobado."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "He built that bridge, you know. I didn't know how to look after it.",
+      "es": "Él construyó ese puente, ¿sabes? Yo no supe cuidarlo."
+     }
+    }
+   ]
+  },
+  "bram_2": {
+   "title": {
+    "en": "How an ingot sings",
+    "es": "Cómo canta un lingote"
+   },
+   "intro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Copper and coal. I'm going to show you something.",
+      "es": "Cobre y carbón. Te voy a enseñar algo."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "A good ingot sings when you strike it. A bad one only complains.",
+      "es": "Un buen lingote canta cuando lo golpeas. Uno malo solo se queja."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Hear that? That's a clean note.",
+      "es": "¿Oyes eso? Es una nota limpia."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "Haven't lit the forge just for the joy of it in years. Hm. Thanks.",
+      "es": "Hacía años que no encendía la fragua por gusto. Hm. Gracias."
+     }
+    }
+   ]
+  },
+  "bram_3": {
+   "title": {
+    "en": "Your own tools",
+    "es": "Tus propias herramientas"
+   },
+   "intro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Stop borrowing my tools. Make your own.",
+      "es": "Deja de usar mis herramientas. Hazte las tuyas."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "A copper hoe and a copper axe. I want to see your work, not mine.",
+      "es": "Una azada y un hacha de cobre. Quiero ver tu trabajo, no el mío."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Good edge. Straight handle. Could be mine.",
+      "es": "Buen filo. Mango recto. Podría ser mío."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "That was a compliment. Don't get used to it.",
+      "es": "Eso era un cumplido. No te acostumbres."
+     }
+    }
+   ]
+  },
+  "bram_4": {
+   "title": {
+    "en": "Hinges for the stable",
+    "es": "Bisagras para el establo"
+   },
+   "intro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "The stable needs hinges that won't give up.",
+      "es": "El establo necesita bisagras que no se rindan."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "Iron. Plenty. They'll outlast the both of us.",
+      "es": "Hierro. Mucho. Durarán más que tú y yo juntos."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Hung. The doors don't moan in the wind anymore.",
+      "es": "Colgadas. Las puertas ya no lloran con el viento."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "My father made hinges like that. I'm starting to remember how he worked.",
+      "es": "Mi padre hacía bisagras así. Empiezo a recordar cómo trabajaba."
+     }
+    }
+   ]
+  },
+  "bram_5": {
+   "title": {
+    "en": "Not a word",
+    "es": "Ni una palabra"
+   },
+   "intro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "Odile's birthday is coming.",
+      "es": "Se acerca el cumpleaños de Odile."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "Silver and quartz. I'm making her something nice. Not a word to anyone.",
+      "es": "Plata y cuarzo. Le voy a hacer algo bonito. Ni una palabra a nadie."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "A brooch shaped like an ear of wheat. It shines like her laugh. Don't repeat that.",
+      "es": "Un broche con forma de espiga. Brilla como su risa. No repitas eso."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "If she asks, you found it in the river.",
+      "es": "Si pregunta, lo encontraste en el río."
+     }
+    }
+   ]
+  },
+  "bram_6": {
+   "title": {
+    "en": "The apprentice",
+    "es": "El aprendiz"
+   },
+   "intro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "You're not my helper anymore. You're a smith's apprentice.",
+      "es": "Ya no eres mi ayudante. Eres aprendiz de herrero."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "A silver pick you made yourself, and moonstones. That's the test.",
+      "es": "Un pico de plata hecho por ti y piedras lunares. Esa es la prueba."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "bram",
+     "text": {
+      "en": "You did it. My father had a pick just like that.",
+      "es": "Lo has hecho. Mi padre tenía un pico igual."
+     }
+    },
+    {
+     "who": "bram",
+     "text": {
+      "en": "The bridge, the forge, you. We're even, I suppose. And home.",
+      "es": "El puente, la fragua, tú. Estamos en paz, supongo. Y en casa."
+     }
+    }
+   ]
+  },
+  "odile_1": {
+   "title": {
+    "en": "Flour on my nose",
+    "es": "Harina en la nariz"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Flour in the valley at last! Well, almost. Bring me some and you'll see.",
+      "es": "¡Por fin harina en el valle! Bueno, casi. Tráeme harina y verás."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "I'll bake you something that makes you cry. Happy tears, mind.",
+      "es": "Te hornearé algo que te hará llorar. De alegría, ¿eh?"
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Honey and walnut bread! Go on, cry, it's allowed.",
+      "es": "¡Pan de miel y nueces! Llora, llora, que no pasa nada."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "I dream of a long table with the whole valley sitting at it. Someday.",
+      "es": "Sueño con una mesa larga, con todo el valle sentado. Algún día."
+     }
+    }
+   ]
+  },
+  "odile_2": {
+   "title": {
+    "en": "The fluffiest thing",
+    "es": "Lo más esponjoso"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Eggs! Lots of eggs.",
+      "es": "¡Huevos! Muchos huevos."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "I'm making the fluffiest sponge this valley has seen. The hens know and they're nervous.",
+      "es": "Voy a hacer el bizcocho más esponjoso que ha visto este valle. Las gallinas lo saben y están nerviosas."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Look at it wobble. It's a cloud!",
+      "es": "Mira cómo tiembla. ¡Es una nube!"
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "The hens have never laid so much. I think they're scared of her.",
+      "es": "Las gallinas nunca habían puesto tanto. Creo que le tienen miedo."
+     }
+    }
+   ]
+  },
+  "odile_3": {
+   "title": {
+    "en": "A surprise at every door",
+    "es": "Una sorpresa en cada puerta"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Tonight, bread on every doorstep in the village. Nobody will know who did it.",
+      "es": "Esta noche, pan en cada puerta del pueblo. Nadie sabrá quién fue."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "Well, they'll know. It smells like me.",
+      "es": "Bueno, lo sabrán. Huele a mí."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Tomás cried. Bram called the bread 'acceptable'. That's top marks.",
+      "es": "Tomás lloró. Bram dijo que el pan estaba 'aceptable'. Eso es un diez."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "A long table starts with bread in every house.",
+      "es": "Una mesa larga empieza con pan en cada casa."
+     }
+    }
+   ]
+  },
+  "odile_4": {
+   "title": {
+    "en": "Market breakfast",
+    "es": "Desayuno para el mercado"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "They're building the market! Nobody works well on an empty stomach.",
+      "es": "¡Están montando el mercado! Nadie trabaja bien con el estómago vacío."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "Herb omelettes. Lots of herbs. Wren gave me a list.",
+      "es": "Tortillas de hierbas. Con muchas hierbas. Wren me ha dado una lista."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Three stalls up before noon. It's my omelettes, I know it.",
+      "es": "Tres puestos montados antes de mediodía. Son mis tortillas, lo sé."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "When the market opens, we'll hold the festival right there.",
+      "es": "Cuando abra el mercado, haremos la fiesta allí mismo."
+     }
+    }
+   ]
+  },
+  "odile_5": {
+   "title": {
+    "en": "Brave little cakes",
+    "es": "Bizcochos valientes"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "A wedding across the river and they asked ME for the cake!",
+      "es": "¡Una boda al otro lado del río y me encargan a MÍ la tarta!"
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "Carrot cakes stacked with strawberries. Lots of courage, very little gravity.",
+      "es": "Bizcochos de zanahoria apilados con fresas. Mucho valor y poca gravedad."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "It held! Right to the last dance.",
+      "es": "¡Aguantó! Hasta el último baile."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "And now the festival committee wants me in charge. What do I say? Yes, obviously!",
+      "es": "Y ahora el comité de la fiesta me quiere de jefa. ¿Qué digo? ¡Pues que sí!"
+     }
+    }
+   ]
+  },
+  "odile_6": {
+   "title": {
+    "en": "The honey cake",
+    "es": "El pastel de miel"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "For the committee: my honey cake. But made by you.",
+      "es": "Para el comité: mi pastel de miel. Pero hecho por ti."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "If it's better than mine, I'll pretend it isn't. Then I'll ask your secret.",
+      "es": "Si sale mejor que el mío, fingiré que no. Y luego te pediré el secreto."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "...It's better than mine.",
+      "es": "...Está mejor que el mío."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "Don't tell anyone. No, tell everyone. I'm proud.",
+      "es": "No se lo digas a nadie. No, díselo a todos. Estoy orgullosa."
+     }
+    }
+   ]
+  },
+  "odile_7": {
+   "title": {
+    "en": "The long table",
+    "es": "La mesa larga"
+   },
+   "intro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "It's here: the valley festival. One long table, everyone we know.",
+      "es": "Ha llegado: la fiesta del valle. Una mesa larga, todos los que conocemos."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "Two feasts. This time I'm crying first.",
+      "es": "Dos banquetes. Esta vez lloro yo primero."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Look at the table. Tomás, Marisol, Wren, Bram, Hollis... and you in the middle.",
+      "es": "Mira la mesa. Tomás, Marisol, Wren, Bram, Hollis... y tú en el centro."
+     }
+    },
+    {
+     "who": "odile",
+     "text": {
+      "en": "Thank you for filling this valley. And the table.",
+      "es": "Gracias por llenar este valle. Y la mesa."
+     }
+    }
+   ]
+  },
+  "hollis_1": {
+   "title": {
+    "en": "Polite hens",
+    "es": "Gallinas educadas"
+   },
+   "intro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "...Hello.",
+      "es": "...Hola."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "The hens are complaining. Politely. They need wheat.",
+      "es": "Las gallinas se quejan. Con educación. Necesitan trigo."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "They've stopped complaining.",
+      "es": "Ya no se quejan."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "Thank you. You don't talk much. I like that.",
+      "es": "Gracias. Hablas poco. Me gusta."
+     }
+    }
+   ]
+  },
+  "hollis_2": {
+   "title": {
+    "en": "Spring fleece",
+    "es": "El vellón de primavera"
+   },
+   "intro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "Shearing time.",
+      "es": "Toca esquilar."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "Spring wool is soft as a held breath. Help me gather it.",
+      "es": "La lana de primavera es suave como un suspiro contenido. Ayúdame a juntarla."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "This wool becomes blankets. Last winter I lost two lambs to the cold.",
+      "es": "Esta lana será para mantas. El invierno pasado perdí dos corderos por el frío."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "Not this year.",
+      "es": "Este año no."
+     }
+    }
+   ]
+  },
+  "hollis_3": {
+   "title": {
+    "en": "Blankets for the lambs",
+    "es": "Mantas para los corderos"
+   },
+   "intro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "The nights are getting cold.",
+      "es": "Las noches empiezan a enfriar."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "Cloth. All you can bring. For the lambs.",
+      "es": "Tela. Toda la que puedas. Para los corderos."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "They sleep covered. I counted them three times.",
+      "es": "Duermen tapados. Los he contado tres veces."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "All of them. They're all there.",
+      "es": "Todos. Están todos."
+     }
+    }
+   ]
+  },
+  "hollis_4": {
+   "title": {
+    "en": "Cheese for the village",
+    "es": "Queso para el pueblo"
+   },
+   "intro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "I promised the village cheese.",
+      "es": "Prometí queso al pueblo."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "I didn't know how much the village eats. Cow's milk and goat's milk, please.",
+      "es": "No sabía cuánto come el pueblo. Leche de vaca y de cabra, por favor."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "odile",
+     "text": {
+      "en": "Hollis, this cheese is a marvel!",
+      "es": "¡Hollis, este queso es una maravilla!"
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "...Thank you, Odile.",
+      "es": "...Gracias, Odile."
+     }
+    }
+   ]
+  },
+  "hollis_5": {
+   "title": {
+    "en": "A scarf",
+    "es": "Una bufanda"
+   },
+   "intro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "I want to knit something.",
+      "es": "Quiero tejer algo."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "An angora scarf. For Odile. The sheep say I should.",
+      "es": "Una bufanda de angora. Para Odile. Las ovejas dicen que debo."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "I gave it to her. She laughed before I finished the sentence.",
+      "es": "Se la di. Se rió antes de que terminara la frase."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "I think that's good. The sheep think it's good.",
+      "es": "Creo que eso es bueno. Las ovejas creen que es bueno."
+     }
+    }
+   ]
+  },
+  "hollis_6": {
+   "title": {
+    "en": "The festival basket",
+    "es": "La cesta de la fiesta"
+   },
+   "intro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "I'll bring a basket to the festival. Cheese and duck eggs.",
+      "es": "Llevaré una cesta a la fiesta. Queso y huevos de pato."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "The ducks insisted. I can't say no to them.",
+      "es": "Los patos insistieron. No sé decirles que no."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "hollis",
+     "text": {
+      "en": "Odile saved me a seat at the long table.",
+      "es": "Odile me guardó sitio en la mesa larga."
+     }
+    },
+    {
+     "who": "hollis",
+     "text": {
+      "en": "First winter without losing a lamb. And with friends. Thank you.",
+      "es": "Primer invierno sin perder un cordero. Y con amigos. Gracias."
+     }
+    }
+   ]
+  }
+ }
+}

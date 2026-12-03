@@ -90,6 +90,7 @@ struct MainTabs: View {
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
         .sheet(isPresented: $store.showValley) { ValleySheet() }
+        .fullScreenCover(item: $store.castActivity) { a in CastView(activity: a) }
         // Buildings open from anywhere: the farm's next-building teaser, the valley map, goals and suggestions.
         .sheet(item: Binding(get: { store.farmSheetOpen ? nil : store.selectedBuilding.map(IDWrap.init) }, set: { store.selectedBuilding = $0?.id })) { w in
             BuildingSheet(buildingID: w.id)

@@ -72,9 +72,12 @@ struct VillagerCard: View {
                     }
                 } else if let (r, lock) = next {
                     if let lock {
-                        Label(L("vill.later", store.lockText(lock)), systemImage: "lock").font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
+                        VStack(alignment: .leading, spacing: 4) {
+                            ChapterHeader(request: r, state: state).opacity(0.7)
+                            Label(L("story.locked", store.lockText(lock)), systemImage: "lock").font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
+                        }
                     } else if active.contains(where: { $0.id == r.id }) {
-                        RequestBlock(request: r, state: state)
+                        RequestBlock(request: r, state: state, compact: true)
                     } else {
                         Label(L("vill.waiting"), systemImage: "hourglass").font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
                     }
@@ -90,10 +93,28 @@ struct RequestBlock: View {
     @Environment(GameStore.self) private var store
     let request: RequestDef
     let state: GameState
+    /// On the villager list: only the last line of the scene (the ask). The sheet shows it all.
+    var compact = false
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("“\(store.t(request.line))”").font(.subheadline).italic().foregroundStyle(Brand.Palette.ink)
+            ChapterHeader(request: request, state: state)
+            if let ch = store.engine.chapter(request.id) {
+                DialogueScene(lines: compact ? Array(ch.intro.suffix(1)) : ch.intro)
+            } else {
+                Text("“\(store.t(request.line))”").font(.subheadline).italic().foregroundStyle(Brand.Palette.ink)
+            }
             ForEach(request.items, id: \.item) { i in ItemQtyRow(item: i.item, need: i.qty, have: state.count(i.item)) }
+            ForEach(request.items.filter { state.count($0.item) < $0.qty }, id: \.item) { i in
+                if let src = store.source(of: i.item) {
+                    Button {
+                        store.fetch(i.item, missing: i.qty - state.count(i.item))
+                    } label: {
+                        Label(src.kind == .gather ? L("kitchen.get", store.itemName(i.item)) : L("kitchen.get.make", store.itemName(i.item)),
+                              systemImage: src.kind == .gather ? "basket.fill" : "flame.fill")
+                    }
+                    .buttonStyle(SoftButtonStyle(color: Brand.Palette.amber))
+                }
+            }
             FlowLayout(spacing: 10) {
                 Text(L("vill.rewards")).font(.caption.weight(.semibold)).foregroundStyle(Brand.Palette.inkSoft)
                 CoinLabel(amount: request.rewards.coins).font(.caption)
@@ -133,9 +154,19 @@ struct VillagerSheet: View {
                         }
                         Text(store.t(v.personality)).font(.body).foregroundStyle(Brand.Palette.ink)
                         if let g = s.gifts.first(where: { $0.villager == v.id }) { VillagerGiftRow(gift: g) }
-                        if let (r, lock) = store.engine.nextRequest(v.id, s), lock == nil, store.engine.activeRequests(s).contains(where: { $0.id == r.id }) {
-                            PaperCard { RequestBlock(request: r, state: s) }
+                        if let (r, lock) = store.engine.nextRequest(v.id, s) {
+                            if lock == nil, store.engine.activeRequests(s).contains(where: { $0.id == r.id }) {
+                                PaperCard { RequestBlock(request: r, state: s) }
+                            } else if let lock {
+                                PaperCard(padding: 12) {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        ChapterHeader(request: r, state: s).opacity(0.7)
+                                        Label(L("story.locked", store.lockText(lock)), systemImage: "lock").font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
+                                    }
+                                }
+                            }
                         }
+                        StoryArcCard(villager: v, state: s)
                         if store.engine.isVillagerPresent(v, s) { VillagerGiftsInfo(villager: v, state: s) }
                         SectionTitle(text: L("vill.beats"))
                         ForEach(v.friendship, id: \.level) { f in

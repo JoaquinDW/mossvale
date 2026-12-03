@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "art", "generated")
 APP = os.path.join(ROOT, "App", "Resources", "Assets.xcassets")
 WID = os.path.join(ROOT, "Widgets", "Assets.xcassets")
-MAX = {"zone": 640, "building": 640, "tile": 640, "villager": 600, "char": 512, "item": 256, "pet": 256, "skill": 192, "ui": 192, "vignette": 360, "pose": 360, "gear": 256, "bed": 400, "stove": 400, "scene": 2400}
+MAX = {"zone": 640, "building": 640, "tile": 640, "villager": 600, "char": 512, "item": 256, "pet": 256, "skill": 192, "ui": 192, "vignette": 360, "pose": 360, "gear": 256, "bed": 400, "stove": 400, "scene": 2400, "angler": 900, "fx": 400}
 
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)

@@ -104,6 +104,7 @@ struct StatsPanel: View {
             ("bed_grown", L("stats.harvests"), s.gardenHarvests.formatted()),
             ("stove_cooking", L("stats.pots"), s.potsCooked.formatted()),
             ("ui_order_board", L("stats.orders"), s.ordersFilled.formatted()),
+            ("skill_fishing", L("stats.casts"), "\(s.perfectCasts)/\(s.casts)"),
             ("ui_coin", L("stats.coins"), s.coins.formatted()),
         ]
         VStack(alignment: .leading, spacing: 12) {

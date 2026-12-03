@@ -24,9 +24,21 @@ struct RewardMomentView: View {
                     .shadow(color: Brand.Palette.goldLight.opacity(0.6), radius: 16)
                     .scaleEffect(step >= 1 ? 1 : 0.7)
                     .padding(.top, 12)
-                Text(L("reward.title")).font(Brand.Typeface.display(.title)).foregroundStyle(Brand.Palette.ink)
-                Text("“\(beatLine(v, level: lvlAfter) ?? L("vill.thanks"))”").font(.body.italic()).multilineTextAlignment(.center)
-                    .foregroundStyle(Brand.Palette.inkSoft).padding(.horizontal)
+                if let ch = store.engine.chapter(moment.request.id) {
+                    Text(L("story.done")).font(.caption.weight(.heavy)).foregroundStyle(Brand.Palette.inkSoft)
+                    Text(store.t(ch.title)).font(Brand.Typeface.display(.title)).foregroundStyle(Brand.Palette.ink)
+                        .multilineTextAlignment(.center)
+                    DialogueScene(lines: ch.outro).padding(.horizontal)
+                        .opacity(step >= 1 ? 1 : 0)
+                    if let beat = beatLine(v, level: lvlAfter) {
+                        Text("“\(beat)”").font(.body.italic()).multilineTextAlignment(.center)
+                            .foregroundStyle(Brand.Palette.inkSoft).padding(.horizontal)
+                    }
+                } else {
+                    Text(L("reward.title")).font(Brand.Typeface.display(.title)).foregroundStyle(Brand.Palette.ink)
+                    Text("“\(beatLine(v, level: lvlAfter) ?? L("vill.thanks"))”").font(.body.italic()).multilineTextAlignment(.center)
+                        .foregroundStyle(Brand.Palette.inkSoft).padding(.horizontal)
+                }
 
                 VStack(spacing: 10) {
                     rewardRow(icon: "ui_coin", symbol: "circle.circle.fill", text: L("reward.coins", coinsShown.formatted()), shown: step >= 2)

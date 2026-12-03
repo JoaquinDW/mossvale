@@ -22,6 +22,10 @@
    },
    {
     "level": 2,
+    "line": {
+     "en": "I whistled while sweeping today. First time in years.",
+     "es": "Hoy he silbado mientras barría. Hacía años."
+    },
     "reward": {
      "type": "coins",
      "amount": 150
@@ -35,7 +39,11 @@
     }
    },
    {
-    "level": 4
+    "level": 4,
+    "line": {
+     "en": "Elena would have named one of the sails after you.",
+     "es": "Elena le habría puesto tu nombre a una de las aspas."
+    }
    },
    {
     "level": 5,
@@ -72,7 +80,11 @@
     }
    },
    {
-    "level": 2
+    "level": 2,
+    "line": {
+     "en": "I put you on my map. A little X that says ‘good people’.",
+     "es": "Te he puesto en mi mapa. Una X pequeña que dice «buena gente»."
+    }
    },
    {
     "level": 3,
@@ -86,7 +98,11 @@
     }
    },
    {
-    "level": 4
+    "level": 4,
+    "line": {
+     "en": "When the wind blows off the sea, it smells like a promise.",
+     "es": "Cuando el viento sopla del mar, huele a promesa."
+    }
    },
    {
     "level": 5,
@@ -125,7 +141,11 @@
     }
    },
    {
-    "level": 2
+    "level": 2,
+    "line": {
+     "en": "I pressed a flower for you. It is a bit squashed. That is how pressing works.",
+     "es": "Te he prensado una flor. Está un poco aplastada. Así se prensan."
+    }
    },
    {
     "level": 3,
@@ -140,6 +160,10 @@
    },
    {
     "level": 4,
+    "line": {
+     "en": "Grandma would have liked you. She liked patient people.",
+     "es": "A la abuela le habrías caído bien. Le gustaba la gente paciente."
+    },
     "reward": {
      "type": "coins",
      "amount": 600
@@ -178,7 +202,11 @@
     }
    },
    {
-    "level": 2
+    "level": 2,
+    "line": {
+     "en": "You can use my anvil. If you clean it.",
+     "es": "Puedes usar mi yunque. Si lo limpias."
+    }
    },
    {
     "level": 3,
@@ -193,6 +221,10 @@
    },
    {
     "level": 4,
+    "line": {
+     "en": "Here, ingots. I had spares. Do not ask.",
+     "es": "Toma, lingotes. Me sobraban. No preguntes."
+    },
     "reward": {
      "type": "item",
      "id": "iron_ingot",
@@ -232,7 +264,11 @@
     }
    },
    {
-    "level": 2
+    "level": 2,
+    "line": {
+     "en": "I always save you the biggest bun. Do not tell Wren.",
+     "es": "Siempre te guardo el bollo más grande. No se lo digas a Wren."
+    }
    },
    {
     "level": 3,
@@ -246,7 +282,11 @@
     }
    },
    {
-    "level": 4
+    "level": 4,
+    "line": {
+     "en": "You are family now. That means you help with the dishes.",
+     "es": "Ya eres de la familia. Eso significa que ayudas a fregar."
+    }
    },
    {
     "level": 5,
@@ -285,7 +325,11 @@
     }
    },
    {
-    "level": 2
+    "level": 2,
+    "line": {
+     "en": "The dog wags at you. He hardly ever does.",
+     "es": "El perro te mueve la cola. Casi nunca lo hace."
+    }
    },
    {
     "level": 3,
@@ -299,7 +343,11 @@
     }
    },
    {
-    "level": 4
+    "level": 4,
+    "line": {
+     "en": "I will teach you to whistle to the sheep. It is easy. It took me twenty years.",
+     "es": "Te enseñaré a silbarles a las ovejas. Es fácil. Yo tardé veinte años."
+    }
    },
    {
     "level": 5,

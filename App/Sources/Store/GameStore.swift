@@ -62,6 +62,8 @@ enum GuideStep: Int, CaseIterable {
     var selectedVillager: String?
     /// A sheet from the farm is up: building and villager sheets wait until it has closed.
     var farmSheetOpen = false
+    /// Fishing about to start: the cast mini-game is up for it.
+    var castActivity: ActivityDef?
 
     /// Activities and recipes the player has already looked at since they unlocked (drives the "New" badges).
     private(set) var seenActivities: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenActivities") ?? []) {
@@ -104,6 +106,8 @@ enum GuideStep: Int, CaseIterable {
                                        coins: e.coins?.last ?? 0, cosmetic: e.cosmetic))
             state = s
         }
+        // `-MVDebugCast 1` clears the fishing-cast cooldown, so the next fish starts with a cast.
+        if UserDefaults.standard.bool(forKey: "MVDebugCast"), var s = state { s.lastCastAt = nil; state = s }
         // `-MVDebugKitchen 1` opens the stoves and the order board (restores the first two buildings) and adds turnips.
         if UserDefaults.standard.bool(forKey: "MVDebugKitchen"), var s = state {
             for b in ["garden_plots", "footbridge"] where !s.isRestored(b) {
@@ -360,6 +364,30 @@ enum GuideStep: Int, CaseIterable {
     }
 
     func start(_ activity: ActivityDef, slot: Int = 0) {
+        if slot == 0, shouldCast(activity) { castActivity = activity; return }
+        begin(activity, slot: slot)
+    }
+
+    /// Starting (or switching to) a fish opens the cast, when its bonus is ready and nothing else is on screen.
+    private func shouldCast(_ a: ActivityDef) -> Bool {
+        guard let s = state, engine.startsWithCast(a), guideStep == nil, engine.lockReason(a, s) == nil,
+              engine.castReadyAt(s, now: .now) == nil else { return false }
+        if engine.currentAction(slot: 0, s)?.activity.id == a.id { return false }
+        return selectedVillager == nil && selectedBuilding == nil && !farmSheetOpen && rewardMoment == nil && giftMoment == nil
+            && restorationMoment == nil && !showSettings && !showPaywall && !showValley
+    }
+
+    /// The cast is over: land its catch (nil = skipped) and start fishing.
+    func finishCast(_ quality: CastQuality?) {
+        guard let a = castActivity else { return }
+        castActivity = nil
+        if let q = quality {
+            mutate { s in try engine.cast(a.id, q, &s, at: .now).1 }
+        }
+        begin(a, slot: 0)
+    }
+
+    private func begin(_ activity: ActivityDef, slot: Int) {
         mutate { s in
             if activity.kind == .gather { try engine.startGathering(activity.id, slot: slot, &s) }
             else { try engine.enqueue(activity.id, count: nil, slot: slot, &s) }

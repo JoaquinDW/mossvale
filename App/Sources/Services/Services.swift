@@ -211,7 +211,7 @@ enum Notifier {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
     }
 
-    enum Kind { case tap, collect, levelUp, unlock, restore, error }
+    enum Kind { case tap, collect, levelUp, unlock, restore, error, cast, plop, reel, catchFish, perfect }
 
     func play(_ kind: Kind) {
         if settings.haptics {
@@ -221,6 +221,11 @@ enum Notifier {
             case .levelUp, .unlock: UINotificationFeedbackGenerator().notificationOccurred(.success)
             case .restore: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             case .error: UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            case .cast: UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 0.8)
+            case .plop: UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+            case .reel: UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.5)
+            case .catchFish: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            case .perfect: UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
         }
         guard settings.uiSounds else { return }
@@ -232,6 +237,11 @@ enum Notifier {
         case .unlock: file = "sfx_unlock"
         case .restore: file = "sfx_restore"
         case .error: file = "sfx_error"
+        case .cast: file = "sfx_cast"
+        case .plop: file = "sfx_plop"
+        case .reel: file = "sfx_reel"
+        case .catchFish: file = "sfx_catch"
+        case .perfect: file = "sfx_perfect"
         }
         sound(file)
     }

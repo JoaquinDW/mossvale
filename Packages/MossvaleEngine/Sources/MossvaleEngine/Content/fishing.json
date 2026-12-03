@@ -1,0 +1,8 @@
+{
+ "skills": ["fishing"],
+ "cooldownSeconds": 300,
+ "seconds": [20, 60, 120],
+ "xpFraction": 0.5,
+ "zone": {"goodHalfWidth": 0.13, "goodPerLevel": 0.0007, "perfectHalfWidth": 0.04, "perfectPerLevel": 0.00025, "minGood": 0.07, "minPerfect": 0.02},
+ "needle": {"periodSeconds": 1.5, "periodPerLevel": 0.007, "minPeriod": 0.9}
+}
