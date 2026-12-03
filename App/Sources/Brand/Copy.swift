@@ -414,6 +414,7 @@ enum Copy {
         "set.language": ["en": "Language", "es": "Idioma"],
         "set.sound": ["en": "Sound", "es": "Sonido"],
         "set.ambient": ["en": "Ambient sounds", "es": "Sonidos ambientales"],
+        "set.music": ["en": "Music", "es": "Música"],
         "set.ui": ["en": "Interface sounds", "es": "Sonidos de la interfaz"],
         "set.haptics": ["en": "Haptics", "es": "Vibración"],
         "set.notifications": ["en": "Notifications", "es": "Notificaciones"],

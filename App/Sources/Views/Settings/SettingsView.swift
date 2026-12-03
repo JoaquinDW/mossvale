@@ -20,6 +20,8 @@ struct SettingsView: View {
                 Section {
                     Toggle(L("set.ambient"), isOn: $settings.ambientSound)
                         .onChange(of: settings.ambientSound) { _, on in on ? store.feedback.setAmbient(store.currentZone) : store.feedback.setAmbient(nil) }
+                    Toggle(L("set.music"), isOn: $settings.music)
+                        .onChange(of: settings.music) { _, on in store.feedback.setMusic(on ? Feedback.track(for: store.tab) : nil) }
                     Toggle(L("set.ui"), isOn: $settings.uiSounds)
                     Toggle(L("set.haptics"), isOn: $settings.haptics)
                 } header: { header(L("set.sound")) } footer: { footer(L("set.motion")) }

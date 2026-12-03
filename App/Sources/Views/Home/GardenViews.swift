@@ -12,7 +12,7 @@ struct GardenCard: View {
     @State private var sweep: Sweep?
 
     /// One finger dragged across the beds: harvest what's ripe, water what's thirsty, sow what's empty.
-    struct Sweep { var at: CGPoint; var tool: String; var visited: Set<Int> = [] }
+    struct Sweep { var at: CGPoint; var tool: String; var visited: Set<Int> = []; var notes = 0 }
 
     struct BedPick: Identifiable { let id: Int }
     struct Pop: Identifiable, Equatable { let id = UUID(); let result: HarvestResult }
@@ -135,7 +135,11 @@ struct GardenCard: View {
                 guard let bed = fresh[safeIndex: i] else { return }
                 switch store.engine.phase(bed, at: .now) {
                 case .ripe:
-                    if let h = store.harvest(bed: i) { addPop(i, h) }
+                    if let h = store.harvest(bed: i, quiet: true) {
+                        addPop(i, h)
+                        store.feedback.harvestNote(sweep?.notes ?? 0)
+                        sweep?.notes += 1
+                    }
                 case .growing(_, _, let thirsty):
                     if thirsty { store.water(bed: i) }
                 case .empty:

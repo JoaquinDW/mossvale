@@ -14,6 +14,7 @@ import MossvaleEngine
     var language: String { didSet { d.set(language, forKey: "mv.language"); Copy.language = language } }
     var ambientSound: Bool { didSet { d.set(ambientSound, forKey: "mv.ambient") } }
     var uiSounds: Bool { didSet { d.set(uiSounds, forKey: "mv.uiSounds") } }
+    var music: Bool { didSet { d.set(music, forKey: "mv.music") } }
     var haptics: Bool { didSet { d.set(haptics, forKey: "mv.haptics") } }
     var notifyCap: Bool { didSet { d.set(notifyCap, forKey: "mv.notifyCap") } }
     var notifyCraft: Bool { didSet { d.set(notifyCraft, forKey: "mv.notifyCraft") } }
@@ -24,6 +25,7 @@ import MossvaleEngine
         language = d.string(forKey: "mv.language") ?? Copy.defaultLanguage()
         ambientSound = d.object(forKey: "mv.ambient") as? Bool ?? true
         uiSounds = d.object(forKey: "mv.uiSounds") as? Bool ?? true
+        music = d.object(forKey: "mv.music") as? Bool ?? true
         haptics = d.object(forKey: "mv.haptics") as? Bool ?? true
         notifyCap = d.object(forKey: "mv.notifyCap") as? Bool ?? false
         notifyCraft = d.object(forKey: "mv.notifyCraft") as? Bool ?? false
@@ -211,7 +213,7 @@ enum Notifier {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
     }
 
-    enum Kind { case tap, collect, levelUp, unlock, restore, error, cast, plop, reel, catchFish, perfect }
+    enum Kind { case tap, collect, levelUp, unlock, restore, error, cast, plop, reel, catchFish, perfect, clouds, sheet }
 
     func play(_ kind: Kind) {
         if settings.haptics {
@@ -226,6 +228,7 @@ enum Notifier {
             case .reel: UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.5)
             case .catchFish: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             case .perfect: UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case .clouds, .sheet: break
             }
         }
         guard settings.uiSounds else { return }
@@ -242,14 +245,16 @@ enum Notifier {
         case .reel: file = "sfx_reel"
         case .catchFish: file = "sfx_catch"
         case .perfect: file = "sfx_perfect"
+        case .clouds: file = "sfx_clouds"
+        case .sheet: file = "sfx_sheet"
         }
-        sound(file)
+        sound(file, volume: kind == .sheet ? 0.45 : kind == .clouds ? 0.6 : 0.7)
     }
 
-    private func sound(_ name: String) {
+    private func sound(_ name: String, volume: Float = 0.7) {
         if players[name] == nil, let url = Bundle.main.url(forResource: name, withExtension: "wav") ?? Bundle.main.url(forResource: name, withExtension: "caf") {
             players[name] = try? AVAudioPlayer(contentsOf: url)
-            players[name]?.volume = 0.7
+            players[name]?.volume = volume
         }
         players[name]?.currentTime = 0
         players[name]?.play()
@@ -271,6 +276,66 @@ enum Notifier {
         ambient?.play()
     }
 
-    func stopAmbient() { ambient?.pause() }
-    func resumeAmbient() { if settings.ambientSound { ambient?.play() } }
+    func stopAmbient() { ambient?.pause(); music?.pause() }
+    func resumeAmbient() {
+        if settings.ambientSound { ambient?.play() }
+        if settings.music { music?.play() }
+    }
+
+    // MARK: Harvest notes
+
+    private var notes: [AVAudioPlayer] = []
+    private lazy var harvestData: Data? = Bundle.main.url(forResource: "sfx_harvest", withExtension: "wav").flatMap { try? Data(contentsOf: $0) }
+
+    /// One note per bed harvested in a row, climbing a pentatonic scale, so any number of beds plays a little tune.
+    func harvestNote(_ step: Int) {
+        if settings.haptics { UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: min(1, 0.55 + Double(step) * 0.07)) }
+        guard settings.uiSounds, let data = harvestData, let p = try? AVAudioPlayer(data: data) else { return }
+        let scale = [-5, -3, 0, 2, 4, 7, 9, 12]
+        p.enableRate = true
+        p.rate = Float(pow(2, Double(scale[min(max(0, step), scale.count - 1)]) / 12))
+        p.volume = 0.42
+        p.prepareToPlay()
+        p.play()
+        notes.removeAll { !$0.isPlaying }
+        notes.append(p)
+    }
+
+    // MARK: Music
+
+    private var music: AVAudioPlayer?
+    private var musicName: String?
+    private var duckDepth = 0
+    private var musicVolume: Float { duckDepth > 0 ? 0.07 : 0.2 }
+
+    /// The tune for each tab: the homely one at the farm, the airy one exploring the valley.
+    static func track(for tab: AppTab) -> String { tab == .valley ? "music_valley" : "music_farm" }
+
+    /// Crossfades to another loop (or fades out with nil).
+    func setMusic(_ name: String?) {
+        guard settings.music, let name else {
+            let old = music
+            old?.setVolume(0, fadeDuration: 0.6)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { old?.stop() }
+            music = nil; musicName = nil
+            return
+        }
+        guard name != musicName else { return }
+        let old = music
+        old?.setVolume(0, fadeDuration: 1.2)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) { old?.stop() }
+        musicName = name
+        guard let url = Bundle.main.url(forResource: name, withExtension: "m4a"), let p = try? AVAudioPlayer(contentsOf: url) else { music = nil; return }
+        p.numberOfLoops = -1
+        p.volume = 0
+        p.play()
+        p.setVolume(musicVolume, fadeDuration: 1.6)
+        music = p
+    }
+
+    /// Lowers the music while a sheet is open; nested sheets stack.
+    func duck(_ on: Bool) {
+        duckDepth = max(0, duckDepth + (on ? 1 : -1))
+        music?.setVolume(musicVolume, fadeDuration: 0.4)
+    }
 }

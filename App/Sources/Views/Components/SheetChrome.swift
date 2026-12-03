@@ -52,6 +52,7 @@ struct SheetCloseButton: View {
 /// from the page, which scrolls underneath.
 struct SheetHeader<Accessory: View>: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(GameStore.self) private var store: GameStore?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let title: String
     var subtitle: String?
@@ -95,9 +96,12 @@ struct SheetHeader<Accessory: View>: View {
                 .ignoresSafeArea(edges: .top)
         }
         .onAppear {
+            store?.feedback.duck(true)
+            store?.feedback.play(.sheet)
             guard !shown else { return }
             withAnimation(.spring(response: 0.5, dampingFraction: 0.5).delay(0.1)) { shown = true }
         }
+        .onDisappear { store?.feedback.duck(false) }
     }
 }
 
@@ -131,6 +135,7 @@ extension View {
 
 private struct PlainSheetChrome: ViewModifier {
     @Environment(\.dismiss) private var dismiss
+    @Environment(GameStore.self) private var store: GameStore?
     func body(content: Content) -> some View {
         content
             .environment(\.onDark, false)
@@ -145,5 +150,7 @@ private struct PlainSheetChrome: ViewModifier {
             .presentationBackground(Brand.Palette.sheet)
             .presentationCornerRadius(30)
             .presentationDragIndicator(.visible)
+            .onAppear { store?.feedback.duck(true); store?.feedback.play(.sheet) }
+            .onDisappear { store?.feedback.duck(false) }
     }
 }

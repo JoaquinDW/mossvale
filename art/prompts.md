@@ -441,3 +441,33 @@ Scene `scene_fishing.png` (reference `zone_mill_creek.png`), four poses sliced w
 - Job `?` · 1.25 credits
 
 > A character sheet of six small full-body villagers for a cozy farming mobile game, in exactly the same hand-painted semi-realistic style, faces and clothes as the six reference portraits, in the same order. Each character stands alone, full body from head to boots, slightly turned to the right as if walking, relaxed and friendly, evenly spaced on an even 3 by 2 grid with plenty of empty space around each one so they never touch. Top row, left to right: the old miller with a flat cap, grey beard and brown waistcoat (reference 1); the young fisherwoman with a yellow raincoat and teal knitted beanie (reference 2); the young herbalist girl with curly red hair full of leaves, a green vest and a satchel of herbs (reference 3). Bottom row, left to right: the burly blacksmith with a leather apron (reference 4); the cheerful baker woman with a headscarf, apron and a basket of bread (reference 5); the quiet old shepherd with long grey hair, a thick wool scarf and a crook (reference 6). Transparent background, no ground, no shadows on the ground, no text, no labels.
+
+## music_farm_1
+- Model: `sonilo_music` · params `{"duration": 60}` · 3.75 credits · file `art/source/audio/music_farm_1.m4a`
+
+> A gentle, cheerful acoustic loop for a cozy farming game's home screen: plucked nylon guitar and soft accordion over a light upright bass, a little glockenspiel sparkle now and then, warm and homely, unhurried 86 BPM, F major, rustic European countryside feel, no vocals, only a soft shaker for rhythm, steady energy from start to end so it can loop.
+
+## music_valley_1
+- Model: `sonilo_music` · params `{"duration": 60}` · 3.75 credits · file `art/source/audio/music_valley_1.m4a`
+
+> A calm, airy exploration theme for a painted valley map in a cozy game: soft sustained string pads, a wooden flute melody with gentle vibrato, light harp arpeggios, peaceful and a little wistful, slow 72 BPM, D minor turning to F major, no vocals, no percussion, even dynamics so it can loop.
+
+## sfx_harvest_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 1.5 credits · file `art/source/audio/sfx_harvest_1.wav`
+
+> One soft bright pluck-and-bell note, like a glockenspiel struck with a felt mallet over a tiny harp pluck, warm and round, a single clear pitch, quick attack and short gentle decay, about half a second, no music, no voice.
+
+## sfx_harvest_2
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 1.5 credits · file `art/source/audio/sfx_harvest_2.wav`
+
+> One soft bright pluck-and-bell note, like a glockenspiel struck with a felt mallet over a tiny harp pluck, warm and round, a single clear pitch, quick attack and short gentle decay, about half a second, no music, no voice.
+
+## sfx_clouds_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 1.2 credits · file `art/source/audio/sfx_clouds_1.wav`
+
+> A soft airy whoosh of clouds parting with a light breeze, a gentle rising swish and a faint magical shimmer at the end, about one and a half seconds, no music, no voice.
+
+## sfx_sheet_1
+- Model: `seed_audio` · params `{"format": "wav", "sample_rate": "44100"}` · 0.9 credits · file `art/source/audio/sfx_sheet_1.wav`
+
+> A soft paper rustle of a parchment card being unfolded on a wooden table, short and gentle, about half a second, no music, no voice.

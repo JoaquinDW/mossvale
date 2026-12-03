@@ -36,6 +36,10 @@ Sounds: the UI sounds (all but `sfx_tap.wav`) and the seamless ambience loops co
 
 The Valley tab is one painted map (`map_valley`, generated from `art/source/jobs_valley.json`). Building and work-area spots, and each villager's walking path, are fractions of the painting in `ValleyLayout` (`App/Sources/Views/Home/ValleyMapView.swift`): regenerate the map and re-place them. Restored buildings show in colour, the next one to restore is greyed with a hammer, and anything further ahead sits under clouds. Villager walkers come from `sheet_villagers_full` (sliced with `tools/slice_sheet.py`, prefix `walker_`).
 
+## Music and sound
+
+Two music loops play under the game: `music_farm` everywhere except the Valley, `music_valley` there, crossfading on tab changes and ducking while a sheet is open (Settings → Music turns them off). They were generated with Sonilo Music (`tools/hf_audio.py`), then trimmed and made seamless by crossfading the tail into the head. Harvesting plays `sfx_harvest` once per bed, a step higher each time along a pentatonic scale (`Feedback.harvestNote`). To keep the simulator quiet during checks, launch with `-mv.music '<false/>' -mv.uiSounds '<false/>' -mv.ambient '<false/>'`.
+
 ## Engine tests and the balance simulation
 
 ```bash

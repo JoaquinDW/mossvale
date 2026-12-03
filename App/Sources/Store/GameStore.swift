@@ -508,11 +508,12 @@ enum GuideStep: Int, CaseIterable {
     }
 
     /// Harvests one bed; the tile shows what came out.
+    /// `quiet` when a sweep plays its own rising notes.
     @discardableResult
-    func harvest(bed: Int) -> HarvestResult? {
+    func harvest(bed: Int, quiet: Bool = false) -> HarvestResult? {
         var res: HarvestResult?
         mutate { s in let (h, r) = try engine.harvest(bed: bed, &s, at: .now); res = h; return r }
-        if let h = res { celebrate([h]) }
+        if let h = res { celebrate([h], quiet: quiet) }
         return res
     }
 
@@ -567,13 +568,16 @@ enum GuideStep: Int, CaseIterable {
         feedback.play(.unlock)
     }
 
-    private func celebrate(_ hs: [HarvestResult]) {
+    private func celebrate(_ hs: [HarvestResult], quiet: Bool = false) {
         guard !hs.isEmpty else { return }
         if let g = hs.first(where: \.golden) {
             toast(L("garden.golden", itemName(g.item), g.coins.formatted()), art: "item_\(g.item)", symbol: "sparkles", style: .rare)
             feedback.play(.unlock)
-        } else {
-            feedback.play(.collect)
+        } else if !quiet {
+            // A quick rising run, one note per bed.
+            for i in hs.indices {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.08) { [feedback] in feedback.harvestNote(i) }
+            }
         }
     }
 

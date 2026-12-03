@@ -47,6 +47,7 @@ struct ValleyMapView: View {
             .overlay { CloudCurtain(parted: parted || reduceMotion).allowsHitTesting(!parted && !reduceMotion) }
             .onAppear {
                 parted = false
+                store.feedback.play(.clouds)
                 withAnimation(.easeInOut(duration: 1.1).delay(0.15)) { parted = true }
             }
             .background(Color(hex: 0x2C4A2A))

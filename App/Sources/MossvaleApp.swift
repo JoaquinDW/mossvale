@@ -87,6 +87,8 @@ struct MainTabs: View {
             VillagersView().gameTab(.villagers)
         }
         .overlay(alignment: .bottom) { GameTabBar().coachTarget("tabs") }
+        .onAppear { store.feedback.setMusic(Feedback.track(for: store.tab)) }
+        .onChange(of: store.tab) { _, t in store.feedback.setMusic(Feedback.track(for: t)) }
         .overlay { CoachOverlay() }
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
