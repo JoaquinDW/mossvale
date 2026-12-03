@@ -67,6 +67,15 @@ public extension Engine {
         return nil
     }
 
+    func newlyDeliverableRequest(_ s: GameState, afterCollecting items: [String: Int]) -> RequestDef? {
+        guard !items.isEmpty else { return nil }
+        return activeRequests(s).first { request in
+            canDeliver(request, s) && request.items.contains { item in
+                s.count(item.item) - items[item.item, default: 0] < item.qty
+            }
+        }
+    }
+
     /// The single most useful next step, used by the away summary and the home screen.
     func suggestion(_ s: GameState) -> Suggestion {
         let active = activeRequests(s)

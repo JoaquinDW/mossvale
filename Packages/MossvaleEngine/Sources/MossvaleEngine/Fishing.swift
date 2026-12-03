@@ -67,6 +67,15 @@ public extension Engine {
         return max(1, Int((secs / max(0.5, actionDuration(a, s)) * per).rounded()))
     }
 
+    /// Starts the chosen post after casting. Only a successfully started outing can grant the bonus catch.
+    func startFishingTrip(_ activity: String, length: Double, structure: String, post: Int,
+                          quality: CastQuality?, _ s: inout GameState, at now: Date) throws -> ProgressReport? {
+        guard let fish = content.activityByID[activity], startsWithCast(fish) else { throw CastError.notACast }
+        try startJob(activity, length: length, structure: structure, post: post, &s, at: now)
+        guard let quality, castReadyAt(s, now: now) == nil else { return nil }
+        return try cast(activity, quality, &s, at: now).1
+    }
+
     /// Lands the first catch of a cast and starts the cooldown. Starting the activity itself is separate.
     func cast(_ activityID: String, _ q: CastQuality, _ s: inout GameState, at now: Date) throws -> (CastResult, ProgressReport) {
         guard let a = content.activityByID[activityID], startsWithCast(a) else { throw CastError.notACast }

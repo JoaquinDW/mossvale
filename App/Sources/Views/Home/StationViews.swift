@@ -55,6 +55,7 @@ struct StructureCard: View {
     let state: GameState
     let now: Date
     @State private var picking: PostPick?
+    @State private var selectedTrip: (activity: String, length: Double, post: Int)?
     @State private var pops: [Int: [Pop]] = [:]
     @State private var frames: [Int: CGRect] = [:]
     @State private var sweep: Sweep?
@@ -77,9 +78,8 @@ struct StructureCard: View {
                     Text(store.t(structure.desc)).font(.caption).foregroundStyle(Brand.Palette.creamText.opacity(0.8)).lineLimit(2)
                 }
                 Spacer(minLength: 0)
-                if structure.family == "outings", structure.skill == "fishing", store.engine.castReadyAt(state, now: now) == nil,
-                   let a = bestFish {
-                    Button { store.castActivity = a } label: { Label(L("station.cast"), systemImage: "figure.fishing") }
+                if structure.skill == "fishing", let i = posts.firstIndex(where: { $0.job == nil }) {
+                    Button { picking = PostPick(id: i) } label: { Label(L("station.cast"), systemImage: "figure.fishing") }
                         .buttonStyle(SoftButtonStyle(color: Brand.Palette.creek))
                 }
             }
@@ -110,11 +110,21 @@ struct StructureCard: View {
         .padding(10)
         .background(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).fill(.black.opacity(0.24)))
         .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).strokeBorder(Brand.Palette.gold.opacity(0.55), lineWidth: 1.5))
-        .sheet(item: $picking) { p in JobPicker(structureID: structure.id, post: p.id).presentationDetents([.medium, .large]) }
-    }
-
-    private var bestFish: ActivityDef? {
-        structure.jobs.compactMap { store.content.activityByID[$0] }.last { store.engine.jobLock($0, in: structure, state) == nil }
+        .sheet(item: $picking, onDismiss: {
+            // Present the cast from MainTabs after the picker has closed.
+            guard let trip = selectedTrip else { return }
+            selectedTrip = nil
+            store.startJob(trip.activity, length: trip.length, structure: structure.id, post: trip.post)
+        }) { p in
+            JobPicker(structureID: structure.id, post: p.id) { activity, length in
+                if store.engine.startsWithCast(activity) {
+                    selectedTrip = (activity.id, length, p.id)
+                } else {
+                    store.startJob(activity.id, length: length, structure: structure.id, post: p.id)
+                }
+            }
+            .presentationDetents([.medium, .large])
+        }
     }
 
     private func tap(_ i: Int, _ p: Post) {
@@ -349,6 +359,7 @@ struct JobPicker: View {
     @Environment(\.dismiss) private var dismiss
     let structureID: String
     let post: Int
+    let selectJob: (ActivityDef, Double) -> Void
 
     var body: some View {
         NavigationStack {
@@ -372,13 +383,15 @@ struct JobPicker: View {
                     }
                     .padding(14)
                 }
-                .gameSheet(store.t(st.name), subtitle: L("job.pick.how"), icon: st.art, symbol: "hammer.fill")
+                .gameSheet(store.t(st.name), subtitle: L(st.skill == "fishing" ? "job.pick.fishing" : "job.pick.how"),
+                           icon: st.art, symbol: "hammer.fill")
             }
         }
     }
 
     @ViewBuilder private func row(_ a: ActivityDef, _ st: StationsDef.Structure, level: Int, _ s: GameState) -> some View {
         let lock = store.engine.jobLock(a, in: st, s)
+        let fishing = store.engine.startsWithCast(a)
         PaperCard(padding: 10) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
@@ -403,7 +416,7 @@ struct JobPicker: View {
                             ForEach(store.engine.jobLengths(a, s), id: \.self) { len in
                                 let ok = store.engine.canAffordJob(a, length: len, s)
                                 Button {
-                                    store.startJob(a.id, length: len, structure: st.id, post: post)
+                                    selectJob(a, len)
                                     dismiss()
                                 } label: {
                                     VStack(spacing: 1) {
@@ -417,6 +430,7 @@ struct JobPicker: View {
                                 }
                                 .buttonStyle(SquishButtonStyle())
                                 .disabled(!ok)
+                                .accessibilityHint(fishing ? L("job.pick.cast.hint") : "")
                             }
                             // Not enough for a full batch: make what the materials allow.
                             let k = store.engine.affordableActions(a, s)

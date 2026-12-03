@@ -46,8 +46,8 @@ final class KitchenTests: XCTestCase {
         try engine.startPot("cook_turnip_soup", stove: 0, &s, at: t0)
         XCTAssertEqual(s.count("turnip"), 32)
         XCTAssertThrowsError(try engine.startPot("cook_turnip_soup", stove: 0, &s, at: t0)) { XCTAssertEqual($0 as? KitchenError, .busy) }
-        XCTAssertThrowsError(try engine.takeOut(stove: 0, &s, at: t0.addingTimeInterval(59))) { XCTAssertEqual($0 as? KitchenError, .notDone) }
-        XCTAssertTrue(engine.phase(s.stoves[0], at: t0.addingTimeInterval(60)).isPerfect)
+        XCTAssertThrowsError(try engine.takeOut(stove: 0, &s, at: t0.addingTimeInterval(24))) { XCTAssertEqual($0 as? KitchenError, .notDone) }
+        XCTAssertTrue(engine.phase(s.stoves[0], at: t0.addingTimeInterval(25)).isPerfect)
     }
 
     func testNeedsEveryIngredientAndTheLevel() {
@@ -61,18 +61,19 @@ final class KitchenTests: XCTestCase {
 
     func testPotsJustCookWithNothingToTendInBetween() throws {
         var s = openGame()
-        try engine.startPot("cook_turnip_soup", stove: 1, &s, at: t0)   // 60 s
-        guard case .cooking(let p, let left) = engine.phase(s.stoves[1], at: t0.addingTimeInterval(30)) else { return XCTFail() }
+        try engine.startPot("cook_turnip_soup", stove: 1, &s, at: t0)
+        guard case .cooking(let p, let left) = engine.phase(s.stoves[1], at: t0.addingTimeInterval(12.5)) else { return XCTFail() }
         XCTAssertEqual(p, 0.5, accuracy: 0.001)
-        XCTAssertEqual(left, 30, accuracy: 0.001)
-        XCTAssertEqual(engine.doneAt(s.stoves[1]), t0.addingTimeInterval(60))
+        XCTAssertEqual(left, 12.5, accuracy: 0.001)
+        XCTAssertEqual(engine.doneAt(s.stoves[1]), t0.addingTimeInterval(25))
     }
 
     func testJustRightGivesMoreThanLateAndNothingBurns() throws {
         var a = openGame(), b = openGame()
         try engine.startPot("cook_turnip_soup", stove: 0, &a, at: t0)
         try engine.startPot("cook_turnip_soup", stove: 0, &b, at: t0)
-        let (perfect, _) = try engine.takeOut(stove: 0, &a, at: t0.addingTimeInterval(61))
+        let done = try XCTUnwrap(engine.doneAt(a.stoves[0]))
+        let (perfect, _) = try engine.takeOut(stove: 0, &a, at: done)
         let (late, _) = try engine.takeOut(stove: 0, &b, at: t0.addingTimeInterval(30 * 86400))
         XCTAssertTrue(perfect.perfect)
         XCTAssertFalse(late.perfect)

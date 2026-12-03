@@ -6,7 +6,7 @@
   "items": [
    {
     "item": "turnip",
-    "qty": 5
+    "qty": 4
    }
   ],
   "rewards": {
@@ -20,8 +20,8 @@
    "friendship": 15
   },
   "line": {
-   "en": "Five turnips, if you can spare them. My soup pot has been empty for weeks.",
-   "es": "Cinco nabos, si puedes. Mi olla lleva semanas vacía."
+   "en": "Four turnips, if you can spare them. My soup pot has been empty for weeks.",
+   "es": "Cuatro nabos, si puedes. Mi olla lleva semanas vacía."
   }
  },
  {

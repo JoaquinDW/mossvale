@@ -7,7 +7,7 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CONTENT_VERSION = 8  # 2: villager gifts, 3: gear, 4: talents, 8: crops only in beds, dishes only on stoves, slower farmer
+CONTENT_VERSION = 9  # Faster starter crops and smaller first goals.
 
 def L(en, es): return {"en": en, "es": es}
 
@@ -325,7 +325,7 @@ def effort(hours, stage_level, *ids):
 # ---------------------------------------------------------------- buildings
 def cost(coins, *its): return {"coins": coins, "items": [{"item": i, "qty": q} for i, q in its]}
 buildings = [
-    dict(id="garden_plots", name=L("Garden Plots", "Los Huertos"), cost={"coins": 10, "items": [{"item": "turnip", "qty": 12}]}, requires={},
+    dict(id="garden_plots", name=L("Garden Plots", "Los Huertos"), cost=cost(10, ("turnip", 8)), requires={},
          unlocks=[{"type": "text", "text": L("Two more garden beds", "Dos bancales más en el huerto")}, {"type": "speedBonus", "skill": "farming", "value": 0.10}],
          story=L("The beds are turned and the paths are swept. Something green is already peeking out.", "Los bancales están removidos y los caminos barridos. Algo verde ya asoma.")),
     dict(id="footbridge", name=L("Footbridge", "La Pasarela"), cost=effort(0.5, 3, "creek_pebble", "driftwood"), requires={"building": "garden_plots"},
@@ -644,7 +644,7 @@ def req(vid, spec, hours, xp_skill, line, req_=None, fr=15):
     if req_: d["requires"] = req_
     R.append(d)
 # Tomás 7
-req("tomas", [("turnip", 5)], 0, "farming", L("Five turnips, if you can spare them. My soup pot has been empty for weeks.", "Cinco nabos, si puedes. Mi olla lleva semanas vacía."))
+req("tomas", [("turnip", 4)], 0, "farming", L("Four turnips, if you can spare them. My soup pot has been empty for weeks.", "Cuatro nabos, si puedes. Mi olla lleva semanas vacía."))
 req("tomas", [("turnip_soup", 3)], 0, "cooking", L("Would you cook a little soup for an old man? Three bowls would be a feast.", "¿Cocinarías algo de sopa para un viejo? Tres cuencos serían un banquete."))
 req("tomas", ["potato", "carrot"], 0.3, "farming", L("The cellar shelves look lonely. Potatoes and carrots would cheer them up.", "Las estanterías del sótano se ven solas. Patatas y zanahorias las alegrarían."), {"building": "garden_plots"})
 req("tomas", ["wheat"], 0.8, "farming", L("Wheat, like the old days. I want to hear it rustle again.", "Trigo, como en los viejos tiempos. Quiero oírlo susurrar otra vez."), {"level": {"skill": "farming", "level": 12}})

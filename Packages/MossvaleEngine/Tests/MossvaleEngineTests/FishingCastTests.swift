@@ -44,6 +44,53 @@ final class FishingCastTests: XCTestCase {
         XCTAssertNoThrow(try engine.cast("fish_minnow", .weak, &s, at: later))
     }
 
+    func testCastStartsChosenPostAndCanBeCollectedNormally() throws {
+        var s = GameState(content: Self.content, farmerName: "T", now: t0, seed: 1)
+        let creek = try XCTUnwrap(engine.structure("creek"))
+        s.coins = 10_000
+        try engine.buyPost(creek.id, &s)
+
+        let report = try engine.startFishingTrip("fish_minnow", length: 1800, structure: creek.id,
+                                                post: 1, quality: .good, &s, at: t0)
+        XCTAssertGreaterThan(report?.gained["minnow"] ?? 0, 0)
+        XCTAssertNil(engine.posts(creek, s)[0].job)
+        let job = engine.posts(creek, s)[1]
+        XCTAssertEqual(job.job, "fish_minnow")
+        XCTAssertEqual(engine.readyAt(job), t0.addingTimeInterval(1800))
+        XCTAssertTrue(s.slots[0].isIdle)
+        let before = s.count("minnow")
+        let (catchResult, _) = try engine.collectJob(structure: creek.id, post: 1, &s, at: t0.addingTimeInterval(1800))
+        XCTAssertEqual(s.count("minnow"), before + catchResult.qty)
+    }
+
+    func testFishingStartsWhenBonusIsCoolingOrCastIsSkipped() throws {
+        var s = GameState(content: Self.content, farmerName: "T", now: t0, seed: 1)
+        let creek = try XCTUnwrap(engine.structure("creek"))
+        s.coins = 10_000
+        try engine.buyPost(creek.id, &s)
+        XCTAssertNil(try engine.startFishingTrip("fish_minnow", length: 300, structure: creek.id,
+                                               post: 0, quality: nil, &s, at: t0))
+        XCTAssertNil(s.lastCastAt)
+
+        s.lastCastAt = t0
+        XCTAssertNil(try engine.startFishingTrip("fish_minnow", length: 300, structure: creek.id,
+                                               post: 1, quality: .perfect, &s, at: t0.addingTimeInterval(10)))
+        XCTAssertEqual(engine.posts(creek, s).compactMap(\.job), ["fish_minnow", "fish_minnow"])
+        XCTAssertEqual(s.count("minnow"), 0)
+        XCTAssertEqual(s.lastCastAt, t0)
+    }
+
+    func testBusyPostDoesNotPayCastBonus() throws {
+        var s = GameState(content: Self.content, farmerName: "T", now: t0, seed: 1)
+        try engine.startJob("fish_minnow", length: 300, structure: "creek", post: 0, &s, at: t0)
+        XCTAssertThrowsError(try engine.startFishingTrip("fish_minnow", length: 300, structure: "creek",
+                                                        post: 0, quality: .perfect, &s, at: t0)) {
+            XCTAssertEqual($0 as? StationError, .busy)
+        }
+        XCTAssertNil(s.lastCastAt)
+        XCTAssertEqual(s.count("minnow"), 0)
+    }
+
     func testOldSavesLoadWithoutCasts() throws {
         var s = GameState(content: Self.content, farmerName: "T", now: t0, seed: 1)
         s.lastCastAt = t0

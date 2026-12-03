@@ -5,16 +5,27 @@ import MossvaleEngine
 struct AwaySummarySheet: View {
     @Environment(GameStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let summary: AwaySummary
-    @State private var shown = false
+    @State private var collected: [String: Int] = [:]
+    @State private var coins = 0
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 header
+                if let state = store.state {
+                    let work = store.engine.farmWork(state)
+                    if !work.isEmpty {
+                        TimelineView(.periodic(from: .now, by: 1)) { context in
+                            farmStatus(work, state: state, at: context.date)
+                        }
+                    } else if collected.isEmpty && coins == 0 && summary.awaySeconds == 0 {
+                        notice(L("away.farm.empty"), symbol: "leaf.fill")
+                    }
+                    if !collected.isEmpty || coins > 0 { receipt }
+                    nextStep(state)
+                }
                 if summary.clockAdjusted { notice(L("away.clock"), symbol: "clock.arrow.circlepath") }
-                if summary.cappedSeconds > 60 { notice(L("away.capped", formatDuration(summary.simulatedSeconds)), symbol: "basket.fill") }
 
                 if !summary.rareFinds.isEmpty {
                     section(L("away.rare")) {
@@ -78,11 +89,8 @@ struct AwaySummarySheet: View {
                 if !summary.gained.isEmpty {
                     section(L("away.gathered")) {
                         FlowLayout(spacing: 8) {
-                            ForEach(Array(summary.gained.prefix(24).enumerated()), id: \.element.item) { idx, g in
+                            ForEach(Array(summary.gained.prefix(24)), id: \.item) { g in
                                 ItemChip(item: g.item, qty: g.qty)
-                                    .scaleEffect(shown || reduceMotion ? 1 : 0.6)
-                                    .opacity(shown || reduceMotion ? 1 : 0)
-                                    .animation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.6).delay(Double(idx) * 0.04), value: shown)
                             }
                         }
                     }
@@ -112,63 +120,154 @@ struct AwaySummarySheet: View {
                     notice(L("away.ranout", store.itemName(r.missing)), symbol: "basket")
                 }
 
-                if let n = summary.nextUnlock {
+                if let n = summary.nextUnlock, let state = store.state,
+                   store.engine.level(n.skill, state) < n.level {
                     section(L("away.next")) {
-                        let xp = store.state?.skillXP[n.skill] ?? 0
+                        let xp = state.skillXP[n.skill] ?? 0
                         let total = store.content.xpTable.xp(forLevel: n.level)
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(L("away.next.detail", store.activityName(n.activity), store.skillName(n.skill), n.level, n.xpRemaining.formatted()))
+                            Text(L("away.next.detail", store.activityName(n.activity), store.skillName(n.skill), n.level, (total - xp).formatted()))
                                 .font(.subheadline)
                             LevelBar(progress: Double(xp) / Double(max(1, total)), tint: Brand.Palette.skill(n.skill), label: store.activityName(n.activity))
                         }
                     }
                 }
 
-                PaperCard(padding: 12) {
-                    HStack(spacing: 12) {
-                        ArtImage(name: store.suggestionArt(summary.suggestion)).frame(width: 44, height: 44).clipShape(Circle())
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L("home.suggested")).font(.caption.weight(.semibold)).foregroundStyle(Brand.Palette.inkSoft)
-                            Text(store.suggestionText(summary.suggestion)).font(.subheadline.weight(.semibold))
-                        }
-                        Spacer()
-                        Button(L("sug.go")) {
-                            let s = summary.suggestion
-                            store.collectSummary()
-                            dismiss()
-                            store.perform(s)
-                        }
-                        .buttonStyle(SoftButtonStyle())
-                    }
-                }
-
-                Button(L("away.collect")) { store.collectSummary(); dismiss() }
-                    .buttonStyle(PrimaryButtonStyle())
             }
             .padding(20)
         }
         .background(PaperBackground())
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .onAppear { shown = true }
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            ZStack {
-                RadialGradient(colors: [Color(hex: 0x2B5653), Brand.Palette.backdropDeep], center: .center, startRadius: 10, endRadius: 200)
-                HStack(spacing: -20) {
-                    ArtImage(name: store.currentZone.map { "zone_\($0)" } ?? "zone_garden_plots").frame(width: 150, height: 150)
-                    ArtImage(name: "char_farmer_idle").frame(width: 60, height: 90).offset(y: 10)
+        HStack(alignment: .top, spacing: 12) {
+            GameIcon(name: "ui_basket", fallback: "basket.fill", size: 38, tint: Brand.Palette.moss)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L(summary.awaySeconds > 0 ? "away.title" : "away.farm"))
+                    .font(Brand.Typeface.display(.title)).accessibilityAddTraits(.isHeader)
+                if summary.awaySeconds >= 60 {
+                    Text(L("away.gone", formatDuration(summary.awaySeconds)))
+                        .font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
                 }
             }
-            .frame(height: 160)
-            .clipShape(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).strokeBorder(Brand.Palette.woodLight, lineWidth: 2))
-            .accessibilityHidden(true)
-            Text(L("away.title")).font(Brand.Typeface.display(.title))
-            Text(L("away.gone", formatDuration(summary.awaySeconds))).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
+            Spacer(minLength: 0)
+            Button { dismiss() } label: {
+                Image(systemName: "xmark").font(.subheadline.weight(.bold))
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(Brand.Palette.paperDeep))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("close"))
+        }
+        .foregroundStyle(Brand.Palette.ink)
+        .padding(.top, 6)
+    }
+
+    private func farmStatus(_ work: [FarmWork], state: GameState, at now: Date) -> some View {
+        let ready = work.filter { $0.readyAt <= now }
+        let next = work.filter { $0.readyAt > now }.min { $0.readyAt < $1.readyAt }
+        let groups = Dictionary(grouping: ready, by: area)
+        let readyItems = Set(ready.compactMap { store.content.activityByID[$0.activity]?.primaryOutput })
+
+        return PaperCard(padding: 14) {
+            VStack(alignment: .leading, spacing: 10) {
+                if !ready.isEmpty {
+                    SectionTitle(text: L("away.ready"))
+                    ForEach(FarmSpace.allCases.filter { groups[$0] != nil }, id: \.self) { area in
+                        HStack(spacing: 10) {
+                            GameIcon(name: area.icon.0, fallback: area.icon.1, size: 24, tint: Brand.Palette.moss)
+                                .accessibilityHidden(true)
+                            Text(L("away.ready.\(area.rawValue)")).font(.subheadline.weight(.semibold))
+                            Spacer()
+                            Text((groups[area]?.count ?? 0).formatted()).font(Brand.Typeface.number(.subheadline))
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    if let building = store.engine.nextBuilding(state),
+                       store.engine.remainingCost(building, state).items.contains(where: {
+                           state.count($0.item) < $0.qty && readyItems.contains($0.item)
+                       }) {
+                        Label(L("away.helps.building", store.t(building.name)), systemImage: "hammer.fill")
+                            .font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
+                    }
+                    Button {
+                        if let result = store.collectReadyProduction() {
+                            collected.merge(result.items, uniquingKeysWith: +)
+                            coins += result.coins
+                        }
+                    } label: {
+                        Label(L("away.collect.all"), systemImage: "basket.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                }
+                if let next, let activity = store.content.activityByID[next.activity] {
+                    Label(L("away.in.progress", formatDuration(ceil(next.readyAt.timeIntervalSince(now))),
+                            store.itemName(activity.primaryOutput)), systemImage: "clock")
+                        .font(.footnote.weight(.semibold)).foregroundStyle(Brand.Palette.inkSoft)
+                }
+            }
+            .foregroundStyle(Brand.Palette.ink)
+        }
+    }
+
+    private func area(_ work: FarmWork) -> FarmSpace {
+        switch work.source {
+        case .bed: return .garden
+        case .stove: return .stoves
+        case .post(let id, _):
+            return store.engine.structure(id).flatMap { FarmSpace(rawValue: $0.family) } ?? .outings
+        }
+    }
+
+    private var receipt: some View {
+        section(L("away.gathered")) {
+            FlowLayout(spacing: 8) {
+                ForEach(collected.keys.sorted(), id: \.self) { item in
+                    ItemChip(item: item, qty: collected[item] ?? 0)
+                }
+                if coins > 0 { CoinLabel(amount: coins) }
+            }
+        }
+    }
+
+    private func nextStep(_ state: GameState) -> some View {
+        let building = store.engine.nextBuilding(state)
+        let suggestion: Suggestion
+        let detail: String
+        if let building, store.engine.canRestore(building, state) {
+            suggestion = .restore(building: building.id)
+            detail = store.suggestionText(suggestion)
+        } else if let request = store.engine.newlyDeliverableRequest(state, afterCollecting: collected) {
+            suggestion = .deliver(request: request.id)
+            detail = store.suggestionText(suggestion)
+        } else if store.guideStep == nil, let building, store.engine.isBuildingAvailable(building, state),
+                  store.engine.remainingCost(building, state).items.contains(where: { collected[$0.item, default: 0] > 0 }) {
+            suggestion = .restore(building: building.id)
+            detail = L("away.contribute", store.t(building.name))
+        } else {
+            suggestion = store.engine.suggestion(state)
+            detail = store.suggestionText(suggestion)
+        }
+        return PaperCard(padding: 12) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 10) {
+                    ArtImage(name: store.suggestionArt(suggestion)).frame(width: 40, height: 40).clipShape(Circle())
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(L("home.suggested")).font(.caption.weight(.semibold)).foregroundStyle(Brand.Palette.inkSoft)
+                        Text(detail).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.ink)
+                    }
+                }
+                Button(L("sug.go")) {
+                    store.awayNextStep = suggestion
+                    dismiss()
+                }
+                .buttonStyle(SoftButtonStyle())
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

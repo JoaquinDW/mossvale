@@ -306,20 +306,28 @@ struct GuideCard: View {
 
     private var text: String {
         switch step {
-        case .watch: return L("guide.watch")
+        case .watch:
+            let seconds = store.engine.growSeconds(Bed(crop: "grow_turnip"))
+            return L("guide.watch", formatDuration(seconds))
         case .deliver: return L("guide.deliver")
         case .restore: return L("guide.restore")
-        case .fish: return L("guide.fish")
+        case .fish: return L(store.guideFishingInProgress ? "guide.fish.wait" : "guide.fish")
         case .away: return L("guide.away")
         }
     }
     private var progress: String? {
         switch step {
-        case .watch: return L("guide.watch.progress", min(5, state.count("turnip")))
+        case .watch:
+            guard let need = store.content.requestByID["tomas_1"]?.items.first(where: { $0.item == "turnip" })?.qty else { return nil }
+            return L("guide.watch.progress", min(need, state.count("turnip")), need)
         case .restore:
-            let dep = state.buildings["garden_plots"]
-            let need = store.content.buildingByID["garden_plots"]?.cost.items.first { $0.item == "turnip" }?.qty ?? 12
-            return L("guide.restore.progress", min(need, state.count("turnip") + (dep?.deposited["turnip"] ?? 0)), need, min(10, state.coins + (dep?.coinsDeposited ?? 0)))
+            guard let garden = store.content.buildingByID["garden_plots"],
+                  let turnips = garden.cost.items.first(where: { $0.item == "turnip" })?.qty else { return nil }
+            let deposit = state.buildings[garden.id]
+            let availableTurnips = state.count("turnip") + (deposit?.deposited["turnip"] ?? 0)
+            let availableCoins = state.coins + (deposit?.coinsDeposited ?? 0)
+            return L("guide.restore.progress", min(turnips, availableTurnips), turnips,
+                     min(garden.cost.coins, availableCoins), garden.cost.coins)
         default: return nil
         }
     }
@@ -330,7 +338,7 @@ struct GuideCard: View {
         case .restore:
             let can = store.content.buildingByID["garden_plots"].map { store.engine.canRestore($0, state) } ?? false
             return can ? L("guide.restore.cta") : L("guide.restore.see")
-        case .fish: return L("guide.fish.cta")
+        case .fish: return store.guideFishingInProgress ? nil : L("guide.fish.cta")
         case .away: return L("guide.away.cta")
         }
     }

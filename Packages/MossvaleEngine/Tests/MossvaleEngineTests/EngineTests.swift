@@ -233,7 +233,7 @@ final class EngineTests: XCTestCase {
         var s = newGame()
         let active = engine.activeRequests(s).map(\.id)
         XCTAssertEqual(Set(active), ["tomas_1", "marisol_1"])
-        s.inventory["turnip"] = 5
+        s.inventory["turnip"] = 4
         let r = try engine.deliver("tomas_1", &s, at: t0)
         // request coins, plus any Valley level reward the renown from this delivery unlocked
         let valleyCoins = Self.content.valley!.rewards.filter { $0.level <= engine.valleyLevel(s) && $0.reward?.type == "coins" }.compactMap { $0.reward?.amount }.reduce(0, +)
@@ -361,7 +361,7 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(sum.gained.first(where: { $0.item == "minnow" })?.qty, r.gained["minnow"])
         XCTAssertFalse(sum.levels.isEmpty)
         XCTAssertEqual(sum.suggestion, .deliver(request: "marisol_1"), "three hours of fishing fills Marisol's request")
-        XCTAssertEqual(engine.suggestion(newGame()), .grow(item: "turnip", missing: 9, activity: "grow_turnip"), "Garden Plots need 12 turnips; the farm starts with 3")
+        XCTAssertEqual(engine.suggestion(newGame()), .grow(item: "turnip", missing: 5, activity: "grow_turnip"), "Garden Plots need 8 turnips; the farm starts with 3")
         XCTAssertNotNil(sum.nextUnlock)
     }
 

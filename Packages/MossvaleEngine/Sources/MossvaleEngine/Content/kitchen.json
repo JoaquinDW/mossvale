@@ -19,7 +19,7 @@
  "dishes": [
   {
    "activity": "cook_turnip_soup",
-   "seconds": 60,
+   "seconds": 25,
    "portions": 4
   },
   {

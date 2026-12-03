@@ -48,9 +48,34 @@ final class GardenTests: XCTestCase {
         try engine.plant("grow_turnip", bed: 0, &s, at: t0)
         XCTAssertEqual(s.count("turnip"), 9)
         XCTAssertThrowsError(try engine.plant("grow_turnip", bed: 0, &s, at: t0)) { XCTAssertEqual($0 as? GardenError, .busy) }
-        XCTAssertFalse(engine.phase(s.beds[0], at: t0.addingTimeInterval(29)).isRipe)
-        XCTAssertThrowsError(try engine.harvest(bed: 0, &s, at: t0.addingTimeInterval(29))) { XCTAssertEqual($0 as? GardenError, .notRipe) }
-        XCTAssertTrue(engine.phase(s.beds[0], at: t0.addingTimeInterval(30)).isFresh)
+        XCTAssertFalse(engine.phase(s.beds[0], at: t0.addingTimeInterval(7)).isRipe)
+        XCTAssertThrowsError(try engine.harvest(bed: 0, &s, at: t0.addingTimeInterval(7))) { XCTAssertEqual($0 as? GardenError, .notRipe) }
+        XCTAssertTrue(engine.phase(s.beds[0], at: t0.addingTimeInterval(8)).isFresh)
+    }
+
+    func testStarterBedsCoverFirstDeliveryAndRestorationInTwoHarvestsWithoutBonuses() throws {
+        var s = GameState(content: Self.content, farmerName: "Test", now: t0, seed: 1)
+        let request = try XCTUnwrap(Self.content.requestByID["tomas_1"])
+        let garden = try XCTUnwrap(Self.content.buildingByID["garden_plots"])
+        let crop = "grow_turnip"
+        let beds = engine.beds(s).indices
+        var now = t0
+
+        XCTAssertFalse(engine.canDeliver(request, s), "The player needs to try planting before delivering")
+        for round in 1...2 {
+            for i in beds { try engine.plant(crop, bed: i, &s, at: now) }
+            let ripe = try XCTUnwrap(engine.ripeAt(s.beds[0]))
+            now = ripe.addingTimeInterval(engine.freshWindow(crop))
+            for i in beds {
+                let (harvest, _) = try engine.harvest(bed: i, &s, at: now)
+                XCTAssertFalse(harvest.fresh)
+            }
+            if round == 1 { try engine.deliver(request.id, &s, at: now) }
+        }
+
+        XCTAssertTrue(engine.canRestore(garden, s))
+        try engine.contribute(garden.id, &s, at: now)
+        XCTAssertTrue(s.isRestored(garden.id))
     }
 
     func testTheFirstCropIsFreeWhenYouHaveNone() throws {
@@ -88,7 +113,8 @@ final class GardenTests: XCTestCase {
         var a = openGame(), b = openGame()
         try engine.plant("grow_turnip", bed: 0, &a, at: t0)
         try engine.plant("grow_turnip", bed: 0, &b, at: t0)
-        let (fresh, _) = try engine.harvest(bed: 0, &a, at: t0.addingTimeInterval(31))
+        let ripe = try XCTUnwrap(engine.ripeAt(a.beds[0]))
+        let (fresh, _) = try engine.harvest(bed: 0, &a, at: ripe)
         let (late, _) = try engine.harvest(bed: 0, &b, at: t0.addingTimeInterval(3600))
         XCTAssertTrue(fresh.fresh)
         XCTAssertFalse(late.fresh)
@@ -116,7 +142,7 @@ final class GardenTests: XCTestCase {
             var now = t0
             for _ in 0..<400 {
                 try engine.plant("grow_turnip", bed: 0, &s, at: now)
-                now = now.addingTimeInterval(31)
+                now = try XCTUnwrap(engine.ripeAt(s.beds[0]))
                 out.append(try engine.harvest(bed: 0, &s, at: now).0.golden)
             }
             return out
@@ -131,7 +157,8 @@ final class GardenTests: XCTestCase {
         var s = openGame()
         let before = s.rngCounter
         try engine.plant("grow_turnip", bed: 0, &s, at: t0)
-        _ = try engine.harvest(bed: 0, &s, at: t0.addingTimeInterval(31))
+        let ripe = try XCTUnwrap(engine.ripeAt(s.beds[0]))
+        _ = try engine.harvest(bed: 0, &s, at: ripe)
         XCTAssertEqual(s.rngCounter, before)
     }
 
@@ -158,7 +185,7 @@ final class GardenTests: XCTestCase {
         let short = engine.baseYield("grow_turnip", bedLevel: 1, openGame())
         let long = engine.baseYield("grow_honeyberry", bedLevel: 1, openGame())
         XCTAssertGreaterThan(long, short)
-        XCTAssertLessThan(Double(long) / 43200, Double(short) / 30)
+        XCTAssertLessThan(Double(long) / 43200, Double(short) / 8)
     }
 
     func testOldSavesLoadWithoutBeds() throws {

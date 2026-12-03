@@ -8,7 +8,8 @@ import MossvaleEngine
 struct CastView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let activity: ActivityDef
+    let trip: FishingTrip
+    private var activity: ActivityDef { trip.activity }
 
     @State private var center = Double.random(in: 0.5...0.86)
     @State private var holdStart: Date?
@@ -29,7 +30,7 @@ struct CastView: View {
             }
             .overlay(alignment: .top) { header }
             .overlay(alignment: .bottom) {
-                if showResult, let q = quality { result(q).padding(.horizontal, 18).padding(.bottom, 18).transition(.move(edge: .bottom).combined(with: .opacity)) }
+                if showResult { result.padding(.horizontal, 18).padding(.bottom, 18).transition(.move(edge: .bottom).combined(with: .opacity)) }
             }
         }
         .background { ArtImage(name: "scene_fishing", fallback: .tile, contentMode: .fill).ignoresSafeArea() }
@@ -186,23 +187,35 @@ struct CastView: View {
                     .padding(.horizontal, 14).padding(.vertical, 7)
                     .background(Capsule().fill(.black.opacity(0.4)))
                     .transition(.opacity)
+                if !trip.hasCastBonus {
+                    Text(L("cast.bonus.cooling"))
+                        .font(.footnote.weight(.semibold)).foregroundStyle(Brand.Palette.creamText)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 14).padding(.vertical, 7)
+                        .background(Capsule().fill(Brand.Palette.woodDark.opacity(0.85)))
+                }
             }
         }
         .padding(.horizontal, 16).padding(.top, 8)
         .animation(.easeOut(duration: 0.2), value: holdStart)
     }
 
-    private func result(_ q: CastQuality) -> some View {
-        let qty = store.state.map { store.engine.castYield(activity, q, $0) } ?? 0
+    private var result: some View {
+        let q = quality
+        let title = q.map { "cast.result.\(["weak", "good", "perfect"][$0.rawValue])" } ?? "cast.result.ready"
         return VStack(spacing: 8) {
-            Text(L("cast.result.\(["weak", "good", "perfect"][q.rawValue])"))
+            Text(L(title))
                 .font(Brand.Typeface.display(.title2)).foregroundStyle(q == .perfect ? Brand.Palette.goldLight : Brand.Palette.creamText)
-            HStack(spacing: 8) {
-                Text("+\(qty)").font(Brand.Typeface.number(.title2)).foregroundStyle(Brand.Palette.creamText)
-                ItemIcon(item: store.content.itemByID[activity.primaryOutput], size: 40)
-                Text(store.itemName(activity.primaryOutput)).font(.headline).foregroundStyle(Brand.Palette.creamText)
+            if let q, let state = store.state {
+                let qty = store.engine.castYield(activity, q, state)
+                HStack(spacing: 8) {
+                    Text("+\(qty)").font(Brand.Typeface.number(.title2)).foregroundStyle(Brand.Palette.creamText)
+                    ItemIcon(item: store.content.itemByID[activity.primaryOutput], size: 40)
+                    Text(store.itemName(activity.primaryOutput)).font(.headline).foregroundStyle(Brand.Palette.creamText)
+                }
             }
-            Text(L("cast.then")).font(.caption2).foregroundStyle(Brand.Palette.creamText.opacity(0.75)).multilineTextAlignment(.center)
+            Text(L("cast.then", formatDuration(trip.length))).font(.footnote)
+                .foregroundStyle(Brand.Palette.creamText).multilineTextAlignment(.center)
             Button { store.finishCast(q) } label: { Text(L("cast.go")).frame(maxWidth: .infinity) }
                 .buttonStyle(PrimaryButtonStyle(color: Brand.Palette.moss))
         }
@@ -265,7 +278,7 @@ struct CastView: View {
     private func release(_ target: (good: Double, perfect: Double, period: Double)) {
         guard let start = holdStart, power == nil else { return }
         let p = pingPong(Date.now.timeIntervalSince(start) / target.period)
-        let q = store.engine.castQuality(distance: abs(p - center), activity)
+        let q = trip.hasCastBonus ? store.engine.castQuality(distance: abs(p - center), activity) : nil
         power = p
         quality = q
         releasedAt = .now
@@ -275,6 +288,10 @@ struct CastView: View {
             return
         }
         after(flight) { store.feedback.play(.plop) }
+        guard let q else {
+            after(flight + 0.55) { withAnimation(.easeOut(duration: 0.25)) { showResult = true } }
+            return
+        }
         after(flight + bite) { store.feedback.play(.reel) }
         after(jumpAt) { store.feedback.play(.catchFish) }
         if q == .perfect { after(jumpAt + 0.5) { store.feedback.play(.perfect) } }

@@ -1,6 +1,15 @@
 import Foundation
 import MossvaleEngine
 
+struct FishingTrip: Identifiable {
+    let id = UUID()
+    let activity: ActivityDef
+    let length: Double
+    let structureID: String
+    let post: Int
+    let hasCastBonus: Bool
+}
+
 /// Workbenches, pens and outings: build them, start jobs, collect them (one by one or all at once).
 extension GameStore {
     func buyStructure(_ id: String) {
@@ -19,8 +28,27 @@ extension GameStore {
     }
 
     func startJob(_ activity: String, length: Double, structure id: String, post i: Int) {
+        if let fish = content.activityByID[activity], engine.startsWithCast(fish) {
+            guard castTrip == nil, let s = state, let structure = engine.structure(id),
+                  structure.jobs.contains(activity), let post = engine.posts(structure, s)[safeIndex: i],
+                  post.job == nil, engine.jobLock(fish, in: structure, s) == nil,
+                  engine.canAffordJob(fish, length: length, s) else { return }
+            castTrip = FishingTrip(activity: fish, length: length, structureID: id, post: i,
+                                  hasCastBonus: engine.castReadyAt(s, now: .now) == nil)
+            return
+        }
         mutate { s in try engine.startJob(activity, length: length, structure: id, post: i, &s, at: .now); return nil }
         feedback.play(engine.structure(id)?.family == "workshop" ? .potIn : .plant)
+        scheduleNotifications()
+    }
+
+    func finishCast(_ quality: CastQuality?) {
+        guard let trip = castTrip else { return }
+        castTrip = nil
+        mutate { s in
+            try engine.startFishingTrip(trip.activity.id, length: trip.length, structure: trip.structureID,
+                                        post: trip.post, quality: trip.hasCastBonus ? quality : nil, &s, at: .now)
+        }
         scheduleNotifications()
     }
 

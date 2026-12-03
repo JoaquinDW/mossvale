@@ -48,6 +48,7 @@ enum GuideStep: Int, CaseIterable {
 
     private(set) var state: GameState?
     var awaySummary: AwaySummary?
+    var awayNextStep: Suggestion?
     var toasts: [Toast] = []
     var restorationMoment: String?
     var rewardMoment: RewardMoment?
@@ -65,7 +66,7 @@ enum GuideStep: Int, CaseIterable {
     /// A sheet from the farm is up: building and villager sheets wait until it has closed.
     var farmSheetOpen = false
     /// Fishing about to start: the cast mini-game is up for it.
-    var castActivity: ActivityDef?
+    var castTrip: FishingTrip?
 
     /// Activities and recipes the player has already looked at since they unlocked (drives the "New" badges).
     private(set) var seenActivities: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenActivities") ?? []) {
@@ -279,12 +280,17 @@ enum GuideStep: Int, CaseIterable {
 
     var guideStep: GuideStep? {
         guard !guideDone, let s = state else { return nil }
-        if !s.completedRequests.contains("tomas_1") {
-            return s.count("turnip") >= 5 ? .deliver : .watch
+        if let request = content.requestByID["tomas_1"], !s.completedRequests.contains(request.id) {
+            return engine.canDeliver(request, s) ? .deliver : .watch
         }
         if !s.isRestored("garden_plots") { return .restore }
-        if (s.actionCounts["fish_minnow"] ?? 0) == 0 { return .fish }
+        if let creek = engine.structure("creek"), !creek.jobs.contains(where: { (s.actionCounts[$0] ?? 0) > 0 }) { return .fish }
         return .away
+    }
+
+    var guideFishingInProgress: Bool {
+        guard let s = state, let creek = engine.structure("creek") else { return false }
+        return engine.posts(creek, s).contains { $0.job != nil }
     }
 
     /// Board cell the guide points at.
@@ -304,8 +310,9 @@ enum GuideStep: Int, CaseIterable {
         case .restore:
             if let b = content.buildingByID["garden_plots"], engine.canRestore(b, s) { contribute(b) } else { selectedBuilding = "garden_plots" }
         case .fish:
-            // A short first trip to the creek.
-            startJob("fish_minnow", length: engine.stations?.lengths.first ?? 300, structure: "creek", post: 0)
+            if !guideFishingInProgress, let length = engine.stations?.lengths.first {
+                startJob("fish_minnow", length: length, structure: "creek", post: 0)
+            }
         case .away: guideDone = true; feedback.play(.unlock)
         }
     }
@@ -320,6 +327,7 @@ enum GuideStep: Int, CaseIterable {
         seenActivities = engine.unlockedActivityIDs(s)
         state = s
         save(force: true)
+        writeWidgetSnapshot(force: true)
         startTicking()
         feedback.play(.collect)
     }
@@ -331,7 +339,10 @@ enum GuideStep: Int, CaseIterable {
         state = s
         Notifier.cancelAll()
         let away = r.to.timeIntervalSince(r.from)
-        if (away >= 60 && r.actions > 0) || r.clockWentBackward {
+        let ready = engine.farmWork(s).filter { $0.readyAt <= r.to }
+        // On a short visit away, only interrupt if something actually finished.
+        let farmFinished = ready.contains { $0.readyAt > r.from } || (away >= 60 && !ready.isEmpty)
+        if awaySummary == nil, farmFinished || r.clockWentBackward || (away >= 60 && !r.isEmpty) {
             awaySummary = engine.summary(of: r, levelsBefore: before, s)
         } else {
             handle(r.events, quiet: true)
@@ -340,6 +351,7 @@ enum GuideStep: Int, CaseIterable {
         feedback.resumeAmbient()
         startTicking()
         save(force: true)
+        writeWidgetSnapshot(force: true)
     }
 
     func resignedActive() {
@@ -374,10 +386,26 @@ enum GuideStep: Int, CaseIterable {
         writeWidgetSnapshot()
     }
 
-    func collectSummary() {
-        guard let sum = awaySummary else { return }
-        awaySummary = nil
-        feedback.play(sum.levels.isEmpty ? .collect : .levelUp)
+    func openFarmSummary() {
+        guard let s = state else { return }
+        if awaySummary == nil {
+            let now = Date.now
+            awaySummary = engine.summary(of: ProgressReport(from: now, to: now), levelsBefore: engine.levelSnapshot(s), s)
+        }
+    }
+
+    func collectReadyProduction() -> (items: [String: Int], coins: Int)? {
+        var result: (items: [String: Int], coins: Int)?
+        mutate { s in
+            let before = s.coins
+            let report = try engine.collectReadyFarmWork(&s, at: .now)
+            if !report.gained.isEmpty || s.coins != before {
+                result = (report.gained, s.coins - before)
+            }
+            return report
+        }
+        if result != nil { feedback.play(.collect) }
+        return result
     }
 
     // MARK: Commands
@@ -403,30 +431,6 @@ enum GuideStep: Int, CaseIterable {
     }
 
     func start(_ activity: ActivityDef, slot: Int = 0) {
-        if slot == 0, shouldCast(activity) { castActivity = activity; return }
-        begin(activity, slot: slot)
-    }
-
-    /// Starting (or switching to) a fish opens the cast, when its bonus is ready and nothing else is on screen.
-    private func shouldCast(_ a: ActivityDef) -> Bool {
-        guard let s = state, engine.startsWithCast(a), guideStep == nil, engine.lockReason(a, s) == nil,
-              engine.castReadyAt(s, now: .now) == nil else { return false }
-        if engine.currentAction(slot: 0, s)?.activity.id == a.id { return false }
-        return selectedVillager == nil && selectedBuilding == nil && !farmSheetOpen && rewardMoment == nil && giftMoment == nil
-            && restorationMoment == nil && !showSettings && !showPaywall && !showValley
-    }
-
-    /// The cast is over: land its catch (nil = skipped) and start fishing.
-    func finishCast(_ quality: CastQuality?) {
-        guard let a = castActivity else { return }
-        castActivity = nil
-        if let q = quality {
-            mutate { s in try engine.cast(a.id, q, &s, at: .now).1 }
-        }
-        begin(a, slot: 0)
-    }
-
-    private func begin(_ activity: ActivityDef, slot: Int) {
         mutate { s in
             if activity.kind == .gather { try engine.startGathering(activity.id, slot: slot, &s) }
             else { try engine.enqueue(activity.id, count: nil, slot: slot, &s) }
@@ -478,7 +482,7 @@ enum GuideStep: Int, CaseIterable {
     /// Shows a waiting gift (wrapped). Closes the villager or away sheet first so the moment isn't stacked on it.
     func showGift(_ gift: PendingGift) {
         if selectedVillager != nil || awaySummary != nil {
-            if awaySummary != nil { collectSummary() }
+            awaySummary = nil
             selectedVillager = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in self?.giftMoment = gift }
         } else {
@@ -785,18 +789,15 @@ enum GuideStep: Int, CaseIterable {
     func writeWidgetSnapshot(force: Bool = false) {
         guard let s = state, force || Date.now.timeIntervalSince(lastWidgetWrite) > 60 else { return }
         lastWidgetWrite = .now
-        let cur = engine.currentAction(slot: 0, s)
-        let skill = cur?.activity.skill
-        let next = skill.flatMap { engine.nextUnlock($0, s) }
-        let proj = engine.project(s)
-        let snap = WidgetSnapshot(
-            farmerName: s.farmerName, activityName: cur.map { t($0.activity.name) }, activityArt: cur.map { "zone_\($0.activity.zone)" },
-            skillName: skill.map(skillName), skillLevel: skill.map { engine.level($0, s) }, skillID: skill,
-            offlineCapAt: proj.offlineCapAt, offlineCapSeconds: engine.offlineCap(s), lastSyncedAt: s.lastSimulatedAt,
-            queueDoneAt: proj.queueDoneAt,
-            nextGoal: next.map { "\(activityName($0.activity)) · \(L("lv", $0.level))" }, language: lang)
-        snap.save(group: Brand.appGroup)
-        if force { WidgetCenter.shared.reloadAllTimelines() }
+        let work = engine.farmWork(s).compactMap { work -> WidgetSnapshot.Work? in
+            guard let activity = content.activityByID[work.activity] else { return nil }
+            return WidgetSnapshot.Work(name: itemName(activity.primaryOutput), art: "zone_\(activity.zone)", readyAt: work.readyAt)
+        }
+        let snap = WidgetSnapshot(work: work, language: lang)
+        if snap != WidgetSnapshot.load(group: Brand.appGroup) {
+            snap.save(group: Brand.appGroup)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     func scheduleNotifications() {
