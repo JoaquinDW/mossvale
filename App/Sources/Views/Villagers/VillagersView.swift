@@ -126,7 +126,7 @@ struct RequestBlock: View {
                     Text("\(L("xp", x.amount.formatted())) \(store.skillName(x.skill))").font(.caption)
                 }
                 Text(L("reward.friendship", request.rewards.friendship)).font(.caption).foregroundStyle(Brand.Palette.terracotta)
-                Text(L("reward.renown", store.engine.renownFor(request))).font(.caption).foregroundStyle(Brand.Palette.honey)
+                Text(L("reward.renown", store.engine.renownFor(request))).font(.caption.weight(.semibold)).foregroundStyle(Brand.Palette.amber)
             }
             let can = store.engine.canDeliver(request, state)
             Button(can ? L("vill.deliver") : L("vill.notyet")) { store.deliver(request) }

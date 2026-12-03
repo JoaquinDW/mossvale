@@ -47,7 +47,7 @@ struct FarmView: View {
             switch which {
             case .profile: ProfileView()
             case .goals: GoalsSheet().presentationDetents([.medium, .large])
-            case .orders: OrdersSheet().presentationDetents([.medium, .large])
+            case .orders: OrdersSheet().presentationDetents([.large])
             case .pantry: PantryView()
             }
         }
@@ -573,8 +573,8 @@ struct OrdersSheet: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
-            ScrollView {
-                if let s = store.state { OrderBoardCard(state: s, showsHeader: false).padding(12) }
+            Group {
+                if let s = store.state { OrderBoardView(state: s) } else { Color.clear }
             }
             .gameSheet(L("orders.title"), subtitle: L("orders.sub"), icon: "ui_order_board", symbol: "list.clipboard")
         }
