@@ -10,11 +10,11 @@
    }
   ],
   "rewards": {
-   "coins": 10,
+   "coins": 15,
    "xp": [
     {
      "skill": "farming",
-     "amount": 40
+     "amount": 50
     }
    ],
    "friendship": 15
@@ -35,11 +35,11 @@
    }
   ],
   "rewards": {
-   "coins": 10,
+   "coins": 30,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 40
+     "amount": 90
     }
    ],
    "friendship": 15
@@ -56,11 +56,11 @@
   "items": [
    {
     "item": "potato",
-    "qty": 150
+    "qty": 20
    },
    {
     "item": "carrot",
-    "qty": 160
+    "qty": 25
    }
   ],
   "rewards": {
@@ -88,7 +88,7 @@
   "items": [
    {
     "item": "wheat",
-    "qty": 575
+    "qty": 30
    }
   ],
   "rewards": {
@@ -119,7 +119,7 @@
   "items": [
    {
     "item": "pine_planks",
-    "qty": 275
+    "qty": 30
    }
   ],
   "rewards": {
@@ -147,7 +147,7 @@
   "items": [
    {
     "item": "flour",
-    "qty": 325
+    "qty": 20
    }
   ],
   "rewards": {
@@ -175,7 +175,7 @@
   "items": [
    {
     "item": "pumpkin_pie",
-    "qty": 275
+    "qty": 10
    }
   ],
   "rewards": {
@@ -210,11 +210,11 @@
    }
   ],
   "rewards": {
-   "coins": 10,
+   "coins": 80,
    "xp": [
     {
      "skill": "fishing",
-     "amount": 40
+     "amount": 225
     }
    ],
    "friendship": 15
@@ -235,11 +235,11 @@
    }
   ],
   "rewards": {
-   "coins": 15,
+   "coins": 110,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 40
+     "amount": 350
     }
    ],
    "friendship": 15
@@ -256,7 +256,7 @@
   "items": [
    {
     "item": "trout",
-    "qty": 450
+    "qty": 45
    }
   ],
   "rewards": {
@@ -287,7 +287,7 @@
   "items": [
    {
     "item": "grilled_trout",
-    "qty": 375
+    "qty": 35
    }
   ],
   "rewards": {
@@ -318,11 +318,11 @@
   "items": [
    {
     "item": "eel",
-    "qty": 550
+    "qty": 50
    },
    {
     "item": "nettle_twine",
-    "qty": 150
+    "qty": 15
    }
   ],
   "rewards": {
@@ -353,7 +353,7 @@
   "items": [
    {
     "item": "smoked_eel",
-    "qty": 600
+    "qty": 25
    }
   ],
   "rewards": {
@@ -381,11 +381,11 @@
   "items": [
    {
     "item": "glass_lantern",
-    "qty": 110
+    "qty": 10
    },
    {
     "item": "salmon",
-    "qty": 1975
+    "qty": 200
    }
   ],
   "rewards": {
@@ -416,7 +416,7 @@
   "items": [
    {
     "item": "wild_mint",
-    "qty": 70
+    "qty": 7
    }
   ],
   "rewards": {
@@ -441,7 +441,7 @@
   "items": [
    {
     "item": "blackberries",
-    "qty": 375
+    "qty": 35
    }
   ],
   "rewards": {
@@ -472,11 +472,11 @@
   "items": [
    {
     "item": "mint_tea",
-    "qty": 110
+    "qty": 15
    },
    {
     "item": "bramble_jam",
-    "qty": 80
+    "qty": 8
    }
   ],
   "rewards": {
@@ -507,7 +507,7 @@
   "items": [
    {
     "item": "chanterelles",
-    "qty": 850
+    "qty": 80
    }
   ],
   "rewards": {
@@ -538,11 +538,11 @@
   "items": [
    {
     "item": "elderflower",
-    "qty": 650
+    "qty": 60
    },
    {
     "item": "ramsons",
-    "qty": 600
+    "qty": 60
    }
   ],
   "rewards": {
@@ -573,11 +573,11 @@
   "items": [
    {
     "item": "lavender",
-    "qty": 1075
+    "qty": 5
    },
    {
     "item": "honey",
-    "qty": 975
+    "qty": 100
    }
   ],
   "rewards": {
@@ -605,11 +605,11 @@
   "items": [
    {
     "item": "truffle",
-    "qty": 1925
+    "qty": 190
    },
    {
     "item": "starpetal",
-    "qty": 2000
+    "qty": 200
    }
   ],
   "rewards": {
@@ -640,7 +640,7 @@
   "items": [
    {
     "item": "stone",
-    "qty": 350
+    "qty": 35
    }
   ],
   "rewards": {
@@ -665,11 +665,11 @@
   "items": [
    {
     "item": "copper_ore",
-    "qty": 300
+    "qty": 30
    },
    {
     "item": "coal",
-    "qty": 300
+    "qty": 30
    }
   ],
   "rewards": {
@@ -708,11 +708,11 @@
    }
   ],
   "rewards": {
-   "coins": 70,
+   "coins": 700,
    "xp": [
     {
      "skill": "crafting",
-     "amount": 250
+     "amount": 2550
     }
    ],
    "friendship": 15
@@ -735,7 +735,7 @@
   "items": [
    {
     "item": "iron_ingot",
-    "qty": 300
+    "qty": 30
    }
   ],
   "rewards": {
@@ -766,11 +766,11 @@
   "items": [
    {
     "item": "silver_ore",
-    "qty": 1000
+    "qty": 100
    },
    {
     "item": "quartz",
-    "qty": 1075
+    "qty": 110
    }
   ],
   "rewards": {
@@ -805,7 +805,7 @@
    },
    {
     "item": "moonstone",
-    "qty": 2550
+    "qty": 225
    }
   ],
   "rewards": {
@@ -836,7 +836,7 @@
   "items": [
    {
     "item": "flour",
-    "qty": 160
+    "qty": 10
    }
   ],
   "rewards": {
@@ -861,7 +861,7 @@
   "items": [
    {
     "item": "egg",
-    "qty": 575
+    "qty": 60
    }
   ],
   "rewards": {
@@ -889,7 +889,7 @@
   "items": [
    {
     "item": "country_bread",
-    "qty": 110
+    "qty": 6
    }
   ],
   "rewards": {
@@ -917,7 +917,7 @@
   "items": [
    {
     "item": "omelette",
-    "qty": 300
+    "qty": 15
    }
   ],
   "rewards": {
@@ -948,11 +948,11 @@
   "items": [
    {
     "item": "carrot_cake",
-    "qty": 100
+    "qty": 7
    },
    {
     "item": "strawberry",
-    "qty": 850
+    "qty": 15
    }
   ],
   "rewards": {
@@ -983,7 +983,7 @@
   "items": [
    {
     "item": "honey_cake",
-    "qty": 225
+    "qty": 10
    }
   ],
   "rewards": {
@@ -1018,11 +1018,11 @@
    }
   ],
   "rewards": {
-   "coins": 525,
+   "coins": 22225,
    "xp": [
     {
      "skill": "cooking",
-     "amount": 2250
+     "amount": 94800
     }
    ],
    "friendship": 30
@@ -1045,7 +1045,7 @@
   "items": [
    {
     "item": "wheat",
-    "qty": 575
+    "qty": 30
    }
   ],
   "rewards": {
@@ -1070,7 +1070,7 @@
   "items": [
    {
     "item": "wool",
-    "qty": 375
+    "qty": 70
    }
   ],
   "rewards": {
@@ -1101,7 +1101,7 @@
   "items": [
    {
     "item": "woven_cloth",
-    "qty": 170
+    "qty": 25
    }
   ],
   "rewards": {
@@ -1132,11 +1132,11 @@
   "items": [
    {
     "item": "milk",
-    "qty": 450
+    "qty": 90
    },
    {
     "item": "goat_milk",
-    "qty": 300
+    "qty": 80
    }
   ],
   "rewards": {
@@ -1167,7 +1167,7 @@
   "items": [
    {
     "item": "angora",
-    "qty": 800
+    "qty": 200
    }
   ],
   "rewards": {
@@ -1198,11 +1198,11 @@
   "items": [
    {
     "item": "cheese_wheel",
-    "qty": 200
+    "qty": 10
    },
    {
     "item": "duck_egg",
-    "qty": 675
+    "qty": 180
    }
   ],
   "rewards": {

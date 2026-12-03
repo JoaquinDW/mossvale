@@ -1,10 +1,26 @@
 {
- "requires": {"building": "garden_plots"},
- "startBeds": 4,
- "bedPrices": [300, 900, 2500, 6000, 15000],
- "upgradeCosts": [150, 600, 2000, 6000],
+ "buildingBeds": {
+  "garden_plots": 2,
+  "greenhouse": 2
+ },
+ "startBeds": 2,
+ "bedPrices": [
+  300,
+  900,
+  2500,
+  6000,
+  12000,
+  20000,
+  32000,
+  50000
+ ],
+ "upgradeCosts": [
+  150,
+  600,
+  2000,
+  6000
+ ],
  "yieldPerLevel": 0.15,
- "efficiencyExponent": 0.3,
  "waterAt": 0.5,
  "waterSkip": 0.25,
  "freshFraction": 0.25,
@@ -16,20 +32,80 @@
  "goldenCoinsPerMinute": 3,
  "goldenCoinsMin": 10,
  "crops": [
-  {"activity": "grow_turnip", "seconds": 30},
-  {"activity": "grow_carrot", "seconds": 60},
-  {"activity": "grow_potato", "seconds": 120},
-  {"activity": "grow_wheat", "seconds": 300},
-  {"activity": "grow_cabbage", "seconds": 600},
-  {"activity": "grow_onion", "seconds": 900},
-  {"activity": "grow_strawberry", "seconds": 1800},
-  {"activity": "grow_tomato", "seconds": 2700},
-  {"activity": "grow_pumpkin", "seconds": 3600},
-  {"activity": "grow_sweetcorn", "seconds": 7200},
-  {"activity": "grow_garlic", "seconds": 10800},
-  {"activity": "grow_lavender", "seconds": 14400},
-  {"activity": "grow_sunflower", "seconds": 21600},
-  {"activity": "grow_moonmelon", "seconds": 28800},
-  {"activity": "grow_honeyberry", "seconds": 43200}
+  {
+   "activity": "grow_turnip",
+   "seconds": 30,
+   "yield": 2
+  },
+  {
+   "activity": "grow_carrot",
+   "seconds": 60,
+   "yield": 2
+  },
+  {
+   "activity": "grow_potato",
+   "seconds": 120,
+   "yield": 3
+  },
+  {
+   "activity": "grow_wheat",
+   "seconds": 300,
+   "yield": 3
+  },
+  {
+   "activity": "grow_cabbage",
+   "seconds": 600,
+   "yield": 4
+  },
+  {
+   "activity": "grow_onion",
+   "seconds": 900,
+   "yield": 4
+  },
+  {
+   "activity": "grow_strawberry",
+   "seconds": 1800,
+   "yield": 5
+  },
+  {
+   "activity": "grow_tomato",
+   "seconds": 2700,
+   "yield": 5
+  },
+  {
+   "activity": "grow_pumpkin",
+   "seconds": 3600,
+   "yield": 6
+  },
+  {
+   "activity": "grow_sweetcorn",
+   "seconds": 7200,
+   "yield": 7
+  },
+  {
+   "activity": "grow_garlic",
+   "seconds": 10800,
+   "yield": 8
+  },
+  {
+   "activity": "grow_lavender",
+   "seconds": 14400,
+   "yield": 9
+  },
+  {
+   "activity": "grow_sunflower",
+   "seconds": 21600,
+   "yield": 10
+  },
+  {
+   "activity": "grow_moonmelon",
+   "seconds": 28800,
+   "yield": 11
+  },
+  {
+   "activity": "grow_honeyberry",
+   "seconds": 43200,
+   "yield": 12
+  }
  ]
 }

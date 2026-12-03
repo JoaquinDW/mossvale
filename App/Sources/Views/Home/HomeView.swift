@@ -318,7 +318,8 @@ struct GuideCard: View {
         case .watch: return L("guide.watch.progress", min(5, state.count("turnip")))
         case .restore:
             let dep = state.buildings["garden_plots"]
-            return L("guide.restore.progress", min(20, state.count("turnip") + (dep?.deposited["turnip"] ?? 0)), min(10, state.coins + (dep?.coinsDeposited ?? 0)))
+            let need = store.content.buildingByID["garden_plots"]?.cost.items.first { $0.item == "turnip" }?.qty ?? 12
+            return L("guide.restore.progress", min(need, state.count("turnip") + (dep?.deposited["turnip"] ?? 0)), need, min(10, state.coins + (dep?.coinsDeposited ?? 0)))
         default: return nil
         }
     }

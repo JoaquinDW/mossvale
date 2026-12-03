@@ -98,13 +98,29 @@ final class EngineTests: XCTestCase {
 
     // MARK: Simulation
 
-    func testFirstActionRunsAndGivesTurnips() throws {
+    func testFirstActionRunsAndGivesMinnows() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
-        let r = engine.advance(&s, to: t0.addingTimeInterval(60))
-        XCTAssertGreaterThan(s.count("turnip"), 10)
-        XCTAssertEqual(r.gained["turnip"], s.count("turnip"))
-        XCTAssertGreaterThanOrEqual(engine.level("farming", s), 2, "first minute should give a level-up")
+        try engine.startGathering("fish_minnow", &s)
+        let r = engine.advance(&s, to: t0.addingTimeInterval(600))
+        XCTAssertGreaterThanOrEqual(s.count("minnow"), 15)
+        XCTAssertEqual(r.gained["minnow"], s.count("minnow"))
+        XCTAssertGreaterThanOrEqual(engine.level("fishing", s), 2, "the first minutes should give a level-up")
+    }
+
+    /// Crops grow only in beds and dishes cook only on stoves; a save from before that simply stops.
+    func testFarmerNeverGrowsOrCooks() throws {
+        var s = newGame()
+        s.inventory["turnip"] = 20
+        XCTAssertThrowsError(try engine.startGathering("grow_turnip", &s)) { XCTAssertEqual($0 as? CommandError, .wrongKind) }
+        XCTAssertThrowsError(try engine.enqueue("cook_turnip_soup", count: 1, &s)) { XCTAssertEqual($0 as? CommandError, .wrongKind) }
+        XCTAssertNil(engine.refillActivity(for: "turnip", s))
+        s.slots[0].fallback = "grow_turnip"
+        s.slots[0].queue = [TaskEntry(activity: "cook_turnip_soup", remaining: 3)]
+        engine.advance(&s, to: t0.addingTimeInterval(600))
+        XCTAssertTrue(s.slots[0].isIdle)
+        XCTAssertEqual(s.count("turnip"), 20)
+        XCTAssertEqual(s.count("turnip_soup"), 0)
+        XCTAssertEqual(GameState(content: Self.content, farmerName: "N", now: t0, seed: 1).count("turnip"), 3, "a new farm starts with seeds")
     }
 
     func testDeterministic() throws {
@@ -138,32 +154,32 @@ final class EngineTests: XCTestCase {
 
     func testOfflineCap() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
+        try engine.startGathering("fish_minnow", &s)
         let r = engine.advance(&s, to: t0.addingTimeInterval(48 * 3600))
         XCTAssertEqual(r.simulatedSeconds, 12 * 3600, accuracy: 0.001)
         XCTAssertEqual(r.cappedSeconds, 36 * 3600, accuracy: 0.001)
 
         var p = newGame()
         engine.setPro(true, &p)
-        try engine.startGathering("grow_turnip", &p)
+        try engine.startGathering("fish_minnow", &p)
         let rp = engine.advance(&p, to: t0.addingTimeInterval(48 * 3600))
         XCTAssertEqual(rp.simulatedSeconds, 24 * 3600, accuracy: 0.001)
     }
 
     func testClockGoingBackwardsGrantsNothingAndCreatesDebt() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
+        try engine.startGathering("fish_minnow", &s)
         engine.advance(&s, to: t0.addingTimeInterval(3600))
-        let turnips = s.count("turnip")
+        let turnips = s.count("minnow")
         // Player sets the clock back 6 hours…
         let back = engine.advance(&s, to: t0.addingTimeInterval(3600 - 6 * 3600))
         XCTAssertTrue(back.clockWentBackward)
-        XCTAssertEqual(s.count("turnip"), turnips)
+        XCTAssertEqual(s.count("minnow"), turnips)
         XCTAssertEqual(s.timeDebt, 6 * 3600, accuracy: 0.001)
         // …then forward again to the real time: nothing is credited twice.
         let fwd = engine.advance(&s, to: t0.addingTimeInterval(3600))
         XCTAssertEqual(fwd.simulatedSeconds, 0, accuracy: 0.001)
-        XCTAssertEqual(s.count("turnip"), turnips)
+        XCTAssertEqual(s.count("minnow"), turnips)
         // Real time passing afterwards works normally.
         let later = engine.advance(&s, to: t0.addingTimeInterval(2 * 3600))
         XCTAssertEqual(later.simulatedSeconds, 3600, accuracy: 0.001)
@@ -171,7 +187,7 @@ final class EngineTests: XCTestCase {
 
     func testSmallBackwardJitterIsIgnored() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
+        try engine.startGathering("fish_minnow", &s)
         engine.advance(&s, to: t0.addingTimeInterval(600))
         let r = engine.advance(&s, to: t0.addingTimeInterval(590))
         XCTAssertFalse(r.clockWentBackward)
@@ -180,24 +196,25 @@ final class EngineTests: XCTestCase {
 
     func testCraftQueueRunsThenFallsBackToGathering() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
+        try engine.startGathering("fish_minnow", &s)
         engine.advance(&s, to: t0.addingTimeInterval(120))
-        try engine.enqueue("cook_turnip_soup", count: 3, &s)
+        s.inventory["pine_log"] = 6
+        try engine.enqueue("craft_pine_planks", count: 3, &s)
         let r = engine.advance(&s, to: t0.addingTimeInterval(240))
-        XCTAssertEqual(s.count("turnip_soup"), 3)
-        XCTAssertTrue(r.events.contains { $0.event == .queueItemFinished(activity: "cook_turnip_soup") })
+        XCTAssertEqual(s.count("pine_planks"), 3)
+        XCTAssertTrue(r.events.contains { $0.event == .queueItemFinished(activity: "craft_pine_planks") })
         XCTAssertTrue(s.slots[0].queue.isEmpty)
-        XCTAssertEqual(s.slots[0].currentActivity, "grow_turnip")
+        XCTAssertEqual(s.slots[0].currentActivity, "fish_minnow")
     }
 
     func testUntilOutOfIngredients() throws {
         var s = newGame()
-        s.inventory["turnip"] = 7
+        s.inventory["pine_log"] = 7
         try engine.startGathering("fish_minnow", &s)
-        try engine.enqueue("cook_turnip_soup", count: nil, &s)
+        try engine.enqueue("craft_pine_planks", count: nil, &s)
         let r = engine.advance(&s, to: t0.addingTimeInterval(600))
-        XCTAssertEqual(s.count("turnip_soup"), 3)
-        XCTAssertEqual(s.count("turnip"), 1)
+        XCTAssertEqual(s.count("pine_planks"), 3)
+        XCTAssertEqual(s.count("pine_log"), 1)
         XCTAssertTrue(r.events.contains { if case .ranOut = $0.event { return true }; return false })
         XCTAssertEqual(s.slots[0].currentActivity, "fish_minnow")
     }
@@ -283,18 +300,6 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(engine.itemsPerHour(a, s), 3600 / engine.actionDuration(a, s), accuracy: 0.001)
     }
 
-    func testFeedRunsOutThenFarmerGrowsMore() throws {
-        var s = newGame()
-        for b in ["garden_plots", "footbridge", "workshop", "mill", "stable"] { s.buildings[b] = BuildingProgress(restored: true) }
-        s.skillXP["husbandry"] = Self.content.xpTable.xp(forLevel: 10)
-        s.inventory["turnip"] = 10
-        try engine.startGathering("tend_wool", &s)
-        let r = engine.advance(&s, to: t0.addingTimeInterval(600))
-        XCTAssertEqual(s.count("wool") >= 10, true)
-        XCTAssertTrue(r.events.contains { $0.event == .switchedActivity(from: "tend_wool", to: "grow_turnip") })
-        XCTAssertEqual(s.slots[0].currentActivity, "grow_turnip")
-    }
-
     func testBetterToolsAndMasterySpeedUpGathering() {
         var s = newGame()
         let a = Self.content.activityByID["fish_minnow"]!
@@ -320,16 +325,18 @@ final class EngineTests: XCTestCase {
     func testProHelperRunsSecondActivity() throws {
         var s = newGame()
         engine.setPro(true, &s)
-        try engine.startGathering("grow_turnip", slot: 0, &s)
-        try engine.startGathering("fish_minnow", slot: 1, &s)
+        s.buildings["garden_plots"] = BuildingProgress(restored: true)
+        s.buildings["footbridge"] = BuildingProgress(restored: true)
+        try engine.startGathering("fish_minnow", slot: 0, &s)
+        try engine.startGathering("forage_wild_mint", slot: 1, &s)
         engine.advance(&s, to: t0.addingTimeInterval(600))
-        XCTAssertGreaterThan(s.count("turnip"), 50)
-        XCTAssertGreaterThan(s.count("minnow"), 50)
+        XCTAssertGreaterThan(s.count("minnow"), 12)
+        XCTAssertGreaterThan(s.count("wild_mint"), 12)
     }
 
     func testSaveRoundTrip() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
+        try engine.startGathering("fish_minnow", &s)
         engine.advance(&s, to: t0.addingTimeInterval(1234))
         let data = try JSONEncoder().encode(s)
         let back = try JSONDecoder().decode(GameState.self, from: data)
@@ -346,25 +353,26 @@ final class EngineTests: XCTestCase {
 
     func testSummaryAndSuggestion() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
+        try engine.startGathering("fish_minnow", &s)
         let before = engine.levelSnapshot(s)
         let r = engine.advance(&s, to: t0.addingTimeInterval(3 * 3600))
         let sum = engine.summary(of: r, levelsBefore: before, s)
         XCTAssertTrue(sum.hasContent)
-        XCTAssertEqual(sum.gained.first(where: { $0.item == "turnip" })?.qty, r.gained["turnip"])
+        XCTAssertEqual(sum.gained.first(where: { $0.item == "minnow" })?.qty, r.gained["minnow"])
         XCTAssertFalse(sum.levels.isEmpty)
-        XCTAssertEqual(sum.suggestion, .deliver(request: "tomas_1"))
+        XCTAssertEqual(sum.suggestion, .deliver(request: "marisol_1"), "three hours of fishing fills Marisol's request")
+        XCTAssertEqual(engine.suggestion(newGame()), .grow(item: "turnip", missing: 9, activity: "grow_turnip"), "Garden Plots need 12 turnips; the farm starts with 3")
         XCTAssertNotNil(sum.nextUnlock)
     }
 
     func testProjectionPredictsQueueEnd() throws {
         var s = newGame()
-        try engine.startGathering("grow_turnip", &s)
-        s.inventory["turnip"] = 20
-        try engine.enqueue("cook_turnip_soup", count: 5, &s)
+        try engine.startGathering("fish_minnow", &s)
+        s.inventory["pine_log"] = 20
+        try engine.enqueue("craft_pine_planks", count: 5, &s)
         let p = engine.project(s)
         XCTAssertNotNil(p.queueDoneAt)
-        XCTAssertLessThan(p.queueDoneAt!.timeIntervalSince(t0), 60)
+        XCTAssertLessThan(p.queueDoneAt!.timeIntervalSince(t0), 200)
         XCTAssertEqual(p.offlineCapAt, t0.addingTimeInterval(12 * 3600))
     }
 }

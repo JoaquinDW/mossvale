@@ -211,10 +211,33 @@ enum GuideStep: Int, CaseIterable {
         return (content.producers[item] ?? []).first { engine.lockReason($0, s) == nil }
     }
 
-    /// "Get more": sends the farmer to gather it, or queues the recipe that makes it.
+    /// The words on a "get more" button: plant / cook / gather / make.
+    func fetchLabel(_ item: String, _ src: ActivityDef) -> (text: String, symbol: String) {
+        switch src.station {
+        case "garden": return (L("kitchen.get.plant", itemName(item)), "leaf.fill")
+        case "stove": return (L("kitchen.get.cook", itemName(item)), "flame.fill")
+        default: return src.kind == .gather ? (L("kitchen.get", itemName(item)), "basket.fill") : (L("kitchen.get.make", itemName(item)), "hammer.fill")
+        }
+    }
+
+    /// Shows the farm with the garden or the stoves in front.
+    func openFarm(_ space: FarmSpace) {
+        UserDefaults.standard.set(space.rawValue, forKey: "mv.farmSpace")
+        selectedVillager = nil
+        tab = .farm
+    }
+
+    /// "Get more": sends the farmer to gather it, queues the recipe that makes it, or (crops and dishes)
+    /// opens the garden or the stoves.
     func fetch(_ item: String, missing: Int) {
         guard let a = source(of: item) else { return }
-        if a.kind == .gather {
+        if a.station == "garden" {
+            openFarm(.garden)
+            toast(L("fetch.garden", itemName(item)), art: "item_\(item)")
+        } else if a.station == "stove" {
+            openFarm(.stoves)
+            toast(L("fetch.stove", itemName(item)), art: "item_\(item)")
+        } else if a.kind == .gather {
             start(a)
             toast(L("kitchen.going", activityName(a.id)), art: "item_\(item)")
         } else if let s = state {
@@ -256,7 +279,6 @@ enum GuideStep: Int, CaseIterable {
     /// Board cell the guide points at.
     var guideHighlight: String? {
         switch guideStep {
-        case .watch: return "zone:garden_plots"
         case .restore: return "building:garden_plots"
         case .fish: return "zone:mill_creek"
         default: return nil
@@ -282,7 +304,6 @@ enum GuideStep: Int, CaseIterable {
         var s = GameState(content: content, farmerName: trimmed.isEmpty ? L("onb.name.default") : trimmed, now: .now,
                           seed: UInt64.random(in: 1...UInt64.max))
         if purchases.ownsPro { engine.setPro(true, &s) }
-        try? engine.startGathering("grow_turnip", &s)
         seenActivities = engine.unlockedActivityIDs(s)
         state = s
         save(force: true)
@@ -664,6 +685,8 @@ enum GuideStep: Int, CaseIterable {
             if let act = content.activityByID[a], let s = state {
                 enqueue(act, count: min(missing, engine.maxCrafts(act, s)))
             }
+        case .grow(_, _, _): openFarm(.garden)
+        case .cook(_, _, _): openFarm(.stoves)
         case .pickActivity: tab = .skills
         }
     }

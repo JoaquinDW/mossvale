@@ -122,8 +122,13 @@ public struct ActivityDef: Codable, Identifiable, Sendable {
     public var kind: ActivityKind
     public var art: String
     public var requires: Requirements?
+    /// Where it's made when it isn't the farmer's job: "garden" (crops grow in beds) or "stove" (dishes cook
+    /// on stoves). The farmer never runs these; they're here for their item, level, XP and lock.
+    public var station: String?
     /// The main (guaranteed) output.
     public var primaryOutput: String { outputs.first?.item ?? "" }
+    /// The farmer can run it (not made in beds or on stoves).
+    public var isWorkerActivity: Bool { station == nil }
 }
 
 public struct XPTable: Codable, Sendable {

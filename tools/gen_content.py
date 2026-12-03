@@ -7,7 +7,7 @@ import json, math, os, sys
 
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-CONTENT_VERSION = 7  # 2: villager gifts, 3: gear, 4: talents
+CONTENT_VERSION = 8  # 2: villager gifts, 3: gear, 4: talents, 8: crops only in beds, dishes only on stoves, slower farmer
 
 def L(en, es): return {"en": en, "es": es}
 
@@ -15,18 +15,26 @@ def L(en, es): return {"en": en, "es": es}
 BAL = {
     "offlineCapHours": 12, "proOfflineCapHours": 24,
     "clockBackwardToleranceSeconds": 300, "maxTimeDebtHours": 24,
-    "masteryThresholds": [int(round(5 * k ** 2.2 / 5) * 5) for k in range(1, 31)],
+    "masteryThresholds": [max(1, int(round(5 * k ** 2.2 / 50))) for k in range(1, 31)],
     "buildingStages": [0.2, 0.4, 0.6, 0.8],
     "masterySpeedPerLevel": 0.005, "masteryDoublePerLevel": 0.004,
-    "collectionStars": [50, 500, 5000],
+    "collectionStars": [5, 50, 500],
     "baseRequestSlots": 3, "startingCoins": 0,
     "friendshipThresholds": [10, 30, 60, 100, 150],
     "proHelperEnabled": True,
 }
 def xph(level):   # xp per hour of the best activity at a level
     return 9000 * (1 + level / 8)
+# The farmer works at a human pace: an action takes about half a minute, so quantities stay in the tens
+# and hundreds. Crops grow only in garden beds and dishes cook only on stoves (garden.json, kitchen.json):
+# their "duration" is the bed or stove time behind one unit (CROP_EFFORT of it counts as effort, since that
+# time needs the player present), and their XP assumes a few beds or stoves running side by side.
+SLOW = 10
+CROP_EFFORT = 0.75
+GARDEN = {c["activity"]: c for c in json.load(open(os.path.join(OUT, "garden.json")))["crops"]}
+KITCHEN = {d["activity"]: d for d in json.load(open(os.path.join(OUT, "kitchen.json")))["dishes"]}
 def gather_dur(level):
-    return round(3.0 + level * 0.05, 2)
+    return round((3.0 + level * 0.05) * SLOW, 1)
 def action_xp(level, dur, mult=1.0):
     return max(5, int(round(xph(level) * dur / 3600 * mult)))
 
@@ -187,11 +195,12 @@ for tid, sk, tn in tool_lines:
 
 # ---------------------------------------------------------------- activities
 acts = []
-def act(id, skill, zone, name, level, dur, xp, inputs, outputs, building=None, kind="gather", friendship=None, art=None):
+def act(id, skill, zone, name, level, dur, xp, inputs, outputs, building=None, kind="gather", friendship=None, art=None, station=None):
     a = {"id": id, "skill": skill, "zone": zone, "name": name, "level": level, "duration": dur, "xp": xp,
          "inputs": [{"item": i, "qty": q} for i, q in inputs],
          "outputs": [dict(item=o[0], qty=o[1], **({"chance": o[2]} if len(o) > 2 and o[2] < 1 else {})) for o in outputs],
          "kind": kind, "art": art or f"activity_{id}"}
+    if station: a["station"] = station
     if building: a["requires"] = {"building": building}
     if friendship: a.setdefault("requires", {})["friendship"] = {"villager": friendship[0], "level": friendship[1]}
     acts.append(a)
@@ -201,40 +210,43 @@ for id, n, sk, ch in rares: rare_by_skill.setdefault(sk, []).append((id, 1, roun
 def gname(verb_en, verb_es, n):
     return L(f"{verb_en} {n['en'].lower()}", f"{verb_es} {n['es'].lower()}")
 for id, n, lv, b in crops:
-    d = gather_dur(lv) + 0.5
-    act(f"grow_{id}", "farming", "garden_plots", gname("Grow", "Cultivar", n), lv, d, action_xp(lv, d), [], [(id, 1)] + rare_by_skill["farming"], b)
+    c = GARDEN[f"grow_{id}"]
+    per = c["seconds"] / c["yield"]
+    act(f"grow_{id}", "farming", "garden_plots", gname("Grow", "Cultivar", n), lv, round(per * CROP_EFFORT, 1), action_xp(lv, per / 12), [], [(id, 1)] + rare_by_skill["farming"], b, station="garden")
 for id, n, lv, b in fish:
     d = gather_dur(lv)
-    extra = [("creek_pebble", 1, 0.12), ("driftwood", 1, 0.10)] if b is None else []
+    extra = [("creek_pebble", 1, 0.25), ("driftwood", 1, 0.20)] if b is None else []
     act(f"fish_{id}", "fishing", "mill_creek", gname("Fish", "Pescar", n), lv, d, action_xp(lv, d), [], [(id, 1)] + extra + rare_by_skill["fishing"], b)
 for id, n, lv in forage:
     d = gather_dur(lv)
     act(f"forage_{id}", "foraging", "old_woods", gname("Gather", "Recoger", n), lv, d, action_xp(lv, d), [], [(id, 1)] + rare_by_skill["foraging"])
 for id, n, lv in logs:
-    d = gather_dur(lv) + 0.5
+    d = gather_dur(lv) + 0.5 * SLOW
     nm = n["en"].replace(" log", "").lower(); nme = n["es"].replace("Tronco de ", "")
     act(f"chop_{id}", "woodcutting", "old_woods", L(f"Chop {nm} trees", f"Talar {nme}"), lv, d, action_xp(lv, d), [], [(id, 1)] + rare_by_skill["woodcutting"])
 for id, n, lv in ores:
-    d = gather_dur(lv) + 0.5
+    d = gather_dur(lv) + 0.5 * SLOW
     act(f"mine_{id}", "mining", "quarry", gname("Mine", "Extraer", n), lv, d, action_xp(lv, d), [], [(id, 1), ("fossil_shell", 1, 1/6000)] + ([("starglass", 1, 1/15000)] if lv >= 30 else []))
 for id, n, lv, inp, b, an in animals:
-    d = gather_dur(lv) + 1.0
+    d = gather_dur(lv) + 1.0 * SLOW
     outs = [(id, 1)]
     if id == "egg": outs.append(("feather", 1, 0.25))
     if id == "honey": outs.append(("beeswax", 1, 0.5))
     outs += rare_by_skill["husbandry"]
-    act(f"tend_{id}", "husbandry", "meadow_corral", an, lv, d, action_xp(lv, d, 1.15 if inp else 1.0), [inp] if inp else [], outs, b, art=f"activity_tend_{id}")
+    # Animals graze: feeding them crops at the farmer's pace would need more than the garden can grow.
+    act(f"tend_{id}", "husbandry", "meadow_corral", an, lv, d, action_xp(lv, d, 1.15 if inp else 1.0), [], outs, b, art=f"activity_tend_{id}")
 for id, n, lv, ins, b in dishes:
-    d = 3.0 + lv * 0.03
+    k = KITCHEN[f"cook_{id}"]
+    per = k["seconds"] / k["portions"]
     fr = friendship_recipes.get(id)
     act(f"cook_{id}", "cooking", "farmhouse_kitchen", L(f"Cook {n['en'].lower()}" if id != "flour" else "Mill flour", f"Cocinar {n['es'].lower()}" if id != "flour" else "Moler harina"),
-        lv, round(d, 2), action_xp(lv, d, 1.3 + 0.15 * len(ins)), ins, [(id, 1)], b, kind="craft", friendship=fr)
+        lv, round(per * CROP_EFFORT, 1), action_xp(lv, per * 0.8, 1.3 + 0.15 * len(ins)), ins, [(id, 1)], b, kind="craft", friendship=fr, station="stove")
 for id, n, lv, ins, b in materials:
-    d = 3.0 + lv * 0.03
+    d = (3.0 + lv * 0.03) * SLOW
     act(f"craft_{id}", "crafting", "farmhouse_kitchen", L(f"Craft {n['en'].lower()}", f"Fabricar {n['es'].lower()}"), lv, round(d, 2), action_xp(lv, d, 1.3 + 0.15 * len(ins)), ins, [(id, 1)], b, kind="craft")
 for iid, lv, ins, b in tool_recipes:
     nm = next(i["name"] for i in items if i["id"] == iid)
-    d = 6.0
+    d = 6.0 * SLOW
     act(f"craft_{iid}", "crafting", "farmhouse_kitchen", L(f"Craft {nm['en'].lower()}", f"Fabricar {nm['es'].lower()}"), lv, d, action_xp(lv, d, 8), ins, [(iid, 1)], b, kind="craft")
 
 # ---------------------------------------------------------------- XP table
@@ -286,9 +298,25 @@ def split(effort_h, ids):
         if isinstance(i, str): out.append((i, nice(left / len(free) / sec(i))))
         else: out.append(i)
     return out
+_vsec = {}
+def vsec(item_id):
+    """Seconds behind one unit for its *price*: like sec(), but beds and stoves work side by side (about six
+    beds, three stoves), so a crop or dish sells for what that share of time earns, not the whole wait."""
+    if item_id in _vsec: return _vsec[item_id]
+    a = act_by_out[item_id]
+    if a.get("station") == "garden":
+        d = sec(item_id) / 6
+    elif a.get("station") == "stove":
+        d = a["duration"] / 3 + sum(i["qty"] * vsec(i["item"]) for i in a["inputs"])
+    else:
+        chance = next((o.get("chance", 1) for o in a["outputs"] if o["item"] == item_id), 1)
+        d = a["duration"] * (tool_factor(a["level"]) * 0.9 if a["kind"] == "gather" else 0.95) / chance
+        d += sum(i["qty"] * vsec(i["item"]) for i in a["inputs"])
+    _vsec[item_id] = d
+    return d
 for it in items:
     if it["id"] in act_by_out and it["category"] != "tool":
-        it["value"] = max(1, int(round(sec(it["id"]) * vps(item_level(it["id"])) * (1.0 if act_by_out[it["id"]]["kind"] == "gather" else 1.15))))
+        it["value"] = max(1, int(round(vsec(it["id"]) * vps(item_level(it["id"])) * (1.0 if act_by_out[it["id"]]["kind"] == "gather" else 1.15))))
 def effort(hours, stage_level, *ids):
     its = split(hours, list(ids))
     coins = nice(hours * 3600 * vps(stage_level) * 0.5)
@@ -297,8 +325,8 @@ def effort(hours, stage_level, *ids):
 # ---------------------------------------------------------------- buildings
 def cost(coins, *its): return {"coins": coins, "items": [{"item": i, "qty": q} for i, q in its]}
 buildings = [
-    dict(id="garden_plots", name=L("Garden Plots", "Los Huertos"), cost={"coins": 10, "items": [{"item": "turnip", "qty": 20}]}, requires={},
-         unlocks=[{"type": "speedBonus", "skill": "farming", "value": 0.10}, {"type": "text", "text": L("New crops from Farming 16", "Nuevos cultivos desde Cultivo 16")}],
+    dict(id="garden_plots", name=L("Garden Plots", "Los Huertos"), cost={"coins": 10, "items": [{"item": "turnip", "qty": 12}]}, requires={},
+         unlocks=[{"type": "text", "text": L("Two more garden beds", "Dos bancales más en el huerto")}, {"type": "speedBonus", "skill": "farming", "value": 0.10}],
          story=L("The beds are turned and the paths are swept. Something green is already peeking out.", "Los bancales están removidos y los caminos barridos. Algo verde ya asoma.")),
     dict(id="footbridge", name=L("Footbridge", "La Pasarela"), cost=effort(0.5, 3, "creek_pebble", "driftwood"), requires={"building": "garden_plots"},
          unlocks=[{"type": "zone", "zone": "old_woods"}],
@@ -307,7 +335,7 @@ buildings = [
          unlocks=[{"type": "zone", "zone": "quarry"}, {"type": "text", "text": L("Tool recipes", "Recetas de herramientas")}],
          story=L("Sawdust, a sharp bench, a lantern hook. The quarry path behind it is open at last.", "Serrín, un banco afilado, un gancho para el farol. El camino a la cantera está abierto.")),
     dict(id="mill", name=L("Mill", "El Molino"), cost=effort(4, 14, "pine_planks", "stone", "wheat"), requires={"building": "workshop"},
-         unlocks=[{"type": "text", "text": L("Mill flour in the kitchen", "Moler harina en la cocina")}, {"type": "speedBonus", "skill": "farming", "value": 0.05}],
+         unlocks=[{"type": "text", "text": L("Mill flour on the stoves", "Moler harina en los fogones")}, {"type": "speedBonus", "skill": "farming", "value": 0.05}],
          story=L("The wheel turns, slow and steady. Tomás stands very still and listens.", "La rueda gira, lenta y firme. Tomás se queda quieto, escuchando.")),
     dict(id="stable", name=L("Stable", "El Establo"), cost=effort(8, 20, "oak_planks", "garden_fence", "copper_ingot", "stone"), requires={"building": "mill"},
          unlocks=[{"type": "zone", "zone": "meadow_corral"}],
@@ -325,7 +353,7 @@ buildings = [
          unlocks=[{"type": "text", "text": L("Smoked eel", "Anguila ahumada")}, {"type": "speedBonus", "skill": "fishing", "value": 0.10}],
          story=L("Thin blue smoke curls from the chimney. Marisol says it smells like her grandfather.", "Un humo azul sale de la chimenea. Marisol dice que huele a su abuelo.")),
     dict(id="greenhouse", name=L("Greenhouse", "El Invernadero"), cost=effort(65, 50, "pane_of_glass", "maple_log", "silver_ingot", "sunflower", "quartz", "garlic"), requires={"building": "smokehouse"},
-         unlocks=[{"type": "text", "text": L("Moonmelons and honeyberries", "Melones lunares y bayamieles")}, {"type": "xpBonus", "skill": "farming", "value": 0.10}],
+         unlocks=[{"type": "text", "text": L("Moonmelons, honeyberries and two more beds", "Melones lunares, bayamieles y dos bancales más")}, {"type": "xpBonus", "skill": "farming", "value": 0.10}],
          story=L("Warm glass, fogged at the corners. Strange seeds from Wren's pockets finally have a home.", "Cristal tibio, empañado en las esquinas. Las semillas raras de Wren por fin tienen hogar.")),
     dict(id="lighthouse_dock", name=L("Lighthouse Dock", "Muelle del Faro"), cost=effort(90, 56, "glass_lantern", "cedar_log", "silver_ingot", "salmon", "amethyst", "pinecones"), requires={"building": "greenhouse"},
          unlocks=[{"type": "text", "text": L("Deep-lake fishing", "Pesca en el lago hondo")}],

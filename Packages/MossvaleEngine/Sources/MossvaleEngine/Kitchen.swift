@@ -168,15 +168,17 @@ public extension Engine {
         return .cooking(progress: min(1, elapsed / max(1, total)), remaining: done.timeIntervalSince(now), boiling: boiling)
     }
 
-    /// Portions a pot gives before the "just right" bonus.
-    func potPortions(_ activity: String, stoveLevel: Int) -> Int {
+    /// Portions a pot gives before the "just right" bonus: the dish's portions, the stove's level, and how
+    /// fast the farmer cooks (mastery and speed bonuses count).
+    func potPortions(_ activity: String, stoveLevel: Int, _ s: GameState) -> Int {
         guard let k = kitchen, let d = k.dish(activity), let a = content.activityByID[activity] else { return 0 }
         let out = Double(d.portions * (a.outputs.first?.qty ?? 1))
-        return max(1, Int((out * (1 + k.portionsPerLevel * Double(stoveLevel - 1))).rounded()))
+        let boost = a.duration / max(0.1, actionDuration(a, s))
+        return max(1, Int((out * (1 + k.portionsPerLevel * Double(stoveLevel - 1)) * boost).rounded()))
     }
 
-    func perfectPortions(_ activity: String, stoveLevel: Int) -> Int {
-        Int((Double(potPortions(activity, stoveLevel: stoveLevel)) * (1 + (kitchen?.perfectBonus ?? 0))).rounded())
+    func perfectPortions(_ activity: String, stoveLevel: Int, _ s: GameState) -> Int {
+        Int((Double(potPortions(activity, stoveLevel: stoveLevel, s)) * (1 + (kitchen?.perfectBonus ?? 0))).rounded())
     }
 
     func nextStovePrice(_ s: GameState) -> Int? {
@@ -217,10 +219,11 @@ public extension Engine {
         guard ph.isDone else { throw KitchenError.notDone }
         var r = ProgressReport(from: now, to: now)
         let level = s.stoves[i].level
-        let qty = ph.isPerfect ? perfectPortions(activity, stoveLevel: level) : potPortions(activity, stoveLevel: level)
+        let qty = ph.isPerfect ? perfectPortions(activity, stoveLevel: level, s) : potPortions(activity, stoveLevel: level, s)
         gain(&s, item: a.primaryOutput, qty: qty, at: now, report: &r)
         let xp = Int((Double(a.xp * qty) * xpMultiplier(a.skill, modifiers(s))).rounded())
         addXP(&s, skill: a.skill, amount: xp, at: now, report: &r)
+        s.actionCounts[activity, default: 0] += qty     // dishes build mastery as they come off the stove
         s.stoves[i].dish = nil
         s.stoves[i].startedAt = nil
         s.stoves[i].stirred = false

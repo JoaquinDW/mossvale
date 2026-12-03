@@ -6,13 +6,10 @@ import MossvaleEngine
 struct KitchenView: View {
     @Environment(GameStore.self) private var store
     let state: GameState
-    @State private var skill = "cooking"
-
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             KitchenNowCard(state: state)
-            SkillSwitch(selection: $skill, state: state)
-            RecipeSections(skill: skill, state: state)
+            RecipeSections(skill: "crafting", state: state)
         }
         .onDisappear { store.markSeen((store.content.activitiesBySkill["cooking"] ?? []).map(\.id) + (store.content.activitiesBySkill["crafting"] ?? []).map(\.id)) }
     }
@@ -28,7 +25,7 @@ struct KitchenScreen: View {
         }
         .environment(\.onDark, true)
         .background(BoardBackground())
-        .navigationTitle(L("kitchen.title"))
+        .navigationTitle(L("workshop.title"))
     }
 }
 
@@ -41,13 +38,13 @@ struct KitchenEntryCard: View {
         let now = state.slots[0].queue.first.flatMap { store.content.activityByID[$0.activity] }
         PaperCard(padding: 12) {
             HStack(spacing: 12) {
-                GameIcon(name: "skill_cooking", fallback: "flame.fill", size: 46).accessibilityHidden(true)
+                GameIcon(name: "skill_crafting", fallback: "hammer.fill", size: 46).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
-                        Text(L("kitchen.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.ink)
+                        Text(L("workshop.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.ink)
                         if fresh > 0 { NewBadge(count: fresh) }
                     }
-                    Text(now.map { L("kitchen.entry.now", store.t($0.name)) } ?? L("kitchen.entry.sub"))
+                    Text(now.map { L("kitchen.entry.now", store.t($0.name)) } ?? L("workshop.sub"))
                         .font(.caption).foregroundStyle(Brand.Palette.inkSoft).lineLimit(1)
                 }
                 Spacer(minLength: 0)
@@ -271,11 +268,10 @@ struct RecipeCard: View {
                 Button {
                     store.fetch(short.item, missing: missing)
                 } label: {
-                    Label(src.kind == .gather ? L("kitchen.get", store.itemName(short.item)) : L("kitchen.get.make", store.itemName(short.item)),
-                          systemImage: src.kind == .gather ? "basket.fill" : "flame.fill")
+                    Label(store.fetchLabel(short.item, src).text, systemImage: store.fetchLabel(short.item, src).symbol)
                 }
                 .buttonStyle(SoftButtonStyle(color: Brand.Palette.amber))
-                .disabled(src.kind == .craft && (full || store.engine.maxCrafts(src, state) == 0))
+                .disabled(src.kind == .craft && src.isWorkerActivity && (full || store.engine.maxCrafts(src, state) == 0))
             } else {
                 Label(L("kitchen.get.none", store.itemName(short.item)), systemImage: "lock.fill").font(.caption).foregroundStyle(Brand.Palette.inkSoft)
             }

@@ -460,6 +460,8 @@ extension GameStore {
         case .gatherForRequest(let r, let i, let n, _): return L("sug.gather.request", n.formatted(), itemName(i), villagerName(content.requestByID[r]?.villager ?? ""))
         case .craftFor(_, _, let i, let n, _): return L("sug.craft", n.formatted(), itemName(i))
         case .train(let sk, _, let next): return L("sug.train", skillName(sk), next.map(activityName) ?? "")
+        case .grow(let i, let n, _): return n > 0 ? L("sug.grow", itemName(i), n.formatted()) : L("sug.grow.train", itemName(i))
+        case .cook(let i, let n, _): return n > 0 ? L("sug.cook", itemName(i), n.formatted()) : L("sug.cook.train", itemName(i))
         case .pickActivity: return L("sug.pick")
         }
     }
@@ -470,6 +472,7 @@ extension GameStore {
         case .restore(let b), .upgrade(let b): return buildingTileArt(b, restored: true)
         case .gatherFor(_, let i, _, _), .gatherForRequest(_, let i, _, _), .craftFor(_, _, let i, _, _): return "item_\(i)"
         case .train(_, let a, _): return content.activityByID[a].map { "item_\($0.primaryOutput)" } ?? ""
+        case .grow(let i, _, _), .cook(let i, _, _): return "item_\(i)"
         case .pickActivity: return "char_farmer_idle"
         }
     }

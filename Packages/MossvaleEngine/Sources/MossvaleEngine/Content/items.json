@@ -39,7 +39,7 @@
    "es": "Trigo"
   },
   "category": "crop",
-  "value": 1,
+  "value": 4,
   "art": "item_wheat",
   "collection": "crops"
  },
@@ -50,7 +50,7 @@
    "es": "Col"
   },
   "category": "crop",
-  "value": 1,
+  "value": 7,
   "art": "item_cabbage",
   "collection": "crops"
  },
@@ -61,7 +61,7 @@
    "es": "Cebolla"
   },
   "category": "crop",
-  "value": 2,
+  "value": 11,
   "art": "item_onion",
   "collection": "crops"
  },
@@ -72,7 +72,7 @@
    "es": "Fresa"
   },
   "category": "crop",
-  "value": 2,
+  "value": 20,
   "art": "item_strawberry",
   "collection": "crops"
  },
@@ -83,7 +83,7 @@
    "es": "Tomate"
   },
   "category": "crop",
-  "value": 2,
+  "value": 30,
   "art": "item_tomato",
   "collection": "crops"
  },
@@ -94,7 +94,7 @@
    "es": "Calabaza"
   },
   "category": "crop",
-  "value": 3,
+  "value": 37,
   "art": "item_pumpkin",
   "collection": "crops"
  },
@@ -105,7 +105,7 @@
    "es": "Maíz dulce"
   },
   "category": "crop",
-  "value": 3,
+  "value": 70,
   "art": "item_sweetcorn",
   "collection": "crops"
  },
@@ -116,7 +116,7 @@
    "es": "Ajo"
   },
   "category": "crop",
-  "value": 3,
+  "value": 101,
   "art": "item_garlic",
   "collection": "crops"
  },
@@ -127,7 +127,7 @@
    "es": "Lavanda"
   },
   "category": "crop",
-  "value": 3,
+  "value": 109,
   "art": "item_lavender",
   "collection": "crops"
  },
@@ -138,7 +138,7 @@
    "es": "Girasol"
   },
   "category": "crop",
-  "value": 4,
+  "value": 159,
   "art": "item_sunflower",
   "collection": "crops"
  },
@@ -149,7 +149,7 @@
    "es": "Melón lunar"
   },
   "category": "crop",
-  "value": 4,
+  "value": 216,
   "art": "item_moonmelon",
   "collection": "crops"
  },
@@ -160,7 +160,7 @@
    "es": "Bayamiel"
   },
   "category": "crop",
-  "value": 5,
+  "value": 332,
   "art": "item_honeyberry",
   "collection": "crops"
  },
@@ -171,7 +171,7 @@
    "es": "Pececillo"
   },
   "category": "fish",
-  "value": 1,
+  "value": 6,
   "art": "item_minnow",
   "collection": "fish"
  },
@@ -182,7 +182,7 @@
    "es": "Perca"
   },
   "category": "fish",
-  "value": 1,
+  "value": 8,
   "art": "item_perch",
   "collection": "fish"
  },
@@ -193,7 +193,7 @@
    "es": "Trucha de arroyo"
   },
   "category": "fish",
-  "value": 1,
+  "value": 11,
   "art": "item_trout",
   "collection": "fish"
  },
@@ -204,7 +204,7 @@
    "es": "Cacho"
   },
   "category": "fish",
-  "value": 1,
+  "value": 13,
   "art": "item_chub",
   "collection": "fish"
  },
@@ -215,7 +215,7 @@
    "es": "Carpa espejo"
   },
   "category": "fish",
-  "value": 2,
+  "value": 16,
   "art": "item_carp",
   "collection": "fish"
  },
@@ -226,7 +226,7 @@
    "es": "Anguila de río"
   },
   "category": "fish",
-  "value": 2,
+  "value": 20,
   "art": "item_eel",
   "collection": "fish"
  },
@@ -237,7 +237,7 @@
    "es": "Lucio"
   },
   "category": "fish",
-  "value": 2,
+  "value": 21,
   "art": "item_pike",
   "collection": "fish"
  },
@@ -248,7 +248,7 @@
    "es": "Siluro bigotudo"
   },
   "category": "fish",
-  "value": 3,
+  "value": 26,
   "art": "item_catfish",
   "collection": "fish"
  },
@@ -259,7 +259,7 @@
    "es": "Salmón"
   },
   "category": "fish",
-  "value": 3,
+  "value": 31,
   "art": "item_salmon",
   "collection": "fish"
  },
@@ -270,7 +270,7 @@
    "es": "Pez sol"
   },
   "category": "fish",
-  "value": 3,
+  "value": 30,
   "art": "item_sunfish",
   "collection": "fish"
  },
@@ -281,7 +281,7 @@
    "es": "Lubina de lago"
   },
   "category": "fish",
-  "value": 3,
+  "value": 35,
   "art": "item_lake_bass",
   "collection": "fish"
  },
@@ -292,7 +292,7 @@
    "es": "Aleta de cristal"
   },
   "category": "fish",
-  "value": 4,
+  "value": 41,
   "art": "item_glassfin",
   "collection": "fish"
  },
@@ -303,7 +303,7 @@
    "es": "Pez linterna"
   },
   "category": "fish",
-  "value": 5,
+  "value": 49,
   "art": "item_lanternfish",
   "collection": "fish"
  },
@@ -314,7 +314,7 @@
    "es": "Menta silvestre"
   },
   "category": "forage",
-  "value": 1,
+  "value": 6,
   "art": "item_wild_mint",
   "collection": "forage"
  },
@@ -325,7 +325,7 @@
    "es": "Moras"
   },
   "category": "forage",
-  "value": 1,
+  "value": 8,
   "art": "item_blackberries",
   "collection": "forage"
  },
@@ -336,7 +336,7 @@
    "es": "Ortiga"
   },
   "category": "forage",
-  "value": 1,
+  "value": 10,
   "art": "item_nettle",
   "collection": "forage"
  },
@@ -347,7 +347,7 @@
    "es": "Avellanas"
   },
   "category": "forage",
-  "value": 1,
+  "value": 12,
   "art": "item_hazelnuts",
   "collection": "forage"
  },
@@ -358,7 +358,7 @@
    "es": "Rebozuelos"
   },
   "category": "forage",
-  "value": 2,
+  "value": 15,
   "art": "item_chanterelles",
   "collection": "forage"
  },
@@ -369,7 +369,7 @@
    "es": "Flor de saúco"
   },
   "category": "forage",
-  "value": 2,
+  "value": 19,
   "art": "item_elderflower",
   "collection": "forage"
  },
@@ -380,7 +380,7 @@
    "es": "Ajo de oso"
   },
   "category": "forage",
-  "value": 2,
+  "value": 22,
   "art": "item_ramsons",
   "collection": "forage"
  },
@@ -391,7 +391,7 @@
    "es": "Acedera"
   },
   "category": "forage",
-  "value": 2,
+  "value": 23,
   "art": "item_wood_sorrel",
   "collection": "forage"
  },
@@ -402,7 +402,7 @@
    "es": "Piñas"
   },
   "category": "forage",
-  "value": 3,
+  "value": 27,
   "art": "item_pinecones",
   "collection": "forage"
  },
@@ -413,7 +413,7 @@
    "es": "Trufa del bosque"
   },
   "category": "forage",
-  "value": 3,
+  "value": 32,
   "art": "item_truffle",
   "collection": "forage"
  },
@@ -424,7 +424,7 @@
    "es": "Musgo de rocío"
   },
   "category": "forage",
-  "value": 3,
+  "value": 33,
   "art": "item_dewmoss",
   "collection": "forage"
  },
@@ -435,7 +435,7 @@
    "es": "Pétalo estelar"
   },
   "category": "forage",
-  "value": 4,
+  "value": 40,
   "art": "item_starpetal",
   "collection": "forage"
  },
@@ -446,7 +446,7 @@
    "es": "Tronco de pino"
   },
   "category": "log",
-  "value": 1,
+  "value": 7,
   "art": "item_pine_log",
   "collection": "minerals"
  },
@@ -457,7 +457,7 @@
    "es": "Tronco de abedul"
   },
   "category": "log",
-  "value": 1,
+  "value": 11,
   "art": "item_birch_log",
   "collection": "minerals"
  },
@@ -468,7 +468,7 @@
    "es": "Tronco de roble"
   },
   "category": "log",
-  "value": 1,
+  "value": 15,
   "art": "item_oak_log",
   "collection": "minerals"
  },
@@ -479,7 +479,7 @@
    "es": "Tronco de sauce"
   },
   "category": "log",
-  "value": 2,
+  "value": 22,
   "art": "item_willow_log",
   "collection": "minerals"
  },
@@ -490,7 +490,7 @@
    "es": "Tronco de arce"
   },
   "category": "log",
-  "value": 3,
+  "value": 26,
   "art": "item_maple_log",
   "collection": "minerals"
  },
@@ -501,7 +501,7 @@
    "es": "Tronco de cedro"
   },
   "category": "log",
-  "value": 3,
+  "value": 34,
   "art": "item_cedar_log",
   "collection": "minerals"
  },
@@ -512,7 +512,7 @@
    "es": "Tronco de platacorteza"
   },
   "category": "log",
-  "value": 4,
+  "value": 39,
   "art": "item_silverbark_log",
   "collection": "minerals"
  },
@@ -523,7 +523,7 @@
    "es": "Piedra de campo"
   },
   "category": "ore",
-  "value": 1,
+  "value": 7,
   "art": "item_stone",
   "collection": "minerals"
  },
@@ -534,7 +534,7 @@
    "es": "Arcilla"
   },
   "category": "ore",
-  "value": 1,
+  "value": 9,
   "art": "item_clay",
   "collection": "minerals"
  },
@@ -545,7 +545,7 @@
    "es": "Mineral de cobre"
   },
   "category": "ore",
-  "value": 1,
+  "value": 13,
   "art": "item_copper_ore",
   "collection": "minerals"
  },
@@ -556,7 +556,7 @@
    "es": "Carbón"
   },
   "category": "ore",
-  "value": 1,
+  "value": 15,
   "art": "item_coal",
   "collection": "minerals"
  },
@@ -567,7 +567,7 @@
    "es": "Mineral de hierro"
   },
   "category": "ore",
-  "value": 2,
+  "value": 21,
   "art": "item_iron_ore",
   "collection": "minerals"
  },
@@ -578,7 +578,7 @@
    "es": "Cuarzo"
   },
   "category": "ore",
-  "value": 2,
+  "value": 24,
   "art": "item_quartz",
   "collection": "minerals"
  },
@@ -589,7 +589,7 @@
    "es": "Mineral de plata"
   },
   "category": "ore",
-  "value": 3,
+  "value": 30,
   "art": "item_silver_ore",
   "collection": "minerals"
  },
@@ -600,7 +600,7 @@
    "es": "Amatista"
   },
   "category": "ore",
-  "value": 3,
+  "value": 33,
   "art": "item_amethyst",
   "collection": "minerals"
  },
@@ -611,7 +611,7 @@
    "es": "Piedra lunar"
   },
   "category": "ore",
-  "value": 4,
+  "value": 41,
   "art": "item_moonstone",
   "collection": "minerals"
  },
@@ -622,7 +622,7 @@
    "es": "Huevo"
   },
   "category": "animal",
-  "value": 1,
+  "value": 8,
   "art": "item_egg",
   "collection": "animal"
  },
@@ -633,7 +633,7 @@
    "es": "Lana"
   },
   "category": "animal",
-  "value": 2,
+  "value": 13,
   "art": "item_wool",
   "collection": "animal"
  },
@@ -644,7 +644,7 @@
    "es": "Leche"
   },
   "category": "animal",
-  "value": 3,
+  "value": 16,
   "art": "item_milk",
   "collection": "animal"
  },
@@ -655,7 +655,7 @@
    "es": "Leche de cabra"
   },
   "category": "animal",
-  "value": 6,
+  "value": 23,
   "art": "item_goat_milk",
   "collection": "animal"
  },
@@ -666,7 +666,7 @@
    "es": "Miel"
   },
   "category": "animal",
-  "value": 3,
+  "value": 26,
   "art": "item_honey",
   "collection": "animal"
  },
@@ -677,7 +677,7 @@
    "es": "Lana de angora"
   },
   "category": "animal",
-  "value": 9,
+  "value": 35,
   "art": "item_angora",
   "collection": "animal"
  },
@@ -688,7 +688,7 @@
    "es": "Huevo de pato"
   },
   "category": "animal",
-  "value": 10,
+  "value": 37,
   "art": "item_duck_egg",
   "collection": "animal"
  },
@@ -699,7 +699,7 @@
    "es": "Pluma"
   },
   "category": "animal",
-  "value": 3,
+  "value": 31,
   "art": "item_feather",
   "collection": "animal"
  },
@@ -710,7 +710,7 @@
    "es": "Cera de abeja"
   },
   "category": "animal",
-  "value": 5,
+  "value": 52,
   "art": "item_beeswax",
   "collection": "animal"
  },
@@ -721,7 +721,7 @@
    "es": "Guijarro del arroyo"
   },
   "category": "material",
-  "value": 5,
+  "value": 24,
   "art": "item_creek_pebble"
  },
  {
@@ -731,7 +731,7 @@
    "es": "Madera de deriva"
   },
   "category": "material",
-  "value": 6,
+  "value": 30,
   "art": "item_driftwood"
  },
  {
@@ -848,7 +848,7 @@
    "es": "Pececillos a la plancha"
   },
   "category": "dish",
-  "value": 2,
+  "value": 17,
   "art": "item_grilled_minnow",
   "collection": "dishes"
  },
@@ -859,7 +859,7 @@
    "es": "Té de menta"
   },
   "category": "dish",
-  "value": 3,
+  "value": 20,
   "art": "item_mint_tea",
   "collection": "dishes"
  },
@@ -870,7 +870,7 @@
    "es": "Patata asada"
   },
   "category": "dish",
-  "value": 3,
+  "value": 5,
   "art": "item_baked_potato",
   "collection": "dishes"
  },
@@ -881,7 +881,7 @@
    "es": "Trucha a la brasa"
   },
   "category": "dish",
-  "value": 3,
+  "value": 19,
   "art": "item_grilled_trout",
   "collection": "dishes"
  },
@@ -892,7 +892,7 @@
    "es": "Mermelada de moras"
   },
   "category": "dish",
-  "value": 6,
+  "value": 49,
   "art": "item_bramble_jam",
   "collection": "dishes"
  },
@@ -903,7 +903,7 @@
    "es": "Harina"
   },
   "category": "material",
-  "value": 7,
+  "value": 22,
   "art": "item_flour"
  },
  {
@@ -913,7 +913,7 @@
    "es": "Pan de campo"
   },
   "category": "dish",
-  "value": 16,
+  "value": 62,
   "art": "item_country_bread",
   "collection": "dishes"
  },
@@ -924,7 +924,7 @@
    "es": "Tortilla de hierbas"
   },
   "category": "dish",
-  "value": 9,
+  "value": 73,
   "art": "item_omelette",
   "collection": "dishes"
  },
@@ -935,7 +935,7 @@
    "es": "Guiso de setas"
   },
   "category": "dish",
-  "value": 9,
+  "value": 71,
   "art": "item_mushroom_stew",
   "collection": "dishes"
  },
@@ -946,7 +946,7 @@
    "es": "Pastel de pescado"
   },
   "category": "dish",
-  "value": 20,
+  "value": 100,
   "art": "item_fish_pie",
   "collection": "dishes"
  },
@@ -957,7 +957,7 @@
    "es": "Bizcocho de zanahoria"
   },
   "category": "dish",
-  "value": 25,
+  "value": 124,
   "art": "item_carrot_cake",
   "collection": "dishes"
  },
@@ -968,7 +968,7 @@
    "es": "Anguila ahumada"
   },
   "category": "dish",
-  "value": 10,
+  "value": 127,
   "art": "item_smoked_eel",
   "collection": "dishes"
  },
@@ -979,7 +979,7 @@
    "es": "Pastel de miel"
   },
   "category": "dish",
-  "value": 37,
+  "value": 258,
   "art": "item_honey_cake",
   "collection": "dishes"
  },
@@ -990,7 +990,7 @@
    "es": "Cena de salmón"
   },
   "category": "dish",
-  "value": 17,
+  "value": 338,
   "art": "item_salmon_supper",
   "collection": "dishes"
  },
@@ -1001,7 +1001,7 @@
    "es": "Tarta de calabaza"
   },
   "category": "dish",
-  "value": 49,
+  "value": 343,
   "art": "item_pumpkin_pie",
   "collection": "dishes"
  },
@@ -1012,7 +1012,7 @@
    "es": "Rueda de queso"
   },
   "category": "dish",
-  "value": 43,
+  "value": 415,
   "art": "item_cheese_wheel",
   "collection": "dishes"
  },
@@ -1023,7 +1023,7 @@
    "es": "Banquete de fiesta"
   },
   "category": "dish",
-  "value": 190,
+  "value": 2554,
   "art": "item_festival_feast",
   "collection": "dishes"
  },
@@ -1034,7 +1034,7 @@
    "es": "Tablones de pino"
   },
   "category": "material",
-  "value": 2,
+  "value": 23,
   "art": "item_pine_planks"
  },
  {
@@ -1044,7 +1044,7 @@
    "es": "Cordel de ortiga"
   },
   "category": "material",
-  "value": 4,
+  "value": 37,
   "art": "item_nettle_twine"
  },
  {
@@ -1054,7 +1054,7 @@
    "es": "Ladrillo"
   },
   "category": "material",
-  "value": 5,
+  "value": 49,
   "art": "item_brick"
  },
  {
@@ -1064,7 +1064,7 @@
    "es": "Lingote de cobre"
   },
   "category": "material",
-  "value": 4,
+  "value": 42,
   "art": "item_copper_ingot"
  },
  {
@@ -1074,7 +1074,7 @@
    "es": "Tablones de roble"
   },
   "category": "material",
-  "value": 5,
+  "value": 51,
   "art": "item_oak_planks"
  },
  {
@@ -1084,7 +1084,7 @@
    "es": "Valla de jardín"
   },
   "category": "material",
-  "value": 18,
+  "value": 185,
   "art": "item_garden_fence"
  },
  {
@@ -1094,7 +1094,7 @@
    "es": "Lingote de hierro"
   },
   "category": "material",
-  "value": 9,
+  "value": 93,
   "art": "item_iron_ingot"
  },
  {
@@ -1104,7 +1104,7 @@
    "es": "Panel de vidrio"
   },
   "category": "material",
-  "value": 11,
+  "value": 105,
   "art": "item_pane_of_glass"
  },
  {
@@ -1114,7 +1114,7 @@
    "es": "Tela tejida"
   },
   "category": "material",
-  "value": 21,
+  "value": 128,
   "art": "item_woven_cloth"
  },
  {
@@ -1124,7 +1124,7 @@
    "es": "Lingote de plata"
   },
   "category": "material",
-  "value": 14,
+  "value": 137,
   "art": "item_silver_ingot"
  },
  {
@@ -1134,7 +1134,7 @@
    "es": "Vela de cera"
   },
   "category": "material",
-  "value": 31,
+  "value": 314,
   "art": "item_beeswax_candle"
  },
  {
@@ -1144,7 +1144,7 @@
    "es": "Farol de vidrio"
   },
   "category": "material",
-  "value": 73,
+  "value": 727,
   "art": "item_glass_lantern"
  },
  {

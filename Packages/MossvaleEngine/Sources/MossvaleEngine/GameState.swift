@@ -112,6 +112,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public var beds: [Bed] = []
     public var bedCounter: UInt64 = 0
     public var gardenHarvests: Int = 0
+    /// Beds bought with coins (free beds come from the start and from buildings).
+    public var bedsBought: Int = 0
     /// Kitchen stoves (empty until they open), the order board, the draws taken for orders, and totals so far.
     public var stoves: [Stove] = []
     public var orders: [Order] = []
@@ -133,6 +135,8 @@ public struct GameState: Codable, Equatable, Sendable {
         for s in content.skills { skillXP[s.id] = 0 }
         // Starter (wooden) tools are owned from the beginning.
         for i in content.items where i.tool?.tier == 0 { inventory[i.id] = 1 }
+        // A handful of the first crop to sow: crops only grow in the garden, and a crop is its own seed.
+        if let first = content.garden?.crops.first, let seed = content.activityByID[first.activity]?.primaryOutput { inventory[seed] = 3 }
     }
 
     // Tolerant decoding: fields added in later versions fall back to their defaults, so old saves always load.
@@ -140,7 +144,7 @@ public struct GameState: Codable, Equatable, Sendable {
         case version, contentVersion, farmerName, createdAt, lastSimulatedAt, timeDebt, seed, rngCounter, coins, skillXP,
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
-             gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests,
+             gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests, bedsBought,
              stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts
     }
     public init(from decoder: Decoder) throws {
@@ -185,6 +189,7 @@ public struct GameState: Codable, Equatable, Sendable {
         beds = try v(.beds, [])
         bedCounter = try v(.bedCounter, 0)
         gardenHarvests = try v(.gardenHarvests, 0)
+        bedsBought = try v(.bedsBought, 0)
         stoves = try v(.stoves, [])
         orders = try v(.orders, [])
         orderCounter = try v(.orderCounter, 0)

@@ -16,6 +16,9 @@ public enum Suggestion: Equatable, Sendable {
     case gatherForRequest(request: String, item: String, missing: Int, activity: String)
     case craftFor(request: String?, building: String?, item: String, missing: Int, activity: String)
     case train(skill: String, activity: String, nextUnlock: String?)
+    /// Plant this crop in the garden / cook this dish on a stove (they aren't the farmer's job).
+    case grow(item: String, missing: Int, activity: String)
+    case cook(item: String, missing: Int, activity: String)
     case pickActivity
 }
 
@@ -55,11 +58,11 @@ public extension Engine {
     /// What to do to gain XP in a skill right now (for crafting skills: a recipe you can afford,
     /// or else the gathering activity that feeds the cheapest recipe).
     func trainingActivity(_ skill: String, _ s: GameState) -> ActivityDef? {
-        let acts = (content.activitiesBySkill[skill] ?? []).filter { isUnlocked($0, s) }
+        let acts = (content.activitiesBySkill[skill] ?? []).filter { isUnlocked($0, s) && $0.isWorkerActivity }
         let ready = acts.filter { missingInput($0, s) == nil && content.itemByID[$0.primaryOutput]?.tool == nil }
         if let best = ready.max(by: { Double($0.xp) / actionDuration($0, s) < Double($1.xp) / actionDuration($1, s) }) { return best }
         for a in acts.sorted(by: { $0.level > $1.level }) {
-            if let m = missingInput(a, s), let p = bestProducer(of: m, s), p.kind == .gather, missingInput(p, s) == nil { return p }
+            if let m = missingInput(a, s), let p = bestProducer(of: m, s), p.kind == .gather, p.isWorkerActivity, missingInput(p, s) == nil { return p }
         }
         return nil
     }
@@ -81,9 +84,16 @@ public extension Engine {
                         if case .level(let sk, let lv)? = lockReason(a, s) { return (a, sk, lv) }
                         return nil
                     }.min { $0.2 < $1.2 }
-                    if let (a, sk, _) = locked, let t = trainingActivity(sk, s) {
-                        return .train(skill: sk, activity: t.id, nextUnlock: a.id)
+                    if let (a, sk, _) = locked {
+                        if let t = trainingActivity(sk, s) { return .train(skill: sk, activity: t.id, nextUnlock: a.id) }
+                        if let station = stationTraining(sk, s) { return station }
                     }
+                    continue
+                }
+                if p.station == "garden" { return .grow(item: need.item, missing: missing, activity: p.id) }
+                if p.station == "stove" {
+                    if canFillPot(p.id, s) { return .cook(item: need.item, missing: missing, activity: p.id) }
+                    if let inner = plan(for: p.inputs.map { ItemQty(item: $0.item, qty: $0.qty * missing) }, request: request, building: building) { return inner }
                     continue
                 }
                 if p.kind == .gather, let feed = missingInput(p, s), let refill = refillActivity(for: feed, s) {
@@ -106,12 +116,24 @@ public extension Engine {
 
         // Otherwise: train whatever is closest to its next unlock.
         let goals = content.skills.compactMap { nextUnlock($0.id, s) }
-            .filter { g in (content.activitiesBySkill[g.skill] ?? []).contains { $0.kind == .gather && isUnlocked($0, s) } }
+            .filter { g in (content.activitiesBySkill[g.skill] ?? []).contains { $0.kind == .gather && $0.isWorkerActivity && isUnlocked($0, s) } }
         if let g = goals.min(by: { $0.xpRemaining < $1.xpRemaining }),
-           let a = (content.activitiesBySkill[g.skill] ?? []).last(where: { $0.kind == .gather && isUnlocked($0, s) }) {
+           let a = (content.activitiesBySkill[g.skill] ?? []).last(where: { $0.kind == .gather && $0.isWorkerActivity && isUnlocked($0, s) }) {
             return .train(skill: g.skill, activity: a.id, nextUnlock: g.activity)
         }
         return .pickActivity
+    }
+
+    /// Levelling a skill whose work happens at a station: plant the best crop / cook the best affordable dish.
+    func stationTraining(_ skill: String, _ s: GameState) -> Suggestion? {
+        let acts = (content.activitiesBySkill[skill] ?? []).filter { isUnlocked($0, s) && !$0.isWorkerActivity }
+        if let crop = acts.last(where: { $0.station == "garden" && s.count($0.primaryOutput) > 0 }) {
+            return .grow(item: crop.primaryOutput, missing: 0, activity: crop.id)
+        }
+        if let dish = acts.last(where: { $0.station == "stove" && canFillPot($0.id, s) }) {
+            return .cook(item: dish.primaryOutput, missing: 0, activity: dish.id)
+        }
+        return nil
     }
 }
 

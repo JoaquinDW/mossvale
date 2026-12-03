@@ -43,14 +43,19 @@ final class BalanceSimulationTests: XCTestCase {
         for day in 0..<30 { for h in sessionHours { sessions.append(t0.addingTimeInterval(Double(day) * 86400 + (h - 8) * 3600)) } }
 
         let wall = Date()
-        for at in sessions {
+        for (n, at) in sessions.enumerated() {
             let start = s.lastSimulatedAt
             let r = engine.advance(&s, to: at)
             record(r, windowStart: start)
             lastActiveAt = at
-            // a session lasts ~2 minutes of real time, simulated in 30 s steps around player decisions
-            for step in 0..<4 {
-                recordInstant(player.act(&s, at: s.lastSimulatedAt, newSession: step == 0))
+            // a session lasts ~2 minutes of real time (the first, with the guide, ~10), simulated in 30 s steps
+            // around player decisions; the garden and stoves are tended at each step
+            let steps = n == 0 ? 20 : 4
+            let next = n + 1 < sessions.count ? sessions[n + 1] : at.addingTimeInterval(10 * 3600)
+            for step in 0..<steps {
+                let now = at.addingTimeInterval(Double(step) * 30)
+                let away = step == steps - 1 ? next.timeIntervalSince(now) : 30
+                recordInstant(player.act(&s, at: s.lastSimulatedAt, newSession: step == 0, away: away))
                 let st = s.lastSimulatedAt
                 let rr = engine.advance(&s, to: at.addingTimeInterval(Double(step + 1) * 30))
                 record(rr, windowStart: st)
@@ -171,8 +176,16 @@ struct SimPlayer {
     var giftsOpened = 0, giftCoins = 0, giftValue = 0, gearSalvaged = 0
     var content: GameContent { engine.content }
 
-    mutating func act(_ s: inout GameState, at now: Date, newSession: Bool = true) -> ProgressReport {
+    mutating func act(_ s: inout GameState, at now: Date, newSession: Bool = true, away: Double = 30) -> ProgressReport {
         var rep = ProgressReport(from: now, to: now)
+        // 00. The garden and stoves: harvest what's ripe, take out what's cooked.
+        for (i, b) in engine.beds(s).enumerated() where engine.phase(b, at: now).isRipe {
+            if let (_, x) = try? engine.harvest(bed: i, &s, at: now) { rep.merge(x) }
+        }
+        for (i, st) in engine.stoves(s).enumerated() where engine.phase(st, at: now).isDone {
+            if let (_, x) = try? engine.takeOut(stove: i, &s, at: now) { rep.merge(x) }
+        }
+        tendStations(&s, at: now, away: away)   // sow before anything is handed over
         // 0. Open the gifts villagers left at the door.
         for g in s.gifts {
             if let x = try? engine.openGift(g.id, &s, at: now) {
@@ -221,13 +234,40 @@ struct SimPlayer {
         let needed = neededItems(s)
         for (item, qty) in s.inventory where qty > 0 {
             guard let d = content.itemByID[item], d.category != .tool, !d.isRare else { continue }
-            let keep = max(200, (needed[item] ?? 0) * 2)
+            let crop = content.producers[item]?.contains { $0.station != nil } ?? false
+            let keep = max(crop ? 40 : 30, (needed[item] ?? 0) * 2)
             if qty > keep { engine.sell(item, qty: qty - keep, &s) }
         }
         // 4. Plan the slot. Every other check-in the player follows curiosity instead of the building.
         if newSession { sessionIndex += 1 }
         plan(&s, focusBuilding: sessionIndex % 2 == 1)
+        // 5. Plant and cook for what's needed; otherwise whatever fits until the next visit.
+        tendStations(&s, at: now, away: away)
         return rep
+    }
+
+    func tendStations(_ s: inout GameState, at now: Date, away: Double) {
+        let need = neededItems(s)
+        let crops = engine.gardenCrops().filter { engine.cropLock($0.activity.id, s) == nil }
+        for (i, b) in engine.beds(s).enumerated() where b.crop == nil {
+            let withSeed = crops.filter { s.count($0.activity.primaryOutput) > 0 || engine.isFreeSeed($0.activity.id, s) }
+            let wanted = withSeed.filter { (need[$0.activity.primaryOutput] ?? 0) > s.count($0.activity.primaryOutput) }
+            let fits = withSeed.filter { $0.crop.seconds <= max(30, away) }
+            guard let pick = wanted.min(by: { $0.crop.seconds < $1.crop.seconds })
+                    ?? fits.max(by: { Double($0.activity.xp * $0.crop.yield) < Double($1.activity.xp * $1.crop.yield) })
+                    ?? withSeed.first else { break }
+            try? engine.plant(pick.activity.id, bed: i, &s, at: now)
+        }
+        let dishes = engine.stoveDishes().filter { engine.lockReason($0.activity, s) == nil }
+        for (i, st) in engine.stoves(s).enumerated() where st.dish == nil {
+            let ready = dishes.filter { engine.canFillPot($0.activity.id, s) }
+            let wanted = ready.filter { (need[$0.activity.primaryOutput] ?? 0) > s.count($0.activity.primaryOutput) }
+            // Train with spare ingredients only: never cook what the next goal needs raw.
+            let spare = ready.filter { d in engine.potInputs(d.activity.id).allSatisfy { s.count($0.item) - (need[$0.item] ?? 0) >= $0.qty } }
+                .filter { $0.dish.seconds <= max(60, away) }
+            guard let pick = wanted.first ?? spare.max(by: { $0.activity.xp < $1.activity.xp }) else { break }
+            try? engine.startPot(pick.activity.id, stove: i, &s, at: now)
+        }
     }
 
     /// Items needed by the next building, active requests and the next tool tier.
@@ -269,7 +309,8 @@ struct SimPlayer {
             guard depth < 4, queue.count < Engine.maxQueue else { return }
             let missing = qty - copy.count(item)
             guard missing > 0 else { return }
-            guard let p = engine.bestProducer(of: item, copy) else {
+            guard let p = engine.bestProducer(of: item, copy), p.isWorkerActivity else {
+                if engine.bestProducer(of: item, copy) != nil { return }   // the garden or a stove makes it
                 if trainSkill == nil, let lock = (content.producers[item] ?? []).compactMap({ a -> String? in
                     if case .level(let sk, _)? = engine.lockReason(a, copy) { return sk }; return nil }).first {
                     trainSkill = lock
@@ -301,9 +342,9 @@ struct SimPlayer {
         func spare(_ a: ActivityDef) -> Int {
             a.inputs.map { max(0, copy.count($0.item) - (reserved[$0.item] ?? 0)) / $0.qty }.min() ?? 0
         }
-        for sk in ["cooking", "crafting"] where queue.count < Engine.maxQueue {
+        for sk in ["crafting"] where queue.count < Engine.maxQueue {
             let lv = engine.level(sk, copy)
-            let gatherAvg = ["farming", "fishing", "foraging", "woodcutting", "mining"].map { engine.level($0, copy) }.reduce(0, +) / 5
+            let gatherAvg = ["fishing", "foraging", "woodcutting", "mining"].map { engine.level($0, copy) }.reduce(0, +) / 4
             guard lv < gatherAvg else { continue }
             if let best = (content.activitiesBySkill[sk] ?? []).filter({ engine.isUnlocked($0, copy) && spare($0) > 0 && content.itemByID[$0.primaryOutput]?.tool == nil })
                 .max(by: { $0.xp < $1.xp }) {
@@ -325,11 +366,11 @@ struct SimPlayer {
         // Otherwise train the lowest gathering skill that has something to do.
         if gatherTarget == nil {
             let gathering = content.skills.map(\.id).filter { sk in
-                (content.activitiesBySkill[sk] ?? []).contains { $0.kind == .gather && engine.isUnlocked($0, s) && engine.missingInput($0, s) == nil }
+                (content.activitiesBySkill[sk] ?? []).contains { $0.kind == .gather && $0.isWorkerActivity && engine.isUnlocked($0, s) && engine.missingInput($0, s) == nil }
             }
             if let sk = gathering.min(by: { engine.level($0, s) < engine.level($1, s) }) {
                 // best XP/sec, preferring undiscovered items
-                let opts = (content.activitiesBySkill[sk] ?? []).filter { $0.kind == .gather && engine.isUnlocked($0, s) && engine.missingInput($0, s) == nil }
+                let opts = (content.activitiesBySkill[sk] ?? []).filter { $0.kind == .gather && $0.isWorkerActivity && engine.isUnlocked($0, s) && engine.missingInput($0, s) == nil }
                 gatherTarget = opts.first(where: { !s.discovered.contains($0.primaryOutput) })?.id
                     ?? opts.max(by: { Double($0.xp) / engine.actionDuration($0, s) < Double($1.xp) / engine.actionDuration($1, s) })?.id
             }

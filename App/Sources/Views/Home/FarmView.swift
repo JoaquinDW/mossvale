@@ -19,8 +19,9 @@ struct FarmView: View {
                     ScrollView {
                         VStack(spacing: 14) {
                             FarmHUD(state: s) { sheet = .profile }
-                            ValleyBoard(state: s)
                             GuideCard(step: step, state: s)
+                            if step == .watch || step == .deliver || step == .restore { GardenCard(state: s) }
+                            ValleyBoard(state: s)
                             ActivityPanel(slot: 0)
                         }
                         .padding(.horizontal, 12)

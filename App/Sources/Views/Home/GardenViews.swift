@@ -333,10 +333,11 @@ struct SeedPicker: View {
                         if let lock {
                             Label(store.lockText(lock), systemImage: "lock.fill").font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.amber)
                         } else {
-                            Text(L("garden.pick.yield", store.engine.baseYield(a.id, bedLevel: bed.level), store.engine.freshYield(a.id, bedLevel: bed.level)))
+                            Text(L("garden.pick.yield", store.engine.baseYield(a.id, bedLevel: bed.level, s), store.engine.freshYield(a.id, bedLevel: bed.level, s)))
                                 .font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.moss)
-                            Text(seeds > 0 ? L("garden.pick.seeds", seeds.formatted()) : L("garden.pick.noseed", store.skillName(a.skill)))
-                                .font(.caption).foregroundStyle(seeds > 0 ? Brand.Palette.inkSoft : Brand.Palette.terracotta)
+                            let free = store.engine.isFreeSeed(a.id, s)
+                            Text(seeds > 0 ? L("garden.pick.seeds", seeds.formatted()) : free ? L("garden.pick.free") : L("garden.pick.noseed", store.skillName(a.skill)))
+                                .font(.caption).foregroundStyle(seeds > 0 || free ? Brand.Palette.inkSoft : Brand.Palette.terracotta)
                         }
                     }
                     Spacer(minLength: 4)
@@ -346,7 +347,7 @@ struct SeedPicker: View {
                             dismiss()
                         }
                         .buttonStyle(SoftButtonStyle(color: Brand.Palette.moss))
-                        .disabled(seeds < 1)
+                        .disabled(seeds < 1 && !store.engine.isFreeSeed(a.id, s))
                     }
                 }
             }

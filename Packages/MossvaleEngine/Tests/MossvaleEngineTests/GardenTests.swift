@@ -21,18 +21,26 @@ final class GardenTests: XCTestCase {
             XCTAssertEqual(a.skill, "farming")
             XCTAssertGreaterThan(c.seconds, last)
             last = c.seconds
-            XCTAssertGreaterThanOrEqual(engine.baseYield(c.activity, bedLevel: 1), 2)
+            XCTAssertGreaterThanOrEqual(engine.baseYield(c.activity, bedLevel: 1, openGame()), 2)
+            XCTAssertEqual(a.station, "garden")
         }
         XCTAssertEqual(g.upgradeCosts.count, 4)
     }
 
-    func testClosedUntilGardenPlotsAreRestored() {
+    func testOpenFromTheStartAndBuildingsAddBeds() throws {
         var s = GameState(content: Self.content, farmerName: "Test", now: t0, seed: 1)
-        s.inventory["turnip"] = 5
-        XCTAssertTrue(engine.beds(s).isEmpty)
-        XCTAssertThrowsError(try engine.plant("grow_turnip", bed: 0, &s, at: t0)) { XCTAssertEqual($0 as? GardenError, .locked) }
+        let g = try XCTUnwrap(Self.content.garden)
+        XCTAssertEqual(engine.beds(s).count, g.startBeds)
+        XCTAssertNoThrow(try engine.plant("grow_turnip", bed: 0, &s, at: t0))
         s.buildings["garden_plots"] = BuildingProgress(restored: true)
-        XCTAssertEqual(engine.beds(s).count, Self.content.garden?.startBeds)
+        XCTAssertEqual(engine.beds(s).count, g.startBeds + (g.buildingBeds?["garden_plots"] ?? 0))
+        // A bed bought before a building adds free ones stays bought.
+        var t = GameState(content: Self.content, farmerName: "Test", now: t0, seed: 1)
+        t.coins = 10_000
+        try engine.buyBed(&t)
+        t.buildings["garden_plots"] = BuildingProgress(restored: true)
+        XCTAssertEqual(engine.beds(t).count, g.startBeds + (g.buildingBeds?["garden_plots"] ?? 0) + 1)
+        XCTAssertEqual(engine.nextBedPrice(t), g.bedPrices[1])
     }
 
     func testPlantUsesASeedAndRipensOnTime() throws {
@@ -45,13 +53,24 @@ final class GardenTests: XCTestCase {
         XCTAssertTrue(engine.phase(s.beds[0], at: t0.addingTimeInterval(30)).isFresh)
     }
 
+    func testTheFirstCropIsFreeWhenYouHaveNone() throws {
+        var s = openGame()
+        s.inventory["turnip"] = 0
+        XCTAssertTrue(engine.isFreeSeed("grow_turnip", s))
+        try engine.plant("grow_turnip", bed: 0, &s, at: t0)
+        XCTAssertEqual(s.count("turnip"), 0)
+        XCTAssertFalse(engine.isFreeSeed("grow_turnip", s), "one free bed at a time")
+        XCTAssertThrowsError(try engine.plant("grow_turnip", bed: 1, &s, at: t0)) { XCTAssertEqual($0 as? GardenError, .noSeed) }
+    }
+
     func testNeedsASeedAndTheLevel() {
         var s = openGame()
-        XCTAssertThrowsError(try engine.plant("grow_carrot", bed: 0, &s, at: t0))   // farming level 4 needed
+        XCTAssertThrowsError(try engine.plant("grow_carrot", bed: 0, &s, at: t0)) { XCTAssertEqual($0 as? GardenError, .locked) }   // farming 4
         s.skillXP["farming"] = Self.content.xpTable.xp(forLevel: 4)
-        XCTAssertThrowsError(try engine.plant("grow_carrot", bed: 0, &s, at: t0)) { XCTAssertEqual($0 as? GardenError, .noSeed) }
+        XCTAssertNoThrow(try engine.plant("grow_carrot", bed: 0, &s, at: t0), "the first carrot seed is free")
+        XCTAssertThrowsError(try engine.plant("grow_carrot", bed: 1, &s, at: t0)) { XCTAssertEqual($0 as? GardenError, .noSeed) }
         s.inventory["carrot"] = 1
-        XCTAssertNoThrow(try engine.plant("grow_carrot", bed: 0, &s, at: t0))
+        XCTAssertNoThrow(try engine.plant("grow_carrot", bed: 1, &s, at: t0))
     }
 
     func testWateringOnlyWhenThirstyAndSkipsAQuarter() throws {
@@ -76,7 +95,7 @@ final class GardenTests: XCTestCase {
         XCTAssertTrue(fresh.fresh)
         XCTAssertFalse(late.fresh)
         XCTAssertFalse(late.golden)
-        XCTAssertEqual(late.qty, engine.baseYield("grow_turnip", bedLevel: 1))
+        XCTAssertEqual(late.qty, engine.baseYield("grow_turnip", bedLevel: 1, openGame()))
         XCTAssertGreaterThan(fresh.qty, late.qty)
         XCTAssertGreaterThan(a.skillXP["farming"] ?? 0, 0)
         XCTAssertNil(a.beds[0].crop)
@@ -87,7 +106,8 @@ final class GardenTests: XCTestCase {
         var s = openGame()
         try engine.plant("grow_turnip", bed: 0, &s, at: t0)
         let (r, _) = try engine.harvest(bed: 0, &s, at: t0.addingTimeInterval(30 * 86400))
-        XCTAssertEqual(r.qty, engine.baseYield("grow_turnip", bedLevel: 1))
+        XCTAssertEqual(r.qty, engine.baseYield("grow_turnip", bedLevel: 1, openGame()))
+        XCTAssertEqual(s.actionCounts["grow_turnip"], r.qty, "harvests build mastery")
     }
 
     func testGoldenHarvestsAreDeterministicAndRoughlyAtTheirRate() throws {
@@ -121,24 +141,24 @@ final class GardenTests: XCTestCase {
         var s = openGame()
         let g = try XCTUnwrap(Self.content.garden)
         XCTAssertThrowsError(try engine.buyBed(&s)) { XCTAssertEqual($0 as? GardenError, .notEnoughCoins) }
-        s.coins = 100_000
+        s.coins = 1_000_000
         try engine.buyBed(&s)
-        XCTAssertEqual(s.beds.count, g.startBeds + 1)
-        XCTAssertEqual(s.coins, 100_000 - g.bedPrices[0])
+        XCTAssertEqual(s.beds.count, engine.freeBeds(s) + 1)
+        XCTAssertEqual(s.coins, 1_000_000 - g.bedPrices[0])
         for _ in 1..<g.bedPrices.count { try engine.buyBed(&s) }
         XCTAssertNil(engine.nextBedPrice(s))
         XCTAssertThrowsError(try engine.buyBed(&s)) { XCTAssertEqual($0 as? GardenError, .maxed) }
 
-        let base = engine.baseYield("grow_turnip", bedLevel: 1)
+        let base = engine.baseYield("grow_turnip", bedLevel: 1, s)
         for _ in g.upgradeCosts { try engine.upgradeBed(0, &s) }
         XCTAssertEqual(s.beds[0].level, 5)
         XCTAssertThrowsError(try engine.upgradeBed(0, &s)) { XCTAssertEqual($0 as? GardenError, .maxed) }
-        XCTAssertGreaterThan(engine.baseYield("grow_turnip", bedLevel: 5), base)
+        XCTAssertGreaterThan(engine.baseYield("grow_turnip", bedLevel: 5, s), base)
     }
 
     func testLongerCropsGiveMoreButLessPerMinute() {
-        let short = engine.baseYield("grow_turnip", bedLevel: 1)
-        let long = engine.baseYield("grow_honeyberry", bedLevel: 1)
+        let short = engine.baseYield("grow_turnip", bedLevel: 1, openGame())
+        let long = engine.baseYield("grow_honeyberry", bedLevel: 1, openGame())
         XCTAssertGreaterThan(long, short)
         XCTAssertLessThan(Double(long) / 43200, Double(short) / 30)
     }
@@ -149,6 +169,6 @@ final class GardenTests: XCTestCase {
         json.removeValue(forKey: "beds"); json.removeValue(forKey: "bedCounter"); json.removeValue(forKey: "gardenHarvests")
         let back = try JSONDecoder().decode(GameState.self, from: JSONSerialization.data(withJSONObject: json))
         XCTAssertTrue(back.beds.isEmpty)
-        XCTAssertEqual(engine.beds(back).count, Self.content.garden?.startBeds)
+        XCTAssertEqual(engine.beds(back).count, engine.freeBeds(back))
     }
 }

@@ -8,8 +8,8 @@
    "es": "Cultivar nabo"
   },
   "level": 1,
-  "duration": 3.55,
-  "xp": 10,
+  "duration": 11.2,
+  "xp": 5,
   "inputs": [],
   "outputs": [
    {
@@ -23,7 +23,8 @@
    }
   ],
   "kind": "gather",
-  "art": "activity_grow_turnip"
+  "art": "activity_grow_turnip",
+  "station": "garden"
  },
  {
   "id": "grow_carrot",
@@ -34,8 +35,8 @@
    "es": "Cultivar zanahoria"
   },
   "level": 4,
-  "duration": 3.7,
-  "xp": 14,
+  "duration": 22.5,
+  "xp": 9,
   "inputs": [],
   "outputs": [
    {
@@ -49,7 +50,8 @@
    }
   ],
   "kind": "gather",
-  "art": "activity_grow_carrot"
+  "art": "activity_grow_carrot",
+  "station": "garden"
  },
  {
   "id": "grow_potato",
@@ -60,8 +62,8 @@
    "es": "Cultivar patata"
   },
   "level": 8,
-  "duration": 3.9,
-  "xp": 20,
+  "duration": 30.0,
+  "xp": 17,
   "inputs": [],
   "outputs": [
    {
@@ -75,7 +77,8 @@
    }
   ],
   "kind": "gather",
-  "art": "activity_grow_potato"
+  "art": "activity_grow_potato",
+  "station": "garden"
  },
  {
   "id": "grow_wheat",
@@ -86,8 +89,8 @@
    "es": "Cultivar trigo"
   },
   "level": 12,
-  "duration": 4.1,
-  "xp": 26,
+  "duration": 75.0,
+  "xp": 52,
   "inputs": [],
   "outputs": [
    {
@@ -101,7 +104,8 @@
    }
   ],
   "kind": "gather",
-  "art": "activity_grow_wheat"
+  "art": "activity_grow_wheat",
+  "station": "garden"
  },
  {
   "id": "grow_cabbage",
@@ -112,8 +116,8 @@
    "es": "Cultivar col"
   },
   "level": 16,
-  "duration": 4.3,
-  "xp": 32,
+  "duration": 112.5,
+  "xp": 94,
   "inputs": [],
   "outputs": [
    {
@@ -128,6 +132,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_cabbage",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -141,8 +146,8 @@
    "es": "Cultivar cebolla"
   },
   "level": 20,
-  "duration": 4.5,
-  "xp": 39,
+  "duration": 168.8,
+  "xp": 164,
   "inputs": [],
   "outputs": [
    {
@@ -157,6 +162,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_onion",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -170,8 +176,8 @@
    "es": "Cultivar fresa"
   },
   "level": 25,
-  "duration": 4.75,
-  "xp": 49,
+  "duration": 270.0,
+  "xp": 309,
   "inputs": [],
   "outputs": [
    {
@@ -186,6 +192,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_strawberry",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -199,8 +206,8 @@
    "es": "Cultivar tomate"
   },
   "level": 30,
-  "duration": 5.0,
-  "xp": 59,
+  "duration": 405.0,
+  "xp": 534,
   "inputs": [],
   "outputs": [
    {
@@ -215,6 +222,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_tomato",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -228,8 +236,8 @@
    "es": "Cultivar calabaza"
   },
   "level": 35,
-  "duration": 5.25,
-  "xp": 71,
+  "duration": 450.0,
+  "xp": 672,
   "inputs": [],
   "outputs": [
    {
@@ -244,6 +252,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_pumpkin",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -257,8 +266,8 @@
    "es": "Cultivar maíz dulce"
   },
   "level": 40,
-  "duration": 5.5,
-  "xp": 82,
+  "duration": 771.4,
+  "xp": 1286,
   "inputs": [],
   "outputs": [
    {
@@ -273,6 +282,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_sweetcorn",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -286,8 +296,8 @@
    "es": "Cultivar ajo"
   },
   "level": 45,
-  "duration": 5.75,
-  "xp": 95,
+  "duration": 1012.5,
+  "xp": 1863,
   "inputs": [],
   "outputs": [
    {
@@ -302,6 +312,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_garlic",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -315,8 +326,8 @@
    "es": "Cultivar lavanda"
   },
   "level": 50,
-  "duration": 6.0,
-  "xp": 109,
+  "duration": 1200.0,
+  "xp": 2417,
   "inputs": [],
   "outputs": [
    {
@@ -331,6 +342,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_lavender",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -344,8 +356,8 @@
    "es": "Cultivar girasol"
   },
   "level": 55,
-  "duration": 6.25,
-  "xp": 123,
+  "duration": 1620.0,
+  "xp": 3544,
   "inputs": [],
   "outputs": [
    {
@@ -360,6 +372,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_sunflower",
+  "station": "garden",
   "requires": {
    "building": "garden_plots"
   }
@@ -373,8 +386,8 @@
    "es": "Cultivar melón lunar"
   },
   "level": 63,
-  "duration": 6.65,
-  "xp": 148,
+  "duration": 1963.6,
+  "xp": 4841,
   "inputs": [],
   "outputs": [
    {
@@ -389,6 +402,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_moonmelon",
+  "station": "garden",
   "requires": {
    "building": "greenhouse"
   }
@@ -402,8 +416,8 @@
    "es": "Cultivar bayamiel"
   },
   "level": 72,
-  "duration": 7.1,
-  "xp": 178,
+  "duration": 2700.0,
+  "xp": 7500,
   "inputs": [],
   "outputs": [
    {
@@ -418,6 +432,7 @@
   ],
   "kind": "gather",
   "art": "activity_grow_honeyberry",
+  "station": "garden",
   "requires": {
    "building": "greenhouse"
   }
@@ -431,8 +446,8 @@
    "es": "Pescar pececillo"
   },
   "level": 1,
-  "duration": 3.05,
-  "xp": 9,
+  "duration": 30.5,
+  "xp": 86,
   "inputs": [],
   "outputs": [
    {
@@ -442,12 +457,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -467,8 +482,8 @@
    "es": "Pescar perca"
   },
   "level": 5,
-  "duration": 3.25,
-  "xp": 13,
+  "duration": 32.5,
+  "xp": 132,
   "inputs": [],
   "outputs": [
    {
@@ -478,12 +493,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -503,8 +518,8 @@
    "es": "Pescar trucha de arroyo"
   },
   "level": 10,
-  "duration": 3.5,
-  "xp": 20,
+  "duration": 35.0,
+  "xp": 197,
   "inputs": [],
   "outputs": [
    {
@@ -514,12 +529,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -539,8 +554,8 @@
    "es": "Pescar cacho"
   },
   "level": 15,
-  "duration": 3.75,
-  "xp": 27,
+  "duration": 37.5,
+  "xp": 270,
   "inputs": [],
   "outputs": [
    {
@@ -550,12 +565,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -575,8 +590,8 @@
    "es": "Pescar carpa espejo"
   },
   "level": 20,
-  "duration": 4.0,
-  "xp": 35,
+  "duration": 40.0,
+  "xp": 350,
   "inputs": [],
   "outputs": [
    {
@@ -586,12 +601,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -611,8 +626,8 @@
    "es": "Pescar anguila de río"
   },
   "level": 26,
-  "duration": 4.3,
-  "xp": 46,
+  "duration": 43.0,
+  "xp": 457,
   "inputs": [],
   "outputs": [
    {
@@ -622,12 +637,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -647,8 +662,8 @@
    "es": "Pescar lucio"
   },
   "level": 32,
-  "duration": 4.6,
-  "xp": 57,
+  "duration": 46.0,
+  "xp": 575,
   "inputs": [],
   "outputs": [
    {
@@ -658,12 +673,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -683,8 +698,8 @@
    "es": "Pescar siluro bigotudo"
   },
   "level": 38,
-  "duration": 4.9,
-  "xp": 70,
+  "duration": 49.0,
+  "xp": 704,
   "inputs": [],
   "outputs": [
    {
@@ -694,12 +709,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -719,8 +734,8 @@
    "es": "Pescar salmón"
   },
   "level": 44,
-  "duration": 5.2,
-  "xp": 84,
+  "duration": 52.0,
+  "xp": 845,
   "inputs": [],
   "outputs": [
    {
@@ -730,12 +745,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -755,8 +770,8 @@
    "es": "Pescar pez sol"
   },
   "level": 50,
-  "duration": 5.5,
-  "xp": 100,
+  "duration": 55.0,
+  "xp": 997,
   "inputs": [],
   "outputs": [
    {
@@ -766,12 +781,12 @@
    {
     "item": "creek_pebble",
     "qty": 1,
-    "chance": 0.12
+    "chance": 0.25
    },
    {
     "item": "driftwood",
     "qty": 1,
-    "chance": 0.1
+    "chance": 0.2
    },
    {
     "item": "river_pearl",
@@ -791,8 +806,8 @@
    "es": "Pescar lubina de lago"
   },
   "level": 56,
-  "duration": 5.8,
-  "xp": 116,
+  "duration": 58.0,
+  "xp": 1160,
   "inputs": [],
   "outputs": [
    {
@@ -820,8 +835,8 @@
    "es": "Pescar aleta de cristal"
   },
   "level": 64,
-  "duration": 6.2,
-  "xp": 140,
+  "duration": 62.0,
+  "xp": 1395,
   "inputs": [],
   "outputs": [
    {
@@ -849,8 +864,8 @@
    "es": "Pescar pez linterna"
   },
   "level": 72,
-  "duration": 6.6,
-  "xp": 165,
+  "duration": 66.0,
+  "xp": 1650,
   "inputs": [],
   "outputs": [
    {
@@ -878,8 +893,8 @@
    "es": "Recoger menta silvestre"
   },
   "level": 1,
-  "duration": 3.05,
-  "xp": 9,
+  "duration": 30.5,
+  "xp": 86,
   "inputs": [],
   "outputs": [
    {
@@ -909,8 +924,8 @@
    "es": "Recoger moras"
   },
   "level": 5,
-  "duration": 3.25,
-  "xp": 13,
+  "duration": 32.5,
+  "xp": 132,
   "inputs": [],
   "outputs": [
    {
@@ -940,8 +955,8 @@
    "es": "Recoger ortiga"
   },
   "level": 9,
-  "duration": 3.45,
-  "xp": 18,
+  "duration": 34.5,
+  "xp": 183,
   "inputs": [],
   "outputs": [
    {
@@ -971,8 +986,8 @@
    "es": "Recoger avellanas"
   },
   "level": 14,
-  "duration": 3.7,
-  "xp": 25,
+  "duration": 37.0,
+  "xp": 254,
   "inputs": [],
   "outputs": [
    {
@@ -1002,8 +1017,8 @@
    "es": "Recoger rebozuelos"
   },
   "level": 19,
-  "duration": 3.95,
-  "xp": 33,
+  "duration": 39.5,
+  "xp": 333,
   "inputs": [],
   "outputs": [
    {
@@ -1033,8 +1048,8 @@
    "es": "Recoger flor de saúco"
   },
   "level": 24,
-  "duration": 4.2,
-  "xp": 42,
+  "duration": 42.0,
+  "xp": 420,
   "inputs": [],
   "outputs": [
    {
@@ -1064,8 +1079,8 @@
    "es": "Recoger ajo de oso"
   },
   "level": 29,
-  "duration": 4.45,
-  "xp": 51,
+  "duration": 44.5,
+  "xp": 515,
   "inputs": [],
   "outputs": [
    {
@@ -1095,8 +1110,8 @@
    "es": "Recoger acedera"
   },
   "level": 34,
-  "duration": 4.7,
-  "xp": 62,
+  "duration": 47.0,
+  "xp": 617,
   "inputs": [],
   "outputs": [
    {
@@ -1126,8 +1141,8 @@
    "es": "Recoger piñas"
   },
   "level": 39,
-  "duration": 4.95,
-  "xp": 73,
+  "duration": 49.5,
+  "xp": 727,
   "inputs": [],
   "outputs": [
    {
@@ -1157,8 +1172,8 @@
    "es": "Recoger trufa del bosque"
   },
   "level": 46,
-  "duration": 5.3,
-  "xp": 89,
+  "duration": 53.0,
+  "xp": 894,
   "inputs": [],
   "outputs": [
    {
@@ -1188,8 +1203,8 @@
    "es": "Recoger musgo de rocío"
   },
   "level": 54,
-  "duration": 5.7,
-  "xp": 110,
+  "duration": 57.0,
+  "xp": 1104,
   "inputs": [],
   "outputs": [
    {
@@ -1219,8 +1234,8 @@
    "es": "Recoger pétalo estelar"
   },
   "level": 62,
-  "duration": 6.1,
-  "xp": 133,
+  "duration": 61.0,
+  "xp": 1334,
   "inputs": [],
   "outputs": [
    {
@@ -1250,8 +1265,8 @@
    "es": "Talar pino"
   },
   "level": 1,
-  "duration": 3.55,
-  "xp": 10,
+  "duration": 35.5,
+  "xp": 100,
   "inputs": [],
   "outputs": [
    {
@@ -1276,8 +1291,8 @@
    "es": "Talar abedul"
   },
   "level": 8,
-  "duration": 3.9,
-  "xp": 20,
+  "duration": 39.0,
+  "xp": 195,
   "inputs": [],
   "outputs": [
    {
@@ -1302,8 +1317,8 @@
    "es": "Talar roble"
   },
   "level": 16,
-  "duration": 4.3,
-  "xp": 32,
+  "duration": 43.0,
+  "xp": 322,
   "inputs": [],
   "outputs": [
    {
@@ -1328,8 +1343,8 @@
    "es": "Talar sauce"
   },
   "level": 25,
-  "duration": 4.75,
-  "xp": 49,
+  "duration": 47.5,
+  "xp": 490,
   "inputs": [],
   "outputs": [
    {
@@ -1354,8 +1369,8 @@
    "es": "Talar arce"
   },
   "level": 35,
-  "duration": 5.25,
-  "xp": 71,
+  "duration": 52.5,
+  "xp": 705,
   "inputs": [],
   "outputs": [
    {
@@ -1380,8 +1395,8 @@
    "es": "Talar cedro"
   },
   "level": 45,
-  "duration": 5.75,
-  "xp": 95,
+  "duration": 57.5,
+  "xp": 952,
   "inputs": [],
   "outputs": [
    {
@@ -1406,8 +1421,8 @@
    "es": "Talar platacorteza"
   },
   "level": 58,
-  "duration": 6.4,
-  "xp": 132,
+  "duration": 64.0,
+  "xp": 1320,
   "inputs": [],
   "outputs": [
    {
@@ -1432,8 +1447,8 @@
    "es": "Extraer piedra de campo"
   },
   "level": 1,
-  "duration": 3.55,
-  "xp": 10,
+  "duration": 35.5,
+  "xp": 100,
   "inputs": [],
   "outputs": [
    {
@@ -1458,8 +1473,8 @@
    "es": "Extraer arcilla"
   },
   "level": 5,
-  "duration": 3.75,
-  "xp": 15,
+  "duration": 37.5,
+  "xp": 152,
   "inputs": [],
   "outputs": [
    {
@@ -1484,8 +1499,8 @@
    "es": "Extraer mineral de cobre"
   },
   "level": 10,
-  "duration": 4.0,
-  "xp": 22,
+  "duration": 40.0,
+  "xp": 225,
   "inputs": [],
   "outputs": [
    {
@@ -1510,8 +1525,8 @@
    "es": "Extraer carbón"
   },
   "level": 16,
-  "duration": 4.3,
-  "xp": 32,
+  "duration": 43.0,
+  "xp": 322,
   "inputs": [],
   "outputs": [
    {
@@ -1536,8 +1551,8 @@
    "es": "Extraer mineral de hierro"
   },
   "level": 24,
-  "duration": 4.7,
-  "xp": 47,
+  "duration": 47.0,
+  "xp": 470,
   "inputs": [],
   "outputs": [
    {
@@ -1562,8 +1577,8 @@
    "es": "Extraer cuarzo"
   },
   "level": 32,
-  "duration": 5.1,
-  "xp": 64,
+  "duration": 51.0,
+  "xp": 638,
   "inputs": [],
   "outputs": [
    {
@@ -1593,8 +1608,8 @@
    "es": "Extraer mineral de plata"
   },
   "level": 40,
-  "duration": 5.5,
-  "xp": 82,
+  "duration": 55.0,
+  "xp": 825,
   "inputs": [],
   "outputs": [
    {
@@ -1624,8 +1639,8 @@
    "es": "Extraer amatista"
   },
   "level": 50,
-  "duration": 6.0,
-  "xp": 109,
+  "duration": 60.0,
+  "xp": 1088,
   "inputs": [],
   "outputs": [
    {
@@ -1655,8 +1670,8 @@
    "es": "Extraer piedra lunar"
   },
   "level": 60,
-  "duration": 6.5,
-  "xp": 138,
+  "duration": 65.0,
+  "xp": 1381,
   "inputs": [],
   "outputs": [
    {
@@ -1686,8 +1701,8 @@
    "es": "Cuidar las gallinas"
   },
   "level": 1,
-  "duration": 4.05,
-  "xp": 11,
+  "duration": 40.5,
+  "xp": 114,
   "inputs": [],
   "outputs": [
    {
@@ -1717,14 +1732,9 @@
    "es": "Esquilar las ovejas"
   },
   "level": 8,
-  "duration": 4.4,
-  "xp": 25,
-  "inputs": [
-   {
-    "item": "turnip",
-    "qty": 1
-   }
-  ],
+  "duration": 44.0,
+  "xp": 253,
+  "inputs": [],
   "outputs": [
    {
     "item": "wool",
@@ -1748,14 +1758,9 @@
    "es": "Ordeñar a Trébol"
   },
   "level": 15,
-  "duration": 4.75,
-  "xp": 39,
-  "inputs": [
-   {
-    "item": "cabbage",
-    "qty": 1
-   }
-  ],
+  "duration": 47.5,
+  "xp": 393,
+  "inputs": [],
   "outputs": [
    {
     "item": "milk",
@@ -1779,14 +1784,9 @@
    "es": "Cuidar las cabras"
   },
   "level": 24,
-  "duration": 5.2,
-  "xp": 60,
-  "inputs": [
-   {
-    "item": "carrot",
-    "qty": 2
-   }
-  ],
+  "duration": 52.0,
+  "xp": 598,
+  "inputs": [],
   "outputs": [
    {
     "item": "goat_milk",
@@ -1810,8 +1810,8 @@
    "es": "Cuidar las abejas"
   },
   "level": 32,
-  "duration": 5.6,
-  "xp": 70,
+  "duration": 56.0,
+  "xp": 700,
   "inputs": [],
   "outputs": [
    {
@@ -1844,14 +1844,9 @@
    "es": "Cepillar los conejos de angora"
   },
   "level": 42,
-  "duration": 6.1,
-  "xp": 110,
-  "inputs": [
-   {
-    "item": "carrot",
-    "qty": 2
-   }
-  ],
+  "duration": 61.0,
+  "xp": 1096,
+  "inputs": [],
   "outputs": [
    {
     "item": "angora",
@@ -1875,14 +1870,9 @@
    "es": "Guiar a los patos"
   },
   "level": 52,
-  "duration": 6.6,
-  "xp": 142,
-  "inputs": [
-   {
-    "item": "wheat",
-    "qty": 2
-   }
-  ],
+  "duration": 66.0,
+  "xp": 1423,
+  "inputs": [],
   "outputs": [
    {
     "item": "duck_egg",
@@ -1906,8 +1896,8 @@
    "es": "Cocinar sopa de nabo"
   },
   "level": 1,
-  "duration": 3.03,
-  "xp": 12,
+  "duration": 11.2,
+  "xp": 49,
   "inputs": [
    {
     "item": "turnip",
@@ -1921,7 +1911,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_turnip_soup"
+  "art": "activity_cook_turnip_soup",
+  "station": "stove"
  },
  {
   "id": "cook_grilled_minnow",
@@ -1932,8 +1923,8 @@
    "es": "Cocinar pececillos a la plancha"
   },
   "level": 3,
-  "duration": 3.09,
-  "xp": 15,
+  "duration": 16.9,
+  "xp": 90,
   "inputs": [
    {
     "item": "minnow",
@@ -1947,7 +1938,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_grilled_minnow"
+  "art": "activity_cook_grilled_minnow",
+  "station": "stove"
  },
  {
   "id": "cook_mint_tea",
@@ -1958,8 +1950,8 @@
    "es": "Cocinar té de menta"
   },
   "level": 6,
-  "duration": 3.18,
-  "xp": 20,
+  "duration": 18.0,
+  "xp": 122,
   "inputs": [
    {
     "item": "wild_mint",
@@ -1973,7 +1965,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_mint_tea"
+  "art": "activity_cook_mint_tea",
+  "station": "stove"
  },
  {
   "id": "cook_baked_potato",
@@ -1984,8 +1977,8 @@
    "es": "Cocinar patata asada"
   },
   "level": 9,
-  "duration": 3.27,
-  "xp": 25,
+  "duration": 27.0,
+  "xp": 222,
   "inputs": [
    {
     "item": "potato",
@@ -1999,7 +1992,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_baked_potato"
+  "art": "activity_cook_baked_potato",
+  "station": "stove"
  },
  {
   "id": "cook_grilled_trout",
@@ -2010,8 +2004,8 @@
    "es": "Cocinar trucha a la brasa"
   },
   "level": 12,
-  "duration": 3.36,
-  "xp": 30,
+  "duration": 36.0,
+  "xp": 348,
   "inputs": [
    {
     "item": "trout",
@@ -2025,7 +2019,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_grilled_trout"
+  "art": "activity_cook_grilled_trout",
+  "station": "stove"
  },
  {
   "id": "cook_bramble_jam",
@@ -2036,8 +2031,8 @@
    "es": "Cocinar mermelada de moras"
   },
   "level": 15,
-  "duration": 3.45,
-  "xp": 36,
+  "duration": 37.5,
+  "xp": 417,
   "inputs": [
    {
     "item": "blackberries",
@@ -2051,7 +2046,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_bramble_jam"
+  "art": "activity_cook_bramble_jam",
+  "station": "stove"
  },
  {
   "id": "cook_flour",
@@ -2062,8 +2058,8 @@
    "es": "Moler harina"
   },
   "level": 17,
-  "duration": 3.51,
-  "xp": 40,
+  "duration": 39.4,
+  "xp": 476,
   "inputs": [
    {
     "item": "wheat",
@@ -2078,6 +2074,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_flour",
+  "station": "stove",
   "requires": {
    "building": "mill"
   }
@@ -2091,8 +2088,8 @@
    "es": "Cocinar pan de campo"
   },
   "level": 19,
-  "duration": 3.57,
-  "xp": 44,
+  "duration": 75.0,
+  "xp": 979,
   "inputs": [
    {
     "item": "flour",
@@ -2107,6 +2104,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_country_bread",
+  "station": "stove",
   "requires": {
    "building": "bakery"
   }
@@ -2120,8 +2118,8 @@
    "es": "Cocinar tortilla de hierbas"
   },
   "level": 22,
-  "duration": 3.66,
-  "xp": 55,
+  "duration": 75.0,
+  "xp": 1200,
   "inputs": [
    {
     "item": "egg",
@@ -2139,7 +2137,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_omelette"
+  "art": "activity_cook_omelette",
+  "station": "stove"
  },
  {
   "id": "cook_mushroom_stew",
@@ -2150,8 +2149,8 @@
    "es": "Cocinar guiso de setas"
   },
   "level": 26,
-  "duration": 3.78,
-  "xp": 64,
+  "duration": 112.5,
+  "xp": 2040,
   "inputs": [
    {
     "item": "chanterelles",
@@ -2169,7 +2168,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_mushroom_stew"
+  "art": "activity_cook_mushroom_stew",
+  "station": "stove"
  },
  {
   "id": "cook_fish_pie",
@@ -2180,8 +2180,8 @@
    "es": "Cocinar pastel de pescado"
   },
   "level": 30,
-  "duration": 3.9,
-  "xp": 81,
+  "duration": 150.0,
+  "xp": 3325,
   "inputs": [
    {
     "item": "carp",
@@ -2204,6 +2204,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_fish_pie",
+  "station": "stove",
   "requires": {
    "building": "bakery"
   }
@@ -2217,8 +2218,8 @@
    "es": "Cocinar bizcocho de zanahoria"
   },
   "level": 34,
-  "duration": 4.02,
-  "xp": 92,
+  "duration": 187.5,
+  "xp": 4594,
   "inputs": [
    {
     "item": "carrot",
@@ -2241,6 +2242,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_carrot_cake",
+  "station": "stove",
   "requires": {
    "building": "bakery"
   }
@@ -2254,8 +2256,8 @@
    "es": "Cocinar anguila ahumada"
   },
   "level": 38,
-  "duration": 4.14,
-  "xp": 95,
+  "duration": 225.0,
+  "xp": 5520,
   "inputs": [
    {
     "item": "eel",
@@ -2274,6 +2276,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_smoked_eel",
+  "station": "stove",
   "requires": {
    "building": "smokehouse"
   }
@@ -2287,8 +2290,8 @@
    "es": "Cocinar pastel de miel"
   },
   "level": 44,
-  "duration": 4.32,
-  "xp": 123,
+  "duration": 300.0,
+  "xp": 9100,
   "inputs": [
    {
     "item": "honey",
@@ -2311,6 +2314,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_honey_cake",
+  "station": "stove",
   "requires": {
    "building": "bakery",
    "friendship": {
@@ -2328,8 +2332,8 @@
    "es": "Cocinar cena de salmón"
   },
   "level": 50,
-  "duration": 4.5,
-  "xp": 143,
+  "duration": 337.5,
+  "xp": 11419,
   "inputs": [
    {
     "item": "salmon",
@@ -2352,6 +2356,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_salmon_supper",
+  "station": "stove",
   "requires": {
    "friendship": {
     "villager": "marisol",
@@ -2368,8 +2373,8 @@
    "es": "Cocinar tarta de calabaza"
   },
   "level": 56,
-  "duration": 4.68,
-  "xp": 164,
+  "duration": 337.5,
+  "xp": 12600,
   "inputs": [
    {
     "item": "pumpkin",
@@ -2392,6 +2397,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_pumpkin_pie",
+  "station": "stove",
   "requires": {
    "building": "bakery"
   }
@@ -2405,8 +2411,8 @@
    "es": "Cocinar rueda de queso"
   },
   "level": 62,
-  "duration": 4.86,
-  "xp": 154,
+  "duration": 506.2,
+  "xp": 17128,
   "inputs": [
    {
     "item": "milk",
@@ -2421,6 +2427,7 @@
   ],
   "kind": "craft",
   "art": "activity_cook_cheese_wheel",
+  "station": "stove",
   "requires": {
    "friendship": {
     "villager": "hollis",
@@ -2437,8 +2444,8 @@
    "es": "Cocinar banquete de fiesta"
   },
   "level": 70,
-  "duration": 5.1,
-  "xp": 236,
+  "duration": 1800.0,
+  "xp": 88920,
   "inputs": [
    {
     "item": "pumpkin_pie",
@@ -2464,7 +2471,8 @@
    }
   ],
   "kind": "craft",
-  "art": "activity_cook_festival_feast"
+  "art": "activity_cook_festival_feast",
+  "station": "stove"
  },
  {
   "id": "craft_pine_planks",
@@ -2475,8 +2483,8 @@
    "es": "Fabricar tablones de pino"
   },
   "level": 1,
-  "duration": 3.03,
-  "xp": 12,
+  "duration": 30.3,
+  "xp": 124,
   "inputs": [
    {
     "item": "pine_log",
@@ -2501,8 +2509,8 @@
    "es": "Fabricar cordel de ortiga"
   },
   "level": 4,
-  "duration": 3.12,
-  "xp": 17,
+  "duration": 31.2,
+  "xp": 170,
   "inputs": [
    {
     "item": "nettle",
@@ -2527,8 +2535,8 @@
    "es": "Fabricar ladrillo"
   },
   "level": 8,
-  "duration": 3.24,
-  "xp": 23,
+  "duration": 32.4,
+  "xp": 235,
   "inputs": [
    {
     "item": "clay",
@@ -2553,8 +2561,8 @@
    "es": "Fabricar lingote de cobre"
   },
   "level": 10,
-  "duration": 3.3,
-  "xp": 27,
+  "duration": 33.0,
+  "xp": 269,
   "inputs": [
    {
     "item": "copper_ore",
@@ -2579,8 +2587,8 @@
    "es": "Fabricar tablones de roble"
   },
   "level": 16,
-  "duration": 3.48,
-  "xp": 38,
+  "duration": 34.8,
+  "xp": 378,
   "inputs": [
    {
     "item": "oak_log",
@@ -2605,8 +2613,8 @@
    "es": "Fabricar valla de jardín"
   },
   "level": 18,
-  "duration": 3.54,
-  "xp": 46,
+  "duration": 35.4,
+  "xp": 460,
   "inputs": [
    {
     "item": "pine_planks",
@@ -2635,8 +2643,8 @@
    "es": "Fabricar lingote de hierro"
   },
   "level": 24,
-  "duration": 3.72,
-  "xp": 60,
+  "duration": 37.2,
+  "xp": 595,
   "inputs": [
    {
     "item": "iron_ore",
@@ -2665,8 +2673,8 @@
    "es": "Fabricar panel de vidrio"
   },
   "level": 30,
-  "duration": 3.9,
-  "xp": 74,
+  "duration": 39.0,
+  "xp": 741,
   "inputs": [
    {
     "item": "quartz",
@@ -2695,8 +2703,8 @@
    "es": "Fabricar tela tejida"
   },
   "level": 34,
-  "duration": 4.02,
-  "xp": 77,
+  "duration": 40.2,
+  "xp": 765,
   "inputs": [
    {
     "item": "wool",
@@ -2721,8 +2729,8 @@
    "es": "Fabricar lingote de plata"
   },
   "level": 40,
-  "duration": 4.2,
-  "xp": 101,
+  "duration": 42.0,
+  "xp": 1008,
   "inputs": [
    {
     "item": "silver_ore",
@@ -2751,8 +2759,8 @@
    "es": "Fabricar vela de cera"
   },
   "level": 44,
-  "duration": 4.32,
-  "xp": 112,
+  "duration": 43.2,
+  "xp": 1123,
   "inputs": [
    {
     "item": "beeswax",
@@ -2781,8 +2789,8 @@
    "es": "Fabricar farol de vidrio"
   },
   "level": 52,
-  "duration": 4.56,
-  "xp": 150,
+  "duration": 45.6,
+  "xp": 1496,
   "inputs": [
    {
     "item": "pane_of_glass",
@@ -2815,8 +2823,8 @@
    "es": "Fabricar azada de cobre"
   },
   "level": 10,
-  "duration": 6.0,
-  "xp": 270,
+  "duration": 60.0,
+  "xp": 2700,
   "inputs": [
    {
     "item": "copper_ingot",
@@ -2848,8 +2856,8 @@
    "es": "Fabricar azada de hierro"
   },
   "level": 28,
-  "duration": 6.0,
-  "xp": 540,
+  "duration": 60.0,
+  "xp": 5400,
   "inputs": [
    {
     "item": "iron_ingot",
@@ -2881,8 +2889,8 @@
    "es": "Fabricar azada de plata"
   },
   "level": 46,
-  "duration": 6.0,
-  "xp": 810,
+  "duration": 60.0,
+  "xp": 8100,
   "inputs": [
    {
     "item": "silver_ingot",
@@ -2914,8 +2922,8 @@
    "es": "Fabricar caña de cobre"
   },
   "level": 11,
-  "duration": 6.0,
-  "xp": 285,
+  "duration": 60.0,
+  "xp": 2850,
   "inputs": [
    {
     "item": "copper_ingot",
@@ -2947,8 +2955,8 @@
    "es": "Fabricar caña de hierro"
   },
   "level": 29,
-  "duration": 6.0,
-  "xp": 555,
+  "duration": 60.0,
+  "xp": 5550,
   "inputs": [
    {
     "item": "iron_ingot",
@@ -2980,8 +2988,8 @@
    "es": "Fabricar caña de plata"
   },
   "level": 47,
-  "duration": 6.0,
-  "xp": 825,
+  "duration": 60.0,
+  "xp": 8250,
   "inputs": [
    {
     "item": "silver_ingot",
@@ -3013,8 +3021,8 @@
    "es": "Fabricar cesta de cobre"
   },
   "level": 12,
-  "duration": 6.0,
-  "xp": 300,
+  "duration": 60.0,
+  "xp": 3000,
   "inputs": [
    {
     "item": "copper_ingot",
@@ -3046,8 +3054,8 @@
    "es": "Fabricar cesta de hierro"
   },
   "level": 30,
-  "duration": 6.0,
-  "xp": 570,
+  "duration": 60.0,
+  "xp": 5700,
   "inputs": [
    {
     "item": "iron_ingot",
@@ -3079,8 +3087,8 @@
    "es": "Fabricar cesta de plata"
   },
   "level": 48,
-  "duration": 6.0,
-  "xp": 840,
+  "duration": 60.0,
+  "xp": 8400,
   "inputs": [
    {
     "item": "silver_ingot",
@@ -3112,8 +3120,8 @@
    "es": "Fabricar hacha de cobre"
   },
   "level": 13,
-  "duration": 6.0,
-  "xp": 315,
+  "duration": 60.0,
+  "xp": 3150,
   "inputs": [
    {
     "item": "copper_ingot",
@@ -3145,8 +3153,8 @@
    "es": "Fabricar hacha de hierro"
   },
   "level": 31,
-  "duration": 6.0,
-  "xp": 585,
+  "duration": 60.0,
+  "xp": 5850,
   "inputs": [
    {
     "item": "iron_ingot",
@@ -3178,8 +3186,8 @@
    "es": "Fabricar hacha de plata"
   },
   "level": 49,
-  "duration": 6.0,
-  "xp": 855,
+  "duration": 60.0,
+  "xp": 8550,
   "inputs": [
    {
     "item": "silver_ingot",
@@ -3211,8 +3219,8 @@
    "es": "Fabricar pico de cobre"
   },
   "level": 14,
-  "duration": 6.0,
-  "xp": 330,
+  "duration": 60.0,
+  "xp": 3300,
   "inputs": [
    {
     "item": "copper_ingot",
@@ -3244,8 +3252,8 @@
    "es": "Fabricar pico de hierro"
   },
   "level": 32,
-  "duration": 6.0,
-  "xp": 600,
+  "duration": 60.0,
+  "xp": 6000,
   "inputs": [
    {
     "item": "iron_ingot",
@@ -3277,8 +3285,8 @@
    "es": "Fabricar pico de plata"
   },
   "level": 50,
-  "duration": 6.0,
-  "xp": 870,
+  "duration": 60.0,
+  "xp": 8700,
   "inputs": [
    {
     "item": "silver_ingot",

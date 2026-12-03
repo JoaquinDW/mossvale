@@ -10,23 +10,23 @@
    "items": [
     {
      "item": "turnip",
-     "qty": 20
+     "qty": 12
     }
    ]
   },
   "requires": {},
   "unlocks": [
    {
+    "type": "text",
+    "text": {
+     "en": "Two more garden beds",
+     "es": "Dos bancales más en el huerto"
+    }
+   },
+   {
     "type": "speedBonus",
     "skill": "farming",
     "value": 0.1
-   },
-   {
-    "type": "text",
-    "text": {
-     "en": "New crops from Farming 16",
-     "es": "Nuevos cultivos desde Cultivo 16"
-    }
    }
   ],
   "story": {
@@ -47,7 +47,7 @@
      "items": [
       {
        "item": "turnip",
-       "qty": 140
+       "qty": 45
       }
      ]
     },
@@ -66,7 +66,7 @@
      "items": [
       {
        "item": "turnip",
-       "qty": 275
+       "qty": 90
       }
      ]
     },
@@ -85,7 +85,7 @@
      "items": [
       {
        "item": "turnip",
-       "qty": 425
+       "qty": 140
       }
      ]
     },
@@ -104,7 +104,7 @@
      "items": [
       {
        "item": "turnip",
-       "qty": 575
+       "qty": 180
       }
      ]
     },
@@ -129,11 +129,11 @@
    "items": [
     {
      "item": "creek_pebble",
-     "qty": 40
+     "qty": 8
     },
     {
      "item": "driftwood",
-     "qty": 35
+     "qty": 7
     }
    ]
   },
@@ -164,11 +164,11 @@
      "items": [
       {
        "item": "creek_pebble",
-       "qty": 15
+       "qty": 3
       },
       {
        "item": "driftwood",
-       "qty": 10
+       "qty": 2
       }
      ]
     },
@@ -187,11 +187,11 @@
      "items": [
       {
        "item": "creek_pebble",
-       "qty": 25
+       "qty": 5
       },
       {
        "item": "driftwood",
-       "qty": 20
+       "qty": 4
       }
      ]
     },
@@ -210,11 +210,11 @@
      "items": [
       {
        "item": "creek_pebble",
-       "qty": 40
+       "qty": 8
       },
       {
        "item": "driftwood",
-       "qty": 30
+       "qty": 6
       }
      ]
     },
@@ -233,11 +233,11 @@
      "items": [
       {
        "item": "creek_pebble",
-       "qty": 50
+       "qty": 10
       },
       {
        "item": "driftwood",
-       "qty": 45
+       "qty": 9
       }
      ]
     },
@@ -262,11 +262,11 @@
    "items": [
     {
      "item": "pine_planks",
-     "qty": 300
+     "qty": 30
     },
     {
      "item": "nettle_twine",
-     "qty": 225
+     "qty": 20
     }
    ]
   },
@@ -304,11 +304,11 @@
      "items": [
       {
        "item": "pine_planks",
-       "qty": 45
+       "qty": 5
       },
       {
        "item": "nettle_twine",
-       "qty": 35
+       "qty": 3
       }
      ]
     },
@@ -327,11 +327,11 @@
      "items": [
       {
        "item": "pine_planks",
-       "qty": 90
+       "qty": 9
       },
       {
        "item": "nettle_twine",
-       "qty": 70
+       "qty": 7
       }
      ]
     },
@@ -346,15 +346,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 825,
+     "coins": 800,
      "items": [
       {
        "item": "pine_planks",
-       "qty": 140
+       "qty": 15
       },
       {
        "item": "nettle_twine",
-       "qty": 110
+       "qty": 10
       }
      ]
     },
@@ -369,15 +369,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 1100,
+     "coins": 1075,
      "items": [
       {
        "item": "pine_planks",
-       "qty": 190
+       "qty": 20
       },
       {
        "item": "nettle_twine",
-       "qty": 140
+       "qty": 15
       }
      ]
     },
@@ -402,15 +402,15 @@
    "items": [
     {
      "item": "pine_planks",
-     "qty": 525
+     "qty": 50
     },
     {
      "item": "stone",
-     "qty": 1500
+     "qty": 150
     },
     {
      "item": "wheat",
-     "qty": 1475
+     "qty": 80
     }
    ]
   },
@@ -421,8 +421,8 @@
    {
     "type": "text",
     "text": {
-     "en": "Mill flour in the kitchen",
-     "es": "Moler harina en la cocina"
+     "en": "Mill flour on the stoves",
+     "es": "Moler harina en los fogones"
     }
    },
    {
@@ -449,11 +449,11 @@
      "items": [
       {
        "item": "pine_planks",
-       "qty": 80
+       "qty": 8
       },
       {
        "item": "stone",
-       "qty": 250
+       "qty": 25
       }
      ]
     },
@@ -472,11 +472,11 @@
      "items": [
       {
        "item": "pine_planks",
-       "qty": 170
+       "qty": 15
       },
       {
        "item": "stone",
-       "qty": 475
+       "qty": 45
       }
      ]
     },
@@ -491,15 +491,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 1875,
+     "coins": 1850,
      "items": [
       {
        "item": "pine_planks",
-       "qty": 250
+       "qty": 25
       },
       {
        "item": "stone",
-       "qty": 725
+       "qty": 70
       }
      ]
     },
@@ -514,15 +514,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 2525,
+     "coins": 2475,
      "items": [
       {
        "item": "pine_planks",
-       "qty": 325
+       "qty": 35
       },
       {
        "item": "stone",
-       "qty": 950
+       "qty": 90
       }
      ]
     },
@@ -547,19 +547,19 @@
    "items": [
     {
      "item": "oak_planks",
-     "qty": 700
+     "qty": 70
     },
     {
      "item": "garden_fence",
-     "qty": 200
+     "qty": 20
     },
     {
      "item": "copper_ingot",
-     "qty": 700
+     "qty": 70
     },
     {
      "item": "stone",
-     "qty": 2250
+     "qty": 225
     }
    ]
   },
@@ -590,11 +590,11 @@
      "items": [
       {
        "item": "oak_planks",
-       "qty": 130
+       "qty": 15
       },
       {
        "item": "garden_fence",
-       "qty": 40
+       "qty": 4
       }
      ]
     },
@@ -613,11 +613,11 @@
      "items": [
       {
        "item": "oak_planks",
-       "qty": 250
+       "qty": 25
       },
       {
        "item": "garden_fence",
-       "qty": 80
+       "qty": 8
       }
      ]
     },
@@ -636,11 +636,11 @@
      "items": [
       {
        "item": "oak_planks",
-       "qty": 375
+       "qty": 40
       },
       {
        "item": "garden_fence",
-       "qty": 110
+       "qty": 10
       }
      ]
     },
@@ -659,11 +659,11 @@
      "items": [
       {
        "item": "oak_planks",
-       "qty": 500
+       "qty": 50
       },
       {
        "item": "garden_fence",
-       "qty": 150
+       "qty": 15
       }
      ]
     },
@@ -688,19 +688,19 @@
    "items": [
     {
      "item": "brick",
-     "qty": 825
+     "qty": 80
     },
     {
      "item": "oak_planks",
-     "qty": 1075
+     "qty": 110
     },
     {
      "item": "flour",
-     "qty": 825
+     "qty": 50
     },
     {
      "item": "copper_ingot",
-     "qty": 1050
+     "qty": 100
     }
    ]
   },
@@ -735,15 +735,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 2075,
+     "coins": 2050,
      "items": [
       {
        "item": "brick",
-       "qty": 140
+       "qty": 15
       },
       {
        "item": "oak_planks",
-       "qty": 180
+       "qty": 20
       }
      ]
     },
@@ -758,15 +758,15 @@
    {
     "level": 3,
     "cost": {
-     "coins": 4150,
+     "coins": 4100,
      "items": [
       {
        "item": "brick",
-       "qty": 275
+       "qty": 30
       },
       {
        "item": "oak_planks",
-       "qty": 375
+       "qty": 35
       }
      ]
     },
@@ -781,15 +781,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 6225,
+     "coins": 6150,
      "items": [
       {
        "item": "brick",
-       "qty": 425
+       "qty": 40
       },
       {
        "item": "oak_planks",
-       "qty": 550
+       "qty": 50
       }
      ]
     },
@@ -804,15 +804,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 8300,
+     "coins": 8200,
      "items": [
       {
        "item": "brick",
-       "qty": 550
+       "qty": 60
       },
       {
        "item": "oak_planks",
-       "qty": 725
+       "qty": 70
       }
      ]
     },
@@ -837,19 +837,19 @@
    "items": [
     {
      "item": "garden_fence",
-     "qty": 475
+     "qty": 45
     },
     {
      "item": "country_bread",
-     "qty": 550
+     "qty": 30
     },
     {
      "item": "iron_ingot",
-     "qty": 1125
+     "qty": 110
     },
     {
      "item": "strawberry",
-     "qty": 4300
+     "qty": 80
     }
    ]
   },
@@ -880,15 +880,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 3450,
+     "coins": 3375,
      "items": [
       {
        "item": "garden_fence",
-       "qty": 80
+       "qty": 8
       },
       {
        "item": "country_bread",
-       "qty": 90
+       "qty": 5
       }
      ]
     },
@@ -902,15 +902,15 @@
    {
     "level": 3,
     "cost": {
-     "coins": 6900,
+     "coins": 6775,
      "items": [
       {
        "item": "garden_fence",
-       "qty": 160
+       "qty": 15
       },
       {
        "item": "country_bread",
-       "qty": 180
+       "qty": 10
       }
      ]
     },
@@ -924,15 +924,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 10350,
+     "coins": 10150,
      "items": [
       {
        "item": "garden_fence",
-       "qty": 225
+       "qty": 25
       },
       {
        "item": "country_bread",
-       "qty": 275
+       "qty": 15
       }
      ]
     },
@@ -946,15 +946,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 13825,
+     "coins": 13525,
      "items": [
       {
        "item": "garden_fence",
-       "qty": 300
+       "qty": 30
       },
       {
        "item": "country_bread",
-       "qty": 350
+       "qty": 20
       }
      ]
     },
@@ -978,23 +978,23 @@
    "items": [
     {
      "item": "oak_planks",
-     "qty": 2125
+     "qty": 225
     },
     {
      "item": "lavender",
-     "qty": 6250
+     "qty": 30
     },
     {
      "item": "woven_cloth",
-     "qty": 850
+     "qty": 140
     },
     {
      "item": "brick",
-     "qty": 1625
+     "qty": 160
     },
     {
      "item": "chanterelles",
-     "qty": 6900
+     "qty": 700
     }
    ]
   },
@@ -1029,15 +1029,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 6825,
+     "coins": 6875,
      "items": [
       {
        "item": "oak_planks",
-       "qty": 425
+       "qty": 40
       },
       {
        "item": "lavender",
-       "qty": 1225
+       "qty": 6
       }
      ]
     },
@@ -1052,15 +1052,15 @@
    {
     "level": 3,
     "cost": {
-     "coins": 13625,
+     "coins": 13750,
      "items": [
       {
        "item": "oak_planks",
-       "qty": 850
+       "qty": 80
       },
       {
        "item": "lavender",
-       "qty": 2475
+       "qty": 10
       }
      ]
     },
@@ -1075,15 +1075,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 20450,
+     "coins": 20600,
      "items": [
       {
        "item": "oak_planks",
-       "qty": 1275
+       "qty": 130
       },
       {
        "item": "lavender",
-       "qty": 3700
+       "qty": 20
       }
      ]
     },
@@ -1098,15 +1098,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 27275,
+     "coins": 27475,
      "items": [
       {
        "item": "oak_planks",
-       "qty": 1675
+       "qty": 170
       },
       {
        "item": "lavender",
-       "qty": 4925
+       "qty": 25
       }
      ]
     },
@@ -1131,23 +1131,23 @@
    "items": [
     {
      "item": "brick",
-     "qty": 2450
+     "qty": 250
     },
     {
      "item": "oak_log",
-     "qty": 9525
+     "qty": 950
     },
     {
      "item": "iron_ingot",
-     "qty": 2250
+     "qty": 225
     },
     {
      "item": "eel",
-     "qty": 9525
+     "qty": 950
     },
     {
      "item": "willow_log",
-     "qty": 8600
+     "qty": 850
     }
    ]
   },
@@ -1182,15 +1182,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 10825,
+     "coins": 10850,
      "items": [
       {
        "item": "brick",
-       "qty": 475
+       "qty": 50
       },
       {
        "item": "oak_log",
-       "qty": 1850
+       "qty": 190
       }
      ]
     },
@@ -1209,11 +1209,11 @@
      "items": [
       {
        "item": "brick",
-       "qty": 950
+       "qty": 100
       },
       {
        "item": "oak_log",
-       "qty": 3700
+       "qty": 375
       }
      ]
     },
@@ -1228,15 +1228,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 32500,
+     "coins": 32525,
      "items": [
       {
        "item": "brick",
-       "qty": 1425
+       "qty": 140
       },
       {
        "item": "oak_log",
-       "qty": 5550
+       "qty": 550
       }
      ]
     },
@@ -1251,15 +1251,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 43325,
+     "coins": 43350,
      "items": [
       {
        "item": "brick",
-       "qty": 1900
+       "qty": 190
       },
       {
        "item": "oak_log",
-       "qty": 7400
+       "qty": 750
       }
      ]
     },
@@ -1284,27 +1284,27 @@
    "items": [
     {
      "item": "pane_of_glass",
-     "qty": 2775
+     "qty": 275
     },
     {
      "item": "maple_log",
-     "qty": 10850
+     "qty": 1075
     },
     {
      "item": "silver_ingot",
-     "qty": 2625
+     "qty": 250
     },
     {
      "item": "sunflower",
-     "qty": 10825
+     "qty": 40
     },
     {
      "item": "quartz",
-     "qty": 11175
+     "qty": 1125
     },
     {
      "item": "garlic",
-     "qty": 9925
+     "qty": 60
     }
    ]
   },
@@ -1315,8 +1315,8 @@
    {
     "type": "text",
     "text": {
-     "en": "Moonmelons and honeyberries",
-     "es": "Melones lunares y bayamieles"
+     "en": "Moonmelons, honeyberries and two more beds",
+     "es": "Melones lunares, bayamieles y dos bancales más"
     }
    },
    {
@@ -1339,15 +1339,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 17125,
+     "coins": 17000,
      "items": [
       {
        "item": "pane_of_glass",
-       "qty": 650
+       "qty": 60
       },
       {
        "item": "maple_log",
-       "qty": 2500
+       "qty": 250
       }
      ]
     },
@@ -1362,15 +1362,15 @@
    {
     "level": 3,
     "cost": {
-     "coins": 34225,
+     "coins": 34025,
      "items": [
       {
        "item": "pane_of_glass",
-       "qty": 1275
+       "qty": 130
       },
       {
        "item": "maple_log",
-       "qty": 5025
+       "qty": 500
       }
      ]
     },
@@ -1385,15 +1385,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 51350,
+     "coins": 51025,
      "items": [
       {
        "item": "pane_of_glass",
-       "qty": 1925
+       "qty": 190
       },
       {
        "item": "maple_log",
-       "qty": 7525
+       "qty": 750
       }
      ]
     },
@@ -1408,15 +1408,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 68450,
+     "coins": 68050,
      "items": [
       {
        "item": "pane_of_glass",
-       "qty": 2550
+       "qty": 250
       },
       {
        "item": "maple_log",
-       "qty": 10025
+       "qty": 1000
       }
      ]
     },
@@ -1441,27 +1441,27 @@
    "items": [
     {
      "item": "glass_lantern",
-     "qty": 825
+     "qty": 80
     },
     {
      "item": "cedar_log",
-     "qty": 13725
+     "qty": 1375
     },
     {
      "item": "silver_ingot",
-     "qty": 3625
+     "qty": 350
     },
     {
      "item": "salmon",
-     "qty": 15175
+     "qty": 1525
     },
     {
      "item": "amethyst",
-     "qty": 15625
+     "qty": 1550
     },
     {
      "item": "pinecones",
-     "qty": 15950
+     "qty": 1600
     }
    ]
   },
@@ -1491,15 +1491,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 25675,
+     "coins": 25425,
      "items": [
       {
        "item": "glass_lantern",
-       "qty": 190
+       "qty": 20
       },
       {
        "item": "cedar_log",
-       "qty": 3150
+       "qty": 300
       }
      ]
     },
@@ -1514,15 +1514,15 @@
    {
     "level": 3,
     "cost": {
-     "coins": 51375,
+     "coins": 50850,
      "items": [
       {
        "item": "glass_lantern",
-       "qty": 375
+       "qty": 40
       },
       {
        "item": "cedar_log",
-       "qty": 6275
+       "qty": 625
       }
      ]
     },
@@ -1537,15 +1537,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 77050,
+     "coins": 76250,
      "items": [
       {
        "item": "glass_lantern",
-       "qty": 575
+       "qty": 60
       },
       {
        "item": "cedar_log",
-       "qty": 9425
+       "qty": 925
       }
      ]
     },
@@ -1560,15 +1560,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 102725,
+     "coins": 101675,
      "items": [
       {
        "item": "glass_lantern",
-       "qty": 775
+       "qty": 80
       },
       {
        "item": "cedar_log",
-       "qty": 12550
+       "qty": 1250
       }
      ]
     },
@@ -1597,27 +1597,27 @@
     },
     {
      "item": "woven_cloth",
-     "qty": 3075
+     "qty": 475
     },
     {
      "item": "glass_lantern",
-     "qty": 1200
+     "qty": 110
     },
     {
      "item": "sunflower",
-     "qty": 21625
+     "qty": 80
     },
     {
      "item": "honey_cake",
-     "qty": 2075
+     "qty": 90
     },
     {
      "item": "angora",
-     "qty": 7200
+     "qty": 1750
     },
     {
      "item": "moonmelon",
-     "qty": 20325
+     "qty": 60
     }
    ]
   },
@@ -1649,15 +1649,15 @@
    {
     "level": 2,
     "cost": {
-     "coins": 41750,
+     "coins": 41075,
      "items": [
       {
        "item": "woven_cloth",
-       "qty": 700
+       "qty": 110
       },
       {
        "item": "glass_lantern",
-       "qty": 275
+       "qty": 25
       }
      ]
     },
@@ -1672,15 +1672,15 @@
    {
     "level": 3,
     "cost": {
-     "coins": 83500,
+     "coins": 82125,
      "items": [
       {
        "item": "woven_cloth",
-       "qty": 1400
+       "qty": 225
       },
       {
        "item": "glass_lantern",
-       "qty": 550
+       "qty": 50
       }
      ]
     },
@@ -1695,15 +1695,15 @@
    {
     "level": 4,
     "cost": {
-     "coins": 125275,
+     "coins": 123200,
      "items": [
       {
        "item": "woven_cloth",
-       "qty": 2100
+       "qty": 325
       },
       {
        "item": "glass_lantern",
-       "qty": 825
+       "qty": 80
       }
      ]
     },
@@ -1718,15 +1718,15 @@
    {
     "level": 5,
     "cost": {
-     "coins": 167025,
+     "coins": 164275,
      "items": [
       {
        "item": "woven_cloth",
-       "qty": 2800
+       "qty": 450
       },
       {
        "item": "glass_lantern",
-       "qty": 1100
+       "qty": 110
       }
      ]
     },

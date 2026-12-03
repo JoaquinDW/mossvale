@@ -29,14 +29,13 @@ final class KitchenTests: XCTestCase {
         XCTAssertEqual(Set(k.dishes.map(\.activity)).count, k.dishes.count)
     }
 
-    func testClosedUntilTheFootbridgeIsRestored() {
+    func testStovesFromTheStartOrdersWithTheFootbridge() {
         var s = GameState(content: Self.content, farmerName: "Test", now: t0, seed: 1)
         s.inventory["turnip"] = 20
-        XCTAssertTrue(engine.stoves(s).isEmpty)
-        XCTAssertTrue(engine.orders(s, at: t0).isEmpty)
-        XCTAssertThrowsError(try engine.startPot("cook_turnip_soup", stove: 0, &s, at: t0)) { XCTAssertEqual($0 as? KitchenError, .locked) }
-        s.buildings["footbridge"] = BuildingProgress(restored: true)
         XCTAssertEqual(engine.stoves(s).count, Self.content.kitchen?.startStoves)
+        XCTAssertNoThrow(try engine.startPot("cook_turnip_soup", stove: 0, &s, at: t0))
+        XCTAssertTrue(engine.orders(s, at: t0).isEmpty)
+        s.buildings["footbridge"] = BuildingProgress(restored: true)
         XCTAssertEqual(engine.orders(s, at: t0).count, Self.content.kitchen?.orders.slots)
     }
 
@@ -100,7 +99,7 @@ final class KitchenTests: XCTestCase {
         for _ in k.upgradeCosts { try engine.upgradeStove(0, &s) }
         XCTAssertEqual(s.stoves[0].level, 5)
         XCTAssertThrowsError(try engine.upgradeStove(0, &s)) { XCTAssertEqual($0 as? KitchenError, .maxed) }
-        XCTAssertGreaterThan(engine.potPortions("cook_turnip_soup", stoveLevel: 5), engine.potPortions("cook_turnip_soup", stoveLevel: 1))
+        XCTAssertGreaterThan(engine.potPortions("cook_turnip_soup", stoveLevel: 5, s), engine.potPortions("cook_turnip_soup", stoveLevel: 1, s))
     }
 
     // MARK: Orders

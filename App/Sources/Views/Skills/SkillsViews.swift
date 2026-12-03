@@ -156,9 +156,12 @@ struct ActivityCard: View {
                         Text(store.lockText(lock)).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
                     } else {
                         HStack(spacing: 12) {
-                            HStack(spacing: 3) {
-                                GameIcon(name: "ui_hourglass", fallback: "clock", size: 18)
-                                Text(L("per.action", formatSeconds(store.engine.actionDuration(activity, state))))
+                            // Station work grows or cooks on its own clock, so a per-item time would mislead.
+                            if activity.isWorkerActivity {
+                                HStack(spacing: 3) {
+                                    GameIcon(name: "ui_hourglass", fallback: "clock", size: 18)
+                                    Text(L("per.action", formatSeconds(store.engine.actionDuration(activity, state))))
+                                }
                             }
                             HStack(spacing: 3) {
                                 GameIcon(name: "ui_xp", fallback: "arrow.up.circle", size: 18)
@@ -203,7 +206,14 @@ struct ActivityCard: View {
     @ViewBuilder private func actions(running: Int?) -> some View {
         let canStart = store.engine.missingInput(activity, state) == nil
         HStack {
-            if activity.kind == .gather {
+            if let station = activity.station {
+                // Crops grow in the garden and dishes cook on the stoves; the farmer doesn't do these.
+                Label(L("station.\(station)"), systemImage: station == "garden" ? "leaf.fill" : "flame.fill")
+                    .font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.moss)
+                Spacer(minLength: 6)
+                Button(L("station.open.\(station)")) { store.openFarm(station == "garden" ? .garden : .stoves) }
+                    .buttonStyle(SoftButtonStyle())
+            } else if activity.kind == .gather {
                 Button(running == 0 ? L("doing") : L("start")) { store.start(activity) }
                     .buttonStyle(SoftButtonStyle())
                     .disabled(running == 0 || !canStart)

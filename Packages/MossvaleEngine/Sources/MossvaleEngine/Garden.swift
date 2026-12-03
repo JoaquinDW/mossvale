@@ -9,17 +9,19 @@ public struct GardenDef: Codable, Sendable {
         public var activity: String
         /// Grow time in seconds.
         public var seconds: Double
+        /// What one harvest gives at bed level 1, before bonuses.
+        public var yield: Int
     }
     public var requires: Requirements?
+    /// Free beds: some from the start, more when these buildings are restored.
     public var startBeds: Int
+    public var buildingBeds: [String: Int]?
     /// Price of each extra bed, in order.
     public var bedPrices: [Int]
     /// Price to take a bed from level n+1 to n+2.
     public var upgradeCosts: [Int]
     /// Extra yield per bed level above 1 (0.15 = +15%).
     public var yieldPerLevel: Double
-    /// Longer crops give more, but less per minute: yield ∝ seconds × (30 / seconds)^exponent.
-    public var efficiencyExponent: Double
     /// The crop asks for water from this share of its growth on.
     public var waterAt: Double
     /// Watering skips this share of the total grow time.
@@ -83,10 +85,20 @@ public extension Engine {
         return requirementsMet(g.requires, s) == nil
     }
 
-    /// The beds as they stand (a new save has `startBeds` empty ones once the garden opens).
+    /// Beds that come free: the starting ones plus those restored buildings add.
+    func freeBeds(_ s: GameState) -> Int {
+        guard let g = garden else { return 0 }
+        return g.startBeds + (g.buildingBeds ?? [:]).filter { s.isRestored($0.key) }.values.reduce(0, +)
+    }
+
+    /// Beds bought with coins (older saves only kept the list, so anything beyond the free beds counts).
+    func boughtBeds(_ s: GameState) -> Int { max(s.bedsBought, s.beds.count - freeBeds(s)) }
+
+    /// The beds as they stand: free ones plus bought ones, new ones empty.
     func beds(_ s: GameState) -> [Bed] {
-        guard let g = garden, isGardenOpen(s) else { return [] }
-        return s.beds.count >= g.startBeds ? s.beds : s.beds + Array(repeating: Bed(), count: g.startBeds - s.beds.count)
+        guard isGardenOpen(s) else { return [] }
+        let n = freeBeds(s) + boughtBeds(s)
+        return s.beds.count >= n ? s.beds : s.beds + Array(repeating: Bed(), count: n - s.beds.count)
     }
 
     func gardenCrops() -> [(crop: GardenDef.Crop, activity: ActivityDef)] {
@@ -129,23 +141,21 @@ public extension Engine {
         return .growing(progress: progress, remaining: ripe.timeIntervalSince(now), thirsty: thirsty)
     }
 
-    /// Items a harvest gives before the fresh and golden bonuses.
-    func baseYield(_ activity: String, bedLevel: Int) -> Int {
+    /// Items a harvest gives before the fresh and golden bonuses: the crop's yield, the bed's level, and how
+    /// fast the farmer would work it (tools, mastery and speed bonuses all count).
+    func baseYield(_ activity: String, bedLevel: Int, _ s: GameState) -> Int {
         guard let g = garden, let crop = g.crop(activity), let a = content.activityByID[activity] else { return 0 }
-        let eff = pow(30 / max(30, crop.seconds), g.efficiencyExponent)
-        let raw = crop.seconds / max(0.5, a.duration) * eff
-        return max(2, Int((raw * (1 + g.yieldPerLevel * Double(bedLevel - 1))).rounded()))
+        let boost = a.duration / max(0.1, actionDuration(a, s))
+        return max(1, Int((Double(crop.yield) * (1 + g.yieldPerLevel * Double(bedLevel - 1)) * boost).rounded()))
     }
 
-    func freshYield(_ activity: String, bedLevel: Int) -> Int {
-        Int((Double(baseYield(activity, bedLevel: bedLevel)) * (1 + (garden?.freshBonus ?? 0))).rounded())
+    func freshYield(_ activity: String, bedLevel: Int, _ s: GameState) -> Int {
+        Int((Double(baseYield(activity, bedLevel: bedLevel, s)) * (1 + (garden?.freshBonus ?? 0))).rounded())
     }
 
     /// The next bed's price, or nil when all are bought.
     func nextBedPrice(_ s: GameState) -> Int? {
-        guard let g = garden else { return nil }
-        let extra = beds(s).count - g.startBeds
-        return g.bedPrices[safe: extra]
+        garden?.bedPrices[safe: boughtBeds(s)]
     }
 
     func upgradeCost(_ bed: Bed) -> Int? { garden?.upgradeCosts[safe: bed.level - 1] }
@@ -158,8 +168,12 @@ public extension Engine {
         guard s.beds.indices.contains(i), let g = garden, g.crop(activity) != nil, let item = cropItem(activity) else { throw GardenError.unknown }
         guard s.beds[i].crop == nil else { throw GardenError.busy }
         if cropLock(activity, s) != nil { throw GardenError.locked }
-        guard s.count(item) >= 1 else { throw GardenError.noSeed }
-        s.inventory[item, default: 0] -= 1
+        if isFreeSeed(activity, s) {
+            // Tomás's spare seeds: never stuck without the first crop.
+        } else {
+            guard s.count(item) >= 1 else { throw GardenError.noSeed }
+            s.inventory[item, default: 0] -= 1
+        }
         s.beds[i].crop = activity
         s.beds[i].plantedAt = now
         s.beds[i].watered = false
@@ -184,7 +198,7 @@ public extension Engine {
         guard ph.isRipe else { throw GardenError.notRipe }
         var r = ProgressReport(from: now, to: now)
         let level = s.beds[i].level
-        var qty = ph.isFresh ? freshYield(activity, bedLevel: level) : baseYield(activity, bedLevel: level)
+        var qty = ph.isFresh ? freshYield(activity, bedLevel: level, s) : baseYield(activity, bedLevel: level, s)
         var golden = false, coins = 0
         if ph.isFresh {
             s.bedCounter &+= 1
@@ -198,6 +212,7 @@ public extension Engine {
         gain(&s, item: item, qty: qty, at: now, report: &r)
         let xp = Int((Double(a.xp * qty) * xpMultiplier(a.skill, modifiers(s))).rounded())
         addXP(&s, skill: a.skill, amount: xp, at: now, report: &r)
+        s.actionCounts[activity, default: 0] += qty     // crops build mastery as they're harvested
         s.beds[i].crop = nil
         s.beds[i].plantedAt = nil
         s.beds[i].watered = false
@@ -210,7 +225,8 @@ public extension Engine {
         guard let price = nextBedPrice(s) else { throw GardenError.maxed }
         guard s.coins >= price else { throw GardenError.notEnoughCoins }
         s.coins -= price
-        s.beds.append(Bed())
+        s.bedsBought = boughtBeds(s) + 1
+        s.beds = beds(s)
     }
 
     func upgradeBed(_ i: Int, _ s: inout GameState) throws {
@@ -220,6 +236,13 @@ public extension Engine {
         guard s.coins >= cost else { throw GardenError.notEnoughCoins }
         s.coins -= cost
         s.beds[i].level += 1
+    }
+
+    /// A crop you have none of (and none growing) is free to plant in one bed: that's how a newly unlocked crop
+    /// gets its first seed, and selling or donating the last of one can never leave the farm without it.
+    func isFreeSeed(_ activity: String, _ s: GameState) -> Bool {
+        guard garden?.crop(activity) != nil, let item = cropItem(activity) else { return false }
+        return s.count(item) == 0 && !beds(s).contains { $0.crop == activity }
     }
 
     /// When the next bed ripens (for a notification), if any is growing.

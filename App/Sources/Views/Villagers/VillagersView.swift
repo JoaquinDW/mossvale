@@ -109,8 +109,7 @@ struct RequestBlock: View {
                     Button {
                         store.fetch(i.item, missing: i.qty - state.count(i.item))
                     } label: {
-                        Label(src.kind == .gather ? L("kitchen.get", store.itemName(i.item)) : L("kitchen.get.make", store.itemName(i.item)),
-                              systemImage: src.kind == .gather ? "basket.fill" : "flame.fill")
+                        Label(store.fetchLabel(i.item, src).text, systemImage: store.fetchLabel(i.item, src).symbol)
                     }
                     .buttonStyle(SoftButtonStyle(color: Brand.Palette.amber))
                 }

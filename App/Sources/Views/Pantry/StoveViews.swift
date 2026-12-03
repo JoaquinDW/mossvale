@@ -332,7 +332,7 @@ struct DishPicker: View {
                         if let lock {
                             Label(store.lockText(lock), systemImage: "lock.fill").font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.amber)
                         } else {
-                            Text(L("stove.pick.yield", store.engine.potPortions(a.id, stoveLevel: stove.level), store.engine.perfectPortions(a.id, stoveLevel: stove.level)))
+                            Text(L("stove.pick.yield", store.engine.potPortions(a.id, stoveLevel: stove.level, s), store.engine.perfectPortions(a.id, stoveLevel: stove.level, s)))
                                 .font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.moss)
                         }
                     }

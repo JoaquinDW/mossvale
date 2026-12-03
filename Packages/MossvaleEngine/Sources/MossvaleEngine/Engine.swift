@@ -258,6 +258,7 @@ public struct Engine: Sendable {
     @discardableResult
     public func advance(_ s: inout GameState, to now: Date) -> ProgressReport {
         var r = ProgressReport(from: s.lastSimulatedAt, to: now)
+        dropStationWork(&s)
         let delta = now.timeIntervalSince(s.lastSimulatedAt)
         if delta < 0 {
             if -delta > content.balance.clockBackwardToleranceSeconds {
@@ -350,7 +351,7 @@ public struct Engine: Sendable {
     /// Fastest unlocked gathering activity with no inputs that produces `item`.
     public func refillActivity(for item: String, _ s: GameState) -> ActivityDef? {
         (content.producers[item] ?? [])
-            .filter { $0.kind == .gather && $0.inputs.isEmpty && $0.primaryOutput == item && isUnlocked($0, s) }
+            .filter { $0.kind == .gather && $0.isWorkerActivity && $0.inputs.isEmpty && $0.primaryOutput == item && isUnlocked($0, s) }
             .min { actionDuration($0, s) < actionDuration($1, s) }
     }
 
@@ -451,9 +452,18 @@ public struct Engine: Sendable {
 
     // MARK: - Commands (call `advance` to now first)
 
+    /// Crops grow in beds and dishes cook on stoves now: a save whose farmer was still growing or cooking
+    /// (from before that change) simply stops doing it.
+    func dropStationWork(_ s: inout GameState) {
+        for i in s.slots.indices {
+            s.slots[i].queue.removeAll { content.activityByID[$0.activity]?.isWorkerActivity == false }
+            if let f = s.slots[i].fallback, content.activityByID[f]?.isWorkerActivity == false { s.slots[i].fallback = nil }
+        }
+    }
+
     public func startGathering(_ activityID: String, slot: Int = 0, _ s: inout GameState) throws {
         guard let a = content.activityByID[activityID] else { throw CommandError.unknown }
-        guard a.kind == .gather else { throw CommandError.wrongKind }
+        guard a.kind == .gather, a.isWorkerActivity else { throw CommandError.wrongKind }
         if let l = lockReason(a, s) { throw CommandError.locked(l) }
         if missingInput(a, s) != nil { throw CommandError.notEnoughItems }
         ensureSlot(slot, &s)
@@ -465,7 +475,7 @@ public struct Engine: Sendable {
     /// Queues a recipe. `count == nil` means "until ingredients run out".
     public func enqueue(_ activityID: String, count: Int?, slot: Int = 0, _ s: inout GameState) throws {
         guard let a = content.activityByID[activityID] else { throw CommandError.unknown }
-        guard a.kind == .craft else { throw CommandError.wrongKind }
+        guard a.kind == .craft, a.isWorkerActivity else { throw CommandError.wrongKind }
         if let l = lockReason(a, s) { throw CommandError.locked(l) }
         if missingInput(a, s) != nil { throw CommandError.notEnoughItems }
         ensureSlot(slot, &s)
