@@ -42,20 +42,6 @@ struct SettingsView: View {
                 } footer: { footer(L("set.icloud.sub")) }
                 .listRowBackground(Brand.Palette.card)
 
-                if let s = store.state {
-                    Section {
-                        let owned = store.content.cosmetics.filter { s.cosmetics.contains($0.id) || store.purchases.ownedCosmetics.contains($0.id) }
-                        Picker(L("set.outfit"), selection: Binding(get: { s.equippedCosmetic ?? "" }, set: { store.equip(cosmetic: $0.isEmpty ? nil : $0) })) {
-                            Text(L("set.none")).tag("")
-                            ForEach(owned) { c in Text(store.t(c.name)).tag(c.id) }
-                        }
-                        Picker(L("set.companion"), selection: Binding(get: { s.activePet ?? "" }, set: { store.choose(pet: $0.isEmpty ? nil : $0) })) {
-                            Text(L("set.none")).tag("")
-                            ForEach(store.content.pets.filter { s.pets.contains($0.id) }) { p in Text(store.t(p.name)).tag(p.id) }
-                        }
-                    } header: { header(L("set.wardrobe")) }
-                    .listRowBackground(Brand.Palette.card)
-                }
 
                 Section {
                     Button(L("pro.name")) { dismiss(); store.showPaywall = true }

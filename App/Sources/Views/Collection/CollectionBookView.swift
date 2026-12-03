@@ -1,64 +1,57 @@
 import SwiftUI
 import MossvaleEngine
 
-struct CollectionBookView: View {
+/// The collection book's pages (shown in the profile): tabs per page, progress, bonus and every entry.
+struct CollectionBookContent: View {
     @Environment(GameStore.self) private var store
+    let state: GameState
     @State private var page = "crops"
     @State private var detail: String?
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                if let s = store.state {
-                    VStack(alignment: .leading, spacing: 14) {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(store.content.collections) { c in
-                                    let done = s.completedPages.contains(c.id)
-                                    Button { page = c.id } label: {
-                                        Label(store.t(c.name), systemImage: done ? "checkmark.seal.fill" : "book")
-                                            .font(.subheadline.weight(.semibold))
-                                            .padding(.horizontal, 12).padding(.vertical, 8)
-                                            .background(Capsule().fill(page == c.id ? Brand.Palette.moss : Brand.Palette.card))
-                                            .overlay(Capsule().strokeBorder(page == c.id ? Brand.Palette.goldLight : Brand.Palette.line, lineWidth: 1.5))
-                                            .foregroundStyle(page == c.id ? Brand.Palette.creamText : Brand.Palette.ink)
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityAddTraits(page == c.id ? .isSelected : [])
-                                }
+        let s = state
+            VStack(alignment: .leading, spacing: 14) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(store.content.collections) { c in
+                            let done = s.completedPages.contains(c.id)
+                            Button { page = c.id } label: {
+                                Label(store.t(c.name), systemImage: done ? "checkmark.seal.fill" : "book")
+                                    .font(.subheadline.weight(.semibold))
+                                    .padding(.horizontal, 12).padding(.vertical, 8)
+                                    .background(Capsule().fill(page == c.id ? Brand.Palette.moss : Brand.Palette.card))
+                                    .overlay(Capsule().strokeBorder(page == c.id ? Brand.Palette.goldLight : Brand.Palette.line, lineWidth: 1.5))
+                                    .foregroundStyle(page == c.id ? Brand.Palette.creamText : Brand.Palette.ink)
                             }
-                        }
-                        if let c = store.content.collections.first(where: { $0.id == page }) {
-                            let items = store.content.collectionItems[c.id] ?? []
-                            let found = items.filter { s.discovered.contains($0.id) }.count
-                            PaperCard(padding: 12) {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    HStack {
-                                        Text(store.t(c.name)).font(Brand.Typeface.title(.title3))
-                                        Spacer()
-                                        Text(L("book.count", found, items.count)).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
-                                    }
-                                    LevelBar(progress: Double(found) / Double(max(1, items.count)), tint: Brand.Palette.moss, label: store.t(c.name))
-                                    Label(s.completedPages.contains(c.id) ? L("book.complete") : L("book.bonus", store.unlockText(c.bonus)),
-                                          systemImage: s.completedPages.contains(c.id) ? "checkmark.seal.fill" : "gift")
-                                        .font(.caption).foregroundStyle(s.completedPages.contains(c.id) ? Brand.Palette.moss : Brand.Palette.inkSoft)
-                                }
-                            }
-                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                                ForEach(items) { i in entry(i, s) }
-                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(page == c.id ? .isSelected : [])
                         }
                     }
-                    .padding()
+                }
+                if let c = store.content.collections.first(where: { $0.id == page }) {
+                    let items = store.content.collectionItems[c.id] ?? []
+                    let found = items.filter { s.discovered.contains($0.id) }.count
+                    PaperCard(padding: 12) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(store.t(c.name)).font(Brand.Typeface.title(.title3))
+                                Spacer()
+                                Text(L("book.count", found, items.count)).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
+                            }
+                            LevelBar(progress: Double(found) / Double(max(1, items.count)), tint: Brand.Palette.moss, label: store.t(c.name))
+                            Label(s.completedPages.contains(c.id) ? L("book.complete") : L("book.bonus", store.unlockText(c.bonus)),
+                                  systemImage: s.completedPages.contains(c.id) ? "checkmark.seal.fill" : "gift")
+                                .font(.caption).foregroundStyle(s.completedPages.contains(c.id) ? Brand.Palette.moss : Brand.Palette.inkSoft)
+                        }
+                    }
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                        ForEach(items) { i in entry(i, s) }
+                    }
                 }
             }
-            .environment(\.onDark, true)
-            .background(BoardBackground())
-            .navigationTitle(L("book.title"))
             .sheet(item: Binding(get: { detail.map(IDWrap.init) }, set: { detail = $0?.id })) { w in
                 CollectionEntrySheet(itemID: w.id).presentationDetents([.medium])
             }
-        }
     }
 
     private func entry(_ i: ItemDef, _ s: GameState) -> some View {

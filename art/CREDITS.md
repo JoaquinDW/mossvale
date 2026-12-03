@@ -40,7 +40,8 @@ Costs checked with `higgsfield generate cost` on 2026-11-30:
 | 10 | Equipment icons: 16 gear pieces in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
 | 11 | Garden: 6 bed stages (empty, sown, sprouts, young, grown, dry) + seed packet, watering can, basket in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
 | 12 | Kitchen: 6 hearth-and-pot stages (cold, simmer, cooking, boiling over, just right, keeping warm) + wooden spoon, order board, order note in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
-| | **Total** | **141.05 / 150** |
+| 13 | Farm scene: one tall painted homestead background for the Farm screen (GPT Image 2.5, 2k medium, 9:16) | 0.75 |
+| | **Total** | **141.80 / 150** |
 
-Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 8.95.
+Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 8.20.
 Costs checked with `higgsfield generate cost`: GPT Image 2.5 high 1k = 1.25, 2k medium = 0.75; Nano Banana 2 1k = 1.5, 2k = 2.

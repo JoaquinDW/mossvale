@@ -1,30 +1,27 @@
 import SwiftUI
 import MossvaleEngine
 
+/// The pantry: everything you own, by category; tap an item to sell it. Opened from the crate on the farm.
 struct PantryView: View {
     @Environment(GameStore.self) private var store
-    @State private var mode = 0
+    @Environment(\.dismiss) private var dismiss
     @State private var selling: String?
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 if let s = store.state {
-                    VStack(alignment: .leading, spacing: 14) {
-                        // Cooking & crafting first: it's what this tab is for. The pantry (what you own) is the second tab.
-                        HStack(spacing: 8) {
-                            modeButton(0, L("pantry.kitchen"), "skill_cooking", "flame.fill")
-                            modeButton(1, L("pantry.items"), "ui_tab_pantry", "basket.fill")
-                        }
-                        if mode == 0 { KitchenView(state: s) } else { items(s) }
-                    }
+                    VStack(alignment: .leading, spacing: 14) { items(s) }
                     .padding()
                 }
             }
             .environment(\.onDark, true)
             .background(BoardBackground())
-            .navigationTitle(L("pantry.title"))
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { if let s = store.state { CoinLabel(amount: s.coins) } } }
+            .navigationTitle(L("pantry.store"))
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { if let s = store.state { CoinLabel(amount: s.coins) } }
+                ToolbarItem(placement: .topBarTrailing) { Button(L("done")) { dismiss() }.foregroundStyle(Brand.Palette.goldLight) }
+            }
             .sheet(item: Binding(get: { selling.map(IDWrap.init) }, set: { selling = $0?.id })) { w in
                 SellSheet(itemID: w.id).presentationDetents([.medium])
             }
@@ -64,22 +61,6 @@ struct PantryView: View {
                 }
             }
         }
-    }
-
-    private func modeButton(_ m: Int, _ title: String, _ icon: String, _ symbol: String) -> some View {
-        let on = mode == m
-        return Button { mode = m; store.feedback.play(.tap) } label: {
-            HStack(spacing: 8) {
-                GameIcon(name: icon, fallback: symbol, size: 28)
-                Text(title).font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.8)
-            }
-            .foregroundStyle(on ? Brand.Palette.ink : Brand.Palette.creamText)
-            .frame(maxWidth: .infinity).padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Brand.Palette.goldLight : Color.black.opacity(0.25)))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Brand.Palette.goldLight.opacity(on ? 1 : 0.5), lineWidth: 1.5))
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 

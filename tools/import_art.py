@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "art", "generated")
 APP = os.path.join(ROOT, "App", "Resources", "Assets.xcassets")
 WID = os.path.join(ROOT, "Widgets", "Assets.xcassets")
-MAX = {"zone": 640, "building": 640, "tile": 640, "villager": 600, "char": 512, "item": 256, "pet": 256, "skill": 192, "ui": 192, "vignette": 360, "pose": 360, "gear": 256, "bed": 400, "stove": 400}
+MAX = {"zone": 640, "building": 640, "tile": 640, "villager": 600, "char": 512, "item": 256, "pet": 256, "skill": 192, "ui": 192, "vignette": 360, "pose": 360, "gear": 256, "bed": 400, "stove": 400, "scene": 2400}
 
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -18,8 +18,8 @@ def imageset(catalog, name, src, max_px):
     if os.path.isdir(d): shutil.rmtree(d)
     os.makedirs(d)
     ext = os.path.splitext(src)[1].lower()
-    # Tiles, icons and characters keep their transparency (PNG); only opaque portraits become JPEG.
-    out = os.path.join(d, f"{name}{'.jpg' if name.startswith('villager_') else '.png'}")
+    # Tiles, icons and characters keep their transparency (PNG); only opaque portraits and scenes become JPEG.
+    out = os.path.join(d, f"{name}{'.jpg' if name.startswith(('villager_', 'scene_')) else '.png'}")
     fmt = ["-s", "format", "jpeg", "-s", "formatOptions", "82"] if out.endswith(".jpg") else ["-s", "format", "png"]
     subprocess.run(["sips", "-Z", str(max_px), *fmt, src, "--out", out], check=True, capture_output=True)
     # "lossy" lets Xcode compress at build time (keeps alpha); the source art stays lossless in art/generated.

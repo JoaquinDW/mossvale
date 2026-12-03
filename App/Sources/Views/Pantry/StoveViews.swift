@@ -11,7 +11,7 @@ struct StovesCard: View {
     struct StovePick: Identifiable { let id: Int }
     struct Pop: Identifiable, Equatable { let id = UUID(); let result: PotResult }
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 4)
 
     var body: some View {
         let stoves = store.engine.stoves(state)
@@ -20,8 +20,8 @@ struct StovesCard: View {
             let done = stoves.filter { store.engine.phase($0, at: now).isDone }.count
             let again = store.recookable(state)
             VStack(alignment: .leading, spacing: 10) {
-                header(done: done, again: again)
-                LazyVGrid(columns: columns, spacing: 8) {
+                if done > 0 || again > 0 { header(done: done, again: again) }
+                LazyVGrid(columns: columns, spacing: 6) {
                     ForEach(stoves.indices, id: \.self) { i in
                         StoveTile(stove: stoves[i], index: i, now: now, pops: pops[i] ?? []) { tap(i, stoves[i], now) }
                             .contextMenu { upgradeButton(i, stoves[i]) }
@@ -43,12 +43,7 @@ struct StovesCard: View {
 
     private func header(done: Int, again: Int) -> some View {
         HStack(spacing: 8) {
-            GameIcon(name: "skill_cooking", fallback: "flame.fill", size: 30)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(L("stove.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.creamText)
-                Text(L("stove.sub")).font(.caption2.weight(.semibold)).foregroundStyle(Brand.Palette.creamText.opacity(0.7))
-            }
-            Spacer(minLength: 4)
+            Spacer(minLength: 0)
             if again > 0 {
                 Button(L("stove.again", again)) { store.cookAgainAll() }
                     .buttonStyle(SoftButtonStyle(color: Brand.Palette.woodLight))
@@ -160,7 +155,7 @@ struct StoveTile: View {
             EmptyView()
         case .cooking(_, _, let boiling):
             if boiling {
-                GameIcon(name: "ui_spoon", fallback: "fork.knife", size: 40, tint: Brand.Palette.amber)
+                GameIcon(name: "ui_spoon", fallback: "fork.knife", size: 32, tint: Brand.Palette.amber)
                     .rotationEffect(.degrees(-20 + 22 * sin(t * 5)), anchor: .bottom)
                     .shadow(color: .black.opacity(0.45), radius: 2, y: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
@@ -174,7 +169,7 @@ struct StoveTile: View {
                     .accessibilityHidden(true)
             }
         case .done(let perfectLeft):
-            ItemIcon(item: item, size: 46)
+            ItemIcon(item: item, size: 36)
                 .shadow(color: perfectLeft > 0 ? Brand.Palette.goldLight.opacity(0.9) : .black.opacity(0.5), radius: perfectLeft > 0 ? 6 : 2, y: perfectLeft > 0 ? 0 : 2)
                 .offset(y: -18 - 4 * abs(sin(t * 2.6 + Double(index))))
                 .overlay(alignment: .topTrailing) {
@@ -217,7 +212,7 @@ struct StoveTile: View {
 
     private func pill(_ s: String, fill: Color, text: Color) -> some View {
         Text(s).font(.system(size: 12, weight: .heavy, design: .rounded)).monospacedDigit()
-            .foregroundStyle(text).lineLimit(1).minimumScaleFactor(0.7)
+            .foregroundStyle(text).lineLimit(1).minimumScaleFactor(0.55)
             .frame(maxWidth: .infinity).frame(height: 18)
             .background(Capsule().fill(fill))
     }

@@ -10,6 +10,7 @@ struct SkillsView: View {
             ScrollView {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 10) {
+                        NavigationLink(value: KitchenScreen.route) { KitchenEntryCard(state: s) }.buttonStyle(.plain)
                         NavigationLink(value: GearView.route) { GearEntryCard(state: s) }.buttonStyle(.plain)
                         NavigationLink(value: TalentTreeView.route) { TalentEntryCard(state: s) }.buttonStyle(.plain)
                         Text(L("skills.total", store.engine.totalLevel(s)))
@@ -25,6 +26,7 @@ struct SkillsView: View {
             .navigationTitle(L("skills.title"))
             .navigationDestination(for: String.self) { id in
                 if id == GearView.route { GearView() }
+                else if id == KitchenScreen.route { KitchenScreen() }
                 else if id == TalentTreeView.route { TalentTreeView() }
                 else { SkillDetailView(skillID: id) }
             }

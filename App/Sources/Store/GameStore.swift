@@ -11,7 +11,8 @@ struct Toast: Identifiable, Equatable {
     var style: Style = .normal
 }
 
-enum AppTab: Hashable { case valley, skills, pantry, villagers, book }
+/// Farm (home workspace), Crafts, the Valley map and Villagers. The Book and stats live in the profile.
+enum AppTab: Hashable { case farm, skills, valley, villagers }
 
 /// What the player just got for a delivery, shown as its own moment.
 struct RewardMoment: Identifiable {
@@ -53,12 +54,14 @@ enum GuideStep: Int, CaseIterable {
     /// A piece just made at the workshop, shown with its rarity.
     var gearReveal: GearPiece?
     var showValley = false
-    var tab: AppTab = .valley
+    var tab: AppTab = .farm
     var skillPath: [String] = []
     var showPaywall = false
     var showSettings = false
     var selectedBuilding: String?
     var selectedVillager: String?
+    /// A sheet from the farm is up: building and villager sheets wait until it has closed.
+    var farmSheetOpen = false
 
     /// Activities and recipes the player has already looked at since they unlocked (drives the "New" badges).
     private(set) var seenActivities: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenActivities") ?? []) {
@@ -626,7 +629,7 @@ enum GuideStep: Int, CaseIterable {
     func perform(_ suggestion: Suggestion) {
         switch suggestion {
         case .deliver(let r): if let req = content.requestByID[r] { selectedVillager = req.villager; tab = .villagers }
-        case .restore(let b), .upgrade(let b): selectedBuilding = b; tab = .valley
+        case .restore(let b), .upgrade(let b): selectedBuilding = b
         case .gatherFor(_, _, _, let a), .gatherForRequest(_, _, _, let a), .train(_, let a, _):
             if let act = content.activityByID[a] { start(act) }
         case .craftFor(_, _, _, let missing, let a):

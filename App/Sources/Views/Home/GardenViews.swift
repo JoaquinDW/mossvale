@@ -11,7 +11,7 @@ struct GardenCard: View {
     struct BedPick: Identifiable { let id: Int }
     struct Pop: Identifiable, Equatable { let id = UUID(); let result: HarvestResult }
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 4)
 
     var body: some View {
         let beds = store.engine.beds(state)
@@ -20,8 +20,8 @@ struct GardenCard: View {
             let ripe = beds.filter { store.engine.phase($0, at: now).isRipe }.count
             let replant = store.replantable(state)
             VStack(alignment: .leading, spacing: 10) {
-                header(ripe: ripe, replant: replant)
-                LazyVGrid(columns: columns, spacing: 8) {
+                if ripe > 0 || replant > 0 { header(ripe: ripe, replant: replant) }
+                LazyVGrid(columns: columns, spacing: 6) {
                     ForEach(beds.indices, id: \.self) { i in
                         BedTile(bed: beds[i], index: i, now: now, pops: pops[i] ?? []) { tap(i, beds[i], now) }
                             .contextMenu { upgradeButton(i, beds[i]) }
@@ -43,12 +43,7 @@ struct GardenCard: View {
 
     private func header(ripe: Int, replant: Int) -> some View {
         HStack(spacing: 8) {
-            GameIcon(name: "skill_farming", fallback: "leaf.fill", size: 30)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(L("garden.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.creamText)
-                Text(L("garden.sub")).font(.caption2.weight(.semibold)).foregroundStyle(Brand.Palette.creamText.opacity(0.7))
-            }
-            Spacer(minLength: 4)
+            Spacer(minLength: 0)
             if replant > 0 {
                 Button(L("garden.replant", replant)) { store.replantAll() }
                     .buttonStyle(SoftButtonStyle(color: Brand.Palette.woodLight))
@@ -150,13 +145,13 @@ struct BedTile: View {
     @ViewBuilder private func onTop(_ phase: BedPhase, item: ItemDef?, t: Double) -> some View {
         switch phase {
         case .empty:
-            GameIcon(name: "ui_seed_packet", fallback: "plus.circle.fill", size: 40, tint: Brand.Palette.goldLight)
+            GameIcon(name: "ui_seed_packet", fallback: "plus.circle.fill", size: 32, tint: Brand.Palette.goldLight)
                 .rotationEffect(.degrees(-8 + 4 * sin(t * 2 + Double(index))))
                 .offset(y: -6 - 2 * abs(sin(t * 2 + Double(index))))
                 .shadow(color: .black.opacity(0.45), radius: 2, y: 2)
         case .growing(_, _, let thirsty):
             if thirsty {
-                GameIcon(name: "ui_watering_can", fallback: "drop.fill", size: 40, tint: Brand.Palette.creek)
+                GameIcon(name: "ui_watering_can", fallback: "drop.fill", size: 32, tint: Brand.Palette.creek)
                     .rotationEffect(.degrees(-14 + 8 * sin(t * 3.2)), anchor: .bottomLeading)
                     .shadow(color: .black.opacity(0.45), radius: 2, y: 2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
@@ -164,7 +159,7 @@ struct BedTile: View {
                     .accessibilityHidden(true)
             }
         case .ripe(let freshLeft):
-            ItemIcon(item: item, size: 48)
+            ItemIcon(item: item, size: 38)
                 .shadow(color: freshLeft > 0 ? Brand.Palette.goldLight.opacity(0.9) : .black.opacity(0.5), radius: freshLeft > 0 ? 6 : 2, y: freshLeft > 0 ? 0 : 2)
                 .offset(y: -14 - 4 * abs(sin(t * 2.6 + Double(index))))
                 .overlay(alignment: .topTrailing) {
@@ -207,7 +202,7 @@ struct BedTile: View {
 
     private func timerPill(_ s: String, fill: Color, text: Color) -> some View {
         Text(s).font(.system(size: 12, weight: .heavy, design: .rounded)).monospacedDigit()
-            .foregroundStyle(text).lineLimit(1).minimumScaleFactor(0.7)
+            .foregroundStyle(text).lineLimit(1).minimumScaleFactor(0.55)
             .frame(maxWidth: .infinity).frame(height: 18)
             .background(Capsule().fill(fill))
     }

@@ -1,68 +1,6 @@
 import SwiftUI
 import MossvaleEngine
 
-struct HomeView: View {
-    @Environment(GameStore.self) private var store
-
-    var body: some View {
-        @Bindable var store = store
-        NavigationStack {
-            ScrollView {
-                if let s = store.state {
-                    VStack(alignment: .leading, spacing: 14) {
-                        ResourceBar(state: s)
-                        ValleyBoard(state: s)
-                        if store.engine.isGardenOpen(s) { GardenCard(state: s) }
-                        if let step = store.guideStep {
-                            // First session: only the board, Tomás's guide and the current activity.
-                            GuideCard(step: step, state: s)
-                            ActivityPanel(slot: 0)
-                        } else {
-                            if !s.gifts.isEmpty { GiftBanner(gifts: s.gifts) }
-                            ActivityPanel(slot: 0)
-                            SuggestionCard(suggestion: store.engine.suggestion(s))
-                            helperSlot(s)
-                            NextGoalCard(state: s)
-                            RequestsPreview(state: s)
-                        }
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 24)
-                    .environment(\.onDark, true)
-                }
-            }
-            .scrollIndicators(.hidden)
-            .background(BoardBackground())
-            .toolbar(.hidden, for: .navigationBar)
-            .sheet(item: Binding(get: { store.selectedBuilding.map(IDWrap.init) }, set: { store.selectedBuilding = $0?.id })) { w in
-                BuildingSheet(buildingID: w.id)
-            }
-        }
-    }
-
-    @ViewBuilder private func helperSlot(_ s: GameState) -> some View {
-        if s.isPro {
-            ActivityPanel(slot: 1)
-        } else {
-            Button { store.showPaywall = true } label: {
-                HStack(spacing: 12) {
-                    ArtImage(name: "char_helper_idle").frame(width: 44, height: 52).opacity(0.85)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("home.helper.add")).font(.subheadline.weight(.bold)).foregroundStyle(Brand.Palette.creamText)
-                        Text(L("home.helper.add.sub")).font(.caption).foregroundStyle(Brand.Palette.creamText.opacity(0.75))
-                    }
-                    Spacer()
-                    Image(systemName: "plus.circle.fill").font(.title2).foregroundStyle(Brand.Palette.goldLight)
-                }
-                .padding(10)
-                .background(RoundedRectangle(cornerRadius: Brand.Metrics.corner).fill(.black.opacity(0.18)))
-                .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner).strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [6, 4])).foregroundStyle(Brand.Palette.gold.opacity(0.6)))
-            }
-            .buttonStyle(.plain)
-        }
-    }
-}
-
 // MARK: - Top bar
 
 struct ResourceBar: View {
@@ -204,8 +142,11 @@ struct ValleyBoard: View {
     @Environment(GameStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: GameState
+    /// Width the board may use.
+    var width: CGFloat = UIScreen.main.bounds.width - 24
     /// Largest a tile may get, so a tiny early board doesn't look blown up.
-    private let maxTile: CGFloat = 150
+    var maxTile: CGFloat = 150
+    var showsCount = true
 
     var body: some View {
         let cells = store.engine.revealedCells(state)
@@ -237,15 +178,16 @@ struct ValleyBoard: View {
                 }
                 .animation(reduceMotion ? nil : .spring(response: 0.6, dampingFraction: 0.75), value: cells.count)
             }
-            .frame(height: boardHeight(box))
-            Text(L("home.restored.count", restored, store.content.buildings.count))
-                .font(.footnote.weight(.semibold)).foregroundStyle(Brand.Palette.creamText.opacity(0.8))
+            .frame(width: width, height: boardHeight(box))
+            if showsCount {
+                Text(L("home.restored.count", restored, store.content.buildings.count))
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Brand.Palette.creamText.opacity(0.8))
+            }
         }
     }
 
     private func boardHeight(_ box: CGRect) -> CGFloat {
-        let width = UIScreen.main.bounds.width - 24
-        return box.height * min(maxTile, width / box.width)
+        box.height * min(maxTile, width / box.width)
     }
 
     @ViewBuilder private func tile(_ cell: BoardDef.Cell, size w: CGFloat) -> some View {

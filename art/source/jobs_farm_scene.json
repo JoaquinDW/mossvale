@@ -1,0 +1,10 @@
+[
+ {
+  "name": "scene_farm",
+  "model": "gpt_image_2_5",
+  "out": "generated",
+  "params": {"quality": "medium", "resolution": "2k", "aspect_ratio": "9:16"},
+  "refs": [],
+  "prompt": "A tall vertical background painting for a cozy farming mobile game, premium hand-painted style: semi-realistic, rich warm colours, soft late-afternoon light from the top left, gentle painterly texture, calm and uncluttered. Seen from slightly above, looking across a small homestead in a green valley. Top fifth: soft sky with a few warm clouds and distant blue-green hills with tiny far-away cottages and pine trees. Upper middle: a small stone-and-timber farmhouse with a red-brown roof and a thin curl of chimney smoke on the left, a wooden barn on the right, both small and set back. The whole middle half of the picture is a wide, open, gently sloping meadow of short soft green grass with a faint dirt path winding through it, almost empty, low in detail and low in contrast, so game interface panels can sit on top of it. Bottom fifth: a low wooden fence, a few flowers, a wooden crate and a lantern at the edges, darker and softly shaded. No people, no animals, no text, no letters, no frames, no interface elements."
+ }
+]

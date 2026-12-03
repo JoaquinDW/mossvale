@@ -17,7 +17,7 @@ struct VillagersView: View {
             .environment(\.onDark, true)
             .background(BoardBackground())
             .navigationTitle(L("vill.title"))
-            .sheet(item: Binding(get: { store.selectedVillager.map(IDWrap.init) }, set: { store.selectedVillager = $0?.id })) { w in
+            .sheet(item: Binding(get: { store.farmSheetOpen ? nil : store.selectedVillager.map(IDWrap.init) }, set: { store.selectedVillager = $0?.id })) { w in
                 VillagerSheet(villagerID: w.id)
             }
         }

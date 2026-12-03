@@ -10,13 +10,51 @@ struct KitchenView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if store.engine.areStovesOpen(state) { StovesCard(state: state) }
-            if store.engine.isOrderBoardOpen(state) { OrderBoardCard(state: state) }
             KitchenNowCard(state: state)
             SkillSwitch(selection: $skill, state: state)
             RecipeSections(skill: skill, state: state)
         }
         .onDisappear { store.markSeen((store.content.activitiesBySkill["cooking"] ?? []).map(\.id) + (store.content.activitiesBySkill["crafting"] ?? []).map(\.id)) }
+    }
+}
+
+/// Cooking and crafting recipes for the farmer, as a screen under Crafts.
+struct KitchenScreen: View {
+    static let route = "kitchen"
+    @Environment(GameStore.self) private var store
+    var body: some View {
+        ScrollView {
+            if let s = store.state { KitchenView(state: s).padding(12) }
+        }
+        .environment(\.onDark, true)
+        .background(BoardBackground())
+        .navigationTitle(L("kitchen.title"))
+    }
+}
+
+/// Entry to the recipes at the top of Crafts: what's cooking now and how many recipes are ready.
+struct KitchenEntryCard: View {
+    @Environment(GameStore.self) private var store
+    let state: GameState
+    var body: some View {
+        let fresh = store.newCount(recipes: true, state)
+        let now = state.slots[0].queue.first.flatMap { store.content.activityByID[$0.activity] }
+        PaperCard(padding: 12) {
+            HStack(spacing: 12) {
+                GameIcon(name: "skill_cooking", fallback: "flame.fill", size: 46).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Text(L("kitchen.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.ink)
+                        if fresh > 0 { NewBadge(count: fresh) }
+                    }
+                    Text(now.map { L("kitchen.entry.now", store.t($0.name)) } ?? L("kitchen.entry.sub"))
+                        .font(.caption).foregroundStyle(Brand.Palette.inkSoft).lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").foregroundStyle(Brand.Palette.inkSoft)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

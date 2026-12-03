@@ -81,16 +81,19 @@ struct MainTabs: View {
     var body: some View {
         @Bindable var store = store
         TabView(selection: $store.tab) {
-            HomeView().gameTab(.valley)
+            FarmView().gameTab(.farm)
             SkillsView().gameTab(.skills)
-            PantryView().gameTab(.pantry)
+            ValleyMapView().gameTab(.valley)
             VillagersView().gameTab(.villagers)
-            CollectionBookView().gameTab(.book)
         }
         .overlay(alignment: .bottom) { GameTabBar() }
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
         .sheet(isPresented: $store.showValley) { ValleySheet() }
+        // Buildings open from anywhere: the farm's next-building teaser, the valley map, goals and suggestions.
+        .sheet(item: Binding(get: { store.farmSheetOpen ? nil : store.selectedBuilding.map(IDWrap.init) }, set: { store.selectedBuilding = $0?.id })) { w in
+            BuildingSheet(buildingID: w.id)
+        }
         .sheet(item: $store.rewardMoment) { m in RewardMomentView(moment: m).presentationDetents([.large]) }
         .sheet(item: $store.giftMoment) { g in GiftMomentView(gift: g).presentationDetents([.large]) }
     }
@@ -115,18 +118,17 @@ struct GameTabBar: View {
     static let height: CGFloat = 84
     @Environment(GameStore.self) private var store
     private let tabs: [(AppTab, String, String, String)] = [
-        (.valley, "tab.valley", "ui_tab_valley", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
-        (.pantry, "tab.pantry", "skill_cooking", "flame"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
-        (.book, "tab.book", "ui_tab_book", "book.closed"),
+        (.farm, "tab.farm", "bed_grown", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
+        (.valley, "tab.valley", "ui_tab_valley", "map"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
     ]
-    /// Gifts waiting (Villagers), new activities (Skills), new recipes (Kitchen).
+    /// Gifts waiting (Villagers), new activities, recipes, gear and talent points (Crafts), buildings ready (Valley).
     private func badge(_ tab: AppTab) -> Int? {
         guard let s = store.state else { return nil }
         switch tab {
         case .villagers: return s.gifts.count
-        case .skills: return store.newCount(recipes: false, s) + store.newGearCount(s) + (store.engine.talentPointsAvailable(s) > 0 ? 1 : 0)
-        case .pantry: return store.newCount(recipes: true, s)
-        default: return nil
+        case .skills: return store.newCount(recipes: false, s) + store.newCount(recipes: true, s) + store.newGearCount(s) + (store.engine.talentPointsAvailable(s) > 0 ? 1 : 0)
+        case .valley: return store.content.buildings.filter { store.engine.isBuildingAvailable($0, s) && store.engine.canRestore($0, s) }.count
+        case .farm: return nil
         }
     }
 
