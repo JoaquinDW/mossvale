@@ -87,8 +87,7 @@ struct PaywallView: View {
                 }
                 .padding(20)
             }
-            .background(PaperBackground())
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("close")) { dismiss() } } }
+            .gameSheetPlain()
         }
     }
 

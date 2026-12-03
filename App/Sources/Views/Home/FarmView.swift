@@ -16,20 +16,30 @@ struct FarmView: View {
             FarmBackdrop()
             if let s = store.state {
                 if let step = store.guideStep {
-                    ScrollView {
-                        VStack(spacing: 14) {
-                            FarmHUD(state: s) { sheet = .profile }
-                            GuideCard(step: step, state: s)
-                            if step == .watch || step == .deliver || step == .restore { GardenCard(state: s) }
-                            ValleyBoard(state: s)
-                            ActivityPanel(slot: 0)
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            VStack(spacing: 14) {
+                                FarmHUD(state: s) { sheet = .profile }
+                                GuideCard(step: step, state: s).coachTarget("guide")
+                                if step == .watch || step == .deliver || step == .restore { GardenCard(state: s).coachTarget("garden") }
+                                ValleyBoard(state: s).coachTarget("valley")
+                                ActivityPanel(slot: 0).coachTarget("worker")
+                            }
+                            .padding(.horizontal, 12)
+                            .environment(\.onDark, true)
                         }
-                        .padding(.horizontal, 12)
-                        .environment(\.onDark, true)
+                        .scrollIndicators(.hidden)
+                        // Bring whatever the tour is pointing at into view.
+                        .onChange(of: store.coach.currentTarget) { _, t in
+                            if t == "tabs" { return }
+                            // When the tour ends, go back up to Tomás's first step.
+                            withAnimation(.easeInOut(duration: 0.45)) { proxy.scrollTo("coach.\(t ?? "guide")", anchor: t == nil ? .top : .center) }
+                        }
                     }
-                    .scrollIndicators(.hidden)
+                    .onAppear { store.coach.start(.intro) }
                 } else {
                     workspace(s)
+                        .onAppear { store.coach.start(.farm, after: 1.0) }
                 }
             }
         }
@@ -53,6 +63,7 @@ struct FarmView: View {
         return VStack(spacing: 8) {
             FarmHUD(state: s) { sheet = .profile }
             SpacePicker(selection: Binding(get: { space ?? .garden }, set: { spaceRaw = $0.rawValue }), state: s)
+                .coachTarget("spaces")
             ScrollView {
                 Group {
                     switch space {
@@ -68,12 +79,12 @@ struct FarmView: View {
             .contentMargins(.bottom, 8, for: .scrollContent)
             .frame(maxHeight: .infinity)
             HStack(alignment: .bottom, spacing: 0) {
-                LeftRail(state: s, sheet: $sheet)
+                LeftRail(state: s, sheet: $sheet).coachTarget("rails")
                 Spacer(minLength: 0)
-                RightRail(state: s, sheet: $sheet)
+                RightRail(state: s, sheet: $sheet).coachTarget("pantry")
             }
             .padding(.horizontal, 8)
-            WorkerStrip(state: s).padding(.horizontal, 12)
+            WorkerStrip(state: s).padding(.horizontal, 12).coachTarget("workerStrip")
         }
         .padding(.bottom, GameTabBar.height + 6)
         .environment(\.onDark, true)
@@ -108,12 +119,13 @@ struct FarmHUD: View {
     var body: some View {
         HStack(spacing: 8) {
             Button(action: onProfile) { FarmerAvatar(state: state, size: 54) }
-                .buttonStyle(.plain)
+                .buttonStyle(SquishButtonStyle())
                 .accessibilityLabel(L("profile.title") + ", " + L("valley.level", store.engine.valleyLevel(state)))
             if let b = store.engine.nextBuilding(state) {
                 Button { store.selectedBuilding = b.id } label: { NextBuildingTeaser(building: b, state: state) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(SquishButtonStyle())
                     .frame(maxWidth: .infinity)
+                    .coachTarget("nextBuilding")
             } else {
                 Spacer()
             }
@@ -220,6 +232,7 @@ struct SpacePicker: View {
     @Environment(GameStore.self) private var store
     @Binding var selection: FarmSpace
     let state: GameState
+    @Namespace private var ns
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
@@ -231,18 +244,32 @@ struct SpacePicker: View {
                         if let lock {
                             store.toast(L("farm.locked", sp.title, store.lockText(lock)), symbol: "lock.fill")
                         } else {
-                            selection = sp
+                            withAnimation(.spring(response: 0.38, dampingFraction: 0.72)) { selection = sp }
                         }
                         store.feedback.play(.tap)
                     } label: {
                         HStack(spacing: 6) {
                             GameIcon(name: sp.icon.0, fallback: sp.icon.1, size: 30, tint: Brand.Palette.goldLight)
                                 .saturation(lock == nil ? 1 : 0)
+                                // A little hop when this space is picked.
+                                .keyframeAnimator(initialValue: CGFloat(0), trigger: on) { v, y in
+                                    v.offset(y: y).scaleEffect(1 - y / 60)
+                                } keyframes: { _ in
+                                    CubicKeyframe(on ? -9 : 0, duration: 0.14)
+                                    SpringKeyframe(0, duration: 0.4, spring: .bouncy)
+                                }
                             Text(sp.title).font(.caption.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .foregroundStyle(on ? Brand.Palette.ink : Brand.Palette.creamText)
                         .frame(maxWidth: .infinity).frame(height: 42)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Brand.Palette.goldLight : .black.opacity(0.35)))
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.black.opacity(on ? 0 : 0.35)))
+                        .background {
+                            // The gold plate slides from one space to the next.
+                            if on {
+                                RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Brand.Palette.goldLight)
+                                    .matchedGeometryEffect(id: "plate", in: ns)
+                            }
+                        }
                         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Brand.Palette.goldLight.opacity(on ? 1 : 0.45), lineWidth: 1.5))
                         .overlay(alignment: .topTrailing) {
                             if lock != nil {
@@ -392,9 +419,14 @@ struct RailButton: View {
                         GameIcon(name: "ui_lock", fallback: "lock.fill", size: 16, tint: Brand.Palette.goldLight).offset(x: 2, y: -2)
                     } else if badge > 0 {
                         CountBadge(n: badge).offset(x: 4, y: -3)
+                            .pop(on: badge, scale: 1.5)
+                            .transition(.scale(scale: 0.2).combined(with: .opacity))
                     }
                 }
                 .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
+                // Something waiting behind this icon: it gives a little shake every few seconds.
+                .wiggle(badge > 0 && !locked, period: 3.6)
+                .animation(.spring(response: 0.35, dampingFraction: 0.5), value: badge > 0)
                 Text(label).font(.caption2.weight(.heavy)).foregroundStyle(Brand.Palette.creamText)
                     .shadow(color: .black.opacity(0.9), radius: 2)
                     .lineLimit(1).minimumScaleFactor(0.7)
@@ -523,18 +555,14 @@ struct GoalsSheet: View {
             ScrollView {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 12) {
-                        SuggestionCard(suggestion: store.engine.suggestion(s))
-                        NextGoalCard(state: s)
-                        RequestsPreview(state: s)
+                        SuggestionCard(suggestion: store.engine.suggestion(s)).cascade(0)
+                        NextGoalCard(state: s).cascade(1)
+                        RequestsPreview(state: s).cascade(2)
                     }
                     .padding(12)
                 }
             }
-            .environment(\.onDark, true)
-            .background(BoardBackground())
-            .navigationTitle(L("farm.goals"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("done")) { dismiss() }.foregroundStyle(Brand.Palette.goldLight) } }
+            .gameSheet(L("farm.goals"), icon: "ui_scroll", symbol: "list.bullet.clipboard")
         }
     }
 }
@@ -546,13 +574,9 @@ struct OrdersSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                if let s = store.state { OrderBoardCard(state: s).padding(12) }
+                if let s = store.state { OrderBoardCard(state: s, showsHeader: false).padding(12) }
             }
-            .environment(\.onDark, true)
-            .background(BoardBackground())
-            .navigationTitle(L("orders.title"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("done")) { dismiss() }.foregroundStyle(Brand.Palette.goldLight) } }
+            .gameSheet(L("orders.title"), subtitle: L("orders.sub"), icon: "ui_order_board", symbol: "list.clipboard")
         }
     }
 }

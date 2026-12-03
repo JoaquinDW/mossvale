@@ -37,11 +37,7 @@ struct ProfileView: View {
                     .padding(14)
                 }
             }
-            .environment(\.onDark, true)
-            .background(BoardBackground())
-            .navigationTitle(L("profile.title"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("done")) { dismiss() }.foregroundStyle(Brand.Palette.goldLight) } }
+            .gameSheet(L("profile.title"), icon: "ui_star", symbol: "person.crop.circle")
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .sheet(isPresented: $showValley) { ValleySheet() }
@@ -70,12 +66,12 @@ struct ProfileView: View {
         HStack(spacing: 8) {
             ForEach(Page.allCases, id: \.self) { p in
                 let on = page == p
-                Button { page = p; store.feedback.play(.tap) } label: {
+                Button { withAnimation(.snappy) { page = p }; store.feedback.play(.tap) } label: {
                     Text(L("profile.\(p.rawValue)")).font(.subheadline.weight(.bold))
-                        .foregroundStyle(on ? Brand.Palette.ink : Brand.Palette.creamText)
+                        .foregroundStyle(on ? Brand.Palette.creamText : Brand.Palette.ink)
                         .frame(maxWidth: .infinity).padding(.vertical, 9)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Brand.Palette.goldLight : .black.opacity(0.25)))
-                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Brand.Palette.goldLight.opacity(on ? 1 : 0.5), lineWidth: 1.5))
+                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? Brand.Palette.moss : Brand.Palette.paperDeep.opacity(0.6)))
+                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(on ? Brand.Palette.goldLight : Brand.Palette.line.opacity(0.7), lineWidth: 1.5))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])

@@ -11,17 +11,21 @@ struct SkillsView: View {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 10) {
                         NavigationLink(value: KitchenScreen.route) { KitchenEntryCard(state: s) }.buttonStyle(.plain)
+                            .coachTarget("workshop")
                         NavigationLink(value: GearView.route) { GearEntryCard(state: s) }.buttonStyle(.plain)
                         NavigationLink(value: TalentTreeView.route) { TalentEntryCard(state: s) }.buttonStyle(.plain)
                         Text(L("skills.total", store.engine.totalLevel(s)))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight)
-                        ForEach(store.content.skills) { sk in
+                        ForEach(Array(store.content.skills.enumerated()), id: \.element.id) { i, sk in
                             NavigationLink(value: sk.id) { SkillRow(skill: sk, state: s) }.buttonStyle(.plain)
+                                .cascade(i)
+                                .coachTarget(i == 0 ? "skill.first" : "skill.\(sk.id)")
                         }
                     }
                     .padding(12)
                 }
             }
+            .onAppear { store.coach.start(.skills) }
             .background(BoardBackground())
             .navigationTitle(L("skills.title"))
             .navigationDestination(for: String.self) { id in

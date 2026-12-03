@@ -15,12 +15,13 @@ struct PantryView: View {
                     .padding()
                 }
             }
-            .environment(\.onDark, true)
-            .background(BoardBackground())
-            .navigationTitle(L("pantry.store"))
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) { if let s = store.state { CoinLabel(amount: s.coins) } }
-                ToolbarItem(placement: .topBarTrailing) { Button(L("done")) { dismiss() }.foregroundStyle(Brand.Palette.goldLight) }
+            .gameSheet(L("pantry.store"), icon: "ui_chest", symbol: "shippingbox.fill") {
+                if let s = store.state {
+                    CoinLabel(amount: s.coins)
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(Capsule().fill(Brand.Palette.paperDeep.opacity(0.7)))
+                        .overlay(Capsule().strokeBorder(Brand.Palette.line, lineWidth: 1))
+                }
             }
             .sheet(item: Binding(get: { selling.map(IDWrap.init) }, set: { selling = $0?.id })) { w in
                 SellSheet(itemID: w.id).presentationDetents([.medium])
@@ -31,11 +32,12 @@ struct PantryView: View {
     @ViewBuilder private func items(_ s: GameState) -> some View {
         let owned = store.content.items.filter { s.count($0.id) > 0 }
         if owned.isEmpty {
-            Text(L("pantry.empty")).font(.subheadline).foregroundStyle(Brand.Palette.creamText.opacity(0.8)).padding(.top, 40)
+            Text(L("pantry.empty")).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft).padding(.top, 40)
         }
-        ForEach(ItemCategory.allCases, id: \.self) { cat in
+        let cats = ItemCategory.allCases.filter { cat in owned.contains { $0.category == cat } }
+        ForEach(Array(cats.enumerated()), id: \.element) { n, cat in
             let list = owned.filter { $0.category == cat }
-            if !list.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(text: L("cat.\(cat.rawValue)"))
                 PaperCard(padding: 4) {
                     VStack(spacing: 0) {
@@ -60,6 +62,7 @@ struct PantryView: View {
                     }
                 }
             }
+            .cascade(n)
         }
     }
 }
@@ -98,7 +101,7 @@ struct SellSheet: View {
                     .disabled(have == 0)
             }
             .padding(24)
-            .background(PaperBackground())
+            .gameSheetPlain()
         }
     }
 }

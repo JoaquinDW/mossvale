@@ -33,6 +33,9 @@ enum Brand {
         static let paperDeep = Color(hex: 0xD9C397)
         static let card = Color(hex: 0xF4E8CC)
         static let line = Color(hex: 0xB8975F)
+        /// Sheets: a light, warm page so dark ink reads at a glance (never the dark board under a sheet).
+        static let sheet = Color(hex: 0xFBF4E4)
+        static let sheetDeep = Color(hex: 0xF1E3C4)
         static let ink = Color(hex: 0x352619)
         static let inkSoft = Color(hex: 0x6E5840)
         // Accents

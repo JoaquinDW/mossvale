@@ -227,8 +227,8 @@ func clock(_ seconds: Double) -> String {
 struct BedPress: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.94 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
+            .scaleEffect(x: configuration.isPressed ? 0.97 : 1, y: configuration.isPressed ? 0.91 : 1, anchor: .bottom)
+            .animation(configuration.isPressed ? .easeOut(duration: 0.07) : .spring(response: 0.32, dampingFraction: 0.42), value: configuration.isPressed)
     }
 }
 
@@ -294,8 +294,6 @@ struct SeedPicker: View {
                 let bed = store.engine.beds(s)[safeIndex: bedIndex] ?? Bed()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(L("garden.pick.title")).font(Brand.Typeface.display(.title2)).foregroundStyle(Brand.Palette.ink)
-                        Text(L("garden.pick.how")).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
                         if let cost = store.engine.upgradeCost(bed) {
                             let pct = Int(((store.engine.garden?.yieldPerLevel ?? 0) * 100).rounded())
                             Button { store.upgradeBed(bedIndex) } label: {
@@ -305,14 +303,13 @@ struct SeedPicker: View {
                             .buttonStyle(SoftButtonStyle(color: Brand.Palette.amber))
                             .disabled(s.coins < cost)
                         }
-                        ForEach(store.engine.gardenCrops(), id: \.crop.activity) { c in
-                            row(c.crop, c.activity, bed: bed, s)
+                        ForEach(Array(store.engine.gardenCrops().enumerated()), id: \.element.crop.activity) { n, c in
+                            row(c.crop, c.activity, bed: bed, s).cascade(n)
                         }
                     }
                     .padding(14)
                 }
-                .background(Brand.Palette.paper)
-                .toolbar(.hidden, for: .navigationBar)
+                .gameSheet(L("garden.pick.title"), subtitle: L("garden.pick.how"), icon: "ui_seed_packet", symbol: "leaf.fill")
             }
         }
     }

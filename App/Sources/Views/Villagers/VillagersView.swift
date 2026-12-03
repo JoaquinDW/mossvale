@@ -9,11 +9,16 @@ struct VillagersView: View {
             ScrollView {
                 if let s = store.state {
                     VStack(spacing: 14) {
-                        ForEach(store.content.villagers) { v in VillagerCard(villager: v, state: s) }
+                        ForEach(Array(store.content.villagers.enumerated()), id: \.element.id) { i, v in
+                            VillagerCard(villager: v, state: s)
+                                .cascade(i)
+                                .coachTarget(i == 0 ? "villager.first" : "villager.\(v.id)")
+                        }
                     }
                     .padding()
                 }
             }
+            .onAppear { store.coach.start(.villagers) }
             .environment(\.onDark, true)
             .background(BoardBackground())
             .navigationTitle(L("vill.title"))
@@ -182,8 +187,7 @@ struct VillagerSheet: View {
                     }
                     .padding(20)
                 }
-                .background(PaperBackground())
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("close")) { dismiss() } } }
+                .gameSheetPlain()
             }
         }
     }

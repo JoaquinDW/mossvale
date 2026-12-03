@@ -86,7 +86,8 @@ struct MainTabs: View {
             ValleyMapView().gameTab(.valley)
             VillagersView().gameTab(.villagers)
         }
-        .overlay(alignment: .bottom) { GameTabBar() }
+        .overlay(alignment: .bottom) { GameTabBar().coachTarget("tabs") }
+        .overlay { CoachOverlay() }
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
         .sheet(isPresented: $store.showValley) { ValleySheet() }
@@ -118,6 +119,7 @@ struct GameTabBar: View {
     /// Height of the bar above the home indicator (icon + label + padding).
     static let height: CGFloat = 84
     @Environment(GameStore.self) private var store
+    @Namespace private var ns
     private let tabs: [(AppTab, String, String, String)] = [
         (.farm, "tab.farm", "bed_grown", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
         (.valley, "tab.valley", "ui_tab_valley", "map"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
@@ -145,6 +147,14 @@ struct GameTabBar: View {
                         GameIcon(name: icon, fallback: symbol, size: 38, tint: Brand.Palette.goldLight)
                             .scaleEffect(selected ? 1.08 : 0.94)
                             .saturation(selected ? 1 : 0.75)
+                            // The picked tab's icon jumps and lands with a squash.
+                            .keyframeAnimator(initialValue: CGFloat(0), trigger: selected) { v, y in
+                                v.offset(y: min(0, y)).scaleEffect(x: 1 + max(0, y) / 40, y: 1 - max(0, y) / 40, anchor: .bottom)
+                            } keyframes: { _ in
+                                CubicKeyframe(selected ? -12 : 0, duration: 0.16)
+                                CubicKeyframe(selected ? 4 : 0, duration: 0.12)
+                                SpringKeyframe(0, duration: 0.3, spring: .bouncy)
+                            }
                             .overlay(alignment: .topTrailing) {
                                 // gifts waiting with a villager
                                 if let n = badge(tab), n > 0 {
@@ -153,6 +163,8 @@ struct GameTabBar: View {
                                         .background(Circle().fill(Brand.Palette.terracotta))
                                         .overlay(Circle().strokeBorder(Brand.Palette.goldLight, lineWidth: 1.5))
                                         .offset(x: 6, y: -2)
+                                        .pop(on: n, scale: 1.5)
+                                        .transition(.scale(scale: 0.2).combined(with: .opacity))
                                         .accessibilityHidden(true)
                                 }
                             }
@@ -165,6 +177,7 @@ struct GameTabBar: View {
                             RoundedRectangle(cornerRadius: 12, style: .continuous)
                                 .fill(LinearGradient(colors: [Brand.Palette.woodLight.opacity(0.9), Brand.Palette.wood], startPoint: .top, endPoint: .bottom))
                                 .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Brand.Palette.goldLight, lineWidth: 1.5))
+                                .matchedGeometryEffect(id: "tabFrame", in: ns)
                         }
                     }
                 }
@@ -173,6 +186,7 @@ struct GameTabBar: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
+        .animation(.spring(response: 0.36, dampingFraction: 0.74), value: store.tab)
         .padding(6)
         .background(
             Rectangle()

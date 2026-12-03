@@ -226,9 +226,12 @@ private struct PrimaryButtonBody: View {
                 RoundedRectangle(cornerRadius: 10, style: .continuous).fill(.white.opacity(0.16)).frame(height: 16).padding(.horizontal, 6).padding(.top, 4)
             }
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Brand.Palette.goldLight.opacity(enabled ? 0.9 : 0.4), lineWidth: 2))
-            .shadow(color: .black.opacity(0.3), radius: 3, y: 2)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+            .shine(RoundedRectangle(cornerRadius: 14, style: .continuous), active: enabled)
+            // Pressed: the button sinks into its shadow; released: it springs back up with a small overshoot.
+            .shadow(color: .black.opacity(configuration.isPressed ? 0.15 : 0.3), radius: configuration.isPressed ? 1 : 3, y: configuration.isPressed ? 0 : 3)
+            .scaleEffect(x: configuration.isPressed ? 0.98 : 1, y: configuration.isPressed ? 0.94 : 1)
+            .offset(y: configuration.isPressed ? 2 : 0)
+            .animation(configuration.isPressed ? .easeOut(duration: 0.07) : .spring(response: 0.3, dampingFraction: 0.45), value: configuration.isPressed)
     }
 }
 
@@ -248,7 +251,9 @@ private struct SoftButtonBody: View {
             .padding(.vertical, 8).padding(.horizontal, 14)
             .background(Capsule().fill(enabled ? AnyShapeStyle(LinearGradient(colors: [color.opacity(0.85), color], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(Brand.Palette.paperDeep)))
             .overlay(Capsule().strokeBorder(enabled ? Brand.Palette.goldLight.opacity(0.8) : Brand.Palette.line.opacity(0.6), lineWidth: 1.5))
-            .scaleEffect(configuration.isPressed ? 0.95 : 1)
+            .shadow(color: .black.opacity(enabled && !configuration.isPressed ? 0.22 : 0), radius: 2, y: 2)
+            .scaleEffect(x: configuration.isPressed ? 0.96 : 1, y: configuration.isPressed ? 0.9 : 1)
+            .animation(configuration.isPressed ? .easeOut(duration: 0.07) : .spring(response: 0.3, dampingFraction: 0.42), value: configuration.isPressed)
     }
 }
 
@@ -300,6 +305,7 @@ struct LevelBar: View {
                     .fill(LinearGradient(colors: [tint.opacity(0.8), tint, tint.opacity(0.85)], startPoint: .top, endPoint: .bottom))
                     .frame(width: max(height - 3, (g.size.width - 3) * min(1, max(0, progress))))
                     .padding(1.5)
+                    .animation(.spring(response: 0.6, dampingFraction: 0.75), value: progress)
             }
             .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.7), lineWidth: 1))
         }
@@ -348,7 +354,10 @@ struct CoinLabel: View {
     var body: some View {
         HStack(spacing: 5) {
             GameIcon(name: "ui_coin", fallback: "circle.circle.fill", size: 22)
+                .pop(on: amount)
             Text(amount.formatted()).font(Brand.Typeface.number(.subheadline)).foregroundStyle(Color.text(onDark))
+                .contentTransition(.numericText(value: Double(amount)))
+                .animation(.snappy(duration: 0.35), value: amount)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L("coins", amount.formatted()))

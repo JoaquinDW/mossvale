@@ -80,8 +80,7 @@ struct BuildingSheet: View {
                     }
                     .padding(16)
                 }
-                .background(PaperBackground())
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("close")) { dismiss() }.tint(Brand.Palette.wood) } }
+                .gameSheetPlain()
             }
         }
     }

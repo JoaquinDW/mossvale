@@ -102,7 +102,7 @@ struct CollectionEntrySheet: View {
             }
             .padding(24)
             .frame(maxWidth: .infinity)
-            .background(PaperBackground())
+            .gameSheetPlain()
         }
     }
 }

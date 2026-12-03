@@ -1,8 +1,8 @@
 import SwiftUI
 import MossvaleEngine
 
-/// Settings in the game's own look: teal backdrop (so the cream title reads), parchment rows with ink text,
-/// gold section headers and wood-and-moss switches instead of the stock white list.
+/// Settings in the game's own look: the cream sheet page, parchment rows with ink text,
+/// wood section headers and wood-and-moss switches instead of the stock white list.
 struct SettingsView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -58,27 +58,24 @@ struct SettingsView: View {
                 .listRowBackground(Brand.Palette.card)
                 .foregroundStyle(Brand.Palette.inkSoft)
             }
-            .scrollContentBackground(.hidden)
-            .background(BoardBackground())
             .foregroundStyle(Brand.Palette.ink)
             .tint(Brand.Palette.moss)
             .toggleStyle(GameToggleStyle())
             .listRowSeparatorTint(Brand.Palette.line.opacity(0.5))
             .environment(\.defaultMinListRowHeight, 50)
-            .navigationTitle(L("set.title"))
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("done")) { dismiss() }.fontWeight(.semibold) } }
+            .gameSheet(L("set.title"), icon: "ui_gear", symbol: "gearshape.fill")
         }
     }
 
     private func header(_ text: String) -> some View {
         Text(text)
             .font(Brand.Typeface.title(.headline))
-            .foregroundStyle(Brand.Palette.goldLight)
+            .foregroundStyle(Brand.Palette.wood)
             .textCase(nil)
     }
 
     private func footer(_ text: String) -> some View {
-        Text(text).font(.footnote).foregroundStyle(Brand.Palette.creamText.opacity(0.8))
+        Text(text).font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
     }
 
     private func askNotifications() {

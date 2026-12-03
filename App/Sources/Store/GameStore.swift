@@ -43,6 +43,8 @@ enum GuideStep: Int, CaseIterable {
     let purchases: Purchases
     let feedback: Feedback
     let saves: SaveStore
+    /// The short guided tours (spotlight + Tomás's speech card).
+    let coach = Coach()
 
     private(set) var state: GameState?
     var awaySummary: AwaySummary?

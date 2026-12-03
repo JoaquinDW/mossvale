@@ -291,8 +291,6 @@ struct DishPicker: View {
                     .sorted { a, b in rank(a.activity, s) < rank(b.activity, s) }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(L("stove.pick.title")).font(Brand.Typeface.display(.title2)).foregroundStyle(Brand.Palette.ink)
-                        Text(L("stove.pick.how")).font(.subheadline).foregroundStyle(Brand.Palette.inkSoft)
                         if let cost = store.engine.upgradeCost(stove) {
                             let pct = Int(((store.engine.kitchen?.portionsPerLevel ?? 0) * 100).rounded())
                             Button { store.upgradeStove(stoveIndex) } label: {
@@ -302,12 +300,11 @@ struct DishPicker: View {
                             .buttonStyle(SoftButtonStyle(color: Brand.Palette.amber))
                             .disabled(s.coins < cost)
                         }
-                        ForEach(dishes, id: \.dish.activity) { d in row(d.dish, d.activity, stove: stove, s) }
+                        ForEach(Array(dishes.enumerated()), id: \.element.dish.activity) { n, d in row(d.dish, d.activity, stove: stove, s).cascade(n) }
                     }
                     .padding(14)
                 }
-                .background(Brand.Palette.paper)
-                .toolbar(.hidden, for: .navigationBar)
+                .gameSheet(L("stove.pick.title"), subtitle: L("stove.pick.how"), icon: "ui_spoon", symbol: "flame.fill")
             }
         }
     }
@@ -383,25 +380,30 @@ struct NeedChip: View {
 /// Villagers' orders pinned to a board: fill one for far more than selling would give; a new one comes after.
 struct OrderBoardCard: View {
     @Environment(GameStore.self) private var store
+    @Environment(\.onDark) private var onDark
     let state: GameState
+    var showsHeader = true
     @State private var swapping: Int?
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
             let now = ctx.date
             let orders = store.engine.orders(state, at: now)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    GameIcon(name: "ui_order_board", fallback: "list.clipboard.fill", size: 34)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(L("orders.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.creamText)
-                        Text(L("orders.sub")).font(.caption2.weight(.semibold)).foregroundStyle(Brand.Palette.creamText.opacity(0.7))
+            VStack(alignment: .leading, spacing: onDark ? 8 : 12) {
+                if showsHeader {
+                    HStack(spacing: 8) {
+                        GameIcon(name: "ui_order_board", fallback: "list.clipboard.fill", size: 34)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(L("orders.title")).font(Brand.Typeface.title(.headline)).foregroundStyle(Color.text(onDark))
+                            Text(L("orders.sub")).font(.caption2.weight(.semibold)).foregroundStyle(Color.textSoft(onDark))
+                        }
+                        Spacer()
                     }
-                    Spacer()
                 }
                 ForEach(Array(orders.enumerated()), id: \.element.id) { i, o in
                     if now >= o.availableAt {
                         OrderNote(order: o, state: state, onFill: { store.fillOrder(i) }, onSwap: { swapping = i })
+                            .cascade(i)
                             .transition(.scale(scale: 0.9).combined(with: .opacity))
                     } else {
                         waiting(o.availableAt.timeIntervalSince(now))
@@ -410,9 +412,9 @@ struct OrderBoardCard: View {
             }
             .animation(.spring(response: 0.35, dampingFraction: 0.8), value: orders.map(\.id))
         }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).fill(.black.opacity(0.22)))
-        .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).strokeBorder(Brand.Palette.gold.opacity(0.55), lineWidth: 1.5))
+        .padding(onDark ? 10 : 0)
+        .background(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).fill(.black.opacity(onDark ? 0.22 : 0)))
+        .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous).strokeBorder(Brand.Palette.gold.opacity(onDark ? 0.55 : 0), lineWidth: 1.5))
         .alert(L("orders.swap.title"), isPresented: Binding(get: { swapping != nil }, set: { if !$0 { swapping = nil } })) {
             Button(L("orders.swap.confirm")) { if let i = swapping { store.swapOrder(i) }; swapping = nil }
             Button(L("cancel"), role: .cancel) { swapping = nil }
@@ -425,12 +427,12 @@ struct OrderBoardCard: View {
         HStack(spacing: 8) {
             GameIcon(name: "ui_order_note", fallback: "envelope.fill", size: 26).opacity(0.6)
             Text(L("orders.next", clock(left))).font(.caption.weight(.bold)).monospacedDigit()
-                .foregroundStyle(Brand.Palette.creamText.opacity(0.8))
+                .foregroundStyle(Color.textSoft(onDark))
             Spacer()
         }
         .padding(.horizontal, 10).padding(.vertical, 8)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .strokeBorder(style: StrokeStyle(lineWidth: 1.2, dash: [5, 4])).foregroundStyle(Brand.Palette.gold.opacity(0.5)))
+            .strokeBorder(style: StrokeStyle(lineWidth: 1.2, dash: [5, 4])).foregroundStyle(onDark ? Brand.Palette.gold.opacity(0.5) : Brand.Palette.line))
     }
 }
 
