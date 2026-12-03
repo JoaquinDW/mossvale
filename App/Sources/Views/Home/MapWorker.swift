@@ -48,8 +48,7 @@ struct MapWorker: View {
             let start = state.lastSimulatedAt.addingTimeInterval(-cur.elapsed)
             let completed = state.actionCounts[cur.activity.id] ?? 0
             Button {
-                store.skillPath = [cur.activity.skill]
-                store.tab = .skills
+                if let sp = store.space(for: cur.activity) { store.openFarm(sp) }
                 store.feedback.play(.tap)
             } label: {
                 TimelineView(.animation(minimumInterval: 1.0 / 24, paused: false)) { ctx in

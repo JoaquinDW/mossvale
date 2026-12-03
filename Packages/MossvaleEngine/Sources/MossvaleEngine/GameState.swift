@@ -116,6 +116,8 @@ public struct GameState: Codable, Equatable, Sendable {
     public var bedsBought: Int = 0
     /// Kitchen stoves (empty until they open), the order board, the draws taken for orders, and totals so far.
     public var stoves: [Stove] = []
+    /// Workbenches, pens and outings: each owned structure's posts, by structure id.
+    public var posts: [String: [Post]] = [:]
     public var orders: [Order] = []
     public var orderCounter: UInt64 = 0
     public var ordersFilled: Int = 0
@@ -145,7 +147,7 @@ public struct GameState: Codable, Equatable, Sendable {
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
              gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests, bedsBought,
-             stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts
+             stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts, posts
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -191,6 +193,7 @@ public struct GameState: Codable, Equatable, Sendable {
         gardenHarvests = try v(.gardenHarvests, 0)
         bedsBought = try v(.bedsBought, 0)
         stoves = try v(.stoves, [])
+        posts = try v(.posts, [:])
         orders = try v(.orders, [])
         orderCounter = try v(.orderCounter, 0)
         ordersFilled = try v(.ordersFilled, 0)

@@ -111,8 +111,6 @@ enum ValleyLayout {
     ]
 
     static let zones: [String: Spot] = [
-        "farmhouse_kitchen": Spot(x: 0.51, y: 0.775, r: 0.1),
-        "garden_plots": Spot(x: 0.43, y: 0.86, r: 0.08),
         "mill_creek": Spot(x: 0.56, y: 0.2, r: 0.08),
         "old_woods": Spot(x: 0.17, y: 0.14, r: 0.15),
         "quarry": Spot(x: 0.87, y: 0.16, r: 0.14),
@@ -163,7 +161,7 @@ private struct ValleyCanvas: View {
                 .animation(.easeInOut(duration: 1.2), value: unrestored)
 
             Color.clear.frame(width: 1, height: 1)
-                .position(x: ValleyLayout.zones["farmhouse_kitchen"]!.x * width, y: ValleyLayout.zones["farmhouse_kitchen"]!.y * h)
+                .position(x: 0.51 * width, y: 0.775 * h)
                 .id("map.farmhouse")
 
             Walkers(state: state, width: width, height: h)
@@ -278,8 +276,8 @@ private struct ZoneMarker: View {
             guard let s = store.state else { return }
             if let lock = store.engine.zoneLock(zone, s) {
                 store.toast(L("farm.locked", store.zoneName(zone), store.lockText(lock)), symbol: "lock.fill")
-            } else if let sk = skill {
-                store.skillPath = [sk.id]; store.tab = .skills
+            } else if let sp = store.space(forZone: zone) {
+                store.openFarm(sp)
             }
         } label: {
             HStack(spacing: 5) {
@@ -381,9 +379,15 @@ private struct Farmers: View {
     let height: CGFloat
 
     var body: some View {
+        // Up to two places with a job running out in the valley (the creek, the woods, the quarry, the meadow).
+        let busy: [ActivityDef] = (store.engine.stations?.structures ?? []).compactMap { st -> ActivityDef? in
+            guard st.zone != nil, let j = store.engine.posts(st, state).first(where: { $0.job != nil })?.job else { return nil }
+            return store.content.activityByID[j]
+        }
+        let spots = Array(Dictionary(grouping: busy, by: \.zone).values.compactMap(\.first).sorted { $0.zone < $1.zone }.prefix(2))
         ZStack(alignment: .topLeading) {
-            ForEach(state.slots.indices, id: \.self) { i in
-                if let a = store.engine.currentAction(slot: i, state)?.activity, let p = ValleyLayout.zones[a.zone] {
+            ForEach(spots.indices, id: \.self) { i in
+                if let a = spots[safeIndex: i], let p = ValleyLayout.zones[a.zone] {
                     let size = max(46, width * 0.085)
                     VStack(spacing: 0) {
                         ItemIcon(item: store.activityIcon(a), size: 20)

@@ -19,6 +19,9 @@ struct ProfileView: View {
                 if let s = store.state {
                     VStack(alignment: .leading, spacing: 14) {
                         header(s)
+                        // Gear and the talent tree live here now (they used to be under Crafts).
+                        NavigationLink(value: GearView.route) { GearEntryCard(state: s) }.buttonStyle(.plain)
+                        NavigationLink(value: TalentTreeView.route) { TalentEntryCard(state: s) }.buttonStyle(.plain)
                         picker
                         switch page {
                         case .book: CollectionBookContent(state: s)
@@ -38,6 +41,9 @@ struct ProfileView: View {
                 }
             }
             .gameSheet(L("profile.title"), icon: "ui_star", symbol: "person.crop.circle")
+            .navigationDestination(for: String.self) { id in
+                if id == GearView.route { GearView() } else if id == TalentTreeView.route { TalentTreeView() }
+            }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .sheet(isPresented: $showValley) { ValleySheet() }

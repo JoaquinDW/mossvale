@@ -88,6 +88,8 @@ enum GuideStep: Int, CaseIterable {
         self.feedback = Feedback(settings: settings)
         self.saves = SaveStore(iCloud: settings.iCloudBackup)
         self.state = saves.load()
+        // The farmer no longer works on their own: everything is made at the farm's stations now.
+        if var s = state { GameStore.retireWorkers(&s); state = s }
         #if DEBUG
         // Dev aid: launch with `-MVDebugAwayHours 5` to pretend the app was closed for 5 hours.
         let away = UserDefaults.standard.double(forKey: "MVDebugAwayHours")
@@ -206,11 +208,19 @@ enum GuideStep: Int, CaseIterable {
         if !fresh.isEmpty { seenActivities.formUnion(fresh) }
     }
 
-    /// Where an ingredient comes from: the quickest gathering activity, or else a recipe that makes it.
+    /// Where an ingredient comes from: the quickest unlocked way to make it (a crop, a dish or a station job).
     func source(of item: String) -> ActivityDef? {
         guard let s = state else { return nil }
         if let g = engine.refillActivity(for: item, s) { return g }
         return (content.producers[item] ?? []).first { engine.lockReason($0, s) == nil }
+    }
+
+    /// The farm area where an activity is done.
+    func space(for a: ActivityDef) -> FarmSpace? {
+        if a.station == "garden" { return .garden }
+        if a.station == "stove" { return .stoves }
+        guard let st = engine.structure(for: a.id) else { return nil }
+        return FarmSpace(rawValue: st.family)
     }
 
     /// The words on a "get more" button: plant / cook / gather / make.
@@ -222,7 +232,12 @@ enum GuideStep: Int, CaseIterable {
         }
     }
 
-    /// Shows the farm with the garden or the stoves in front.
+    /// The farm area for a valley place (the creek → outings, the meadow → corral).
+    func space(forZone z: String) -> FarmSpace? {
+        engine.stations?.structures.first { $0.zone == z }.flatMap { FarmSpace(rawValue: $0.family) }
+    }
+
+    /// Shows the farm with one of its areas in front.
     func openFarm(_ space: FarmSpace) {
         UserDefaults.standard.set(space.rawValue, forKey: "mv.farmSpace")
         selectedVillager = nil
@@ -239,15 +254,9 @@ enum GuideStep: Int, CaseIterable {
         } else if a.station == "stove" {
             openFarm(.stoves)
             toast(L("fetch.stove", itemName(item)), art: "item_\(item)")
-        } else if a.kind == .gather {
-            start(a)
-            toast(L("kitchen.going", activityName(a.id)), art: "item_\(item)")
-        } else if let s = state {
-            let per = max(1, a.outputs.first { $0.item == item }?.qty ?? 1)
-            let n = min(engine.maxCrafts(a, s), (missing + per - 1) / per)
-            guard n > 0 else { return }
-            enqueue(a, count: n)
-            toast(L("kitchen.queued", activityName(a.id), n), art: "item_\(item)")
+        } else if let sp = space(for: a), let st = engine.structure(for: a.id) {
+            openFarm(sp)
+            toast(L("fetch.station", itemName(item), t(st.name)), art: "item_\(item)")
         }
     }
 
@@ -294,7 +303,9 @@ enum GuideStep: Int, CaseIterable {
         case .deliver: if let r = content.requestByID["tomas_1"] { deliver(r) }
         case .restore:
             if let b = content.buildingByID["garden_plots"], engine.canRestore(b, s) { contribute(b) } else { selectedBuilding = "garden_plots" }
-        case .fish: if let a = content.activityByID["fish_minnow"] { start(a) }
+        case .fish:
+            // A short first trip to the creek.
+            startJob("fish_minnow", length: engine.stations?.lengths.first ?? 300, structure: "creek", post: 0)
         case .away: guideDone = true; feedback.play(.unlock)
         }
     }
@@ -371,7 +382,12 @@ enum GuideStep: Int, CaseIterable {
 
     // MARK: Commands
 
-    private func mutate(_ f: (inout GameState) throws -> ProgressReport?) {
+    /// Clears whatever the farmer was doing in older saves (gathering and the work queue).
+    static func retireWorkers(_ s: inout GameState) {
+        for i in s.slots.indices { s.slots[i].queue = []; s.slots[i].fallback = nil; s.slots[i].progress = 0 }
+    }
+
+    func mutate(_ f: (inout GameState) throws -> ProgressReport?) {
         guard var s = state else { return }
         let r0 = engine.advance(&s, to: .now)
         handle(r0.events, quiet: false)
@@ -679,15 +695,12 @@ enum GuideStep: Int, CaseIterable {
         switch suggestion {
         case .deliver(let r): if let req = content.requestByID[r] { selectedVillager = req.villager; tab = .villagers }
         case .restore(let b), .upgrade(let b): selectedBuilding = b
-        case .gatherFor(_, _, _, let a), .gatherForRequest(_, _, _, let a), .train(_, let a, _):
-            if let act = content.activityByID[a] { start(act) }
-        case .craftFor(_, _, _, let missing, let a):
-            if let act = content.activityByID[a], let s = state {
-                enqueue(act, count: min(missing, engine.maxCrafts(act, s)))
-            }
+        case .gatherFor(_, _, _, let a), .gatherForRequest(_, _, _, let a), .train(_, let a, _), .craftFor(_, _, _, _, let a):
+            // Everything is made at a farm station now: open the area that makes it.
+            if let act = content.activityByID[a], let sp = space(for: act) { openFarm(sp) }
         case .grow(_, _, _): openFarm(.garden)
         case .cook(_, _, _): openFarm(.stoves)
-        case .pickActivity: tab = .skills
+        case .pickActivity: openFarm(.outings)
         }
     }
 
@@ -792,7 +805,7 @@ enum GuideStep: Int, CaseIterable {
         Notifier.schedule(capAt: settings.notifyCap ? p.offlineCapAt : nil,
                           queueDoneAt: settings.notifyCraft ? (p.queueDoneAt ?? nil) : nil,
                           gardenAt: settings.notifyGarden ? engine.nextRipeAt(s, after: .now) : nil,
-                          potAt: settings.notifyGarden ? engine.nextPotDoneAt(s, after: .now) : nil)
+                          potAt: settings.notifyGarden ? [engine.nextPotDoneAt(s, after: .now), engine.nextPostReadyAt(s, after: .now)].compactMap { $0 }.min() : nil)
     }
 }
 

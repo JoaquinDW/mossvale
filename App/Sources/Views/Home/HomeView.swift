@@ -237,7 +237,7 @@ struct ValleyBoard: View {
         case .zone(let z):
             let lock = store.engine.zoneLock(z, state)
             Button {
-                if let sk = store.content.skills.first(where: { $0.zone == z }) { store.skillPath = [sk.id]; store.tab = .skills }
+                if let sp = store.space(forZone: z) { store.openFarm(sp) }
             } label: {
                 ZStack(alignment: .top) {
                     ArtImage(name: "zone_\(z)")
@@ -405,8 +405,7 @@ struct ActivityPanel: View {
                         Spacer(minLength: 0)
                         if store.guideStep == nil {
                             Button(cur == nil ? L("start") : L("home.change")) {
-                                if let sk = cur?.activity.skill { store.skillPath = [sk] }
-                                store.tab = .skills
+                                store.openFarm(.outings)
                             }
                             .buttonStyle(SoftButtonStyle())
                             .accessibilityHint(L("home.pick"))

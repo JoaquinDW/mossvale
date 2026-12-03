@@ -82,7 +82,6 @@ struct MainTabs: View {
         @Bindable var store = store
         TabView(selection: $store.tab) {
             FarmView().gameTab(.farm)
-            SkillsView().gameTab(.skills)
             ValleyMapView().gameTab(.valley)
             VillagersView().gameTab(.villagers)
         }
@@ -123,7 +122,7 @@ struct GameTabBar: View {
     @Environment(GameStore.self) private var store
     @Namespace private var ns
     private let tabs: [(AppTab, String, String, String)] = [
-        (.farm, "tab.farm", "bed_grown", "house.lodge"), (.skills, "tab.skills", "ui_tab_skills", "leaf"),
+        (.farm, "tab.farm", "bed_grown", "house.lodge"),
         (.valley, "tab.valley", "ui_tab_valley", "map"), (.villagers, "tab.villagers", "ui_tab_villagers", "person.2"),
     ]
     /// Gifts waiting (Villagers), new activities, recipes, gear and talent points (Crafts), buildings ready (Valley).

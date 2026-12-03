@@ -22,8 +22,11 @@ struct FarmView: View {
                                 FarmHUD(state: s) { sheet = .profile }
                                 GuideCard(step: step, state: s).coachTarget("guide")
                                 if step == .watch || step == .deliver || step == .restore { GardenCard(state: s).coachTarget("garden") }
+                                if step == .fish || step == .away, let creek = store.engine.structure("creek"), store.engine.isOwned(creek, s) {
+                                    TimelineView(.periodic(from: .now, by: 1)) { ctx in StructureCard(structure: creek, state: s, now: ctx.date) }
+                                        .coachTarget("creek")
+                                }
                                 ValleyBoard(state: s).coachTarget("valley")
-                                ActivityPanel(slot: 0).coachTarget("worker")
                             }
                             .padding(.horizontal, 12)
                             .environment(\.onDark, true)
@@ -70,6 +73,7 @@ struct FarmView: View {
                     case .garden: GardenCard(state: s)
                     case .stoves: StovesCard(state: s)
                     case .upgrades: UpgradesPanel(state: s)
+                    case .workshop, .corral, .outings: StationFamilyView(family: space!.rawValue, state: s)
                     case nil: NextGoalCard(state: s)
                     }
                 }
@@ -84,7 +88,6 @@ struct FarmView: View {
                 RightRail(state: s, sheet: $sheet).coachTarget("pantry")
             }
             .padding(.horizontal, 8)
-            WorkerStrip(state: s).padding(.horizontal, 12).coachTarget("workerStrip")
         }
         .padding(.bottom, GameTabBar.height + 6)
         .environment(\.onDark, true)
@@ -202,19 +205,26 @@ struct NextBuildingTeaser: View {
 
 // MARK: - Work areas
 
+/// The farm's work areas. The station families (workshop, corral, outings) share their ids with stations.json.
 enum FarmSpace: String, CaseIterable {
-    case garden, stoves, upgrades
+    case garden, stoves, workshop, corral, outings, upgrades
 
     var title: String { L("farm.space.\(rawValue)") }
     var icon: (String, String) {
         switch self {
         case .garden: return ("bed_grown", "leaf.fill")
         case .stoves: return ("stove_cooking", "flame.fill")
-        case .upgrades: return ("ui_hammer", "arrow.up.circle.fill")
+        case .workshop: return ("ui_hammer", "hammer.fill")
+        case .corral: return ("skill_husbandry", "hare.fill")
+        case .outings: return ("skill_fishing", "map.fill")
+        case .upgrades: return ("ui_xp", "arrow.up.circle.fill")
         }
     }
 
-    /// Why this area is closed, if it is.
+    /// The station family behind this area, if it is one.
+    var family: String? { [.workshop, .corral, .outings].contains(self) ? rawValue : nil }
+
+    /// Why this area is closed, if it is (a family is open once any of its structures is).
     func lock(_ store: GameStore, _ s: GameState) -> LockReason? {
         switch self {
         case .garden, .upgrades:
@@ -223,6 +233,10 @@ enum FarmSpace: String, CaseIterable {
         case .stoves:
             guard let k = store.engine.kitchen else { return .building("footbridge") }
             return store.engine.requirementsMet(k.requires, s)
+        case .workshop, .corral, .outings:
+            let sts = store.engine.structures(in: rawValue)
+            if sts.contains(where: { store.engine.structureLock($0, s) == nil }) { return nil }
+            return sts.first.flatMap { store.engine.structureLock($0, s) }
         }
     }
 }
@@ -236,7 +250,7 @@ struct SpacePicker: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(FarmSpace.allCases, id: \.self) { sp in
                     let lock = sp.lock(store, state)
                     let on = selection == sp && lock == nil
@@ -248,8 +262,8 @@ struct SpacePicker: View {
                         }
                         store.feedback.play(.tap)
                     } label: {
-                        HStack(spacing: 6) {
-                            GameIcon(name: sp.icon.0, fallback: sp.icon.1, size: 30, tint: Brand.Palette.goldLight)
+                        VStack(spacing: 1) {
+                            GameIcon(name: sp.icon.0, fallback: sp.icon.1, size: 28, tint: Brand.Palette.goldLight)
                                 .saturation(lock == nil ? 1 : 0)
                                 // A little hop when this space is picked.
                                 .keyframeAnimator(initialValue: CGFloat(0), trigger: on) { v, y in
@@ -258,10 +272,10 @@ struct SpacePicker: View {
                                     CubicKeyframe(on ? -9 : 0, duration: 0.14)
                                     SpringKeyframe(0, duration: 0.4, spring: .bouncy)
                                 }
-                            Text(sp.title).font(.caption.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.7)
+                            Text(sp.title).font(.caption2.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.6)
                         }
                         .foregroundStyle(on ? Brand.Palette.ink : Brand.Palette.creamText)
-                        .frame(maxWidth: .infinity).frame(height: 42)
+                        .padding(.horizontal, 2).frame(maxWidth: .infinity).frame(height: 54)
                         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.black.opacity(on ? 0 : 0.35)))
                         .background {
                             // The gold plate slides from one space to the next.
@@ -285,7 +299,7 @@ struct SpacePicker: View {
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 10)
         }
     }
 
@@ -308,6 +322,8 @@ struct SpacePicker: View {
                 case .empty: return false
                 }
             }.count
+        case .workshop, .corral, .outings:
+            return store.engine.readyPosts(state, family: sp.rawValue, at: now)
         case .upgrades:
             return nil
         }
@@ -345,6 +361,15 @@ struct UpgradesPanel: View {
                         rows: store.engine.stoves(state).enumerated().map { i, st in
                             (L("up.stove", i + 1), st.level, store.engine.upgradeCost(st), { store.upgradeStove(i) })
                         }, pct: Int((k.portionsPerLevel * 100).rounded()), art: "stove_cooking")
+            }
+            // Workbenches, pens and outings you own.
+            if let st = store.engine.stations {
+                ForEach(st.structures.filter { store.engine.isOwned($0, state) }) { x in
+                    section(store.t(x.name), new: store.engine.nextPostPrice(x, state).map { (L("station.newPost"), $0, { store.buyPost(x.id) }) },
+                            rows: store.engine.posts(x, state).enumerated().map { i, p in
+                                (L("up.post", i + 1), p.level, store.engine.upgradeCost(p), { store.upgradePost(x.id, post: i) })
+                            }, pct: Int((st.yieldPerLevel * 100).rounded()), art: x.art)
+                }
             }
         }
     }
@@ -462,9 +487,6 @@ struct LeftRail: View {
                     }
                 }
             }
-            if !state.isPro {
-                RailButton(icon: "char_helper_idle", fallback: "person.badge.plus", label: L("farm.helper"), art: true) { store.showPaywall = true }
-            }
         }
     }
 }
@@ -502,7 +524,7 @@ struct WorkerStrip: View {
     let state: GameState
 
     var body: some View {
-        Button { store.tab = .skills } label: {
+        Button { store.openFarm(.outings) } label: {
             VStack(spacing: 6) {
                 row(slot: 0)
                 if state.isPro, state.slots.count > 1 { row(slot: 1) }

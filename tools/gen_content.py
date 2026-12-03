@@ -47,7 +47,7 @@ skills = [
     ("mining", L("Mining", "Minería"), "quarry", "mountain"),
     ("cooking", L("Cooking", "Cocina"), "farmhouse_kitchen", "pot"),
     ("crafting", L("Crafting", "Artesanía"), "farmhouse_kitchen", "hammer"),
-    ("husbandry", L("Husbandry", "Granja"), "meadow_corral", "hare"),
+    ("husbandry", L("Husbandry", "Ganadería"), "meadow_corral", "hare"),
 ]
 zones = [
     ("garden_plots", L("Garden Plots", "Los Huertos"), L("Soft soil behind the farmhouse, waiting for seeds.", "Tierra blanda tras la granja, esperando semillas."), None),
@@ -720,7 +720,7 @@ pets = [{"id": "otter", "name": L("Otter", "Nutria")}, {"id": "hedgehog", "name"
 def dump(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
-dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear", "talents", "garden", "kitchen", "stories", "fishing"]})
+dump("manifest.json", {"contentVersion": CONTENT_VERSION, "schemaVersion": 1, "files": ["balance", "skills", "zones", "items", "activities", "xp_table", "buildings", "villagers", "requests", "collections", "cosmetics", "board", "valley", "gifts", "gear", "talents", "garden", "kitchen", "stories", "fishing", "stations"]})
 dump("balance.json", BAL)
 dump("skills.json", [{"id": i, "name": n, "zone": z, "symbol": s, "art": f"skill_{i}"} for i, n, z, s in skills])
 dump("zones.json", [dict(id=i, name=n, description=d, art=f"zone_{i}", ambient=f"amb_{i}", **({"unlockedBy": u} if u else {})) for i, n, d, u in zones])

@@ -27,14 +27,12 @@ enum Tour: String, CaseIterable {
             return [CoachStep(target: nil, key: "intro.welcome"),
                     CoachStep(target: "guide", key: "intro.guide"),
                     CoachStep(target: "garden", key: "intro.garden"),
-                    CoachStep(target: "worker", key: "intro.worker"),
                     CoachStep(target: "valley", key: "intro.valley"),
                     CoachStep(target: "tabs", key: "intro.tabs")]
         case .farm:
             return [CoachStep(target: "spaces", key: "farm.spaces"),
                     CoachStep(target: "rails", key: "farm.rails"),
                     CoachStep(target: "pantry", key: "farm.pantry"),
-                    CoachStep(target: "workerStrip", key: "farm.worker"),
                     CoachStep(target: "nextBuilding", key: "farm.next")]
         case .skills:
             return [CoachStep(target: "skill.first", key: "skills.list"),

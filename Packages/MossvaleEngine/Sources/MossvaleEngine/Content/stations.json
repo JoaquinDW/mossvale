@@ -1,0 +1,440 @@
+{
+ "comment": "Farm stations besides the garden and the stoves: structures you buy (and unlock with levels and buildings), each with puestos that run one job at a time. A job is an activity for a chosen length; it yields what the farmer would have made in that time, a little less per minute for long ones. Collect it fresh for a bonus. Hand-authored.",
+ "pace": 0.35,
+ "lengths": [
+  300,
+  1800,
+  7200,
+  28800
+ ],
+ "efficiency": [
+  1.0,
+  0.9,
+  0.8,
+  0.7
+ ],
+ "freshFraction": 0.15,
+ "freshMin": 60,
+ "freshMax": 1800,
+ "freshBonus": 0.25,
+ "yieldPerLevel": 0.15,
+ "postPrices": [
+  800,
+  3000,
+  9000
+ ],
+ "upgradeCosts": [
+  200,
+  600,
+  1500,
+  3500,
+  8000
+ ],
+ "families": [
+  {
+   "id": "workshop",
+   "name": {
+    "en": "Workshop",
+    "es": "Taller"
+   },
+   "icon": "ui_hammer",
+   "symbol": "hammer.fill",
+   "sub": {
+    "en": "Planks, ingots and tools",
+    "es": "Tablones, lingotes y herramientas"
+   },
+   "pace": 0.35
+  },
+  {
+   "id": "corral",
+   "name": {
+    "en": "Corral",
+    "es": "Corral"
+   },
+   "icon": "skill_husbandry",
+   "symbol": "hare.fill",
+   "sub": {
+    "en": "Eggs, wool, milk and honey",
+    "es": "Huevos, lana, leche y miel"
+   },
+   "pace": 0.08
+  },
+  {
+   "id": "outings",
+   "name": {
+    "en": "Outings",
+    "es": "Salidas"
+   },
+   "icon": "ui_basket",
+   "symbol": "map.fill",
+   "sub": {
+    "en": "Fish, wood, stone and wild finds",
+    "es": "Peces, madera, piedra y recolecta"
+   },
+   "pace": 0.06
+  }
+ ],
+ "structures": [
+  {
+   "id": "carpentry",
+   "family": "workshop",
+   "name": {
+    "en": "Carpenter's bench",
+    "es": "Banco de carpintero"
+   },
+   "desc": {
+    "en": "Saw logs into planks and build fences.",
+    "es": "Sierra troncos en tablones y arma cercas."
+   },
+   "art": "building_workshop",
+   "skill": "crafting",
+   "price": 0,
+   "jobs": [
+    "craft_pine_planks",
+    "craft_oak_planks",
+    "craft_garden_fence"
+   ]
+  },
+  {
+   "id": "loom",
+   "family": "workshop",
+   "name": {
+    "en": "Spinning wheel and loom",
+    "es": "Rueca y telar"
+   },
+   "desc": {
+    "en": "Twine, cloth and candles.",
+    "es": "Cordel, tela y velas."
+   },
+   "art": "item_woven_cloth",
+   "skill": "crafting",
+   "price": 150,
+   "requires": {
+    "level": {
+     "skill": "crafting",
+     "level": 4
+    }
+   },
+   "jobs": [
+    "craft_nettle_twine",
+    "craft_woven_cloth",
+    "craft_beeswax_candle"
+   ]
+  },
+  {
+   "id": "kiln",
+   "family": "workshop",
+   "name": {
+    "en": "Brick kiln",
+    "es": "Horno de ladrillos"
+   },
+   "desc": {
+    "en": "Bricks, glass and lanterns.",
+    "es": "Ladrillos, vidrio y faroles."
+   },
+   "art": "item_brick",
+   "skill": "crafting",
+   "price": 300,
+   "requires": {
+    "level": {
+     "skill": "crafting",
+     "level": 8
+    }
+   },
+   "jobs": [
+    "craft_brick",
+    "craft_pane_of_glass",
+    "craft_glass_lantern"
+   ]
+  },
+  {
+   "id": "forge",
+   "family": "workshop",
+   "name": {
+    "en": "Forge",
+    "es": "Fragua"
+   },
+   "desc": {
+    "en": "Melt ore into ingots.",
+    "es": "Funde mineral en lingotes."
+   },
+   "art": "item_iron_ingot",
+   "skill": "crafting",
+   "price": 400,
+   "requires": {
+    "level": {
+     "skill": "crafting",
+     "level": 10
+    }
+   },
+   "jobs": [
+    "craft_copper_ingot",
+    "craft_iron_ingot",
+    "craft_silver_ingot"
+   ]
+  },
+  {
+   "id": "toolbench",
+   "family": "workshop",
+   "name": {
+    "en": "Tool bench",
+    "es": "Mesa de herramientas"
+   },
+   "desc": {
+    "en": "Better tools make every craft faster.",
+    "es": "Mejores herramientas: todo oficio va más rápido."
+   },
+   "art": "item_iron_axe",
+   "skill": "crafting",
+   "price": 600,
+   "requires": {
+    "building": "workshop"
+   },
+   "jobs": [
+    "craft_copper_hoe",
+    "craft_iron_hoe",
+    "craft_silver_hoe",
+    "craft_copper_rod",
+    "craft_iron_rod",
+    "craft_silver_rod",
+    "craft_copper_basket",
+    "craft_iron_basket",
+    "craft_silver_basket",
+    "craft_copper_axe",
+    "craft_iron_axe",
+    "craft_silver_axe",
+    "craft_copper_pick",
+    "craft_iron_pick",
+    "craft_silver_pick"
+   ]
+  },
+  {
+   "id": "coop",
+   "family": "corral",
+   "name": {
+    "en": "Hen house",
+    "es": "Gallinero"
+   },
+   "desc": {
+    "en": "Hens and ducks lay every day.",
+    "es": "Gallinas y patos ponen cada día."
+   },
+   "art": "item_egg",
+   "skill": "husbandry",
+   "zone": "meadow_corral",
+   "price": 0,
+   "jobs": [
+    "tend_egg",
+    "tend_duck_egg"
+   ]
+  },
+  {
+   "id": "fold",
+   "family": "corral",
+   "name": {
+    "en": "Sheepfold",
+    "es": "Redil"
+   },
+   "desc": {
+    "en": "Shear sheep and angora goats.",
+    "es": "Esquila ovejas y cabras de angora."
+   },
+   "art": "item_wool",
+   "skill": "husbandry",
+   "zone": "meadow_corral",
+   "price": 300,
+   "requires": {
+    "level": {
+     "skill": "husbandry",
+     "level": 8
+    }
+   },
+   "jobs": [
+    "tend_wool",
+    "tend_angora"
+   ]
+  },
+  {
+   "id": "dairy",
+   "family": "corral",
+   "name": {
+    "en": "Milking shed",
+    "es": "Establo de ordeño"
+   },
+   "desc": {
+    "en": "Cow and goat milk.",
+    "es": "Leche de vaca y de cabra."
+   },
+   "art": "item_milk",
+   "skill": "husbandry",
+   "zone": "meadow_corral",
+   "price": 600,
+   "requires": {
+    "level": {
+     "skill": "husbandry",
+     "level": 15
+    }
+   },
+   "jobs": [
+    "tend_milk",
+    "tend_goat_milk"
+   ]
+  },
+  {
+   "id": "hives",
+   "family": "corral",
+   "name": {
+    "en": "Beehives",
+    "es": "Colmenas"
+   },
+   "desc": {
+    "en": "Honey from the lavender bees.",
+    "es": "Miel de las abejas de la lavanda."
+   },
+   "art": "item_honey",
+   "skill": "husbandry",
+   "zone": "meadow_corral",
+   "price": 800,
+   "requires": {
+    "building": "apiary"
+   },
+   "jobs": [
+    "tend_honey"
+   ]
+  },
+  {
+   "id": "creek",
+   "family": "outings",
+   "name": {
+    "en": "Mill Creek",
+    "es": "Arroyo del Molino"
+   },
+   "desc": {
+    "en": "Fish the creek below the mill.",
+    "es": "Pesca en el arroyo bajo el molino."
+   },
+   "art": "zone_mill_creek",
+   "skill": "fishing",
+   "zone": "mill_creek",
+   "price": 0,
+   "jobs": [
+    "fish_minnow",
+    "fish_perch",
+    "fish_trout",
+    "fish_chub",
+    "fish_carp",
+    "fish_eel",
+    "fish_pike",
+    "fish_catfish",
+    "fish_salmon",
+    "fish_sunfish"
+   ]
+  },
+  {
+   "id": "dock",
+   "family": "outings",
+   "name": {
+    "en": "Lighthouse pier",
+    "es": "Muelle del Faro"
+   },
+   "desc": {
+    "en": "Deep-water fish off the pier.",
+    "es": "Peces de aguas hondas desde el muelle."
+   },
+   "art": "building_lighthouse_dock",
+   "skill": "fishing",
+   "zone": "mill_creek",
+   "price": 2000,
+   "requires": {
+    "building": "lighthouse_dock"
+   },
+   "jobs": [
+    "fish_lake_bass",
+    "fish_glassfin",
+    "fish_lanternfish"
+   ]
+  },
+  {
+   "id": "thicket",
+   "family": "outings",
+   "name": {
+    "en": "The thicket",
+    "es": "Sotobosque"
+   },
+   "desc": {
+    "en": "Herbs, berries and mushrooms.",
+    "es": "Hierbas, bayas y setas."
+   },
+   "art": "zone_old_woods",
+   "skill": "foraging",
+   "zone": "old_woods",
+   "price": 0,
+   "jobs": [
+    "forage_wild_mint",
+    "forage_blackberries",
+    "forage_nettle",
+    "forage_hazelnuts",
+    "forage_chanterelles",
+    "forage_elderflower",
+    "forage_ramsons",
+    "forage_wood_sorrel",
+    "forage_pinecones",
+    "forage_truffle",
+    "forage_dewmoss",
+    "forage_starpetal"
+   ]
+  },
+  {
+   "id": "woodlot",
+   "family": "outings",
+   "name": {
+    "en": "Woodcutters' clearing",
+    "es": "Claro de leñadores"
+   },
+   "desc": {
+    "en": "Fell trees for logs.",
+    "es": "Tala árboles para troncos."
+   },
+   "art": "item_oak_log",
+   "skill": "woodcutting",
+   "zone": "old_woods",
+   "price": 0,
+   "jobs": [
+    "chop_pine_log",
+    "chop_birch_log",
+    "chop_oak_log",
+    "chop_willow_log",
+    "chop_maple_log",
+    "chop_cedar_log",
+    "chop_silverbark_log"
+   ]
+  },
+  {
+   "id": "quarry",
+   "family": "outings",
+   "name": {
+    "en": "Hollow quarry",
+    "es": "Cantera Hueca"
+   },
+   "desc": {
+    "en": "Stone, clay and ore.",
+    "es": "Piedra, arcilla y mineral."
+   },
+   "art": "zone_quarry",
+   "skill": "mining",
+   "zone": "quarry",
+   "price": 0,
+   "jobs": [
+    "mine_stone",
+    "mine_clay",
+    "mine_copper_ore",
+    "mine_coal",
+    "mine_iron_ore",
+    "mine_quartz",
+    "mine_silver_ore",
+    "mine_amethyst",
+    "mine_moonstone"
+   ]
+  }
+ ]
+}

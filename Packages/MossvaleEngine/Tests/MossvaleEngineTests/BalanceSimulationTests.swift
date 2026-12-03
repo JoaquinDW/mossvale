@@ -54,7 +54,7 @@ final class BalanceSimulationTests: XCTestCase {
             let next = n + 1 < sessions.count ? sessions[n + 1] : at.addingTimeInterval(10 * 3600)
             for step in 0..<steps {
                 let now = at.addingTimeInterval(Double(step) * 30)
-                let away = step == steps - 1 ? next.timeIntervalSince(now) : 30
+                let away = next.timeIntervalSince(now)   // the player knows when they'll be back
                 recordInstant(player.act(&s, at: s.lastSimulatedAt, newSession: step == 0, away: away))
                 let st = s.lastSimulatedAt
                 let rr = engine.advance(&s, to: at.addingTimeInterval(Double(step + 1) * 30))
@@ -150,7 +150,8 @@ final class BalanceSimulationTests: XCTestCase {
         XCTAssertLessThan(when { $0 == .buildingRestored("garden_plots") }!.0.timeIntervalSince(t0), 600, "Garden Plots restored in the first session")
         XCTAssertGreaterThanOrEqual(s.buildings.values.filter(\.restored).count, 6, "at least half the valley in 30 days")
         XCTAssertLessThan(s.buildings.values.filter(\.restored).count, 12, "the finale should not be reachable in 30 days")
-        XCTAssertLessThanOrEqual(pct(0.9), 40, "90% of unlock gaps within 40 active minutes")
+        // Stations pay out when you come back, so something new should land at nearly every check-in (≤ 4 h apart).
+        XCTAssertLessThanOrEqual(pct(0.9), 240, "90% of unlock gaps within one check-in")
     }
 
     func describe(_ e: GameEvent) -> String {
@@ -184,6 +185,11 @@ struct SimPlayer {
         }
         for (i, st) in engine.stoves(s).enumerated() where engine.phase(st, at: now).isDone {
             if let (_, x) = try? engine.takeOut(stove: i, &s, at: now) { rep.merge(x) }
+        }
+        for x in content.stations?.structures ?? [] where engine.isOwned(x, s) {
+            for (i, p) in engine.posts(x, s).enumerated() where engine.phase(p, at: now).isReady {
+                if let (_, r) = try? engine.collectJob(structure: x.id, post: i, &s, at: now) { rep.merge(r) }
+            }
         }
         tendStations(&s, at: now, away: away)   // sow before anything is handed over
         // 0. Open the gifts villagers left at the door.
@@ -238,10 +244,8 @@ struct SimPlayer {
             let keep = max(crop ? 40 : 30, (needed[item] ?? 0) * 2)
             if qty > keep { engine.sell(item, qty: qty - keep, &s) }
         }
-        // 4. Plan the slot. Every other check-in the player follows curiosity instead of the building.
         if newSession { sessionIndex += 1 }
-        plan(&s, focusBuilding: sessionIndex % 2 == 1)
-        // 5. Plant and cook for what's needed; otherwise whatever fits until the next visit.
+        // 4. Plant, cook and set every station for what's needed; otherwise whatever fits until the next visit.
         tendStations(&s, at: now, away: away)
         return rep
     }
@@ -268,6 +272,49 @@ struct SimPlayer {
             guard let pick = wanted.first ?? spare.max(by: { $0.activity.xp < $1.activity.xp }) else { break }
             try? engine.startPot(pick.activity.id, stove: i, &s, at: now)
         }
+        tendPosts(&s, at: now, away: away, need: need)
+    }
+
+    /// Builds what it can afford (never eating into the next building's coins) and sets every empty post: the next
+    /// tool first, then what a goal needs, then something new, then the best XP, for about as long as it'll be away.
+    func tendPosts(_ s: inout GameState, at now: Date, away: Double, need: [String: Int]) {
+        guard let st = content.stations else { return }
+        let reserveCoins = engine.nextBuilding(s).map { engine.remainingCost($0, s).coins } ?? 0
+        for x in st.structures.sorted(by: { $0.price < $1.price }) where !engine.isOwned(x, s) && engine.structureLock(x, s) == nil {
+            if s.coins - x.price >= reserveCoins { try? engine.buyStructure(x.id, &s) }
+        }
+        // A second (third…) post where a goal is waiting on what a structure makes, when coins allow.
+        for x in st.structures where engine.isOwned(x, s) {
+            guard let price = engine.nextPostPrice(x, s), s.coins - price >= reserveCoins * 2,
+                  x.jobs.contains(where: { j in content.activityByID[j].map { (need[$0.primaryOutput] ?? 0) > s.count($0.primaryOutput) } ?? false }) else { continue }
+            try? engine.buyPost(x.id, &s)
+        }
+        let tools = Set(nextTools(s).map(\.id))
+        for x in st.structures where engine.isOwned(x, s) {
+            for (i, p) in engine.posts(x, s).enumerated() where p.job == nil {
+                let jobs = x.jobs.compactMap { content.activityByID[$0] }.filter { engine.jobLock($0, in: x, s) == nil }
+                func length(_ a: ActivityDef) -> Double? {
+                    let ok = engine.jobLengths(a, s).filter { engine.canAffordJob(a, length: $0, s) }
+                    return ok.filter { $0 <= max(300, away) }.max() ?? ok.min()
+                }
+                func spare(_ a: ActivityDef) -> Bool {
+                    guard let l = length(a) else { return false }
+                    return engine.jobInputs(a, length: l, s).allSatisfy { s.count($0.item) - (need[$0.item] ?? 0) >= $0.qty }
+                }
+                let tool = jobs.first { tools.contains($0.id) && length($0) != nil }
+                let wanted = jobs.filter { (need[$0.primaryOutput] ?? 0) > s.count($0.primaryOutput) && !engine.isSingleJob($0)
+                    && (length($0) != nil || (!$0.inputs.isEmpty && engine.affordableActions($0, s) > 0)) }
+                let free = jobs.filter { spare($0) && !engine.isSingleJob($0) }
+                guard let a = tool ?? wanted.first ?? free.first(where: { !s.discovered.contains($0.primaryOutput) })
+                        ?? free.max(by: { $0.xp < $1.xp }) else { continue }
+                if let l = length(a) {
+                    try? engine.startJob(a.id, length: l, structure: x.id, post: i, &s, at: now)
+                } else {
+                    // Not enough for a full batch: make what the materials allow.
+                    try? engine.startJob(a.id, actions: engine.affordableActions(a, s), structure: x.id, post: i, &s, at: now)
+                }
+            }
+        }
     }
 
     /// Items needed by the next building, active requests and the next tool tier.
@@ -292,100 +339,6 @@ struct SimPlayer {
             guard a.kind == .craft, let out = content.itemByID[a.primaryOutput], let t = out.tool, engine.isUnlocked(a, s) else { return false }
             let best = engine.bestTool(t.skill, s)?.tool?.tier ?? 0
             return t.tier == best + 1
-        }
-    }
-
-    func plan(_ s: inout GameState, focusBuilding: Bool) {
-        var queue: [(String, Int)] = []
-        var gatherTarget: String?
-        var trainSkill: String?
-        var copy = s
-
-        // Tools first: they speed everything up.
-        for t in nextTools(copy) where engine.maxCrafts(t, copy) > 0 { queue.append((t.id, 1)); consume(t, 1, &copy) }
-
-        // Crafts that fill a known need, deepest first.
-        func craftPlan(_ item: String, _ qty: Int, depth: Int) {
-            guard depth < 4, queue.count < Engine.maxQueue else { return }
-            let missing = qty - copy.count(item)
-            guard missing > 0 else { return }
-            guard let p = engine.bestProducer(of: item, copy), p.isWorkerActivity else {
-                if engine.bestProducer(of: item, copy) != nil { return }   // the garden or a stove makes it
-                if trainSkill == nil, let lock = (content.producers[item] ?? []).compactMap({ a -> String? in
-                    if case .level(let sk, _)? = engine.lockReason(a, copy) { return sk }; return nil }).first {
-                    trainSkill = lock
-                }
-                return
-            }
-            if p.kind == .craft {
-                for i in p.inputs { craftPlan(i.item, i.qty * missing, depth: depth + 1) }
-                let n = min(missing, engine.maxCrafts(p, copy))
-                if n > 0, queue.count < Engine.maxQueue { queue.append((p.id, n)); consume(p, n, &copy); copy.inventory[item, default: 0] += n }
-            } else if gatherTarget == nil {
-                gatherTarget = p.id
-            }
-        }
-        var goals: [ItemQty] = []
-        if focusBuilding, let b = engine.nextBuilding(copy), engine.isBuildingAvailable(b, copy) { goals += engine.remainingCost(b, copy).items }
-        for r in engine.activeRequests(copy) { goals += r.items }
-        if !focusBuilding {
-            // chase the requirement of the nearest locked request, if any
-            for v in content.villagers where engine.isVillagerPresent(v, copy) {
-                if let (_, lock) = engine.nextRequest(v.id, copy), case .level(let sk, _)? = lock, trainSkill == nil { trainSkill = sk }
-            }
-        }
-        for t in nextTools(copy) { goals += t.inputs }
-        for g in goals { craftPlan(g.item, g.qty, depth: 0) }
-
-        // Train the weakest production skill with *spare* ingredients only.
-        let reserved = neededItems(s)
-        func spare(_ a: ActivityDef) -> Int {
-            a.inputs.map { max(0, copy.count($0.item) - (reserved[$0.item] ?? 0)) / $0.qty }.min() ?? 0
-        }
-        for sk in ["crafting"] where queue.count < Engine.maxQueue {
-            let lv = engine.level(sk, copy)
-            let gatherAvg = ["fishing", "foraging", "woodcutting", "mining"].map { engine.level($0, copy) }.reduce(0, +) / 4
-            guard lv < gatherAvg else { continue }
-            if let best = (content.activitiesBySkill[sk] ?? []).filter({ engine.isUnlocked($0, copy) && spare($0) > 0 && content.itemByID[$0.primaryOutput]?.tool == nil })
-                .max(by: { $0.xp < $1.xp }) {
-                let n = min(spare(best), 200)
-                queue.append((best.id, n)); consume(best, n, &copy)
-            }
-        }
-
-        // A goal is blocked by a skill level: train that skill.
-        if let sk = trainSkill, let t = engine.trainingActivity(sk, copy) {
-            if t.kind == .craft, queue.count < Engine.maxQueue {
-                let n = min(engine.maxCrafts(t, copy), 300)
-                queue.append((t.id, n)); consume(t, n, &copy)
-                if gatherTarget == nil, let first = t.inputs.first, let g = engine.bestProducer(of: first.item, copy), g.kind == .gather { gatherTarget = g.id }
-            } else if t.kind == .gather, gatherTarget == nil || content.activityByID[gatherTarget!]?.skill != sk {
-                gatherTarget = t.id
-            }
-        }
-        // Otherwise train the lowest gathering skill that has something to do.
-        if gatherTarget == nil {
-            let gathering = content.skills.map(\.id).filter { sk in
-                (content.activitiesBySkill[sk] ?? []).contains { $0.kind == .gather && $0.isWorkerActivity && engine.isUnlocked($0, s) && engine.missingInput($0, s) == nil }
-            }
-            if let sk = gathering.min(by: { engine.level($0, s) < engine.level($1, s) }) {
-                // best XP/sec, preferring undiscovered items
-                let opts = (content.activitiesBySkill[sk] ?? []).filter { $0.kind == .gather && $0.isWorkerActivity && engine.isUnlocked($0, s) && engine.missingInput($0, s) == nil }
-                gatherTarget = opts.first(where: { !s.discovered.contains($0.primaryOutput) })?.id
-                    ?? opts.max(by: { Double($0.xp) / engine.actionDuration($0, s) < Double($1.xp) / engine.actionDuration($1, s) })?.id
-            }
-        }
-        if let g = gatherTarget, let a = content.activityByID[g], let feed = engine.missingInput(a, s), let r = engine.refillActivity(for: feed, s) {
-            gatherTarget = r.id
-        }
-        if let g = gatherTarget, s.slots[0].fallback != g || !s.slots[0].queue.isEmpty {
-            try? engine.startGathering(g, &s)
-        }
-        if !queue.isEmpty {
-            // Starting gathering clears the queue, so (re)build the queue after.
-            if s.slots[0].fallback == nil, let g = gatherTarget { try? engine.startGathering(g, &s) }
-            s.slots[0].queue = []
-            for (a, n) in queue.prefix(Engine.maxQueue) { try? engine.enqueue(a, count: n, &s) }
         }
     }
 

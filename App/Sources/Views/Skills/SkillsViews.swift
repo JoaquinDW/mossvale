@@ -108,7 +108,8 @@ struct SkillDetailView: View {
                         }
                     }
                     if let lock { Label(store.lockText(lock), systemImage: "lock.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.goldLight) }
-                    if acts.first?.kind == .craft {
+                    // Only the farmer's own crafts use the work queue; dishes are cooked on the stoves.
+                    if acts.first?.kind == .craft, acts.first?.isWorkerActivity == true {
                         // Same kitchen as the Kitchen tab, for this one craft.
                         KitchenNowCard(state: s)
                         RecipeSections(skill: skillID, state: s)
