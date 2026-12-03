@@ -1,0 +1,18 @@
+[
+ {
+  "name": "map_valley",
+  "model": "gpt_image_2_5",
+  "out": "generated",
+  "params": {"quality": "high", "resolution": "4k", "aspect_ratio": "2:3"},
+  "refs": ["art/generated/scene_farm.png"],
+  "prompt": "A tall illustrated world map of a small river valley village for a cozy farming mobile game, in the same premium hand-painted style as the reference: semi-realistic, rich warm natural colours, soft late-afternoon light from the top left, gentle painterly texture. Seen from high above at a three-quarter isometric angle, like a detailed game overworld you can scroll around. North is at the top. Every place is clearly separated by grass, paths and trees so each one is easy to tell apart. Layout: Top left: a dense ancient forest of huge old oaks with a mossy clearing and a woodcutter's stump. Top right: a rocky hillside quarry with cut grey stone, a mine cart on rails and a crane. Top centre: a calm blue lake with reeds and a small stone lighthouse on a wooden pier with fishing boats. A clear creek flows from the lake down through the middle of the map towards the bottom left. On the creek, upper middle left: a timber watermill with a turning wheel. Just below it, a small arched stone footbridge over the creek. Right of the footbridge, a timber-framed carpenter's workshop with stacked planks. Centre of the map: a round village square with a big old tree, bunting and benches; right of it a small market of four stalls with striped awnings; above the square a stone bakery with a round brick oven chimney and a curl of smoke. By the creek bank in the middle left: a small wooden smokehouse with a stone chimney and fish racks. Lower right: a glass greenhouse with a white frame, and next to it a meadow of lavender with a row of wooden beehives. Lower left: a red-roofed wooden stable with a fenced paddock, a horse, sheep and cows grazing in a meadow. Bottom centre: the player's stone-and-timber farmhouse with a kitchen garden of raised vegetable beds, a scarecrow and a small orchard. Winding dirt paths connect every place to the village square. Edges: soft forest and hills fading out. No people, no text, no letters, no labels, no icons, no frames, no interface elements."
+ },
+ {
+  "name": "sheet_villagers_full",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {"quality": "high", "resolution": "1k", "aspect_ratio": "3:2", "background": "transparent"},
+  "refs": ["art/generated/villager_tomas.png", "art/generated/villager_marisol.png", "art/generated/villager_wren.png", "art/generated/villager_bram.png", "art/generated/villager_odile.png", "art/generated/villager_hollis.png"],
+  "prompt": "A character sheet of six small full-body villagers for a cozy farming mobile game, in exactly the same hand-painted semi-realistic style, faces and clothes as the six reference portraits, in the same order. Each character stands alone, full body from head to boots, slightly turned to the right as if walking, relaxed and friendly, evenly spaced on an even 3 by 2 grid with plenty of empty space around each one so they never touch. Top row, left to right: the old miller with a flat cap, grey beard and brown waistcoat (reference 1); the young fisherwoman with a yellow raincoat and teal knitted beanie (reference 2); the young herbalist girl with curly red hair full of leaves, a green vest and a satchel of herbs (reference 3). Bottom row, left to right: the burly blacksmith with a leather apron (reference 4); the cheerful baker woman with a headscarf, apron and a basket of bread (reference 5); the quiet old shepherd with long grey hair, a thick wool scarf and a crook (reference 6). Transparent background, no ground, no shadows on the ground, no text, no labels."
+ }
+]

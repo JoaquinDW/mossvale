@@ -42,7 +42,8 @@ Costs checked with `higgsfield generate cost` on 2026-11-30:
 | 12 | Kitchen: 6 hearth-and-pot stages (cold, simmer, cooking, boiling over, just right, keeping warm) + wooden spoon, order board, order note in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
 | 13 | Farm scene: one tall painted homestead background for the Farm screen (GPT Image 2.5, 2k medium, 9:16) | 0.75 |
 | 14 | Fishing cast (budget raised to 200 for it): dock scene at golden hour (GPT Image 2.5, 2k high, 2.25), four cast poses of the farmer from behind and nine water effects (2k medium, 0.75 each); seven Seed Audio takes for cast, plop, reel, catch and perfect (7.40) | 11.15 |
-| | **Total** | **152.95 / 200** |
+| 15 | Valley map: one painted 2:3 overworld of the whole valley for the Valley tab (GPT Image 2.5, 4k high, 3.25) and six full-body walking villagers in one transparent sheet (1k high, 1.25) | 4.50 |
+| | **Total** | **157.45 / 200** |
 
-Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 47.05 (cap raised from 150 to 200 for the fishing cast).
+Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 42.55 (cap raised from 150 to 200 for the fishing cast).
 Costs checked with `higgsfield generate cost`: GPT Image 2.5 high 1k = 1.25, 2k medium = 0.75; Nano Banana 2 1k = 1.5, 2k = 2.

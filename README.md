@@ -32,6 +32,10 @@ Debug aids: add the launch argument `-MVDebugAwayHours 5` to pretend the app was
 
 Sounds: the UI sounds (all but `sfx_tap.wav`) and the seamless ambience loops come from `/usr/bin/python3 tools/synth_sfx.py`, which synthesizes them (no samples, no licences).
 
+## The valley map
+
+The Valley tab is one painted map (`map_valley`, generated from `art/source/jobs_valley.json`). Building and work-area spots, and each villager's walking path, are fractions of the painting in `ValleyLayout` (`App/Sources/Views/Home/ValleyMapView.swift`): regenerate the map and re-place them. Restored buildings show in colour, the next one to restore is greyed with a hammer, and anything further ahead sits under clouds. Villager walkers come from `sheet_villagers_full` (sliced with `tools/slice_sheet.py`, prefix `walker_`).
+
 ## Engine tests and the balance simulation
 
 ```bash

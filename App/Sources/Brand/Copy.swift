@@ -548,6 +548,7 @@ enum Copy {
         "valley.zoom.hint": ["en": "Pinch or double-tap to zoom", "es": "Pellizca o toca dos veces para acercar"],
         "garden.title": ["en": "Garden beds", "es": "Huerto"],
         "garden.sub": ["en": "Plant, wait, harvest", "es": "Planta, espera y cosecha"],
+        "garden.swipe": ["en": "Swipe across the beds to harvest, water and sow in one go", "es": "Desliza el dedo sobre los bancales para cosechar, regar y sembrar de una"],
         "garden.tip": ["en": "Harvest as soon as it ripens: +50% and a chance of a golden harvest. Water it halfway to save a quarter of the wait.", "es": "Cosecha en cuanto madure: +50 % y la posibilidad de una cosecha dorada. Riégala a mitad de camino y te ahorras un cuarto de la espera."],
         "garden.plant": ["en": "Plant", "es": "Plantar"],
         "garden.ready": ["en": "Ready", "es": "Lista"],

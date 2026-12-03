@@ -7,6 +7,12 @@ struct GardenCard: View {
     let state: GameState
     @State private var picking: BedPick?
     @State private var pops: [Int: [Pop]] = [:]
+    /// Where each bed sits, for sweeping a finger across them.
+    @State private var bedFrames: [Int: CGRect] = [:]
+    @State private var sweep: Sweep?
+
+    /// One finger dragged across the beds: harvest what's ripe, water what's thirsty, sow what's empty.
+    struct Sweep { var at: CGPoint; var tool: String; var visited: Set<Int> = [] }
 
     struct BedPick: Identifiable { let id: Int }
     struct Pop: Identifiable, Equatable { let id = UUID(); let result: HarvestResult }
@@ -20,15 +26,36 @@ struct GardenCard: View {
             let ripe = beds.filter { store.engine.phase($0, at: now).isRipe }.count
             let replant = store.replantable(state)
             VStack(alignment: .leading, spacing: 10) {
-                if ripe > 0 || replant > 0 { header(ripe: ripe, replant: replant) }
+                // Always the same height, so the beds don't jump while you sweep across them.
+                header(ripe: ripe, replant: replant).frame(height: 38)
+                let sweepable = beds.indices.contains { action(for: $0, beds[$0], now) != nil }
                 LazyVGrid(columns: columns, spacing: 6) {
                     ForEach(beds.indices, id: \.self) { i in
                         BedTile(bed: beds[i], index: i, now: now, pops: pops[i] ?? []) { tap(i, beds[i], now) }
                             .contextMenu { upgradeButton(i, beds[i]) }
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("beds")) } action: { bedFrames[i] = $0 }
+                            .scaleEffect(sweep?.visited.contains(i) == true ? 0.94 : 1)
+                            .animation(.spring(response: 0.25, dampingFraction: 0.45), value: sweep?.visited.contains(i) == true)
                     }
                     if let price = store.engine.nextBedPrice(state) { NewBedTile(price: price, coins: state.coins) }
                 }
-                if state.gardenHarvests < 6 {
+                .coordinateSpace(.named("beds"))
+                .overlay(alignment: .topLeading) {
+                    if let sw = sweep {
+                        // The tool follows the finger, tipped over as if it's working.
+                        GameIcon(name: sw.tool, fallback: "hand.point.up.left.fill", size: 54)
+                            .rotationEffect(.degrees(-28))
+                            .shadow(color: .black.opacity(0.45), radius: 4, y: 3)
+                            .position(x: sw.at.x + 18, y: sw.at.y - 30)
+                            .allowsHitTesting(false)
+                            .transition(.scale.combined(with: .opacity))
+                    }
+                }
+                .highPriorityGesture(sweepGesture(beds, now), including: sweepable ? .all : .subviews)
+                if ripe + replant >= 2 && state.gardenHarvests < 40 {
+                    Label(L("garden.swipe"), systemImage: "hand.draw.fill")
+                        .font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.goldLight)
+                } else if state.gardenHarvests < 6 {
                     Label(L("garden.tip"), systemImage: "sparkles")
                         .font(.caption).foregroundStyle(Brand.Palette.creamText.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
@@ -77,6 +104,45 @@ struct GardenCard: View {
         case .ripe:
             if let h = store.harvest(bed: i) { addPop(i, h) }
         }
+    }
+
+    /// What a sweep does to this bed right now, and the tool it shows; nil when there's nothing to do.
+    private func action(for i: Int, _ bed: Bed, _ now: Date) -> String? {
+        switch store.engine.phase(bed, at: now) {
+        case .ripe: return "ui_basket"
+        case .growing(_, _, let thirsty): return thirsty ? "ui_watering_can" : nil
+        case .empty:
+            guard let c = bed.lastCrop, store.engine.cropLock(c, state) == nil, let item = store.engine.cropItem(c),
+                  state.count(item) > 0 || store.engine.isFreeSeed(c, state) else { return nil }
+            return "ui_seed_packet"
+        }
+    }
+
+    private func sweepGesture(_ beds: [Bed], _ now: Date) -> some Gesture {
+        DragGesture(minimumDistance: 8, coordinateSpace: .named("beds"))
+            .onChanged { g in
+                if sweep == nil {
+                    // The tool comes from the first bed with something to do along the way.
+                    let first = bedFrames.first { $0.value.contains(g.startLocation) }?.key
+                    let tool = first.flatMap { i in beds[safeIndex: i].flatMap { action(for: i, $0, now) } } ?? "ui_basket"
+                    withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) { sweep = Sweep(at: g.location, tool: tool) }
+                }
+                sweep?.at = g.location
+                guard let i = bedFrames.first(where: { $0.value.insetBy(dx: 4, dy: 4).contains(g.location) })?.key,
+                      sweep?.visited.contains(i) == false else { return }
+                sweep?.visited.insert(i)
+                let fresh = store.engine.beds(state)
+                guard let bed = fresh[safeIndex: i] else { return }
+                switch store.engine.phase(bed, at: .now) {
+                case .ripe:
+                    if let h = store.harvest(bed: i) { addPop(i, h) }
+                case .growing(_, _, let thirsty):
+                    if thirsty { store.water(bed: i) }
+                case .empty:
+                    if action(for: i, bed, .now) != nil, let c = bed.lastCrop { store.plant(c, bed: i) }
+                }
+            }
+            .onEnded { _ in withAnimation(.easeOut(duration: 0.2)) { sweep = nil } }
     }
 
     private func addPop(_ i: Int, _ h: HarvestResult) {
