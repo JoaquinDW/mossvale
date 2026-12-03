@@ -583,12 +583,6 @@ enum GuideStep: Int, CaseIterable {
         scheduleNotifications()
     }
 
-    func stir(stove: Int) {
-        mutate { s in try engine.stir(stove: stove, &s, at: .now); return nil }
-        feedback.play(.stir)
-        scheduleNotifications()
-    }
-
     /// Takes one finished pot off the stove; the tile shows what came out.
     @discardableResult
     func takeOut(stove: Int) -> PotResult? {

@@ -1,7 +1,7 @@
 import SwiftUI
 import MossvaleEngine
 
-/// The stoves at the top of the Table tab: pick a dish, stir when it boils, take it out while it's just right.
+/// The stoves at the top of the Table tab: pick a dish, let it cook, take it out while it's just right.
 struct StovesCard: View {
     @Environment(GameStore.self) private var store
     let state: GameState
@@ -73,8 +73,8 @@ struct StovesCard: View {
         case .empty:
             picking = StovePick(id: i)
             store.feedback.play(.tap)
-        case .cooking(_, _, let boiling):
-            if boiling { store.stir(stove: i) } else { store.feedback.play(.tap) }
+        case .cooking:
+            store.feedback.play(.tap)
         case .done:
             if let p = store.takeOut(stove: i) { addPop(i, p) }
         }
@@ -108,7 +108,6 @@ struct StoveTile: View {
                     ArtImage(name: Self.art(phase), fallback: .symbol("flame.fill", Brand.Palette.terracotta))
                         .shadow(color: phase.isPerfect ? Brand.Palette.goldLight.opacity(0.75) : .black.opacity(0.4),
                                 radius: phase.isPerfect ? 8 : 3, y: phase.isPerfect ? 0 : 3)
-                        .offset(x: boilingShake(phase, t))
                     onTop(phase, item: item, t: t)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -133,41 +132,26 @@ struct StoveTile: View {
         .accessibilityLabel(a11y(phase, item: item))
     }
 
-    /// The painted hearth for each moment: cold, simmering, cooking, boiling over, just right, keeping warm.
+    /// The painted hearth for each moment: cold, simmering, cooking, bubbling near the end, just right, keeping warm.
     static func art(_ phase: PotPhase) -> String {
         switch phase {
         case .empty: return "stove_cold"
         case .done(let perfectLeft): return perfectLeft > 0 ? "stove_perfect" : "stove_warm"
-        case .cooking(let p, _, let boiling):
-            if boiling { return "stove_boiling" }
-            return p < 0.3 ? "stove_simmer" : "stove_cooking"
+        case .cooking(let p, _):
+            return p < 0.3 ? "stove_simmer" : p < 0.75 ? "stove_cooking" : "stove_boiling"
         }
-    }
-
-    private func boilingShake(_ phase: PotPhase, _ t: Double) -> CGFloat {
-        if case .cooking(_, _, true) = phase { return CGFloat(1.2 * sin(t * 28)) }
-        return 0
     }
 
     @ViewBuilder private func onTop(_ phase: PotPhase, item: ItemDef?, t: Double) -> some View {
         switch phase {
         case .empty:
             EmptyView()
-        case .cooking(_, _, let boiling):
-            if boiling {
-                GameIcon(name: "ui_spoon", fallback: "fork.knife", size: 32, tint: Brand.Palette.amber)
-                    .rotationEffect(.degrees(-20 + 22 * sin(t * 5)), anchor: .bottom)
-                    .shadow(color: .black.opacity(0.45), radius: 2, y: 2)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .offset(x: 2, y: -6)
-                    .accessibilityHidden(true)
-            } else {
-                ItemIcon(item: item, size: 24)
-                    .padding(3)
-                    .background(Circle().fill(.black.opacity(0.35)))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .accessibilityHidden(true)
-            }
+        case .cooking:
+            ItemIcon(item: item, size: 24)
+                .padding(3)
+                .background(Circle().fill(.black.opacity(0.35)))
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                .accessibilityHidden(true)
         case .done(let perfectLeft):
             ItemIcon(item: item, size: 36)
                 .shadow(color: perfectLeft > 0 ? Brand.Palette.goldLight.opacity(0.9) : .black.opacity(0.5), radius: perfectLeft > 0 ? 6 : 2, y: perfectLeft > 0 ? 0 : 2)
@@ -185,22 +169,18 @@ struct StoveTile: View {
         switch phase {
         case .empty:
             pill(L("stove.cook"), fill: Brand.Palette.goldLight, text: Brand.Palette.ink)
-        case .cooking(let p, let remaining, let boiling):
-            if boiling {
-                pill(L("stove.stir"), fill: Brand.Palette.amber, text: Brand.Palette.ink)
-            } else {
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Brand.Palette.woodDark.opacity(0.9))
-                    Capsule().fill(Brand.Palette.terracotta.opacity(0.85))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .scaleEffect(x: max(0.08, p), anchor: .leading)
-                    Text(clock(remaining)).font(.system(size: 12, weight: .heavy, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(Brand.Palette.creamText).shadow(color: .black.opacity(0.6), radius: 1)
-                        .frame(maxWidth: .infinity)
-                }
-                .frame(height: 18)
-                .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.5), lineWidth: 1))
+        case .cooking(let p, let remaining):
+            ZStack(alignment: .leading) {
+                Capsule().fill(Brand.Palette.woodDark.opacity(0.9))
+                Capsule().fill(Brand.Palette.terracotta.opacity(0.85))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .scaleEffect(x: max(0.08, p), anchor: .leading)
+                Text(clock(remaining)).font(.system(size: 12, weight: .heavy, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(Brand.Palette.creamText).shadow(color: .black.opacity(0.6), radius: 1)
+                    .frame(maxWidth: .infinity)
             }
+            .frame(height: 18)
+            .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.5), lineWidth: 1))
         case .done(let perfectLeft):
             if perfectLeft > 0 {
                 pill(L("stove.perfect", clock(perfectLeft)), fill: Brand.Palette.goldLight, text: Brand.Palette.ink)
@@ -221,7 +201,7 @@ struct StoveTile: View {
         let name = item.map { store.itemName($0.id) } ?? ""
         switch phase {
         case .empty: return L("stove.a11y.empty") + ". " + L("stove.cook")
-        case .cooking(_, let r, let boiling): return boiling ? L("stove.a11y.boiling", name) : L("stove.a11y.cooking", name, formatDuration(r))
+        case .cooking(_, let r): return L("stove.a11y.cooking", name, formatDuration(r))
         case .done: return L("stove.a11y.done", name)
         }
     }

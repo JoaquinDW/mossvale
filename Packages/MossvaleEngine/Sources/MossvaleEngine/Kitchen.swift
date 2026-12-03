@@ -2,9 +2,8 @@ import Foundation
 
 /// The kitchen's active loop, beside the worker's idle cooking: stoves and the order board.
 ///
-/// Stoves: pick a dish, its ingredients go into the pot, and it cooks in real time. Halfway through the pot boils
-/// and asks to be stirred (stirring saves time). When it's done the dish stays "just right" for a while: taking it
-/// out then gives extra portions. After that it simply waits, warm; nothing ever burns.
+/// Stoves: pick a dish, its ingredients go into the pot, and it cooks in real time, nothing to tend in between.
+/// When it's done the dish stays "just right" for a while: taking it out then gives extra portions. After that it simply waits, warm; nothing ever burns.
 ///
 /// Order board: villagers pin orders for dishes and crops. Filling one pays far better than selling, and a new
 /// order arrives a little later. An order you don't want can be swapped, but its replacement takes longer.
@@ -47,10 +46,6 @@ public struct KitchenDef: Codable, Sendable {
     public var upgradeCosts: [Int]
     /// Extra portions per stove level above 1 (0.2 = +20%).
     public var portionsPerLevel: Double
-    /// The pot boils from this share of its cooking on.
-    public var stirAt: Double
-    /// Stirring skips this share of the cooking time.
-    public var stirSkip: Double
     /// How long a dish stays just right: this share of its cooking time, clamped to [perfectMin, perfectMax] seconds.
     public var perfectFraction: Double
     public var perfectMin: Double
@@ -68,19 +63,17 @@ public struct Stove: Codable, Equatable, Sendable {
     /// The dish cooking here (an activity id), nil when the stove is free.
     public var dish: String?
     public var startedAt: Date?
-    public var stirred: Bool = false
     public var level: Int = 1
     /// What was cooked last (for "cook again").
     public var lastDish: String?
-    public init(dish: String? = nil, startedAt: Date? = nil, stirred: Bool = false, level: Int = 1, lastDish: String? = nil) {
-        self.dish = dish; self.startedAt = startedAt; self.stirred = stirred; self.level = level; self.lastDish = lastDish
+    public init(dish: String? = nil, startedAt: Date? = nil, level: Int = 1, lastDish: String? = nil) {
+        self.dish = dish; self.startedAt = startedAt; self.level = level; self.lastDish = lastDish
     }
 }
 
 public enum PotPhase: Equatable, Sendable {
     case empty
-    /// `boiling`: it can be stirred now.
-    case cooking(progress: Double, remaining: Double, boiling: Bool)
+    case cooking(progress: Double, remaining: Double)
     /// `perfectLeft`: seconds left while it's just right (0 = it's simply ready).
     case done(perfectLeft: Double)
 
@@ -111,7 +104,7 @@ extension XPReward: Equatable {
     public static func == (a: XPReward, b: XPReward) -> Bool { a.skill == b.skill && a.amount == b.amount }
 }
 
-public enum KitchenError: Error, Equatable { case locked, missingIngredients, busy, notDone, notBoiling, notEnoughCoins, maxed, notArrived, notEnoughItems, unknown }
+public enum KitchenError: Error, Equatable { case locked, missingIngredients, busy, notDone, notEnoughCoins, maxed, notArrived, notEnoughItems, unknown }
 
 public extension Engine {
     var kitchen: KitchenDef? { content.kitchen }
@@ -146,7 +139,7 @@ public extension Engine {
 
     func cookSeconds(_ stove: Stove) -> Double {
         guard let d = stove.dish, let k = kitchen, let dish = k.dish(d) else { return 0 }
-        return dish.seconds * (stove.stirred ? 1 - k.stirSkip : 1)
+        return dish.seconds
     }
 
     func doneAt(_ stove: Stove) -> Date? {
@@ -160,12 +153,11 @@ public extension Engine {
     }
 
     func phase(_ stove: Stove, at now: Date) -> PotPhase {
-        guard let d = stove.dish, let started = stove.startedAt, let k = kitchen, let dish = k.dish(d), let done = doneAt(stove) else { return .empty }
+        guard let d = stove.dish, let started = stove.startedAt, let done = doneAt(stove) else { return .empty }
         if now >= done { return .done(perfectLeft: max(0, perfectWindow(d) - now.timeIntervalSince(done))) }
         let elapsed = max(0, now.timeIntervalSince(started))
         let total = cookSeconds(stove)
-        let boiling = !stove.stirred && elapsed >= dish.seconds * k.stirAt
-        return .cooking(progress: min(1, elapsed / max(1, total)), remaining: done.timeIntervalSince(now), boiling: boiling)
+        return .cooking(progress: min(1, elapsed / max(1, total)), remaining: done.timeIntervalSince(now))
     }
 
     /// Portions a pot gives before the "just right" bonus: the dish's portions, the stove's level, and how
@@ -201,14 +193,7 @@ public extension Engine {
         if lockReason(a, s) != nil { throw KitchenError.locked }
         guard canFillPot(activity, s) else { throw KitchenError.missingIngredients }
         for i in potInputs(activity) { s.inventory[i.item, default: 0] -= i.qty }
-        s.stoves[i] = Stove(dish: activity, startedAt: now, stirred: false, level: s.stoves[i].level, lastDish: activity)
-    }
-
-    func stir(stove i: Int, _ s: inout GameState, at now: Date) throws {
-        try openStoves(&s)
-        guard s.stoves.indices.contains(i) else { throw KitchenError.unknown }
-        guard case .cooking(_, _, let boiling) = phase(s.stoves[i], at: now), boiling else { throw KitchenError.notBoiling }
-        s.stoves[i].stirred = true
+        s.stoves[i] = Stove(dish: activity, startedAt: now, level: s.stoves[i].level, lastDish: activity)
     }
 
     /// Takes a finished pot off the stove: the dishes and the cooking XP they'd have given.
@@ -226,7 +211,6 @@ public extension Engine {
         s.actionCounts[activity, default: 0] += qty     // dishes build mastery as they come off the stove
         s.stoves[i].dish = nil
         s.stoves[i].startedAt = nil
-        s.stoves[i].stirred = false
         s.potsCooked += 1
         return (PotResult(item: a.primaryOutput, qty: qty, perfect: ph.isPerfect), r)
     }

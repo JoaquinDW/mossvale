@@ -12,8 +12,6 @@
   10000
  ],
  "portionsPerLevel": 0.2,
- "stirAt": 0.5,
- "stirSkip": 0.25,
  "perfectFraction": 0.25,
  "perfectMin": 20,
  "perfectMax": 900,

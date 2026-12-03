@@ -59,15 +59,13 @@ final class KitchenTests: XCTestCase {
         XCTAssertThrowsError(try engine.startPot("cook_grilled_minnow", stove: 0, &s, at: t0)) { XCTAssertEqual($0 as? KitchenError, .locked) }   // cooking 3
     }
 
-    func testStirringOnlyWhenBoilingAndSavesAQuarter() throws {
+    func testPotsJustCookWithNothingToTendInBetween() throws {
         var s = openGame()
         try engine.startPot("cook_turnip_soup", stove: 1, &s, at: t0)   // 60 s
-        XCTAssertThrowsError(try engine.stir(stove: 1, &s, at: t0.addingTimeInterval(20))) { XCTAssertEqual($0 as? KitchenError, .notBoiling) }
-        guard case .cooking(_, _, let boiling) = engine.phase(s.stoves[1], at: t0.addingTimeInterval(30)) else { return XCTFail() }
-        XCTAssertTrue(boiling)
-        try engine.stir(stove: 1, &s, at: t0.addingTimeInterval(30))
-        XCTAssertThrowsError(try engine.stir(stove: 1, &s, at: t0.addingTimeInterval(35)))
-        XCTAssertEqual(engine.doneAt(s.stoves[1]), t0.addingTimeInterval(45))
+        guard case .cooking(let p, let left) = engine.phase(s.stoves[1], at: t0.addingTimeInterval(30)) else { return XCTFail() }
+        XCTAssertEqual(p, 0.5, accuracy: 0.001)
+        XCTAssertEqual(left, 30, accuracy: 0.001)
+        XCTAssertEqual(engine.doneAt(s.stoves[1]), t0.addingTimeInterval(60))
     }
 
     func testJustRightGivesMoreThanLateAndNothingBurns() throws {
