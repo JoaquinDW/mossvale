@@ -108,6 +108,16 @@ public struct GameState: Codable, Equatable, Sendable {
     public var gearCounter: UInt64 = 0
     /// Talent ranks learned (node id → rank).
     public var talents: [String: Int] = [:]
+    /// Garden beds (empty until the garden opens), the draws taken for golden harvests, and harvests so far.
+    public var beds: [Bed] = []
+    public var bedCounter: UInt64 = 0
+    public var gardenHarvests: Int = 0
+    /// Kitchen stoves (empty until they open), the order board, the draws taken for orders, and totals so far.
+    public var stoves: [Stove] = []
+    public var orders: [Order] = []
+    public var orderCounter: UInt64 = 0
+    public var ordersFilled: Int = 0
+    public var potsCooked: Int = 0
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -126,7 +136,8 @@ public struct GameState: Codable, Equatable, Sendable {
         case version, contentVersion, farmerName, createdAt, lastSimulatedAt, timeDebt, seed, rngCounter, coins, skillXP,
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
-             gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents
+             gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests,
+             stoves, orders, orderCounter, ordersFilled, potsCooked
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -167,6 +178,14 @@ public struct GameState: Codable, Equatable, Sendable {
         equipped = try v(.equipped, [:])
         gearCounter = try v(.gearCounter, 0)
         talents = try v(.talents, [:])
+        beds = try v(.beds, [])
+        bedCounter = try v(.bedCounter, 0)
+        gardenHarvests = try v(.gardenHarvests, 0)
+        stoves = try v(.stoves, [])
+        orders = try v(.orders, [])
+        orderCounter = try v(.orderCounter, 0)
+        ordersFilled = try v(.ordersFilled, 0)
+        potsCooked = try v(.potsCooked, 0)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }

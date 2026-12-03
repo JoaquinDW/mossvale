@@ -1,0 +1,10 @@
+[
+ {
+  "name": "sheet_kitchen",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"},
+  "refs": [],
+  "prompt": "A sheet of 9 game assets arranged in an evenly spaced 3 by 3 grid on a transparent background. Premium hand-painted cozy farming mobile game art: semi-realistic, rich warm colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. The first six cells show THE SAME small rustic stone-and-brick cooking hearth with a black cast-iron cooking pot sitting on it, seen from the front and slightly above (three-quarter view); identical size, angle, hearth and pot in all six, only the fire, the pot contents and the steam change. Row 1 left to right: the hearth cold with grey ash and an empty clean pot; the same hearth with a small fire and the pot gently simmering with a thin wisp of steam; the same hearth with a strong fire and the pot cooking with steady steam. Row 2 left to right: the same hearth with a big fire and the pot boiling over, frothy bubbles spilling down its side and puffs of steam; the same hearth with glowing embers and the pot full of a delicious golden stew with rich swirling aromatic steam and a soft warm glow; the same hearth with only faint red embers and the pot of stew with a lid resting on it, a single small curl of steam, keeping warm. Row 3 left to right: a long wooden cooking spoon; a small wooden village notice board on two posts with three paper notes pinned to it; a single paper note pinned with a red pin, with a few lines of scribbles and a tiny drawing of a bowl."
+ }
+]

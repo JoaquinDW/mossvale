@@ -12,6 +12,7 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         ResourceBar(state: s)
                         ValleyBoard(state: s)
+                        if store.engine.isGardenOpen(s) { GardenCard(state: s) }
                         if let step = store.guideStep {
                             // First session: only the board, Tomás's guide and the current activity.
                             GuideCard(step: step, state: s)

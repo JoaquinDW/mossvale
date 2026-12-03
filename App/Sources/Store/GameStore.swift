@@ -101,6 +101,15 @@ enum GuideStep: Int, CaseIterable {
                                        coins: e.coins?.last ?? 0, cosmetic: e.cosmetic))
             state = s
         }
+        // `-MVDebugKitchen 1` opens the stoves and the order board (restores the first two buildings) and adds turnips.
+        if UserDefaults.standard.bool(forKey: "MVDebugKitchen"), var s = state {
+            for b in ["garden_plots", "footbridge"] where !s.isRestored(b) {
+                s.buildings[b, default: BuildingProgress()].restored = true
+                s.buildings[b]?.restoredAt = .now
+            }
+            s.inventory["turnip", default: 0] += 60
+            state = s
+        }
         #endif
         // First run with "New" badges: what's already unlocked isn't news.
         if UserDefaults.standard.object(forKey: "mv.seenActivities") == nil, let s = state {
@@ -430,6 +439,178 @@ enum GuideStep: Int, CaseIterable {
         if coins > 0 { toast(L("toast.sold", coins.formatted()), symbol: "circle.circle.fill"); feedback.play(.collect) }
     }
 
+    // MARK: Garden beds
+
+    func plant(_ crop: String, bed: Int) {
+        mutate { s in try engine.plant(crop, bed: bed, &s, at: .now); return nil }
+        feedback.play(.tap)
+        scheduleNotifications()
+    }
+
+    func water(bed: Int) {
+        mutate { s in try engine.water(bed: bed, &s, at: .now); return nil }
+        feedback.play(.tap)
+        scheduleNotifications()
+    }
+
+    /// Harvests one bed; the tile shows what came out.
+    @discardableResult
+    func harvest(bed: Int) -> HarvestResult? {
+        var res: HarvestResult?
+        mutate { s in let (h, r) = try engine.harvest(bed: bed, &s, at: .now); res = h; return r }
+        if let h = res { celebrate([h]) }
+        return res
+    }
+
+    /// Harvests every ripe bed. Returns what each bed gave, by index.
+    @discardableResult
+    func harvestAll() -> [Int: HarvestResult] {
+        var out: [Int: HarvestResult] = [:]
+        mutate { s in
+            var all = ProgressReport(from: .now, to: .now)
+            for (i, b) in engine.beds(s).enumerated() where engine.phase(b, at: .now).isRipe {
+                let (h, r) = try engine.harvest(bed: i, &s, at: .now)
+                out[i] = h; all.merge(r)
+            }
+            return all
+        }
+        celebrate(Array(out.values))
+        return out
+    }
+
+    /// Plants each empty bed again with what it grew last, while there are seeds.
+    func replantAll() {
+        var n = 0
+        mutate { s in
+            for (i, b) in engine.beds(s).enumerated() where b.crop == nil {
+                guard let c = b.lastCrop, (try? engine.plant(c, bed: i, &s, at: .now)) != nil else { continue }
+                n += 1
+            }
+            return nil
+        }
+        if n > 0 { feedback.play(.tap) }
+        scheduleNotifications()
+    }
+
+    /// Beds that can be planted again right now with their last crop.
+    func replantable(_ s: GameState) -> Int {
+        var seeds = s.inventory
+        var n = 0
+        for b in engine.beds(s) where b.crop == nil {
+            guard let c = b.lastCrop, engine.cropLock(c, s) == nil, let item = engine.cropItem(c), (seeds[item] ?? 0) > 0 else { continue }
+            seeds[item, default: 0] -= 1; n += 1
+        }
+        return n
+    }
+
+    func buyBed() {
+        mutate { s in try engine.buyBed(&s); return nil }
+        feedback.play(.unlock)
+    }
+
+    func upgradeBed(_ i: Int) {
+        mutate { s in try engine.upgradeBed(i, &s); return nil }
+        feedback.play(.unlock)
+    }
+
+    private func celebrate(_ hs: [HarvestResult]) {
+        guard !hs.isEmpty else { return }
+        if let g = hs.first(where: \.golden) {
+            toast(L("garden.golden", itemName(g.item), g.coins.formatted()), art: "item_\(g.item)", symbol: "sparkles", style: .rare)
+            feedback.play(.unlock)
+        } else {
+            feedback.play(.collect)
+        }
+    }
+
+    // MARK: Kitchen stoves and the order board
+
+    func startPot(_ dish: String, stove: Int) {
+        mutate { s in try engine.startPot(dish, stove: stove, &s, at: .now); return nil }
+        feedback.play(.tap)
+        scheduleNotifications()
+    }
+
+    func stir(stove: Int) {
+        mutate { s in try engine.stir(stove: stove, &s, at: .now); return nil }
+        feedback.play(.tap)
+        scheduleNotifications()
+    }
+
+    /// Takes one finished pot off the stove; the tile shows what came out.
+    @discardableResult
+    func takeOut(stove: Int) -> PotResult? {
+        var res: PotResult?
+        mutate { s in let (p, r) = try engine.takeOut(stove: stove, &s, at: .now); res = p; return r }
+        if res != nil { feedback.play(.collect) }
+        return res
+    }
+
+    /// Takes every finished pot off. Returns what each stove gave, by index.
+    @discardableResult
+    func takeOutAll() -> [Int: PotResult] {
+        var out: [Int: PotResult] = [:]
+        mutate { s in
+            var all = ProgressReport(from: .now, to: .now)
+            for (i, st) in engine.stoves(s).enumerated() where engine.phase(st, at: .now).isDone {
+                let (p, r) = try engine.takeOut(stove: i, &s, at: .now)
+                out[i] = p; all.merge(r)
+            }
+            return all
+        }
+        if !out.isEmpty { feedback.play(.collect) }
+        return out
+    }
+
+    /// Puts the last dish back on each free stove, while there are ingredients.
+    func cookAgainAll() {
+        var n = 0
+        mutate { s in
+            for (i, st) in engine.stoves(s).enumerated() where st.dish == nil {
+                guard let d = st.lastDish, (try? engine.startPot(d, stove: i, &s, at: .now)) != nil else { continue }
+                n += 1
+            }
+            return nil
+        }
+        if n > 0 { feedback.play(.tap) }
+        scheduleNotifications()
+    }
+
+    /// Free stoves that can cook their last dish again right now.
+    func recookable(_ s: GameState) -> Int {
+        var t = s
+        var n = 0
+        for (i, st) in engine.stoves(s).enumerated() where st.dish == nil {
+            guard let d = st.lastDish, (try? engine.startPot(d, stove: i, &t, at: .now)) != nil else { continue }
+            n += 1
+        }
+        return n
+    }
+
+    func buyStove() {
+        mutate { s in try engine.buyStove(&s); return nil }
+        feedback.play(.unlock)
+    }
+
+    func upgradeStove(_ i: Int) {
+        mutate { s in try engine.upgradeStove(i, &s); return nil }
+        feedback.play(.unlock)
+    }
+
+    func fillOrder(_ i: Int) {
+        guard let s = state, let o = engine.orders(s, at: .now)[safeIndex: i] else { return }
+        var ok = false
+        mutate { s in let r = try engine.fillOrder(i, &s, at: .now); ok = true; return r }
+        guard ok else { return }
+        toast(L("orders.done", villagerName(o.villager), o.coins.formatted()), art: "villager_\(o.villager)", symbol: "checkmark.seal.fill")
+        feedback.play(.unlock)
+    }
+
+    func swapOrder(_ i: Int) {
+        mutate { s in try engine.swapOrder(i, &s, at: .now); return nil }
+        feedback.play(.tap)
+    }
+
     func equip(cosmetic: String?) { mutate { s in s.equippedCosmetic = cosmetic; return nil } }
     func choose(pet: String?) { mutate { s in s.activePet = pet; return nil } }
 
@@ -552,10 +733,12 @@ enum GuideStep: Int, CaseIterable {
     }
 
     func scheduleNotifications() {
-        guard let s = state, settings.notifyCap || settings.notifyCraft else { Notifier.cancelAll(); return }
+        guard let s = state, settings.notifyCap || settings.notifyCraft || settings.notifyGarden else { Notifier.cancelAll(); return }
         let p = engine.project(s)
         Notifier.schedule(capAt: settings.notifyCap ? p.offlineCapAt : nil,
-                          queueDoneAt: settings.notifyCraft ? (p.queueDoneAt ?? nil) : nil)
+                          queueDoneAt: settings.notifyCraft ? (p.queueDoneAt ?? nil) : nil,
+                          gardenAt: settings.notifyGarden ? engine.nextRipeAt(s, after: .now) : nil,
+                          potAt: settings.notifyGarden ? engine.nextPotDoneAt(s, after: .now) : nil)
     }
 }
 

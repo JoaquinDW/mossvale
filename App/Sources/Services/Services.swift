@@ -17,6 +17,7 @@ import MossvaleEngine
     var haptics: Bool { didSet { d.set(haptics, forKey: "mv.haptics") } }
     var notifyCap: Bool { didSet { d.set(notifyCap, forKey: "mv.notifyCap") } }
     var notifyCraft: Bool { didSet { d.set(notifyCraft, forKey: "mv.notifyCraft") } }
+    var notifyGarden: Bool { didSet { d.set(notifyGarden, forKey: "mv.notifyGarden") } }
     var iCloudBackup: Bool { didSet { d.set(iCloudBackup, forKey: "mv.icloud") } }
 
     init() {
@@ -26,6 +27,7 @@ import MossvaleEngine
         haptics = d.object(forKey: "mv.haptics") as? Bool ?? true
         notifyCap = d.object(forKey: "mv.notifyCap") as? Bool ?? false
         notifyCraft = d.object(forKey: "mv.notifyCraft") as? Bool ?? false
+        notifyGarden = d.object(forKey: "mv.notifyGarden") as? Bool ?? false
         iCloudBackup = d.object(forKey: "mv.icloud") as? Bool ?? true
         Copy.language = language
     }
@@ -179,7 +181,7 @@ enum Notifier {
     static func cancelAll() {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
     }
-    static func schedule(capAt: Date?, queueDoneAt: Date?) {
+    static func schedule(capAt: Date?, queueDoneAt: Date?, gardenAt: Date? = nil, potAt: Date? = nil) {
         let c = UNUserNotificationCenter.current()
         c.removeAllPendingNotificationRequests()
         func add(_ id: String, _ at: Date, _ title: String, _ body: String) {
@@ -191,6 +193,8 @@ enum Notifier {
         }
         if let capAt { add("cap", capAt, L("notif.cap.title"), L("notif.cap.body")) }
         if let queueDoneAt { add("craft", queueDoneAt, L("notif.craft.title"), L("notif.craft.body")) }
+        if let gardenAt { add("garden", gardenAt, L("notif.garden.title"), L("notif.garden.body")) }
+        if let potAt { add("pot", potAt, L("notif.pot.title"), L("notif.pot.body")) }
     }
 }
 

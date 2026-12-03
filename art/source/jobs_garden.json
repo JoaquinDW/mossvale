@@ -1,0 +1,10 @@
+[
+ {
+  "name": "sheet_garden",
+  "model": "gpt_image_2_5",
+  "out": "sheets",
+  "params": {"quality": "medium", "resolution": "2k", "aspect_ratio": "1:1", "background": "transparent"},
+  "refs": [],
+  "prompt": "A sheet of 9 game assets arranged in an evenly spaced 3 by 3 grid on a transparent background. Premium hand-painted cozy farming mobile game art: semi-realistic, rich warm colours, soft top-left lighting, a subtle dark outline, each a single object centered in its own cell with empty space around it, no overlap, no frames, no grid lines, no text, no numbers. The first six cells show THE SAME small square raised garden bed, seen from the front and slightly above (three-quarter view): a sturdy frame of weathered warm-brown wooden planks with corner posts, filled with rich dark tilled soil in neat furrows; identical size, angle and frame in all six, only the soil and plants change. Row 1 left to right: the bed with empty freshly tilled dark soil; the same bed with a few pale seeds lying in small dimples in the furrows; the same bed with tiny bright green two-leaf sprouts in rows. Row 2 left to right: the same bed with small young leafy green plants in rows; the same bed with lush full grown leafy green plants filling it; the same bed with dry pale cracked soil and small wilting drooping sprouts that need water. Row 3 left to right: a paper seed packet with a folded top and a few seeds spilling out; a small green metal watering can with a few water drops from the spout; a woven wicker harvest basket, empty."
+ }
+]

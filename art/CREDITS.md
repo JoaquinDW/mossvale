@@ -38,7 +38,9 @@ Costs checked with `higgsfield generate cost` on 2026-11-30:
 | 8 | Audio: 4 UI sounds × 2 takes + 3 ambient loops (Seed Audio, priced by prompt length; estimate with a dummy prompt said 0.1 each) | 12.3 |
 | 9 | Activity vignettes: 8 skill scenes (GPT Image 2.5 medium 1k, 0.5 each) + 1 sheet of 8 farmer work poses (2k medium, 0.75) | 4.75 |
 | 10 | Equipment icons: 16 gear pieces in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
-| | **Total** | **139.55 / 150** |
+| 11 | Garden: 6 bed stages (empty, sown, sprouts, young, grown, dry) + seed packet, watering can, basket in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
+| 12 | Kitchen: 6 hearth-and-pot stages (cold, simmer, cooking, boiling over, just right, keeping warm) + wooden spoon, order board, order note in one sheet (GPT Image 2.5, 2k medium) | 0.75 |
+| | **Total** | **141.05 / 150** |
 
-Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 10.45.
+Account balance went 557.88 → 423.83 (134.05) before phase 9. Per-job detail: `art/source/log.jsonl`. Remaining: 8.95.
 Costs checked with `higgsfield generate cost`: GPT Image 2.5 high 1k = 1.25, 2k medium = 0.75; Nano Banana 2 1k = 1.5, 2k = 2.

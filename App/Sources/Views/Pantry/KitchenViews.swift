@@ -10,6 +10,8 @@ struct KitchenView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            if store.engine.areStovesOpen(state) { StovesCard(state: state) }
+            if store.engine.isOrderBoardOpen(state) { OrderBoardCard(state: state) }
             KitchenNowCard(state: state)
             SkillSwitch(selection: $skill, state: state)
             RecipeSections(skill: skill, state: state)

@@ -28,12 +28,14 @@ struct SettingsView: View {
                 Section {
                     Toggle(L("set.notif.cap"), isOn: $settings.notifyCap)
                     Toggle(L("set.notif.craft"), isOn: $settings.notifyCraft)
+                    Toggle(L("set.notif.garden"), isOn: $settings.notifyGarden)
                 } header: { header(L("set.notifications")) } footer: {
                     if notifDenied { footer(L("set.notif.denied")) }
                 }
                 .listRowBackground(Brand.Palette.card)
                 .onChange(of: settings.notifyCap) { _, on in if on { askNotifications() } }
                 .onChange(of: settings.notifyCraft) { _, on in if on { askNotifications() } }
+                .onChange(of: settings.notifyGarden) { _, on in if on { askNotifications() } }
 
                 Section {
                     Toggle(L("set.icloud"), isOn: $settings.iCloudBackup)
@@ -97,7 +99,7 @@ struct SettingsView: View {
         Task {
             let ok = await Notifier.authorize()
             notifDenied = !ok
-            if !ok { store.settings.notifyCap = false; store.settings.notifyCraft = false }
+            if !ok { store.settings.notifyCap = false; store.settings.notifyCraft = false; store.settings.notifyGarden = false }
         }
     }
 }
