@@ -5,6 +5,8 @@ import MossvaleEngine
 struct PaywallView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    /// The last purchase's result, shown under the buttons (nil when there's nothing to say).
+    @State private var status: PurchaseOutcome?
 
     var body: some View {
         let p = store.purchases
@@ -38,16 +40,17 @@ struct PaywallView: View {
                         Label(L("pro.owned"), systemImage: "checkmark.seal.fill").font(.headline).foregroundStyle(Brand.Palette.moss)
                     } else {
                         Button {
-                            Task { if await p.buy(Brand.Product.pro) { store.feedback.play(.unlock); dismiss() } }
+                            buy(Brand.Product.pro) { dismiss() }
                         } label: {
                             Text(L("pro.buy", p.price(Brand.Product.pro, fallback: Brand.Product.proFallbackPrice)))
                         }
                         .buttonStyle(PrimaryButtonStyle())
                         .disabled(p.busy || p.products[Brand.Product.pro] == nil)
-                        if p.storeUnavailable { Text(L("pro.unavailable")).font(.caption).foregroundStyle(Brand.Palette.inkSoft) }
+                        storeState
                     }
                     HStack {
-                        Button(L("pro.restore")) { Task { await p.restore() } }.buttonStyle(SoftButtonStyle(color: Brand.Palette.inkSoft))
+                        Button(L("pro.restore")) { Task { await store.restorePurchases() } }
+                            .buttonStyle(SoftButtonStyle(color: Brand.Palette.inkSoft)).disabled(p.busy)
                         Spacer()
                         Button(L("pro.notnow")) { dismiss() }.buttonStyle(SoftButtonStyle(color: Brand.Palette.inkSoft))
                     }
@@ -63,7 +66,7 @@ struct PaywallView: View {
                                 if p.ownedCosmetics.contains(c.id) {
                                     Image(systemName: "checkmark").foregroundStyle(Brand.Palette.moss)
                                 } else {
-                                    Button(p.price(id, fallback: "—")) { Task { await p.buy(id) } }
+                                    Button(p.price(id, fallback: "—")) { buy(id) }
                                         .buttonStyle(SoftButtonStyle()).disabled(p.products[id] == nil)
                                 }
                             }
@@ -76,7 +79,7 @@ struct PaywallView: View {
                             HStack {
                                 ForEach(Brand.Product.tips, id: \.self) { id in
                                     Button(p.price(id, fallback: "—")) {
-                                        Task { if await p.buy(id) { store.toast(L("pro.tip.thanks"), symbol: "heart.fill", style: .celebrate) } }
+                                        buy(id) { store.toast(L("pro.tip.thanks"), symbol: "heart.fill", style: .celebrate) }
                                     }
                                     .buttonStyle(SoftButtonStyle(color: Brand.Palette.honey))
                                     .disabled(p.products[id] == nil)
@@ -89,6 +92,46 @@ struct PaywallView: View {
             }
             .gameSheetPlain()
         }
+    }
+
+    private func buy(_ id: String, then done: (() -> Void)? = nil) {
+        status = nil
+        Task {
+            let o = await store.purchases.buy(id)
+            status = o == .cancelled || o == .success ? nil : o
+            if o == .success { store.feedback.play(.unlock); done?() }
+            if case .failed = o { store.feedback.play(.error) }
+        }
+    }
+
+    /// Loading, store unreachable (with a retry), a purchase waiting for approval, or why one failed.
+    @ViewBuilder private var storeState: some View {
+        let p = store.purchases
+        if p.busy {
+            HStack(spacing: 8) { ProgressView(); Text(L("buy.working")) }
+                .font(.caption).foregroundStyle(Brand.Palette.inkSoft)
+        } else if p.loading {
+            HStack(spacing: 8) { ProgressView(); Text(L("buy.loading")) }
+                .font(.caption).foregroundStyle(Brand.Palette.inkSoft)
+        } else if p.storeUnavailable {
+            notice("wifi.exclamationmark", L("pro.unavailable"), retry: { Task { await p.load() } })
+        }
+        switch status {
+        case .pending: notice("hourglass", L("buy.pending"))
+        case .failed(let why): notice("exclamationmark.triangle.fill", why)
+        default: EmptyView()
+        }
+    }
+
+    private func notice(_ symbol: String, _ text: String, retry: (() -> Void)? = nil) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: symbol).foregroundStyle(Brand.Palette.amber)
+            Text(text).font(.footnote).foregroundStyle(Brand.Palette.ink).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            if let retry { Button(L("saveprob.retry"), action: retry).buttonStyle(SoftButtonStyle()) }
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Brand.Palette.paperDeep.opacity(0.5)))
     }
 
     private func benefit(_ icon: String, _ symbol: String, _ text: String) -> some View {

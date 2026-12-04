@@ -510,3 +510,31 @@ func formatDuration(_ seconds: Double) -> String {
 func formatSeconds(_ s: Double) -> String {
     s < 10 ? String(format: "%.1f", s) : String(format: "%.0f", s)
 }
+
+/// Toasts live in their own window above everything (sheets included), and never take a touch.
+@MainActor enum ToastWindow {
+    private static var window: UIWindow?
+
+    static func install(_ store: GameStore) {
+        guard window == nil,
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+        let host = UIHostingController(rootView: ToastLayer().environment(store))
+        host.view.backgroundColor = .clear
+        let w = UIWindow(windowScene: scene)
+        w.rootViewController = host
+        w.windowLevel = .alert + 1
+        w.isUserInteractionEnabled = false
+        w.isHidden = false
+        window = w
+    }
+}
+
+private struct ToastLayer: View {
+    @Environment(GameStore.self) private var store
+    var body: some View {
+        ToastStack()
+            .environment(\.locale, Locale(identifier: store.settings.language))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .allowsHitTesting(false)
+    }
+}

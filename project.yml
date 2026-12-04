@@ -32,6 +32,7 @@ targets:
         MVAppGroup: $(APP_GROUP)
         MVICloudContainer: $(ICLOUD_CONTAINER)
         MVCloudKitEnabled: $(ENABLE_ICLOUD)
+        MVAppStoreID: $(MV_APP_STORE_ID)
         CFBundleURLTypes:
           - CFBundleURLSchemes: [mossvale]
         UILaunchScreen:

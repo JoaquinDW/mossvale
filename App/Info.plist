@@ -42,6 +42,8 @@
 	<string>public.app-category.simulation-games</string>
 	<key>MVAppGroup</key>
 	<string>$(APP_GROUP)</string>
+	<key>MVAppStoreID</key>
+	<string>$(MV_APP_STORE_ID)</string>
 	<key>MVCloudKitEnabled</key>
 	<string>$(ENABLE_ICLOUD)</string>
 	<key>MVICloudContainer</key>

@@ -126,6 +126,15 @@ public struct GameState: Codable, Equatable, Sendable {
     public var lastCastAt: Date?
     public var casts: Int = 0
     public var perfectCasts: Int = 0
+    /// Stable id for this farm: the key a future account or cloud save attaches to.
+    public var playerID: String = ""
+
+    /// Derived from the farm's own random seed and start time, so it never changes and needs no network.
+    static func makePlayerID(seed: UInt64, createdAt: Date) -> String {
+        "mv-" + String(seed, radix: 16) + "-" + String(Int(createdAt.timeIntervalSince1970), radix: 36)
+    }
+    /// When this copy was last written (set by the app on every save; picks between copies).
+    public var savedAt: Date?
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -133,6 +142,7 @@ public struct GameState: Codable, Equatable, Sendable {
         self.createdAt = now
         self.lastSimulatedAt = now
         self.seed = seed
+        self.playerID = GameState.makePlayerID(seed: seed, createdAt: now)
         self.coins = content.balance.startingCoins
         for s in content.skills { skillXP[s.id] = 0 }
         // Starter (wooden) tools are owned from the beginning.
@@ -147,7 +157,8 @@ public struct GameState: Codable, Equatable, Sendable {
              inventory, actionCounts, slots, buildings, friendship, completedRequests, discovered, completedPages,
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
              gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests, bedsBought,
-             stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts, posts
+             stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts, posts,
+             playerID, savedAt
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -201,6 +212,8 @@ public struct GameState: Codable, Equatable, Sendable {
         lastCastAt = try c.decodeIfPresent(Date.self, forKey: .lastCastAt)
         casts = try v(.casts, 0)
         perfectCasts = try v(.perfectCasts, 0)
+        playerID = try v(.playerID, GameState.makePlayerID(seed: seed, createdAt: createdAt))
+        savedAt = try c.decodeIfPresent(Date.self, forKey: .savedAt)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }

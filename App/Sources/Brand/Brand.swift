@@ -7,6 +7,12 @@ enum Brand {
     static var appGroup: String { Bundle.main.object(forInfoDictionaryKey: "MVAppGroup") as? String ?? "group.com.mossvale.app" }
     static var iCloudContainer: String { Bundle.main.object(forInfoDictionaryKey: "MVICloudContainer") as? String ?? "iCloud.com.mossvale.app" }
     static var bundleID: String { Bundle.main.bundleIdentifier ?? "com.mossvale.app" }
+    /// The App Store page (set MV_APP_STORE_ID in Config/Brand.xcconfig once the app has one); else the App Store app.
+    static var appStoreURL: URL {
+        if let id = Bundle.main.object(forInfoDictionaryKey: "MVAppStoreID") as? String, !id.isEmpty,
+           let url = URL(string: "itms-apps://apps.apple.com/app/id\(id)") { return url }
+        return URL(string: "itms-apps://apps.apple.com")!
+    }
 
     enum Product {
         static var pro: String { "\(Brand.bundleID).pro" }

@@ -8,6 +8,6 @@ let package = Package(
     products: [.library(name: "MossvaleEngine", targets: ["MossvaleEngine"])],
     targets: [
         .target(name: "MossvaleEngine", resources: [.copy("Content")]),
-        .testTarget(name: "MossvaleEngineTests", dependencies: ["MossvaleEngine"]),
+        .testTarget(name: "MossvaleEngineTests", dependencies: ["MossvaleEngine"], resources: [.copy("Fixtures")]),
     ]
 )

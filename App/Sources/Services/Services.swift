@@ -51,72 +51,171 @@ import MossvaleEngine
     }
 }
 
-@MainActor final class SaveStore {
-    let container: ModelContainer
-    private(set) var usingCloud = false
+/// Where the game is being kept right now.
+enum SaveLocation: Equatable { case iCloud, device, filesOnly }
+
+/// Something stopping the game from loading safely: shown instead of the farm, never silently papered over.
+enum SaveProblem: Equatable {
+    /// Saves exist but none can be read. They were copied aside; starting over never touches them.
+    case unreadable
+    /// The save comes from a newer version of the app.
+    case tooNew
+}
+
+/// The save game lives in two places: the SwiftData store (mirrored to iCloud when that's on) and a plain-file
+/// vault with rolling backups. Either one alone is enough to keep playing; loading picks the best readable copy.
+@MainActor @Observable final class SaveStore {
+    private(set) var container: ModelContainer?
+    private(set) var location: SaveLocation = .device
+    private(set) var lastSavedAt: Date?
+    /// The last write that failed everywhere (nil while saving works).
+    private(set) var failure: String?
+    /// The copy loaded came from a backup because the newest one couldn't be read.
+    private(set) var recoveredFrom: Date?
+    let vault: SaveVault
 
     init(iCloud: Bool) {
+        let base = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
+            ?? FileManager.default.temporaryDirectory
+        vault = SaveVault(directory: base.appendingPathComponent("Mossvale", isDirectory: true))
+        open(iCloud: iCloud)
+    }
+
+    /// Opens the database: iCloud if asked and available, else on this device. If neither opens, the game
+    /// still runs on the file vault alone (and says so in Settings).
+    func open(iCloud: Bool) {
         let schema = Schema([SaveRecord.self])
         if iCloud && AppSettings.cloudKitAvailable,
            let c = try? ModelContainer(for: schema, configurations: ModelConfiguration("Mossvale", schema: schema, cloudKitDatabase: .private(Brand.iCloudContainer))) {
-            container = c; usingCloud = true
+            container = c; location = .iCloud
         } else if let c = try? ModelContainer(for: schema, configurations: ModelConfiguration("Mossvale", schema: schema, cloudKitDatabase: .none)) {
-            container = c
+            container = c; location = .device
         } else {
-            container = try! ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            container = nil; location = .filesOnly
         }
     }
 
-    /// If two devices both wrote a save, keep the one with the most progress.
-    func load() -> GameState? {
-        let records = (try? container.mainContext.fetch(FetchDescriptor<SaveRecord>())) ?? []
-        let best = records.max { ($0.totalActions, $0.updatedAt) < ($1.totalActions, $1.updatedAt) }
-        return best.flatMap { try? JSONDecoder().decode(GameState.self, from: $0.data) }
-    }
-
-    func save(_ s: GameState) {
-        let ctx = container.mainContext
-        guard let data = try? JSONEncoder().encode(s) else { return }
-        let records = (try? ctx.fetch(FetchDescriptor<SaveRecord>())) ?? []
-        let keep = records.max { ($0.totalActions, $0.updatedAt) < ($1.totalActions, $1.updatedAt) }
-        if let keep {
-            keep.data = data; keep.updatedAt = .now; keep.totalActions = s.totalActions
-            for r in records where r !== keep { ctx.delete(r) }
-        } else {
-            ctx.insert(SaveRecord(data: data, updatedAt: .now, totalActions: s.totalActions))
+    /// Loads the best readable copy. Copies that can't be read are kept aside before anything else happens.
+    func load() -> (state: GameState?, problem: SaveProblem?) {
+        var copies: [(data: Data, source: SaveSource)] = []
+        if let ctx = container?.mainContext {
+            let records = (try? ctx.fetch(FetchDescriptor<SaveRecord>())) ?? []
+            for r in records.sorted(by: { ($0.totalActions, $0.updatedAt) > ($1.totalActions, $1.updatedAt) }) {
+                copies.append((r.data, .database))
+            }
         }
-        try? ctx.save()
+        copies += vault.copies()
+        let (result, bad) = SaveVault.choose(copies)
+        if !bad.isEmpty { vault.quarantine(bad, at: .now) }
+        switch result {
+        case .empty: return (nil, nil)
+        case .tooNew: return (nil, .tooNew)
+        case .unreadable: return (nil, .unreadable)
+        case .loaded(var s, let from, let recovered):
+            if recovered, case .backup(let at) = from { recoveredFrom = at }
+            else if recovered { recoveredFrom = s.savedAt }
+            s.version = GameState.currentVersion
+            lastSavedAt = s.savedAt
+            return (s, nil)
+        }
     }
 
-    func wipe() {
-        let ctx = container.mainContext
-        for r in (try? ctx.fetch(FetchDescriptor<SaveRecord>())) ?? [] { ctx.delete(r) }
-        try? ctx.save()
+    /// Writes both copies. Returns false only when neither could be written.
+    @discardableResult
+    func save(_ state: GameState) -> Bool {
+        var s = state
+        let now = Date.now
+        s.savedAt = now
+        let data: Data
+        do { data = try JSONEncoder().encode(s) } catch { failure = error.localizedDescription; return false }
+        var errors: [String] = []
+        do { try vault.write(data, at: now) } catch { errors.append(error.localizedDescription) }
+        if let ctx = container?.mainContext {
+            do {
+                let records = try ctx.fetch(FetchDescriptor<SaveRecord>())
+                let keep = records.max { ($0.totalActions, $0.updatedAt) < ($1.totalActions, $1.updatedAt) }
+                if let keep {
+                    keep.data = data; keep.updatedAt = now; keep.totalActions = s.totalActions
+                    for r in records where r !== keep { ctx.delete(r) }
+                } else {
+                    ctx.insert(SaveRecord(data: data, updatedAt: now, totalActions: s.totalActions))
+                }
+                try ctx.save()
+            } catch { errors.append(error.localizedDescription) }
+        }
+        let wrote = container == nil ? errors.isEmpty : errors.count < 2
+        if wrote { lastSavedAt = now; failure = nil } else { failure = errors.first }
+        return wrote
+    }
+
+    /// The recovery to announce, once.
+    func takeRecovery() -> Date? { defer { recoveredFrom = nil }; return recoveredFrom }
+
+    /// The newest copy on disk, for "Export my farm".
+    var exportURL: URL? {
+        let url = vault.directory.appendingPathComponent("save.json")
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
+    /// Starting over after an unreadable save: the unreadable copies stay in the vault's "Unreadable" folder.
+    func clearForNewGame() {
+        if let ctx = container?.mainContext {
+            for r in (try? ctx.fetch(FetchDescriptor<SaveRecord>())) ?? [] { ctx.delete(r) }
+            try? ctx.save()
+        }
+        vault.wipe()
     }
 }
 
 // MARK: - Purchases (StoreKit 2)
+
+enum PurchaseOutcome: Equatable {
+    case success
+    case cancelled
+    /// Waiting on someone else (Ask to Buy) or an extra step: it completes later through Transaction.updates.
+    case pending
+    case failed(String)
+}
+
+enum RestoreOutcome: Equatable {
+    case restored(Int)
+    case nothing
+    case cancelled
+    case failed(String)
+}
 
 @MainActor @Observable final class Purchases {
     var products: [String: Product] = [:]
     var ownsPro = false
     var ownedCosmetics: Set<String> = []
     var busy = false
+    var loading = false
     var storeUnavailable = false
+    /// What the last purchase ended in (the paywall shows it).
+    var lastOutcome: PurchaseOutcome?
     var onProChanged: ((Bool) -> Void)?
+    /// A purchase finished outside the buy button (approved later, or bought on another device).
+    var onCompleted: ((String) -> Void)?
     private var updates: Task<Void, Never>?
 
     func start() {
         updates = Task { [weak self] in
             for await result in Transaction.updates {
-                if case .verified(let t) = result { await t.finish() }
-                await self?.refreshEntitlements()
+                if case .verified(let t) = result {
+                    await t.finish()
+                    await self?.refreshEntitlements()
+                    // A purchase that was pending (Ask to Buy, bank approval) has just gone through.
+                    if t.revocationDate == nil { self?.onCompleted?(t.productID) }
+                } else {
+                    await self?.refreshEntitlements()
+                }
             }
         }
         Task { await load(); await refreshEntitlements() }
     }
 
     func load() async {
+        loading = true; defer { loading = false }
         do {
             let list = try await Product.products(for: Brand.Product.all)
             products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
@@ -137,26 +236,60 @@ import MossvaleEngine
         if pro != ownsPro { ownsPro = pro; onProChanged?(pro) }
     }
 
-    /// Returns true when the purchase completed.
+    /// Buys a product and says what happened, so the screen can tell the player.
     @discardableResult
-    func buy(_ id: String) async -> Bool {
-        guard let p = products[id] else { return false }
+    func buy(_ id: String) async -> PurchaseOutcome {
+        guard let p = products[id] else {
+            let outcome = PurchaseOutcome.failed(L(storeUnavailable ? "buy.err.store" : "buy.err.loading"))
+            lastOutcome = outcome
+            return outcome
+        }
         busy = true; defer { busy = false }
+        let outcome: PurchaseOutcome
         do {
             switch try await p.purchase() {
-            case .success(let v):
-                if case .verified(let t) = v { await t.finish(); await refreshEntitlements(); return true }
-                return false
-            default: return false
+            case .success(.verified(let t)):
+                await t.finish(); await refreshEntitlements(); outcome = .success
+            case .success(.unverified):
+                outcome = .failed(L("buy.err.verify"))
+            case .pending:
+                outcome = .pending
+            case .userCancelled:
+                outcome = .cancelled
+            @unknown default:
+                outcome = .failed(L("buy.err.generic"))
             }
-        } catch { return false }
+        } catch let e as StoreKitError {
+            switch e {
+            case .networkError: outcome = .failed(L("buy.err.network"))
+            case .notAvailableInStorefront: outcome = .failed(L("buy.err.storefront"))
+            case .userCancelled: outcome = .cancelled
+            default: outcome = .failed(L("buy.err.generic"))
+            }
+        } catch let e as Product.PurchaseError {
+            outcome = e == .purchaseNotAllowed ? .failed(L("buy.err.notAllowed")) : .failed(L("buy.err.generic"))
+        } catch {
+            outcome = .failed(L("buy.err.generic"))
+        }
+        lastOutcome = outcome
+        return outcome
     }
 
-    func restore() async {
+    /// Asks the App Store for everything bought with this Apple ID, and says what came back.
+    @discardableResult
+    func restore() async -> RestoreOutcome {
         busy = true; defer { busy = false }
-        try? await AppStore.sync()
+        do { try await AppStore.sync() } catch {
+            if case StoreKitError.userCancelled = error { return .cancelled }
+            await refreshEntitlements()
+            return .failed(L("buy.err.network"))
+        }
         await refreshEntitlements()
+        let now = ownedCount
+        return now == 0 ? .nothing : .restored(now)
     }
+
+    private var ownedCount: Int { (ownsPro ? 1 : 0) + ownedCosmetics.count }
 
     func price(_ id: String, fallback: String = "") -> String { products[id]?.displayPrice ?? fallback }
 }

@@ -40,15 +40,27 @@ struct SettingsView: View {
                 .onChange(of: settings.notifyGarden) { _, on in if on { askNotifications() } }
 
                 Section {
-                    Toggle(L("set.icloud"), isOn: $settings.iCloudBackup)
-                } footer: { footer(L("set.icloud.sub")) }
+                    SaveStatusRow()
+                    Button(L("save.now")) { store.saveNow() }
+                        .foregroundStyle(Brand.Palette.moss)
+                    if AppSettings.cloudKitAvailable {
+                        Toggle(L("set.icloud"), isOn: $settings.iCloudBackup)
+                    }
+                    if let url = store.saves.exportURL {
+                        ShareLink(item: url, preview: SharePreview(L("save.export.name"))) { Text(L("save.export")) }
+                            .foregroundStyle(Brand.Palette.moss)
+                    }
+                } header: { header(L("save.section")) } footer: {
+                    footer(L(AppSettings.cloudKitAvailable ? "set.icloud.sub" : "save.device.sub"))
+                }
                 .listRowBackground(Brand.Palette.card)
 
 
                 Section {
                     Button(L("pro.name")) { dismiss(); store.showPaywall = true }
                         .fontWeight(.semibold).foregroundStyle(Brand.Palette.moss)
-                    Button(L("pro.restore")) { Task { await store.purchases.restore() } }
+                    Button(L("pro.restore")) { Task { await store.restorePurchases() } }
+                        .disabled(store.purchases.busy)
                         .foregroundStyle(Brand.Palette.moss)
                 } header: { header(L("set.purchases")) }
                 .listRowBackground(Brand.Palette.card)
@@ -86,6 +98,35 @@ struct SettingsView: View {
             notifDenied = !ok
             if !ok { store.settings.notifyCap = false; store.settings.notifyCraft = false; store.settings.notifyGarden = false }
         }
+    }
+}
+
+/// Where the farm is kept and when it was last written, or what went wrong.
+private struct SaveStatusRow: View {
+    @Environment(GameStore.self) private var store
+    var body: some View {
+        let saves = store.saves
+        let failed = saves.failure != nil
+        HStack(spacing: 12) {
+            Image(systemName: failed ? "exclamationmark.icloud.fill" : saves.location == .iCloud ? "checkmark.icloud.fill" : "internaldrive.fill")
+                .font(.title3)
+                .foregroundStyle(failed ? Brand.Palette.terracotta : Brand.Palette.moss)
+                .frame(width: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(failed ? L("save.status.failed") : L(saves.location == .iCloud ? "save.status.icloud" : "save.status.device"))
+                    .font(.subheadline.weight(.semibold))
+                if let f = saves.failure {
+                    Text(f).font(.caption).foregroundStyle(Brand.Palette.inkSoft).lineLimit(2)
+                } else if let at = saves.lastSavedAt {
+                    TimelineView(.periodic(from: .now, by: 10)) { _ in
+                        Text(L("save.status.when", at.formatted(Date.RelativeFormatStyle(presentation: .named, locale: Locale(identifier: store.settings.language)))))
+                            .font(.caption).foregroundStyle(Brand.Palette.inkSoft)
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
     }
 }
 

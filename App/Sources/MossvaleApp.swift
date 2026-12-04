@@ -60,7 +60,9 @@ struct RootView: View {
     var body: some View {
         @Bindable var store = store
         Group {
-            if store.hasGame {
+            if let problem = store.saveProblem {
+                SaveProblemView(problem: problem)
+            } else if store.hasGame {
                 MainTabs()
             } else if showWelcome {
                 WelcomeView { showWelcome = false }
@@ -69,6 +71,7 @@ struct RootView: View {
             }
         }
         .id(store.settings.language)   // re-render all copy when the language changes
+        .task { ToastWindow.install(store); store.announceRecovery() }
         .onChange(of: store.settings.language) { _, _ in store.writeWidgetSnapshot(force: true) }
         .onOpenURL { url in
             if url.scheme == "mossvale", url.host == "farm-status" {
@@ -87,7 +90,6 @@ struct RootView: View {
         .fullScreenCover(item: Binding(get: { store.restorationMoment.map(IDWrap.init) }, set: { store.restorationMoment = $0?.id })) { w in
             RestorationMomentView(buildingID: w.id)
         }
-        .overlay(alignment: .top) { ToastStack().allowsHitTesting(false) }
     }
 }
 

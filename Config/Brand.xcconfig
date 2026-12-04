@@ -5,6 +5,8 @@ APP_GROUP = group.com.mossvale.app
 ICLOUD_CONTAINER = iCloud.com.mossvale.app
 // YES once the iCloud (CloudKit) capability + ICLOUD_CONTAINER are set up for your team.
 ENABLE_ICLOUD = NO
+// The numeric App Store id once the app exists in App Store Connect (used by "Update Mossvale").
+MV_APP_STORE_ID =
 // Set your Apple Developer team to enable iCloud sync, App Groups on device, and StoreKit on device.
 DEVELOPMENT_TEAM =
 MARKETING_VERSION = 0.1.0

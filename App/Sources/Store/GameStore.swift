@@ -47,6 +47,9 @@ enum GuideStep: Int, CaseIterable {
     let coach = Coach()
 
     private(set) var state: GameState?
+    /// Set when the save on disk can't be loaded safely: the app shows why instead of the farm.
+    var saveProblem: SaveProblem?
+    private var lastSaveWarning = Date.distantPast
     var awaySummary: AwaySummary?
     var awayNextStep: Suggestion?
     var toasts: [Toast] = []
@@ -88,7 +91,9 @@ enum GuideStep: Int, CaseIterable {
         self.purchases = Purchases()
         self.feedback = Feedback(settings: settings)
         self.saves = SaveStore(iCloud: settings.iCloudBackup)
-        self.state = saves.load()
+        let loaded = saves.load()
+        self.state = loaded.state
+        self.saveProblem = loaded.problem
         // The farmer no longer works on their own: everything is made at the farm's stations now.
         if var s = state { GameStore.retireWorkers(&s); state = s }
         #if DEBUG
@@ -128,6 +133,7 @@ enum GuideStep: Int, CaseIterable {
             seenActivities = engine.unlockedActivityIDs(s)
         }
         purchases.onProChanged = { [weak self] pro in self?.applyPro(pro) }
+        purchases.onCompleted = { [weak self] _ in self?.toast(L("buy.confirmed"), symbol: "checkmark.seal.fill", style: .celebrate) }
         purchases.start()
     }
 
@@ -423,7 +429,7 @@ enum GuideStep: Int, CaseIterable {
             if let r = try f(&s) { state = s; handle(r.events, quiet: false) } else { state = s }
         } catch {
             state = s
-            feedback.play(.error)
+            refuse(explain(error))
         }
         save(force: true)
         writeWidgetSnapshot(force: true)
@@ -767,6 +773,7 @@ enum GuideStep: Int, CaseIterable {
     func toast(_ text: String, art: String? = nil, symbol: String? = nil, style: Toast.Style = .normal) {
         let t = Toast(text: text, art: art, symbol: symbol, style: style)
         toasts.append(t)
+        UIAccessibility.post(notification: .announcement, argument: text)
         if toasts.count > 3 { toasts.removeFirst(toasts.count - 3) }
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(style == .normal ? 2.6 : 3.6))
@@ -778,8 +785,50 @@ enum GuideStep: Int, CaseIterable {
 
     func save(force: Bool = false) {
         guard let s = state, force || Date.now.timeIntervalSince(lastSave) > 5 else { return }
-        saves.save(s)
         lastSave = .now
+        if !saves.save(s), Date.now.timeIntervalSince(lastSaveWarning) > 120 {
+            // Tell the player once in a while, not on every tap; Settings shows the details and a retry.
+            lastSaveWarning = .now
+            toast(L("save.failed"), symbol: "exclamationmark.icloud.fill")
+            feedback.play(.error)
+        }
+    }
+
+    /// Restore purchases from Settings or the shop, always with an answer.
+    func restorePurchases() async {
+        switch await purchases.restore() {
+        case .restored: toast(L("buy.restored"), symbol: "checkmark.seal.fill", style: .celebrate); feedback.play(.unlock)
+        case .nothing: toast(L("buy.restored.none"), symbol: "info.circle.fill")
+        case .cancelled: break
+        case .failed(let why): refuse(why)
+        }
+    }
+
+    /// Settings' "Save now": a direct retry that always reports the result.
+    func saveNow() {
+        guard let s = state else { return }
+        lastSave = .now
+        if saves.save(s) { toast(L("save.done"), symbol: "checkmark.circle.fill") } else { toast(L("save.failed"), symbol: "exclamationmark.icloud.fill"); feedback.play(.error) }
+    }
+
+    /// Looks for the save again (after the player freed space, updated the app, or iCloud caught up).
+    func retryLoad() {
+        saves.open(iCloud: settings.iCloudBackup)
+        let loaded = saves.load()
+        saveProblem = loaded.problem
+        if var s = loaded.state { GameStore.retireWorkers(&s); state = s; becameActive() }
+    }
+
+    /// After an unreadable save, the player chose a new farm. The old copies stay aside in the vault.
+    func startOverAfterProblem() {
+        saves.clearForNewGame()
+        saveProblem = nil
+    }
+
+    /// Shown once on launch when a backup had to be used.
+    func announceRecovery() {
+        guard let at = saves.takeRecovery() else { return }
+        toast(L("save.recovered", at.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: Locale(identifier: settings.language)))), symbol: "arrow.counterclockwise.circle.fill", style: .celebrate)
     }
 
     var currentZone: String? {

@@ -37,6 +37,9 @@ extension GameStore {
                                   hasCastBonus: engine.castReadyAt(s, now: .now) == nil)
             return
         }
+        if let s = state, let a = content.activityByID[activity], let short = shortfall(engine.jobInputs(a, length: length, s), s) {
+            return refuse(short)
+        }
         mutate { s in try engine.startJob(activity, length: length, structure: id, post: i, &s, at: .now); return nil }
         feedback.play(engine.structure(id)?.family == "workshop" ? .potIn : .plant)
         scheduleNotifications()

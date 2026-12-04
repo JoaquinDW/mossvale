@@ -1,0 +1,135 @@
+{
+  "actionCounts" : {
+
+  },
+  "bedCounter" : 0,
+  "beds" : [
+
+  ],
+  "bedsBought" : 0,
+  "buildings" : {
+    "footbridge" : {
+      "coinsDeposited" : 0,
+      "deposited" : {
+
+      },
+      "level" : 1,
+      "restored" : true
+    },
+    "garden_plots" : {
+      "coinsDeposited" : 0,
+      "deposited" : {
+
+      },
+      "level" : 1,
+      "restored" : true
+    }
+  },
+  "casts" : 0,
+  "claimedFriendshipLevels" : [
+
+  ],
+  "coins" : 4000,
+  "completedPages" : [
+
+  ],
+  "completedRequests" : [
+
+  ],
+  "contentVersion" : 9,
+  "cosmetics" : [
+
+  ],
+  "createdAt" : 821692800,
+  "discovered" : [
+
+  ],
+  "equipped" : {
+
+  },
+  "farmerName" : "Fixture",
+  "friendship" : {
+
+  },
+  "gardenHarvests" : 0,
+  "gearBag" : [
+
+  ],
+  "gearCounter" : 0,
+  "giftClock" : 120,
+  "giftCounter" : 0,
+  "gifts" : [
+
+  ],
+  "inventory" : {
+    "turnip" : 3,
+    "wooden_axe" : 1,
+    "wooden_basket" : 1,
+    "wooden_hoe" : 1,
+    "wooden_pick" : 1,
+    "wooden_rod" : 1
+  },
+  "isPro" : false,
+  "lastGiftAt" : {
+
+  },
+  "lastSimulatedAt" : 821692920,
+  "lifetime" : {
+
+  },
+  "orderCounter" : 0,
+  "orders" : [
+
+  ],
+  "ordersFilled" : 0,
+  "perfectCasts" : 0,
+  "pets" : [
+
+  ],
+  "playerID" : "mv-b-tro8w0",
+  "posts" : {
+    "creek" : [
+      {
+        "actions" : 1,
+        "job" : "fish_minnow",
+        "lastJob" : "fish_minnow",
+        "lastLength" : 300,
+        "length" : 300,
+        "level" : 1,
+        "startedAt" : 821692800
+      }
+    ]
+  },
+  "potsCooked" : 0,
+  "renown" : 0,
+  "rngCounter" : 0,
+  "savedAt" : 821692920,
+  "seed" : 11,
+  "skillXP" : {
+    "cooking" : 2040,
+    "crafting" : 2040,
+    "farming" : 2040,
+    "fishing" : 2040,
+    "foraging" : 2040,
+    "husbandry" : 2040,
+    "mining" : 2040,
+    "woodcutting" : 2040
+  },
+  "slots" : [
+    {
+      "progress" : 0,
+      "queue" : [
+
+      ]
+    }
+  ],
+  "stoves" : [
+
+  ],
+  "talents" : {
+
+  },
+  "timeDebt" : 0,
+  "totalActions" : 42,
+  "version" : 1
+}
