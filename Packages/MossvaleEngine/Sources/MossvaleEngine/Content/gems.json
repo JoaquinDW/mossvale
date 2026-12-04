@@ -1,0 +1,32 @@
+{
+ "comment": "Gems: the hard currency. Bought with real money (packs), earned a few times in play, spent on finishing timers, exchanging for coins and exclusive workshop gear. Hand-authored; the engine is Gems.swift.",
+ "welcome": 15,
+ "earn": {
+  "valleyLevel": 5,
+  "buildingRestored": 5,
+  "pageCompleted": 3
+ },
+ "finishNow": {
+  "exponent": 0.75,
+  "divisor": 3,
+  "minimum": 1,
+  "confirmAbove": 20
+ },
+ "exchange": [
+  { "id": "coins_small", "gems": 10, "multiplier": 1 },
+  { "id": "coins_medium", "gems": 50, "multiplier": 6 },
+  { "id": "coins_large", "gems": 120, "multiplier": 16 }
+ ],
+ "coinsBase": 250,
+ "coinsPerValleyLevel": 100,
+ "gearChests": [
+  { "id": "chest_rare", "rarity": 2, "gems": 60 },
+  { "id": "chest_epic", "rarity": 3, "gems": 150 }
+ ],
+ "packs": [
+  { "product": "gems.80", "gems": 80 },
+  { "product": "gems.500", "gems": 500, "badge": "popular" },
+  { "product": "gems.1200", "gems": 1200 },
+  { "product": "gems.2600", "gems": 2600, "badge": "best" }
+ ]
+}

@@ -7,6 +7,10 @@ ICLOUD_CONTAINER = iCloud.com.mossvale.app
 ENABLE_ICLOUD = NO
 // The numeric App Store id once the app exists in App Store Connect (used by "Update Mossvale").
 MV_APP_STORE_ID =
+// Optional account + cloud save (Neon Auth and the `cloud` Neon Function; see Backend/README.md).
+// Leave empty to ship without accounts. `/$()/` keeps xcconfig from reading `//` as a comment.
+MV_AUTH_URL = https:/$()/ep-calm-lake-be61spjq.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth
+MV_CLOUD_URL = https:/$()/br-lucky-dawn-bezv37ls-cloud.compute.c-9.us-east-2.aws.neon.tech
 // Set your Apple Developer team to enable iCloud sync, App Groups on device, and StoreKit on device.
 DEVELOPMENT_TEAM =
 MARKETING_VERSION = 0.1.0

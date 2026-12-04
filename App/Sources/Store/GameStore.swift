@@ -43,6 +43,8 @@ enum GuideStep: Int, CaseIterable {
     let purchases: Purchases
     let feedback: Feedback
     let saves: SaveStore
+    /// The optional account and cloud copy of the farm.
+    let account = Account()
     /// The short guided tours (spotlight + Tomás's speech card).
     let coach = Coach()
 
@@ -70,6 +72,11 @@ enum GuideStep: Int, CaseIterable {
     var farmSheetOpen = false
     /// Fishing about to start: the cast mini-game is up for it.
     var castTrip: FishingTrip?
+    /// The gem shop, and why it was opened (e.g. "you need 12 more gems").
+    var showGemShop = false
+    var gemShopNotice: String?
+    /// A timer the player tapped while it runs: offered to finish now for gems.
+    var finishOffer: FinishOffer?
 
     /// Activities and recipes the player has already looked at since they unlocked (drives the "New" badges).
     private(set) var seenActivities: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenActivities") ?? []) {
@@ -116,6 +123,14 @@ enum GuideStep: Int, CaseIterable {
                                        coins: e.coins?.last ?? 0, cosmetic: e.cosmetic))
             state = s
         }
+        // `-MVDebugGems 500` sets the gem balance (to try the shop and finishing timers).
+        if UserDefaults.standard.object(forKey: "MVDebugGems") != nil, var s = state { s.gems = UserDefaults.standard.integer(forKey: "MVDebugGems"); state = s }
+        // `-MVDebugSettings 1` opens Settings on launch.
+        if UserDefaults.standard.bool(forKey: "MVDebugSettings") { showSettings = true }
+        // `-MVDebugCloudSignup 1` signs in with a throwaway test account and copies the farm to the cloud.
+        if UserDefaults.standard.bool(forKey: "MVDebugCloudSignup"), !account.isSignedIn {
+            Task { await account.debugSignUp(); await reconcileCloud() }
+        }
         // `-MVDebugCast 1` clears the fishing-cast cooldown, so the next fish starts with a cast.
         if UserDefaults.standard.bool(forKey: "MVDebugCast"), var s = state { s.lastCastAt = nil; state = s }
         // `-MVDebugKitchen 1` opens the stoves and the order board (restores the first two buildings) and adds turnips.
@@ -132,6 +147,10 @@ enum GuideStep: Int, CaseIterable {
         if UserDefaults.standard.object(forKey: "mv.seenActivities") == nil, let s = state {
             seenActivities = engine.unlockedActivityIDs(s)
         }
+        // Saves from before gems existed get the welcome gems a new farm starts with.
+        if var s = state, engine.grantWelcomeGems(&s) > 0 { state = s; save(force: true) }
+        purchases.gemProducts = (content.gems?.packs ?? []).map { Brand.Product.gems($0.product) }
+        purchases.onGems = { [weak self] t in self?.creditGems(t) ?? false }
         purchases.onProChanged = { [weak self] pro in self?.applyPro(pro) }
         purchases.onCompleted = { [weak self] _ in self?.toast(L("buy.confirmed"), symbol: "checkmark.seal.fill", style: .celebrate) }
         purchases.start()
@@ -364,6 +383,7 @@ enum GuideStep: Int, CaseIterable {
         tickTask?.cancel(); tickTask = nil
         advanceNow(quiet: true)
         save(force: true)
+        uploadToCloudInBackground()
         writeWidgetSnapshot(force: true)
         scheduleNotifications()
         feedback.stopAmbient()
@@ -757,6 +777,8 @@ enum GuideStep: Int, CaseIterable {
                     toast(L("gift.left", villagerName(v)), art: "villager_\(v)", symbol: "gift.fill", style: .celebrate)
                     feedback.play(.unlock)
                 }
+            case .gemsEarned(let n):
+                if !quiet { toast(L("gems.earned", n), symbol: "diamond.fill", style: .celebrate) }
             case .gearFound(let id, let rarity):
                 if !quiet, let p = state?.gearBag.first(where: { $0.id == id }) {
                     toast(L("gear.found", gearName(p), rarityName(rarity)), art: engine.gearBase(p)?.art, style: rarity >= 2 ? .rare : .normal)
@@ -786,6 +808,7 @@ enum GuideStep: Int, CaseIterable {
     func save(force: Bool = false) {
         guard let s = state, force || Date.now.timeIntervalSince(lastSave) > 5 else { return }
         lastSave = .now
+        if account.isSignedIn, Date.now.timeIntervalSince(account.lastAttempt) > 600 { Task { await syncCloud() } }
         if !saves.save(s), Date.now.timeIntervalSince(lastSaveWarning) > 120 {
             // Tell the player once in a while, not on every tap; Settings shows the details and a retry.
             lastSaveWarning = .now
@@ -804,6 +827,18 @@ enum GuideStep: Int, CaseIterable {
         }
     }
 
+    /// Puts a farm from somewhere else (the cloud) in place of this one. The farm it replaces is kept aside in the vault.
+    func replaceState(with incoming: GameState) {
+        if let old = state, let d = try? JSONEncoder().encode(old) { saves.vault.quarantine([d], at: .now) }
+        var s = incoming
+        GameStore.retireWorkers(&s)
+        engine.grantWelcomeGems(&s)
+        saveProblem = nil
+        state = s
+        save(force: true)
+        becameActive()
+    }
+
     /// Settings' "Save now": a direct retry that always reports the result.
     func saveNow() {
         guard let s = state else { return }
@@ -816,7 +851,7 @@ enum GuideStep: Int, CaseIterable {
         saves.open(iCloud: settings.iCloudBackup)
         let loaded = saves.load()
         saveProblem = loaded.problem
-        if var s = loaded.state { GameStore.retireWorkers(&s); state = s; becameActive() }
+        if var s = loaded.state { GameStore.retireWorkers(&s); engine.grantWelcomeGems(&s); state = s; becameActive() }
     }
 
     /// After an unreadable save, the player chose a new farm. The old copies stay aside in the vault.

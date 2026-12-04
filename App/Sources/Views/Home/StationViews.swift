@@ -130,7 +130,7 @@ struct StructureCard: View {
     private func tap(_ i: Int, _ p: Post) {
         switch store.engine.phase(p, at: now) {
         case .empty: picking = PostPick(id: i); store.feedback.play(.tap)
-        case .working: store.feedback.play(.tap)
+        case .working: store.offerFinish(.post(structure: structure.id, index: i), activity: p.job)
         case .ready: if let r = store.collectJob(structure: structure.id, post: i) { addPop(i, r) }
         }
     }

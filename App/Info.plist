@@ -44,8 +44,12 @@
 	<string>$(APP_GROUP)</string>
 	<key>MVAppStoreID</key>
 	<string>$(MV_APP_STORE_ID)</string>
+	<key>MVAuthURL</key>
+	<string>$(MV_AUTH_URL)</string>
 	<key>MVCloudKitEnabled</key>
 	<string>$(ENABLE_ICLOUD)</string>
+	<key>MVCloudURL</key>
+	<string>$(MV_CLOUD_URL)</string>
 	<key>MVICloudContainer</key>
 	<string>$(ICLOUD_CONTAINER)</string>
 	<key>UIApplicationSceneManifest</key>

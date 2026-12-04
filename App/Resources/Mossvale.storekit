@@ -92,6 +92,86 @@
       "productID": "com.mossvale.app.tip.large",
       "referenceName": "Large tip",
       "type": "Consumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "4100000000",
+      "localizations": [
+        {
+          "description": "80 gems for finishing timers, coins and exclusive gear.",
+          "displayName": "80 gems",
+          "locale": "en_US"
+        },
+        {
+          "description": "80 gemas para terminar tiempos, monedas y equipo exclusivo.",
+          "displayName": "80 gemas",
+          "locale": "es_ES"
+        }
+      ],
+      "productID": "com.mossvale.app.gems.80",
+      "referenceName": "80 gems",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "4100000001",
+      "localizations": [
+        {
+          "description": "500 gems for finishing timers, coins and exclusive gear.",
+          "displayName": "500 gems",
+          "locale": "en_US"
+        },
+        {
+          "description": "500 gemas para terminar tiempos, monedas y equipo exclusivo.",
+          "displayName": "500 gemas",
+          "locale": "es_ES"
+        }
+      ],
+      "productID": "com.mossvale.app.gems.500",
+      "referenceName": "500 gems",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "4100000002",
+      "localizations": [
+        {
+          "description": "1200 gems for finishing timers, coins and exclusive gear.",
+          "displayName": "1200 gems",
+          "locale": "en_US"
+        },
+        {
+          "description": "1200 gemas para terminar tiempos, monedas y equipo exclusivo.",
+          "displayName": "1200 gemas",
+          "locale": "es_ES"
+        }
+      ],
+      "productID": "com.mossvale.app.gems.1200",
+      "referenceName": "1200 gems",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "4100000003",
+      "localizations": [
+        {
+          "description": "2600 gems for finishing timers, coins and exclusive gear.",
+          "displayName": "2600 gems",
+          "locale": "en_US"
+        },
+        {
+          "description": "2600 gemas para terminar tiempos, monedas y equipo exclusivo.",
+          "displayName": "2600 gemas",
+          "locale": "es_ES"
+        }
+      ],
+      "productID": "com.mossvale.app.gems.2600",
+      "referenceName": "2600 gems",
+      "type": "Consumable"
     }
   ],
   "settings": {

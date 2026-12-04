@@ -186,7 +186,7 @@ extension Engine {
         storeGear(piece, &s, at: at, report: &r)
     }
 
-    func rollGear(_ s: inout GameState, base: GearDef.Base, ilvl: Int, craft: Bool) -> GearPiece {
+    func rollGear(_ s: inout GameState, base: GearDef.Base, ilvl: Int, craft: Bool, rarity forced: Int? = nil) -> GearPiece {
         let g = content.gear!
         // rarity
         // Luck (from talents) makes every rarer tier more likely: weight × (1 + luck)^tier.
@@ -195,6 +195,7 @@ extension Engine {
         var x = s.nextGearRandom() * weights.reduce(0, +)
         var rarity = 0
         for (i, w) in weights.enumerated() { x -= w; if x < 0 { rarity = i; break } }
+        if let forced { rarity = forced }
         let rar = g.rarities[rarity]
         let scale = rar.mult * (1 + Double(max(1, ilvl) - 1) / g.ilvlScale)
         let skills = content.skills.map(\.id)

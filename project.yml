@@ -33,6 +33,8 @@ targets:
         MVICloudContainer: $(ICLOUD_CONTAINER)
         MVCloudKitEnabled: $(ENABLE_ICLOUD)
         MVAppStoreID: $(MV_APP_STORE_ID)
+        MVAuthURL: $(MV_AUTH_URL)
+        MVCloudURL: $(MV_CLOUD_URL)
         CFBundleURLTypes:
           - CFBundleURLSchemes: [mossvale]
         UILaunchScreen:

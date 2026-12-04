@@ -20,6 +20,13 @@ enum Brand {
         static var cosmeticMeadow: String { "\(Brand.bundleID).cosmetic.meadow" }
         static var tips: [String] { ["small", "medium", "large"].map { "\(Brand.bundleID).tip.\($0)" } }
         static var all: [String] { [pro, cosmeticAutumn, cosmeticMeadow] + tips }
+        /// A gem pack's App Store id from its gems.json `product` ("gems.80" → "<bundle>.gems.80").
+        static func gems(_ suffix: String) -> String { "\(Brand.bundleID).\(suffix)" }
+        /// The gems.json `product` of an App Store id, when it is a gem pack.
+        static func gemSuffix(_ productID: String) -> String? {
+            let prefix = "\(Brand.bundleID).gems."
+            return productID.hasPrefix(prefix) ? String(productID.dropFirst(Brand.bundleID.count + 1)) : nil
+        }
         /// Placeholder shown before StoreKit answers.
         static let proFallbackPrice = "$6.99"
     }
@@ -54,6 +61,9 @@ enum Brand {
         static let wheat = Color(hex: 0xEACB7C)
         static let creek = Color(hex: 0x3F86A8)
         static let terracotta = Color(hex: 0xB0523A)
+        /// The hard currency: a clear emerald that reads on wood, paper and teal.
+        static let gem = Color(hex: 0x2BB39A)
+        static let gemDeep = Color(hex: 0x16786A)
 
         /// Equipment rarity: common, uncommon, rare, epic, legendary.
         static func rarity(_ i: Int) -> Color {

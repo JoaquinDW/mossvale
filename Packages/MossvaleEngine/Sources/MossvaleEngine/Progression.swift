@@ -40,6 +40,7 @@ public extension Engine {
         guard after > before else { return }
         for lvl in (before + 1)...after {
             r.add(.valleyLevelUp(level: lvl), at: at)
+            earnGems(&s, gemsDef?.earn.valleyLevel ?? 0, at: at, report: &r)
             for reward in v.rewards where reward.level == lvl {
                 guard let rw = reward.reward else { continue }
                 switch rw.type {

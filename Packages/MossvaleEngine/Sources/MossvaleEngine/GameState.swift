@@ -135,6 +135,14 @@ public struct GameState: Codable, Equatable, Sendable {
     }
     /// When this copy was last written (set by the app on every save; picks between copies).
     public var savedAt: Date?
+    /// The hard currency, and where it came from / went (lifetime totals).
+    public var gems: Int = 0
+    public var gemsEarned: Int = 0
+    public var gemsBought: Int = 0
+    public var gemsSpent: Int = 0
+    /// App Store transactions already credited (so a purchase is never counted twice, even after a restore).
+    public var gemPurchases: [String] = []
+    public var welcomeGemsGiven: Bool = false
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -143,6 +151,9 @@ public struct GameState: Codable, Equatable, Sendable {
         self.lastSimulatedAt = now
         self.seed = seed
         self.playerID = GameState.makePlayerID(seed: seed, createdAt: now)
+        self.gems = content.gems?.welcome ?? 0
+        self.gemsEarned = self.gems
+        self.welcomeGemsGiven = true
         self.coins = content.balance.startingCoins
         for s in content.skills { skillXP[s.id] = 0 }
         // Starter (wooden) tools are owned from the beginning.
@@ -158,7 +169,7 @@ public struct GameState: Codable, Equatable, Sendable {
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
              gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests, bedsBought,
              stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts, posts,
-             playerID, savedAt
+             playerID, savedAt, gems, gemsEarned, gemsBought, gemsSpent, gemPurchases, welcomeGemsGiven
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -214,6 +225,12 @@ public struct GameState: Codable, Equatable, Sendable {
         perfectCasts = try v(.perfectCasts, 0)
         playerID = try v(.playerID, GameState.makePlayerID(seed: seed, createdAt: createdAt))
         savedAt = try c.decodeIfPresent(Date.self, forKey: .savedAt)
+        gems = max(0, try v(.gems, 0))
+        gemsEarned = try v(.gemsEarned, 0)
+        gemsBought = try v(.gemsBought, 0)
+        gemsSpent = try v(.gemsSpent, 0)
+        gemPurchases = try v(.gemPurchases, [])
+        welcomeGemsGiven = try v(.welcomeGemsGiven, false)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }

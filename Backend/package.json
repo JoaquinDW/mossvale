@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20",
+    "@neon/functions": "^0.11.0",
+    "hono": "^4.13.23",
+    "jose": "^6.2.19",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "name": "mossvale-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "deploy": "neon deploy --env .env.local",
+    "e2e": "node --env-file=.env.local scripts/e2e.mjs"
+  }
+}

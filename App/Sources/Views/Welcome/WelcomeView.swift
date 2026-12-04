@@ -7,6 +7,7 @@ struct WelcomeView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var revealed = false
+    @State private var showAccount = false
 
     var body: some View {
         ZStack {
@@ -40,12 +41,18 @@ struct WelcomeView: View {
                     .buttonStyle(PrimaryButtonStyle())
                     .padding(.horizontal, 24)
                     .opacity(revealed || reduceMotion ? 1 : 0)
+                if CloudConfig.isConfigured {
+                    Button(L("welcome.restore")) { showAccount = true }
+                        .buttonStyle(SoftButtonStyle(color: Brand.Palette.creamText))
+                        .opacity(revealed || reduceMotion ? 1 : 0)
+                }
             }
             .padding(.bottom, 20)
         }
         .onAppear {
             withAnimation(reduceMotion ? nil : .easeOut(duration: 2.0)) { revealed = true }
         }
+        .sheet(isPresented: $showAccount) { AccountSheet() }
     }
 }
 

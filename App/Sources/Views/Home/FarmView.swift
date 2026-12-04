@@ -132,10 +132,23 @@ struct FarmHUD: View {
             } else {
                 Spacer()
             }
-            CoinLabel(amount: state.coins)
-                .padding(.horizontal, 10).padding(.vertical, 6)
-                .background(Capsule().fill(.black.opacity(0.3)))
-                .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.6), lineWidth: 1))
+            VStack(alignment: .trailing, spacing: 4) {
+                CoinLabel(amount: state.coins)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(.black.opacity(0.3)))
+                    .overlay(Capsule().strokeBorder(Brand.Palette.gold.opacity(0.6), lineWidth: 1))
+                Button { store.openGemShop() } label: {
+                    HStack(spacing: 4) {
+                        GemLabel(amount: state.gems)
+                        Image(systemName: "plus.circle.fill").font(.caption).foregroundStyle(Brand.Palette.goldLight)
+                    }
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(.black.opacity(0.3)))
+                    .overlay(Capsule().strokeBorder(Brand.Palette.gem.opacity(0.7), lineWidth: 1))
+                }
+                .buttonStyle(SquishButtonStyle())
+                .accessibilityHint(L("gems.shop"))
+            }
         }
         .padding(.horizontal, 12).padding(.top, 4)
     }

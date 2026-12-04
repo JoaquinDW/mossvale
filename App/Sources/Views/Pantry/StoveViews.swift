@@ -74,7 +74,7 @@ struct StovesCard: View {
             picking = StovePick(id: i)
             store.feedback.play(.tap)
         case .cooking:
-            store.feedback.play(.tap)
+            store.offerFinish(.stove(i), activity: stove.dish)
         case .done:
             if let p = store.takeOut(stove: i) { addPop(i, p) }
         }

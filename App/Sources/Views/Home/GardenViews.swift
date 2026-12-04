@@ -100,7 +100,7 @@ struct GardenCard: View {
             picking = BedPick(id: i)
             store.feedback.play(.tap)
         case .growing:
-            store.feedback.play(.tap)
+            store.offerFinish(.bed(i), activity: bed.crop)
         case .ripe:
             if let h = store.harvest(bed: i) { addPop(i, h) }
         }

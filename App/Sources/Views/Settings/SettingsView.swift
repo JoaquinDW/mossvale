@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(GameStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var notifDenied = false
+    @State private var showAccount = false
 
     var body: some View {
         @Bindable var settings = store.settings
@@ -38,6 +39,8 @@ struct SettingsView: View {
                 .onChange(of: settings.notifyCap) { _, on in if on { askNotifications() } }
                 .onChange(of: settings.notifyCraft) { _, on in if on { askNotifications() } }
                 .onChange(of: settings.notifyGarden) { _, on in if on { askNotifications() } }
+
+                if CloudConfig.isConfigured { AccountSection(showSheet: $showAccount) }
 
                 Section {
                     SaveStatusRow()
@@ -79,6 +82,7 @@ struct SettingsView: View {
             .environment(\.defaultMinListRowHeight, 50)
             .gameSheet(L("set.title"), icon: "ui_gear", symbol: "gearshape.fill")
         }
+        .sheet(isPresented: $showAccount) { AccountSheet() }
     }
 
     private func header(_ text: String) -> some View {

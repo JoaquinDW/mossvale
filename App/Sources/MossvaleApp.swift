@@ -109,6 +109,8 @@ struct MainTabs: View {
         .onChange(of: store.tab) { _, t in store.feedback.setMusic(Feedback.track(for: t)) }
         .overlay { CoachOverlay() }
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
+        .sheet(isPresented: $store.showGemShop) { GemShopView() }
+        .sheet(item: $store.finishOffer) { offer in FinishNowSheet(offer: offer).presentationDetents([.height(330)]).presentationBackground(Brand.Palette.sheet) }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
         .sheet(isPresented: $store.showValley) { ValleySheet() }
         .fullScreenCover(item: $store.castTrip) { trip in CastView(trip: trip) }

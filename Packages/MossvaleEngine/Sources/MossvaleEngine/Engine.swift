@@ -23,13 +23,14 @@ public enum GameEvent: Equatable, Hashable, Sendable {
     case giftLeft(villager: String)
     case gearFound(piece: String, rarity: Int)
     case gearSalvaged(piece: String, rarity: Int)
+    case gemsEarned(Int)
 
     /// Events that count as a "meaningful unlock" for pacing analysis.
     public var isMeaningfulUnlock: Bool {
         switch self {
         case .activityUnlocked, .discovered, .masteryUp, .pageCompleted, .collectionStar, .requestCompleted, .friendshipUp,
              .buildingRestored, .buildingStage, .buildingUpgraded, .valleyLevelUp, .toolUpgraded, .cosmeticUnlocked, .petUnlocked: return true
-        case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity, .giftLeft, .gearFound, .gearSalvaged: return false
+        case .levelUp, .rareFind, .queueItemFinished, .ranOut, .switchedActivity, .giftLeft, .gearFound, .gearSalvaged, .gemsEarned: return false
         }
     }
 }
@@ -429,6 +430,7 @@ public struct Engine: Sendable {
                (content.collectionItems[c] ?? []).allSatisfy({ s.discovered.contains($0.id) }) {
                 s.completedPages.insert(c)
                 r.add(.pageCompleted(c), at: at)
+                earnGems(&s, gemsDef?.earn.pageCompleted ?? 0, at: at, report: &r)
                 addRenown(&s, content.valley?.points.page ?? 0, at: at, report: &r)
                 changed = true
             }
@@ -678,6 +680,7 @@ public struct Engine: Sendable {
         addRenown(&s, b.order * (content.valley?.points.restorePerOrder ?? 0), at: now, report: &r)
         s.buildings[b.id]?.restoredAt = now
         r.add(.buildingRestored(b.id), at: now)
+        earnGems(&s, gemsDef?.earn.buildingRestored ?? 0, at: now, report: &r)
         for u in b.unlocks where u.type == "cosmetic" {
             if let id = u.id { s.cosmetics.insert(id); r.add(.cosmeticUnlocked(id), at: now) }
         }

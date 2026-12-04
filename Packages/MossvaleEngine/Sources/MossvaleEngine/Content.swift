@@ -352,6 +352,7 @@ public final class GameContent: @unchecked Sendable {
     public let stations: StationsDef?
     public let stories: StoriesDef?
     public let fishing: FishingCastDef?
+    public let gems: GemsDef?
 
     public let itemByID: [String: ItemDef]
     public let activityByID: [String: ActivityDef]
@@ -405,13 +406,14 @@ public final class GameContent: @unchecked Sendable {
             kitchen: try? dec.decode(KitchenDef.self, from: data("kitchen")),
             stories: try? dec.decode(StoriesDef.self, from: data("stories")),
             fishing: try? dec.decode(FishingCastDef.self, from: data("fishing")),
-            stations: try? dec.decode(StationsDef.self, from: data("stations")))
+            stations: try? dec.decode(StationsDef.self, from: data("stations")),
+            gems: try? dec.decode(GemsDef.self, from: data("gems")))
     }
 
     public init(contentVersion: Int, balance: Balance, skills: [SkillDef], zones: [ZoneDef], items: [ItemDef],
                 activities: [ActivityDef], xpTable: XPTable, buildings: [BuildingDef], villagers: [VillagerDef],
                 requests: [RequestDef], collections: [CollectionDef], cosmetics: [CosmeticDef], pets: [PetDef],
-                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil, gear: GearDef? = nil, talents: TalentsDef? = nil, garden: GardenDef? = nil, kitchen: KitchenDef? = nil, stories: StoriesDef? = nil, fishing: FishingCastDef? = nil, stations: StationsDef? = nil) throws {
+                board: BoardDef = BoardDef(cells: []), valley: ValleyDef? = nil, gifts: GiftsDef? = nil, gear: GearDef? = nil, talents: TalentsDef? = nil, garden: GardenDef? = nil, kitchen: KitchenDef? = nil, stories: StoriesDef? = nil, fishing: FishingCastDef? = nil, stations: StationsDef? = nil, gems: GemsDef? = nil) throws {
         self.board = board
         self.valley = valley
         self.gifts = gifts
@@ -420,6 +422,7 @@ public final class GameContent: @unchecked Sendable {
         self.garden = garden
         self.kitchen = kitchen
         self.stations = stations
+        self.gems = gems
         self.stories = stories
         self.fishing = fishing
         self.contentVersion = contentVersion

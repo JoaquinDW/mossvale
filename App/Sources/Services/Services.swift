@@ -196,28 +196,46 @@ enum RestoreOutcome: Equatable {
     var onProChanged: ((Bool) -> Void)?
     /// A purchase finished outside the buy button (approved later, or bought on another device).
     var onCompleted: ((String) -> Void)?
+    /// Credits a gem pack into the save. Returns true once the gems are in and saved; only then is the
+    /// transaction finished, so a crash or a failed save means it is credited on the next launch instead.
+    var onGems: ((Transaction) -> Bool)?
+    /// App Store ids of the gem packs (from gems.json).
+    var gemProducts: [String] = []
     private var updates: Task<Void, Never>?
 
     func start() {
         updates = Task { [weak self] in
-            for await result in Transaction.updates {
-                if case .verified(let t) = result {
-                    await t.finish()
-                    await self?.refreshEntitlements()
-                    // A purchase that was pending (Ask to Buy, bank approval) has just gone through.
-                    if t.revocationDate == nil { self?.onCompleted?(t.productID) }
-                } else {
-                    await self?.refreshEntitlements()
-                }
-            }
+            for await result in Transaction.updates { await self?.handle(result, fromUpdates: true) }
         }
-        Task { await load(); await refreshEntitlements() }
+        Task {
+            await load()
+            // Purchases that went through while the app was closed, or whose gems couldn't be saved yet.
+            for await result in Transaction.unfinished { await handle(result, fromUpdates: true) }
+            await refreshEntitlements()
+        }
+    }
+
+    /// One place that settles a transaction: gems are credited (and only then finished), everything else is finished.
+    @discardableResult
+    private func handle(_ result: VerificationResult<Transaction>, fromUpdates: Bool) async -> Bool {
+        guard case .verified(let t) = result else { await refreshEntitlements(); return false }
+        if Brand.Product.gemSuffix(t.productID) != nil {
+            guard t.revocationDate == nil else { await t.finish(); return false }
+            guard onGems?(t) == true else { return false }   // left unfinished: tried again next launch
+            await t.finish()
+            if fromUpdates { onCompleted?(t.productID) }
+            return true
+        }
+        await t.finish()
+        await refreshEntitlements()
+        if fromUpdates, t.revocationDate == nil { onCompleted?(t.productID) }
+        return true
     }
 
     func load() async {
         loading = true; defer { loading = false }
         do {
-            let list = try await Product.products(for: Brand.Product.all)
+            let list = try await Product.products(for: Brand.Product.all + gemProducts)
             products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
             storeUnavailable = list.isEmpty
         } catch { storeUnavailable = true }
@@ -248,10 +266,9 @@ enum RestoreOutcome: Equatable {
         let outcome: PurchaseOutcome
         do {
             switch try await p.purchase() {
-            case .success(.verified(let t)):
-                await t.finish(); await refreshEntitlements(); outcome = .success
-            case .success(.unverified):
-                outcome = .failed(L("buy.err.verify"))
+            case .success(let result):
+                if case .unverified = result { outcome = .failed(L("buy.err.verify")); break }
+                outcome = await handle(result, fromUpdates: false) ? .success : .failed(L("gems.err.save"))
             case .pending:
                 outcome = .pending
             case .userCancelled:

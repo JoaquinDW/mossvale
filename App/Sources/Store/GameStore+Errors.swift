@@ -58,6 +58,13 @@ extension GameStore {
             case .tierLocked: return L("err.talentTier")
             case .unknown: return L("err.generic")
             }
+        case let e as GemError:
+            switch e {
+            case .notEnough(let need, let have): return L("gems.err.need", need - have)
+            case .nothingToFinish: return L("gems.err.nothing")
+            case .bagFull: return L("gems.err.bagfull")
+            case .unknownProduct, .unknown: return L("err.generic")
+            }
         default:
             return L("err.generic")
         }
