@@ -16,6 +16,7 @@ Project `lucky-tooth-46516159` (aws-us-east-2), branch `production`. Linked in `
 | --- | --- |
 | `GET /v1/save` | The player's cloud save, or 404. |
 | `PUT /v1/save` | `{ playerId, totalActions, savedAt, appVersion, data, force? }`. A copy with less progress than the cloud one is refused with **409** and the cloud summary, so the app asks the player; `force: true` replaces it. Max 2 MB. |
+| `GET /v1/me` | `{ userId, admin }`: admins (rows in `admins`) get the in-app developer tools in any build. |
 | `DELETE /v1/account` | Deletes the cloud save and the Neon Auth user (sessions go with it). Apple requires in-app account deletion. |
 
 ## How the app signs in

@@ -24,7 +24,7 @@ struct PantryView: View {
                 }
             }
             .sheet(item: Binding(get: { selling.map(IDWrap.init) }, set: { selling = $0?.id })) { w in
-                SellSheet(itemID: w.id).presentationDetents([.medium])
+                SellSheet(itemID: w.id).presentationDetents([.medium, .large])
             }
         }
     }
@@ -87,6 +87,7 @@ struct SellSheet: View {
                     }
                     Spacer()
                 }
+                UsesList(itemID: itemID)
                 if have > 1 {
                     Slider(value: $qty, in: 1...Double(have), step: 1)
                         .accessibilityValue("\(Int(qty))")
@@ -103,5 +104,50 @@ struct SellSheet: View {
             .padding(24)
             .gameSheetPlain()
         }
+    }
+}
+
+/// "What it's for": the requests and buildings that still need this, and recipes that use it. Tapping one follows it.
+struct UsesList: View {
+    @Environment(GameStore.self) private var store
+    let itemID: String
+    var body: some View {
+        if let s = store.state {
+            let uses = store.engine.uses(of: itemID, s)
+            if !uses.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L("uses.title")).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                    ForEach(Array(uses.enumerated()), id: \.offset) { _, u in row(u) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Brand.Palette.paperDeep.opacity(0.4)))
+            }
+        }
+    }
+
+    @ViewBuilder private func row(_ u: ItemUse) -> some View {
+        switch u {
+        case .request(let r, let need, let have):
+            goalRow(.request(r), need: need, have: have)
+        case .building(let b, let need, let have):
+            goalRow(.building(b), need: need, have: have)
+        case .recipe(let a):
+            Label(store.activityName(a), systemImage: "flame").font(.subheadline).foregroundStyle(Brand.Palette.ink)
+        }
+    }
+
+    private func goalRow(_ g: PinnedGoal, need: Int, have: Int) -> some View {
+        Button { store.pin(g) } label: {
+            HStack(spacing: 8) {
+                ArtImage(name: store.goalArt(g), contentMode: .fit).frame(width: 26, height: 26)
+                Text(store.goalTitle(g)).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.ink)
+                Spacer()
+                Text("\(min(have, need))/\(need)").font(Brand.Typeface.number(.subheadline)).foregroundStyle(have >= need ? Brand.Palette.moss : Brand.Palette.ink)
+                Image(systemName: store.isPinned(g) ? "pin.fill" : "pin").font(.caption).foregroundStyle(Brand.Palette.inkSoft)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("uses.a11y", store.goalTitle(g), min(have, need), need))
     }
 }

@@ -80,6 +80,10 @@ struct RootView: View {
         }
         .sheet(isPresented: Binding(get: { store.awaySummary != nil }, set: { if !$0 { store.awaySummary = nil } }),
                onDismiss: {
+                   if let g = store.completeAfterSummary {
+                       store.completeAfterSummary = nil
+                       store.completeGoal(g)
+                   }
                    if let next = store.awayNextStep {
                        store.awayNextStep = nil
                        store.perform(next)
@@ -110,6 +114,7 @@ struct MainTabs: View {
         .overlay { CoachOverlay() }
         .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .sheet(isPresented: $store.showGemShop) { GemShopView() }
+        .sheet(isPresented: $store.goalSheetOpen) { GoalSheet() }
         .sheet(item: $store.finishOffer) { offer in FinishNowSheet(offer: offer).presentationDetents([.height(330)]).presentationBackground(Brand.Palette.sheet) }
         .sheet(isPresented: $store.showSettings) { SettingsView() }
         .sheet(isPresented: $store.showValley) { ValleySheet() }

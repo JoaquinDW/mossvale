@@ -44,6 +44,12 @@ const summary = (r: Row) => ({
   appVersion: r.app_version,
 });
 
+/** Who is signed in, and whether they get the developer tools. */
+app.get("/v1/me", async (c) => {
+  const { rowCount } = await pool.query(`select 1 from admins where user_id = $1`, [c.get("userId")]);
+  return c.json({ userId: c.get("userId"), admin: (rowCount ?? 0) > 0 });
+});
+
 /** The player's cloud save, or 404 when there is none yet. */
 app.get("/v1/save", async (c) => {
   const { rows } = await pool.query<Row>(
@@ -98,6 +104,7 @@ app.delete("/v1/account", async (c) => {
   try {
     await client.query("begin");
     await client.query(`delete from cloud_saves where user_id = $1`, [c.get("userId")]);
+    await client.query(`delete from admins where user_id = $1`, [c.get("userId")]);
     await client.query(`delete from neon_auth."user" where id = $1::uuid`, [c.get("userId")]);
     await client.query("commit");
     return c.body(null, 204);

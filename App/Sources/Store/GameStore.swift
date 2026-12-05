@@ -77,10 +77,19 @@ enum GuideStep: Int, CaseIterable {
     var gemShopNotice: String?
     /// A timer the player tapped while it runs: offered to finish now for gems.
     var finishOffer: FinishOffer?
+    /// The followed goal's sheet (what's missing, where to get it, complete it).
+    var goalSheetOpen = false
+    /// A goal to complete once the away summary has closed (its moment can't stack on the sheet).
+    var completeAfterSummary: PinnedGoal?
 
     /// Activities and recipes the player has already looked at since they unlocked (drives the "New" badges).
     private(set) var seenActivities: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "mv.seenActivities") ?? []) {
         didSet { UserDefaults.standard.set(Array(seenActivities), forKey: "mv.seenActivities") }
+    }
+
+    /// Developer tool: Pro on without buying it (admins and debug builds).
+    var devPro: Bool = UserDefaults.standard.bool(forKey: "mv.dev.pro") {
+        didSet { UserDefaults.standard.set(devPro, forKey: "mv.dev.pro"); applyPro(devPro || purchases.ownsPro) }
     }
 
     var guideDone: Bool = UserDefaults.standard.bool(forKey: "mv.guideDone") {
@@ -151,7 +160,9 @@ enum GuideStep: Int, CaseIterable {
         if var s = state, engine.grantWelcomeGems(&s) > 0 { state = s; save(force: true) }
         purchases.gemProducts = (content.gems?.packs ?? []).map { Brand.Product.gems($0.product) }
         purchases.onGems = { [weak self] t in self?.creditGems(t) ?? false }
-        purchases.onProChanged = { [weak self] pro in self?.applyPro(pro) }
+        purchases.onProChanged = { [weak self] pro in self?.applyPro(pro || (self?.devPro ?? false)) }
+        if devPro { applyPro(true) }
+        if account.isSignedIn { Task { await account.refreshRole() } }
         purchases.onCompleted = { [weak self] _ in self?.toast(L("buy.confirmed"), symbol: "checkmark.seal.fill", style: .celebrate) }
         purchases.start()
     }
@@ -445,6 +456,8 @@ enum GuideStep: Int, CaseIterable {
         guard var s = state else { return }
         let r0 = engine.advance(&s, to: .now)
         handle(r0.events, quiet: false)
+        let before = s
+        defer { announceGoalReady(before: before) }
         do {
             if let r = try f(&s) { state = s; handle(r.events, quiet: false) } else { state = s }
         } catch {
@@ -553,7 +566,7 @@ enum GuideStep: Int, CaseIterable {
     func harvest(bed: Int, quiet: Bool = false) -> HarvestResult? {
         var res: HarvestResult?
         mutate { s in let (h, r) = try engine.harvest(bed: bed, &s, at: .now); res = h; return r }
-        if let h = res { celebrate([h], quiet: quiet) }
+        if let h = res { celebrate([h], quiet: quiet); if !quiet { noteCollected([h.item: h.qty]) } }
         return res
     }
 
@@ -634,7 +647,7 @@ enum GuideStep: Int, CaseIterable {
     func takeOut(stove: Int) -> PotResult? {
         var res: PotResult?
         mutate { s in let (p, r) = try engine.takeOut(stove: stove, &s, at: .now); res = p; return r }
-        if res != nil { feedback.play(.potOut) }
+        if let p = res { feedback.play(.potOut); noteCollected([p.item: p.qty]) }
         return res
     }
 
@@ -712,7 +725,7 @@ enum GuideStep: Int, CaseIterable {
     func equip(cosmetic: String?) { mutate { s in s.equippedCosmetic = cosmetic; return nil } }
     func choose(pet: String?) { mutate { s in s.activePet = pet; return nil } }
 
-    private func applyPro(_ pro: Bool) {
+    func applyPro(_ pro: Bool) {
         guard var s = state, s.isPro != pro else { return }
         engine.advance(&s, to: .now)
         engine.setPro(pro, &s)
@@ -778,7 +791,7 @@ enum GuideStep: Int, CaseIterable {
                     feedback.play(.unlock)
                 }
             case .gemsEarned(let n):
-                if !quiet { toast(L("gems.earned", n), symbol: "diamond.fill", style: .celebrate) }
+                if !quiet { toast(L("gems.earned", n), art: "ui_gem", symbol: "diamond.fill", style: .celebrate) }
             case .gearFound(let id, let rarity):
                 if !quiet, let p = state?.gearBag.first(where: { $0.id == id }) {
                     toast(L("gear.found", gearName(p), rarityName(rarity)), art: engine.gearBase(p)?.art, style: rarity >= 2 ? .rare : .normal)
@@ -839,6 +852,21 @@ enum GuideStep: Int, CaseIterable {
         becameActive()
     }
 
+    /// "The creek outing is back: you can repair the Footbridge" — when the work running now brings the last of it.
+    private func goalNotification(_ s: GameState) -> (at: Date, title: String, body: String)? {
+        guard settings.notifyGarden || settings.notifyCraft, let g = engine.followedGoal(s),
+              let st = engine.goalStatus(g, s), !st.ready, st.lock == nil,
+              let at = engine.goalItemsReadyAt(g, s, now: .now), at > .now.addingTimeInterval(60) else { return nil }
+        return (at, L("notif.goal.title", goalTitle(g)), L("notif.goal.body", goalAction(g)))
+    }
+
+    /// "Now you can repair the Footbridge": once, when collecting something makes the followed goal complete.
+    private func announceGoalReady(before: GameState) {
+        guard let s = state, let g = engine.goalJustReady(s, before: before) else { return }
+        toast(L("goal.ready.toast", goalAction(g)), art: goalArt(g), symbol: "checkmark.seal.fill", style: .celebrate)
+        feedback.play(.unlock)
+    }
+
     /// Settings' "Save now": a direct retry that always reports the result.
     func saveNow() {
         guard let s = state else { return }
@@ -890,7 +918,8 @@ enum GuideStep: Int, CaseIterable {
         Notifier.schedule(capAt: settings.notifyCap ? p.offlineCapAt : nil,
                           queueDoneAt: settings.notifyCraft ? (p.queueDoneAt ?? nil) : nil,
                           gardenAt: settings.notifyGarden ? engine.nextRipeAt(s, after: .now) : nil,
-                          potAt: settings.notifyGarden ? [engine.nextPotDoneAt(s, after: .now), engine.nextPostReadyAt(s, after: .now)].compactMap { $0 }.min() : nil)
+                          potAt: settings.notifyGarden ? [engine.nextPotDoneAt(s, after: .now), engine.nextPostReadyAt(s, after: .now)].compactMap { $0 }.min() : nil,
+                          goal: goalNotification(s))
     }
 }
 

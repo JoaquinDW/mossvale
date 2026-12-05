@@ -13,20 +13,63 @@
   "confirmAbove": 20
  },
  "exchange": [
-  { "id": "coins_small", "gems": 10, "multiplier": 1 },
-  { "id": "coins_medium", "gems": 50, "multiplier": 6 },
-  { "id": "coins_large", "gems": 120, "multiplier": 16 }
+  {
+   "id": "coins_small",
+   "gems": 10,
+   "multiplier": 1,
+   "art": "ui_coins_stack"
+  },
+  {
+   "id": "coins_medium",
+   "gems": 50,
+   "multiplier": 6,
+   "art": "ui_coins_pile"
+  },
+  {
+   "id": "coins_large",
+   "gems": 120,
+   "multiplier": 16,
+   "art": "ui_coins_sack"
+  }
  ],
  "coinsBase": 250,
  "coinsPerValleyLevel": 100,
  "gearChests": [
-  { "id": "chest_rare", "rarity": 2, "gems": 60 },
-  { "id": "chest_epic", "rarity": 3, "gems": 150 }
+  {
+   "id": "chest_rare",
+   "rarity": 2,
+   "gems": 60,
+   "art": "ui_chest_rare"
+  },
+  {
+   "id": "chest_epic",
+   "rarity": 3,
+   "gems": 150,
+   "art": "ui_chest_epic"
+  }
  ],
  "packs": [
-  { "product": "gems.80", "gems": 80 },
-  { "product": "gems.500", "gems": 500, "badge": "popular" },
-  { "product": "gems.1200", "gems": 1200 },
-  { "product": "gems.2600", "gems": 2600, "badge": "best" }
+  {
+   "product": "gems.80",
+   "gems": 80,
+   "art": "ui_gems_handful"
+  },
+  {
+   "product": "gems.500",
+   "gems": 500,
+   "badge": "popular",
+   "art": "ui_gems_pouch"
+  },
+  {
+   "product": "gems.1200",
+   "gems": 1200,
+   "art": "ui_gems_chest"
+  },
+  {
+   "product": "gems.2600",
+   "gems": 2600,
+   "badge": "best",
+   "art": "ui_gems_cart"
+  }
  ]
 }

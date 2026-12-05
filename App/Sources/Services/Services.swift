@@ -333,7 +333,7 @@ enum Notifier {
     static func cancelAll() {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
     }
-    static func schedule(capAt: Date?, queueDoneAt: Date?, gardenAt: Date? = nil, potAt: Date? = nil) {
+    static func schedule(capAt: Date?, queueDoneAt: Date?, gardenAt: Date? = nil, potAt: Date? = nil, goal: (at: Date, title: String, body: String)? = nil) {
         let c = UNUserNotificationCenter.current()
         c.removeAllPendingNotificationRequests()
         func add(_ id: String, _ at: Date, _ title: String, _ body: String) {
@@ -347,6 +347,7 @@ enum Notifier {
         if let queueDoneAt { add("craft", queueDoneAt, L("notif.craft.title"), L("notif.craft.body")) }
         if let gardenAt { add("garden", gardenAt, L("notif.garden.title"), L("notif.garden.body")) }
         if let potAt { add("pot", potAt, L("notif.pot.title"), L("notif.pot.body")) }
+        if let goal { add("goal", goal.at, goal.title, goal.body) }
     }
 }
 

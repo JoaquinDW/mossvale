@@ -14,6 +14,7 @@ struct AwaySummarySheet: View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                 if let state = store.state {
+                    TimelineView(.periodic(from: .now, by: 5)) { ctx in goalCard(state, at: ctx.date) }
                     let work = store.engine.farmWork(state)
                     if !work.isEmpty {
                         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -23,7 +24,7 @@ struct AwaySummarySheet: View {
                         notice(L("away.farm.empty"), symbol: "leaf.fill")
                     }
                     if !collected.isEmpty || coins > 0 { receipt }
-                    nextStep(state)
+                    if !goalReady(state) { nextStep(state) }
                 }
                 if summary.clockAdjusted { notice(L("away.clock"), symbol: "clock.arrow.circlepath") }
 
@@ -170,7 +171,6 @@ struct AwaySummarySheet: View {
         let ready = work.filter { $0.readyAt <= now }
         let next = work.filter { $0.readyAt > now }.min { $0.readyAt < $1.readyAt }
         let groups = Dictionary(grouping: ready, by: area)
-        let readyItems = Set(ready.compactMap { store.content.activityByID[$0.activity]?.primaryOutput })
 
         return PaperCard(padding: 14) {
             VStack(alignment: .leading, spacing: 10) {
@@ -185,13 +185,6 @@ struct AwaySummarySheet: View {
                             Text((groups[area]?.count ?? 0).formatted()).font(Brand.Typeface.number(.subheadline))
                         }
                         .accessibilityElement(children: .combine)
-                    }
-                    if let building = store.engine.nextBuilding(state),
-                       store.engine.remainingCost(building, state).items.contains(where: {
-                           state.count($0.item) < $0.qty && readyItems.contains($0.item)
-                       }) {
-                        Label(L("away.helps.building", store.t(building.name)), systemImage: "hammer.fill")
-                            .font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
                     }
                     Button {
                         if let result = store.collectReadyProduction() {
@@ -211,6 +204,61 @@ struct AwaySummarySheet: View {
             }
             .foregroundStyle(Brand.Palette.ink)
         }
+    }
+
+    private func goalReady(_ s: GameState) -> Bool {
+        store.engine.followedGoal(s).flatMap { store.engine.goalStatus($0, s) }?.ready ?? false
+    }
+
+    /// The first line: what the visit does for the goal the player is following.
+    /// Ready → do it here. Ready once collected → say so. Short → what's missing and where to get it.
+    @ViewBuilder private func goalCard(_ s: GameState, at now: Date) -> some View {
+        if let goal = store.engine.followedGoal(s), let st = store.engine.goalStatus(goal, s), st.lock == nil {
+            let itemsAt = store.engine.goalItemsReadyAt(goal, s, now: now)
+            let coinsShort = st.needs.first { $0.item == nil && !$0.isMet }
+            let missing = store.engine.firstMissing(goal, s)
+            PaperCard(padding: 12) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 12) {
+                        ArtImage(name: store.goalArt(goal), contentMode: .fit).frame(width: 48, height: 48)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(store.goalTitle(goal)).font(.caption.weight(.bold)).foregroundStyle(Brand.Palette.inkSoft)
+                            Text(goalLine(goal, st, itemsAt: itemsAt, now: now, coinsShort: coinsShort, missing: missing))
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    if st.ready {
+                        Button {
+                            store.completeAfterSummary = goal
+                            dismiss()
+                        } label: { Text(L("goal.complete", store.goalAction(goal))).frame(maxWidth: .infinity) }
+                        .buttonStyle(PrimaryButtonStyle())
+                    } else if let n = missing, let item = n.item, itemsAt == nil, store.source(of: item) != nil {
+                        Button {
+                            dismiss()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { store.fetch(item, missing: n.missing) }
+                        } label: { Text(L("away.goal.get", store.itemName(item))).frame(maxWidth: .infinity) }
+                        .buttonStyle(SoftButtonStyle(color: Brand.Palette.amber))
+                    }
+                }
+            }
+            .overlay(RoundedRectangle(cornerRadius: Brand.Metrics.corner, style: .continuous)
+                .strokeBorder(st.ready ? Brand.Palette.gold : .clear, lineWidth: 2))
+        }
+    }
+
+    private func goalLine(_ goal: PinnedGoal, _ st: GoalStatus, itemsAt: Date?, now: Date, coinsShort: GoalNeed?, missing: GoalNeed?) -> String {
+        if st.ready { return L("away.goal.ready", store.goalAction(goal)) }
+        if let itemsAt, itemsAt <= now {
+            if let c = coinsShort { return L("away.goal.coins", c.missing.formatted()) }
+            return L("away.goal.collect", store.goalAction(goal))
+        }
+        if let itemsAt { return L("away.goal.soon", formatDuration(itemsAt.timeIntervalSince(now)), store.goalAction(goal)) }
+        if let n = missing, let item = n.item { return L("away.goal.missing", n.missing.formatted(), store.itemName(item)) }
+        if let c = coinsShort { return L("away.goal.coins", c.missing.formatted()) }
+        return ""
     }
 
     private func area(_ work: FarmWork) -> FarmSpace {

@@ -158,4 +158,15 @@ final class GemTests: XCTestCase {
         XCTAssertEqual(s.gems, start + g.earn.valleyLevel)
         XCTAssertTrue(r.events.contains { $0.event == .gemsEarned(g.earn.valleyLevel) })
     }
+
+    func testDevFinishAllIsFreeAndFinishesEverything() throws {
+        var s = openGame()
+        try engine.plant("grow_turnip", bed: 0, &s, at: t0)
+        try engine.startPot("cook_turnip_soup", stove: 0, &s, at: t0)
+        try engine.startJob("fish_minnow", length: 28800, structure: "creek", post: 0, &s, at: t0)
+        let gems = s.gems
+        XCTAssertEqual(engine.devFinishAll(&s, at: t0), 3)
+        XCTAssertTrue(engine.farmWork(s).allSatisfy { $0.readyAt <= t0 })
+        XCTAssertEqual(s.gems, gems)
+    }
 }

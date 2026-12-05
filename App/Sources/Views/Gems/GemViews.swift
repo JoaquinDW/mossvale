@@ -55,7 +55,10 @@ struct FinishNowSheet: View {
             let left = s.flatMap { st in store.engine.farmWork(st).first { $0.source == offer.source } }.map { $0.readyAt.timeIntervalSince(ctx.date) } ?? 0
             VStack(spacing: 14) {
                 HStack(spacing: 14) {
-                    ArtImage(name: offer.art ?? "ui_hourglass").frame(width: 56, height: 56)
+                    ZStack(alignment: .bottomTrailing) {
+                        ArtImage(name: offer.art ?? "ui_hourglass").frame(width: 56, height: 56)
+                        GameIcon(name: "ui_finish_now", fallback: "hourglass", size: 26).offset(x: 8, y: 6)
+                    }
                     VStack(alignment: .leading, spacing: 4) {
                         Text(offer.name).font(Brand.Typeface.title(.title3)).foregroundStyle(Brand.Palette.ink).lineLimit(2)
                         Label(L("gems.finish.left", formatDuration(max(0, left))), systemImage: "hourglass")
@@ -175,8 +178,10 @@ struct GemShopView: View {
                             } else {
                                 Color.clear.frame(height: 16)
                             }
-                            HStack(spacing: -10) {
-                                ForEach(0..<min(4, i + 1), id: \.self) { _ in GemIcon(size: 30) }
+                            if let art = pack.art {
+                                ArtImage(name: art).frame(width: 64, height: 64)
+                            } else {
+                                HStack(spacing: -10) { ForEach(0..<min(4, i + 1), id: \.self) { _ in GemIcon(size: 30) } }
                             }
                             Text(pack.gems.formatted()).font(Brand.Typeface.number(.title2)).foregroundStyle(Brand.Palette.ink)
                             Text(p.price(id, fallback: "—"))
@@ -244,7 +249,7 @@ struct GemShopView: View {
             ForEach(store.engine.gemsDef?.exchange ?? []) { offer in
                 PaperCard(padding: 12) {
                     HStack(spacing: 10) {
-                        GameIcon(name: "ui_coin", fallback: "circle.circle.fill", size: 30)
+                        GameIcon(name: offer.art ?? "ui_coin", fallback: "circle.circle.fill", size: 40)
                         Text(L("gems.exchange.coins", store.engine.exchangeCoins(offer, s).formatted()))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.Palette.ink)
                         Spacer()
@@ -274,6 +279,13 @@ struct GemShopView: View {
                 .pickerStyle(.segmented)
             }
             if let chest {
+                HStack(spacing: 12) {
+                    GameIcon(name: chest.art ?? "ui_chest", fallback: "shippingbox.fill", size: 56)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("gems.chest.kind", store.rarityName(chest.rarity))).font(.subheadline.weight(.bold)).foregroundStyle(Brand.Palette.rarity(chest.rarity))
+                        GemPrice(amount: chest.gems).foregroundStyle(Brand.Palette.ink)
+                    }
+                }
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                     ForEach(bases) { base in
                         Button { pendingChest = (chest, base) } label: {
@@ -300,7 +312,10 @@ struct GemShopView: View {
     private var freeGems: some View {
         let e = store.engine.gemsDef?.earn
         return VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: L("gems.free"))
+            HStack(spacing: 8) {
+                GameIcon(name: "ui_gems_gift", fallback: "gift.fill", size: 30)
+                SectionTitle(text: L("gems.free"))
+            }
             PaperCard(padding: 12) {
                 VStack(alignment: .leading, spacing: 10) {
                     freeRow("ui_tab_valley", "map.fill", L("gems.free.valley"), e?.valleyLevel ?? 0)

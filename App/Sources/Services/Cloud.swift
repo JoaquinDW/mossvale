@@ -104,6 +104,8 @@ enum CloudError: Error, Equatable {
     /// The cloud copy has more progress than this phone's: the player chooses which one to keep.
     var conflict: CloudSummary?
     private(set) var lastSyncedAt: Date? = UserDefaults.standard.object(forKey: "mv.cloud.syncedAt") as? Date
+    /// Admins (rows in the backend's `admins` table) get the developer tools in any build.
+    private(set) var isAdmin = UserDefaults.standard.bool(forKey: "mv.account.admin")
     /// When an automatic upload was last tried (not persisted): uploads happen at most every ten minutes.
     var lastAttempt = Date.distantPast
 
@@ -194,10 +196,20 @@ enum CloudError: Error, Equatable {
 
     private func forget() {
         cookie = nil; jwt = nil; conflict = nil
+        isAdmin = false; UserDefaults.standard.removeObject(forKey: "mv.account.admin")
         email = nil; lastSyncedAt = nil
         UserDefaults.standard.removeObject(forKey: "mv.account.email")
         UserDefaults.standard.removeObject(forKey: "mv.cloud.syncedAt")
         phase = .signedOut
+    }
+
+    /// Asks the backend who this is (quietly; keeps the last answer when offline).
+    func refreshRole() async {
+        guard isSignedIn, let (data, res) = try? await api("GET", "/v1/me"), res.statusCode == 200 else { return }
+        struct Me: Decodable { var admin: Bool }
+        guard let me = try? JSONDecoder().decode(Me.self, from: data) else { return }
+        isAdmin = me.admin
+        UserDefaults.standard.set(me.admin, forKey: "mv.account.admin")
     }
 
     // MARK: Cloud save

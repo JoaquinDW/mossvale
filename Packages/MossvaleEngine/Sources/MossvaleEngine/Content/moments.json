@@ -1,0 +1,11 @@
+{
+ "comment": "Hand-authored. What a restoration leaves behind: a villager comes by and says something. Shown in the restoration moment.",
+ "restorations": {
+  "garden_plots": { "villager": "tomas", "line": { "en": "Elena grew turnips right here. She'd have liked to see the beds full again.", "es": "Elena plantaba nabos justo aquí. Le habría gustado ver los bancales llenos otra vez." } },
+  "footbridge": { "villager": "wren", "line": { "en": "So that's how you cross now! There's nettle and mushrooms on this side nobody has picked in years. I'm staying.", "es": "¡Así que ahora se cruza por aquí! De este lado hay ortigas y setas que nadie recoge desde hace años. Me quedo." } },
+  "workshop": { "villager": "bram", "line": { "en": "A proper bench, a proper roof. Bring me iron and I'll bring the valley tools worth keeping.", "es": "Un banco como la gente, un techo como la gente. Tráeme hierro y le daré al valle herramientas que valgan la pena." } },
+  "mill": { "villager": "tomas", "line": { "en": "Listen to it. Elena used to say the mill sang when it turned. It's singing again.", "es": "Escúchalo. Elena decía que el molino cantaba cuando giraba. Vuelve a cantar." } },
+  "stable": { "villager": "hollis", "line": { "en": "Dry straw and a door that shuts. The flock will be down from the hills by evening.", "es": "Paja seca y una puerta que cierra. El rebaño bajará de las colinas antes de la noche." } },
+  "bakery": { "villager": "odile", "line": { "en": "Flour from Tomás's mill and an oven that holds its heat. Tomorrow the whole valley smells of bread.", "es": "Harina del molino de Tomás y un horno que guarda el calor. Mañana todo el valle huele a pan." } }
+ }
+}

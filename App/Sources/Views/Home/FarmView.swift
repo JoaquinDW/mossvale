@@ -124,8 +124,8 @@ struct FarmHUD: View {
             Button(action: onProfile) { FarmerAvatar(state: state, size: 54) }
                 .buttonStyle(SquishButtonStyle())
                 .accessibilityLabel(L("profile.title") + ", " + L("valley.level", store.engine.valleyLevel(state)))
-            if let b = store.engine.nextBuilding(state) {
-                Button { store.selectedBuilding = b.id } label: { NextBuildingTeaser(building: b, state: state) }
+            if let goal = store.engine.followedGoal(state) {
+                Button { store.goalSheetOpen = true } label: { GoalChip(goal: goal, state: state) }
                     .buttonStyle(SquishButtonStyle())
                     .frame(maxWidth: .infinity)
                     .coachTarget("nextBuilding")

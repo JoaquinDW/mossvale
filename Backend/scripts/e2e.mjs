@@ -51,6 +51,10 @@ const a = await signUp("a");
 const b = await signUp("b");
 step("two players signed up and got JWTs");
 
+r = await api("/v1/me", { token: a.token });
+assert.equal(r.status, 200);
+assert.deepEqual(await r.json(), { userId: a.id, admin: false }); step("a new player is not an admin");
+
 r = await api("/v1/save", { token: a.token });
 assert.equal(r.status, 404); step("A has no cloud save yet → 404");
 

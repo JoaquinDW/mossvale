@@ -19,18 +19,21 @@ public struct GemsDef: Codable, Sendable {
         public var id: String
         public var gems: Int
         public var multiplier: Int
+        public var art: String?
     }
     public struct GearChest: Codable, Sendable, Identifiable {
         public var id: String
         /// Guaranteed rarity (index into gear.json rarities).
         public var rarity: Int
         public var gems: Int
+        public var art: String?
     }
     public struct Pack: Codable, Sendable, Identifiable {
         /// App Store product id after the bundle id (e.g. "gems.80").
         public var product: String
         public var gems: Int
         public var badge: String?
+        public var art: String?
         public var id: String { product }
     }
     public var welcome: Int
@@ -118,6 +121,21 @@ public extension Engine {
         let left = w.readyAt.timeIntervalSince(now)
         let cost = finishNowCost(remaining: left)
         try spendGems(cost, &s)
+        try makeReady(source, earlierBy: left, &s)
+        return cost
+    }
+
+    /// Developer tool: every bed, stove and post that's working becomes ready now, free.
+    @discardableResult
+    func devFinishAll(_ s: inout GameState, at now: Date) -> Int {
+        var n = 0
+        for w in farmWork(s) where w.readyAt > now {
+            if (try? makeReady(w.source, earlierBy: w.readyAt.timeIntervalSince(now), &s)) != nil { n += 1 }
+        }
+        return n
+    }
+
+    private func makeReady(_ source: FarmWork.Source, earlierBy left: Double, _ s: inout GameState) throws {
         switch source {
         case .bed(let i):
             guard s.beds.indices.contains(i), let t = s.beds[i].plantedAt else { throw GemError.unknown }
@@ -130,7 +148,6 @@ public extension Engine {
             list[i].startedAt = t.addingTimeInterval(-left)
             s.posts[id] = list
         }
-        return cost
     }
 
     /// Coins an exchange offer gives at this Valley level.

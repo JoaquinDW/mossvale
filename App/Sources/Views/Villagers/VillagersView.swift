@@ -132,6 +132,7 @@ struct RequestBlock: View {
             Button(can ? L("vill.deliver") : L("vill.notyet")) { store.deliver(request) }
                 .buttonStyle(PrimaryButtonStyle(color: can ? Brand.Palette.terracotta : Brand.Palette.line))
                 .disabled(!can)
+            if !can { HStack { Spacer(); PinGoalButton(goal: .request(request.id)) } }
         }
     }
 }

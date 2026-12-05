@@ -42,6 +42,8 @@ struct SettingsView: View {
 
                 if CloudConfig.isConfigured { AccountSection(showSheet: $showAccount) }
 
+                if store.devToolsAvailable { DevToolsSection() }
+
                 Section {
                     SaveStatusRow()
                     Button(L("save.now")) { store.saveNow() }

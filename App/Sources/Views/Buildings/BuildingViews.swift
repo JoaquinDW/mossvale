@@ -43,6 +43,7 @@ struct BuildingSheet: View {
                             }
                         }
                         if !restored {
+                            HStack { Spacer(); PinGoalButton(goal: .building(b.id)) }
                             if let lock = store.engine.requirementsMet(b.requires, s) {
                                 HStack(spacing: 8) {
                                     GameIcon(name: "ui_lock", fallback: "lock.fill", size: 22)
@@ -220,6 +221,21 @@ struct RestorationMomentView: View {
                             .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         Text(store.t(b.story)).font(.body).italic().multilineTextAlignment(.center).foregroundStyle(Brand.Palette.creamText)
                             .fixedSize(horizontal: false, vertical: true)
+                        if let r = store.content.moments?.restorations[b.id], let v = store.content.villagerByID[r.villager] {
+                            HStack(alignment: .top, spacing: 12) {
+                                ArtImage(name: v.art, contentMode: .fill).frame(width: 56, height: 56).clipShape(Circle())
+                                    .overlay(Circle().strokeBorder(Brand.Palette.goldLight, lineWidth: 2))
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(v.name).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.goldLight)
+                                    Text("«\(store.t(r.line))»").font(.callout).foregroundStyle(Brand.Palette.creamText)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .padding(14)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(.black.opacity(0.25)))
+                            .accessibilityElement(children: .combine)
+                        }
                         VStack(alignment: .leading, spacing: 8) {
                             Text(L("bld.now")).font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.goldLight)
                             RestorationPreviewList(building: b, onDark: true)
@@ -237,10 +253,26 @@ struct RestorationMomentView: View {
             .scrollIndicators(.hidden)
             .background(BoardBackground())
             .safeAreaInset(edge: .bottom) {
-                Button(L("continue")) { dismiss() }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .padding(.horizontal, 24).padding(.vertical, 12)
-                    .opacity(showText ? 1 : 0)
+                VStack(spacing: 8) {
+                    // What this opens, one tap away: the first outing to a new place.
+                    if let zone = b.unlocks.first(where: { $0.type == "zone" })?.zone, let space = store.space(forZone: zone) {
+                        Button {
+                            dismiss()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { store.openFarm(space) }
+                        } label: { Text(L("moment.chain.zone", store.zoneName(zone))).frame(maxWidth: .infinity) }
+                        .buttonStyle(PrimaryButtonStyle())
+                        Button(L("continue")) { dismiss() }
+                            .font(.headline).foregroundStyle(Brand.Palette.creamText)
+                            .padding(.vertical, 6)
+                    } else {
+                        Button(L("continue")) { dismiss() }.buttonStyle(PrimaryButtonStyle())
+                    }
+                }
+                .padding(.horizontal, 24).padding(.top, 18).padding(.bottom, 8)
+                .frame(maxWidth: .infinity)
+                .background(LinearGradient(colors: [Brand.Palette.backdropDeep.opacity(0), Brand.Palette.backdropDeep.opacity(0.95), Brand.Palette.backdropDeep],
+                                           startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+                .opacity(showText ? 1 : 0)
             }
             .onAppear {
                 if reduceMotion { progress = 1; showText = true; return }

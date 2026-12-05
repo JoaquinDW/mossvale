@@ -9,6 +9,7 @@ extension GameStore {
     /// Right after signing in: restore the cloud farm on a new phone, upload this one, or ask when both have progress.
     func reconcileCloud() async {
         guard account.isSignedIn else { return }
+        await account.refreshRole()
         account.busy = true
         defer { account.busy = false }
         do {

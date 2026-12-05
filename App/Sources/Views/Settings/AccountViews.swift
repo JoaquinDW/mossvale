@@ -174,3 +174,32 @@ struct AccountSheet: View {
         Task { await store.account.sendCode(to: email); if case .codeSent = store.account.phase { focused = true } }
     }
 }
+
+/// Developer tools (debug builds and admin accounts): free gems and coins, Pro without buying, finish every timer.
+struct DevToolsSection: View {
+    @Environment(GameStore.self) private var store
+    var body: some View {
+        @Bindable var store = store
+        Section {
+            HStack {
+                Text(L("dev.gems"))
+                Spacer()
+                Button("+100") { store.devAddGems(100) }.buttonStyle(SoftButtonStyle())
+                Button("+1.000") { store.devAddGems(1000) }.buttonStyle(SoftButtonStyle())
+            }
+            HStack {
+                Text(L("dev.coins"))
+                Spacer()
+                Button("+10.000") { store.devAddCoins(10_000) }.buttonStyle(SoftButtonStyle())
+            }
+            Toggle(L("dev.pro"), isOn: $store.devPro)
+            Button(L("dev.finish")) { store.devFinishAll() }.foregroundStyle(Brand.Palette.moss)
+        } header: {
+            Label(L("dev.section"), systemImage: "wrench.and.screwdriver.fill")
+                .font(Brand.Typeface.title(.headline)).foregroundStyle(Brand.Palette.wood).textCase(nil)
+        } footer: {
+            Text(L(store.account.isAdmin ? "dev.footer.admin" : "dev.footer.debug")).font(.footnote).foregroundStyle(Brand.Palette.inkSoft)
+        }
+        .listRowBackground(Brand.Palette.card)
+    }
+}

@@ -24,7 +24,7 @@ extension GameStore {
         }
         guard ok, saves.failure == nil else { return false }
         if added > 0 {
-            toast(L("gems.bought", added.formatted()), symbol: "diamond.fill", style: .celebrate)
+            toast(L("gems.bought", added.formatted()), art: "ui_gems_chest", symbol: "diamond.fill", style: .celebrate)
             feedback.play(.unlock)
         }
         return true
@@ -67,7 +67,7 @@ extension GameStore {
         guard s.gems >= offer.gems else { gemShopNotice = L("gems.err.need", offer.gems - s.gems); refuse(L("gems.err.need", offer.gems - s.gems)); return }
         var coins = 0
         mutate { s in coins = try engine.exchangeGems(offer.id, &s); return nil }
-        if coins > 0 { toast(L("gems.exchanged", coins.formatted()), symbol: "circle.circle.fill", style: .celebrate); feedback.play(.collect) }
+        if coins > 0 { toast(L("gems.exchanged", coins.formatted()), art: "ui_coins_pile", symbol: "circle.circle.fill", style: .celebrate); feedback.play(.collect) }
     }
 
     /// Buys an exclusive piece; returns it so the shop can show it off.

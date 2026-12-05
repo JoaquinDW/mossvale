@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, "art")
 LOG = os.path.join(ART, "source", "log.jsonl")
-BUDGET = 200.0   # +50 approved for the fishing cast (Dec 2026)
+BUDGET = 250.0   # +50 approved for the fishing cast, +50 for gem and shop art (Dec 2026)
 # anchor + 2 icon options (4.75, before this log) and the unlogged part of the stopped batch (16)
 UNLOGGED = 4.75 + 16.0   # charged jobs whose results were never logged
 

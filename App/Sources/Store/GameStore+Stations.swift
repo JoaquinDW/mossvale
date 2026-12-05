@@ -65,8 +65,9 @@ extension GameStore {
     @discardableResult
     func collectJob(structure id: String, post i: Int, quiet: Bool = false) -> PostResult? {
         var res: PostResult?
-        mutate { s in let (p, r) = try engine.collectJob(structure: id, post: i, &s, at: .now); res = p; return r }
-        if res != nil, !quiet { feedback.harvestNote(0) }
+        var gained: [String: Int] = [:]
+        mutate { s in let (p, r) = try engine.collectJob(structure: id, post: i, &s, at: .now); res = p; gained = r.gained; return r }
+        if res != nil, !quiet { feedback.harvestNote(0); noteCollected(gained) }
         return res
     }
 

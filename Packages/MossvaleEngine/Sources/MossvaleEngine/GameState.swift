@@ -143,6 +143,8 @@ public struct GameState: Codable, Equatable, Sendable {
     /// App Store transactions already credited (so a purchase is never counted twice, even after a restore).
     public var gemPurchases: [String] = []
     public var welcomeGemsGiven: Bool = false
+    /// The building or request the player chose to work toward (nil: follow the next building).
+    public var pinnedGoal: PinnedGoal?
 
     public init(content: GameContent, farmerName: String, now: Date, seed: UInt64) {
         self.contentVersion = content.contentVersion
@@ -169,7 +171,7 @@ public struct GameState: Codable, Equatable, Sendable {
              claimedFriendshipLevels, cosmetics, pets, equippedCosmetic, activePet, isPro, boostUntil, totalActions, lifetime, renown,
              gifts, lastGiftAt, giftClock, giftCounter, gearBag, equipped, gearCounter, talents, beds, bedCounter, gardenHarvests, bedsBought,
              stoves, orders, orderCounter, ordersFilled, potsCooked, lastCastAt, casts, perfectCasts, posts,
-             playerID, savedAt, gems, gemsEarned, gemsBought, gemsSpent, gemPurchases, welcomeGemsGiven
+             playerID, savedAt, gems, gemsEarned, gemsBought, gemsSpent, gemPurchases, welcomeGemsGiven, pinnedGoal
     }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -231,6 +233,7 @@ public struct GameState: Codable, Equatable, Sendable {
         gemsSpent = try v(.gemsSpent, 0)
         gemPurchases = try v(.gemPurchases, [])
         welcomeGemsGiven = try v(.welcomeGemsGiven, false)
+        pinnedGoal = try? c.decodeIfPresent(PinnedGoal.self, forKey: .pinnedGoal)
     }
 
     public func count(_ item: String) -> Int { inventory[item] ?? 0 }
